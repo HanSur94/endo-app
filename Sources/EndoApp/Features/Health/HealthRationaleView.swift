@@ -3,8 +3,10 @@
 //
 // PERMISSION SEQUENCING (D-06, the SC2 anchor): Apple's system sheet must NEVER appear cold. This screen
 // states, in plain language, that the import is READ-ONLY, stays on-device / in private iCloud, and is
-// OPTIONAL — and only its primary "Continue" button proceeds to `requestAuthorization` (which triggers
-// the OS sheet). "Not now" dismisses without requesting anything (no nag, D-08).
+// OPTIONAL — and its single "Continue" button always proceeds to `requestAuthorization` (which triggers
+// the OS sheet). App Review guideline 5.1.1(iv): a pre-permission message must ALWAYS lead to the system
+// request, so there is no "Not now" exit and the sheet cannot be swiped away. The user declines (or
+// allows) in Apple's own sheet.
 //
 // READ-STATUS HONESTY (Pitfall 1, SC3): "Continue" calls `requestAuthorization` THEN `importNew` for every
 // domain regardless of the (hidden) grant status — a denied/empty read simply contributes nothing. We do
@@ -21,7 +23,7 @@ struct HealthRationaleView: View {
     @Environment(\.dismiss) private var dismiss
 
     /// Invoked from the "Continue" path ONLY (WR-03), so the host can mark the connect affordance
-    /// "decided" exclusively when the user actually proceeds to Apple's system sheet — NOT on "Not now".
+    /// "decided" when the user proceeds to Apple's system sheet.
     /// Defaults to a no-op so previews / callers that don't track decided-state need no wiring.
     var onProceed: () -> Void = {}
 
@@ -60,15 +62,6 @@ struct HealthRationaleView: View {
                     .buttonStyle(.borderedProminent)
                     .disabled(isRequesting)
                     .accessibilityIdentifier("health.rationale.continue")
-
-                    Button {
-                        dismiss()
-                    } label: {
-                        Text(HealthConnectCopy.notNowButton)
-                            .frame(maxWidth: .infinity)
-                    }
-                    .disabled(isRequesting)
-                    .accessibilityIdentifier("health.rationale.cancel")
                 }
                 .padding()
                 .background(.bar)
@@ -76,6 +69,8 @@ struct HealthRationaleView: View {
             .navigationTitle(HealthConnectCopy.sectionTitle)
             .navigationBarTitleDisplayMode(.inline)
         }
+        // Guideline 5.1.1(iv): no swipe-to-dismiss — the message must always lead to the system request.
+        .interactiveDismissDisabled()
         // Stable root id so the E2E can assert the rationale appears BEFORE any system sheet.
         .accessibilityIdentifier("health.rationale.screen")
     }
@@ -96,7 +91,7 @@ struct HealthRationaleView: View {
     private func proceed() {
         isRequesting = true
         // WR-03: the user committed to connecting (Apple's system sheet is about to appear), so mark the
-        // affordance "decided" now — only this path flips it, never "Not now".
+        // affordance "decided" now.
         onProceed()
         let service = healthImportService
         Task {

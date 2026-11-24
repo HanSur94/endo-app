@@ -124,8 +124,8 @@ final class HealthConnectUITests: XCTestCase {
                       "Tapping connect must present the in-app rationale BEFORE any system sheet (D-06).")
         XCTAssertTrue(app.buttons["health.rationale.continue"].waitForExistence(timeout: 5),
                       "The rationale must offer a 'Continue' button — the ONLY path that proceeds (D-06).")
-        XCTAssertTrue(app.buttons["health.rationale.cancel"].exists,
-                      "The rationale must offer a non-nagging 'Not now' dismiss (D-08).")
+        XCTAssertFalse(app.buttons["health.rationale.cancel"].exists,
+                       "App Review 5.1.1(iv): the rationale must have no 'Not now' exit; it always leads to the system request.")
         saveScreenshot(app, named: "health-01-rationale")
 
         // Continue proceeds (fixture auth is a no-op); the rationale dismisses and the app stays usable.
