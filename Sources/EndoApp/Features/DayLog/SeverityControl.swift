@@ -52,7 +52,7 @@ struct SeverityControl: View {
                         .foregroundStyle(isSelected ? .white : Color.plum)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 7)
-                        .background(isSelected ? Color.plum : Color.petal, in: Capsule())
+                        .background(isSelected ? Color.plumFill : Color.petal, in: Capsule())
                         .overlay(Capsule().stroke(Color.petalLine, lineWidth: 1))
                         .accessibilityIdentifier("daylog.severityPreset.\(preset.label.lowercased())")
                 }

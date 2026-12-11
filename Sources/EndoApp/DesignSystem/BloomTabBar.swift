@@ -58,7 +58,7 @@ struct BloomTabBar: View {
         .padding(6)
         .background(Color.card.opacity(0.97), in: Capsule())
         .overlay(Capsule().stroke(Color.strokeSubtle, lineWidth: 1))
-        .shadow(color: Color.plum.opacity(0.12), radius: 16, x: 0, y: 8)
+        .shadow(color: Color.plumFill.opacity(0.12), radius: 16, x: 0, y: 8)
     }
 }
 
@@ -82,11 +82,12 @@ enum BloomTabBarAppearance {
     static func make() -> UITabBarAppearance {
         let appearance = UITabBarAppearance()
         appearance.configureWithOpaqueBackground()
-        appearance.backgroundColor = UIColor(Color.surface)
-        appearance.shadowColor = UIColor(Color.strokeSubtle)
+        // Dynamic UIColor tokens so the bar re-resolves when the appearance flips light ⇄ dark.
+        appearance.backgroundColor = .bloomSurface
+        appearance.shadowColor = .bloomStrokeSubtle
 
-        let selected = UIColor(Color.plum)
-        let unselected = UIColor(Color.inkMuted)
+        let selected = UIColor.bloomPlum
+        let unselected = UIColor.bloomInkMuted
         for item in [appearance.stackedLayoutAppearance,
                      appearance.inlineLayoutAppearance,
                      appearance.compactInlineLayoutAppearance] {

@@ -105,7 +105,7 @@ struct DayLogEditorView: View {
                     .foregroundStyle(.white)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 7)
-                    .background(Color.plum, in: Capsule())
+                    .background(Color.plumFill, in: Capsule())
                     .accessibilityIdentifier("daylog.saveButton")
             }
         }

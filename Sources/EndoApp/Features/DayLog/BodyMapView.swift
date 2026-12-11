@@ -162,7 +162,7 @@ struct BodyMapView: View {
                         .overlay(Circle().stroke(BodyMapPalette.plum, lineWidth: 1.5))
                     // …a solid plum badge gives the number a legible (high-contrast) ground (mock parity)…
                     Circle()
-                        .fill(BodyMapPalette.plum)
+                        .fill(Color.plumFill)
                         .frame(width: 17, height: 17)
                     // …and the number itself (severity NOT color-only, Pitfall 4).
                     Text("\(severity)")
