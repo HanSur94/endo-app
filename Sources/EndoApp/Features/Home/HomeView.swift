@@ -152,12 +152,12 @@ struct HomeView: View {
         }
         .background(
             LinearGradient(
-                colors: [Color.rose, Color.plum],
+                colors: [Color.heroStart, Color.heroEnd],
                 startPoint: .topLeading, endPoint: .bottomTrailing
             ),
             in: RoundedRectangle(cornerRadius: 24, style: .continuous)
         )
-        .shadow(color: Color.plum.opacity(0.22), radius: 18, x: 0, y: 10)
+        .shadow(color: Color.plumFill.opacity(0.22), radius: 18, x: 0, y: 10)
     }
 
     /// The daily check-in card with the plum primary CTA (home.dailyCheckInButton unchanged).
