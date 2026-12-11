@@ -29,17 +29,16 @@ enum HealthConnectCopy {
     static let rationalePrivate = "Your data stays on your device and in your private iCloud. No one else can see it."
 
     /// The optional line (D-06). Plain "this is optional" framing.
-    static let rationaleOptional = "This is optional. You can skip it, and you can turn it off anytime."
+    static let rationaleOptional = "This is optional. On the next screen you choose what to share, and you can change it anytime in Settings."
 
     /// What gets read, plain list (D-14/D-15/D-16). No micronutrient/medical framing.
     static let rationaleWhatItReads = "It can bring in your cycle, sleep, workouts, and meal days so you do not log them twice."
 
     // MARK: - Buttons
 
-    /// Primary "Continue" — the ONLY path that proceeds to the system sheet (D-06).
+    /// "Continue" — the rationale's only button; it always proceeds to the system sheet (D-06,
+    /// App Review 5.1.1(iv): no "Not now" exit before the permission request).
     static let continueButton = "Continue"
-    /// "Not now" dismiss — closes the rationale without requesting access (no nag, D-08).
-    static let notNowButton = "Not now"
     /// The passive connect affordance label (D-05/D-07). Reused in Settings + on logging surfaces.
     static let connectButton = "Connect Apple Health"
     /// The deep-link-to-Settings label for a previously-decided user (D-08; reads cannot be re-requested).
@@ -78,7 +77,7 @@ enum HealthConnectCopy {
     static var auditableStrings: [String] {
         [
             rationaleHeadline, rationaleReadOnly, rationalePrivate, rationaleOptional, rationaleWhatItReads,
-            continueButton, notNowButton, connectButton, openSettingsButton, refreshButton,
+            continueButton, connectButton, openSettingsButton, refreshButton,
             sourceBadge,
             sectionTitle, sectionFooter, deniedFooter,
             healthShareUsageDescription,

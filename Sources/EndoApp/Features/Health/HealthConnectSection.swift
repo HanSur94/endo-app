@@ -39,11 +39,9 @@ struct HealthConnectSection: View {
         // The id reflects the action so the E2E can assert which path a previously-decided user takes.
         .accessibilityIdentifier(hasDecided ? "health.connect.openSettings" : "health.connect.button")
         .sheet(isPresented: $showingRationale) {
-            // WR-03: mark "decided" ONLY when the user tapped "Continue" (which actually presents Apple's
-            // system sheet, D-08). A plain "Not now" dismiss leaves the affordance in its first-run state
-            // so the user can reach the in-app rationale again — nothing was requested, so routing them to
-            // Settings.app would be wrong. The rationale invokes `onProceed` from its Continue path before
-            // it dismisses; an `onDismiss`-based flip cannot distinguish Continue from Not-now.
+            // WR-03: mark "decided" when the user taps "Continue" (which presents Apple's system sheet,
+            // D-08). The rationale has no other exit (App Review 5.1.1(iv)); it invokes `onProceed` from
+            // its Continue path before it dismisses.
             HealthRationaleView(onProceed: { hasDecided = true })
         }
     }

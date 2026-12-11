@@ -187,6 +187,12 @@ final class AppDependencies {
         // `uiTestReset` forces deterministic local-only so UI tests never touch a real iCloud account.
         // The resolved `SyncMode`/account state lives ONLY here in code, NEVER in the synced store
         // (D-15 / threat T-04-04).
+        #if DEBUG
+        // Developer-only: `-initialize-cloudkit-schema` creates the CloudKit Development schema
+        // (throwaway store; never touches the real one). No-op without the launch argument.
+        CloudKitSchemaInitializer.runIfRequested()
+        #endif
+
         let availability: any AccountAvailability =
             uiTestReset ? StubAccountAvailability(isICloudAvailable: false) : SystemAccountAvailability()
         self.accountAvailability = availability
