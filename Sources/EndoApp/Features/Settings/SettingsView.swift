@@ -28,6 +28,9 @@ struct SettingsView: View {
 
     @State private var showingWithdrawConfirmation = false
 
+    /// The Home affirmation card switch (quick 261212-dar). Device-local display preference.
+    @AppStorage(AffirmationCopy.enabledKey) private var affirmationsEnabled = true
+
     // Local editable copies of the free-text fields, committed back to the store on change.
     @State private var displayName: String = ""
     @State private var pronouns: String = ""
@@ -68,6 +71,25 @@ struct SettingsView: View {
                 }
 
                 remindersSection
+
+                // Home-screen display preferences (quick 261212-dar): the daily affirmation card and
+                // the companion avatar. Device-local `UserDefaults`, not health data.
+                Section {
+                    Toggle(AffirmationCopy.settingsToggle, isOn: $affirmationsEnabled)
+                        .accessibilityIdentifier("settings.affirmations.toggle")
+                    NavigationLink(ProgressCopy.chooseAvatar) {
+                        AvatarPickerView()
+                    }
+                    .accessibilityIdentifier("settings.avatar.entry")
+                    NavigationLink(ProgressCopy.screenTitle) {
+                        LoggingProgressView()
+                    }
+                    .accessibilityIdentifier("settings.progress.entry")
+                } header: {
+                    Text("Home screen")
+                } footer: {
+                    Text(AffirmationCopy.settingsFooter)
+                }
 
                 manageMedsSection
 
