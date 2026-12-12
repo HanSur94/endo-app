@@ -54,7 +54,7 @@ OpenEndo is wellness self-tracking software. It is not a medical device, it does
 MIT licensed, built by an independent developer. Free now and after 1.0.
 ```
 
-## German (add once German is localised)
+## German (the app is localised since 1.1.0)
 
 **Subtitle** (22/30)
 ```
@@ -96,6 +96,34 @@ WAS OPENENDO NICHT IST
 OpenEndo ist Selbsttracking-Software für dein Wohlbefinden. Es ist kein Medizinprodukt, stellt keine Diagnose und ersetzt keine Behandlung durch eine Ärztin oder einen Arzt. Was es zeigt, beschreibt deine eigenen Einträge — nimm sie mit zum Termin.
 
 MIT-lizenziert, von einem unabhängigen Entwickler gebaut. Kostenlos jetzt und nach 1.0.
+```
+
+## What's New — 1.1.0
+
+**English**
+```
+New in 1.1
+
+• Completed days: a week strip and a month calendar show which days you have logged, with your current and your longest run of days in a row
+• Companions: 24 illustrated animals for your home screen. More join as your logged days add up, and one that has joined stays
+• 19 kinds of movement instead of five, from running and swimming to climbing, pilates and pelvic floor exercises. Workouts from Apple Health arrive as their own kind
+• A finer body map with more and smaller areas
+• Feelings: log how you feel next to your symptoms
+• A short thought for the day on the home screen
+• Now in German: the app follows the language of your device
+```
+
+**German**
+```
+Neu in 1.1
+
+• Erledigte Tage: Wochenleiste und Monatskalender zeigen, welche Tage du eingetragen hast – mit deiner aktuellen und deiner längsten Folge
+• Begleiter: 24 gezeichnete Tiere für deine Startseite. Mit jedem eingetragenen Tag kommen weitere dazu, und wer einmal da ist, bleibt
+• 19 Sportarten statt fünf, von Laufen und Schwimmen bis Klettern, Pilates und Beckenbodenübungen. Trainings aus Apple Health kommen als eigene Sportart an
+• Eine feinere Körperkarte mit mehr und kleineren Bereichen
+• Gefühle: Trag neben den Symptomen ein, wie es dir geht
+• Ein kurzer Gedanke für den Tag auf der Startseite
+• Jetzt auf Deutsch: Die App folgt der Sprache deines Geräts
 ```
 
 ## Not for the listing
