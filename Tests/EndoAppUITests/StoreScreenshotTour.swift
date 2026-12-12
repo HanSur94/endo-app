@@ -2,7 +2,9 @@
 // screen. Not a test of behaviour — every assertion is the minimum needed to know the screen is the
 // one we photographed, so a broken build fails here instead of publishing a stale image.
 //
-// Run:  xcodebuild test -project EndoApp.xcodeproj -scheme EndoApp \
+// Run:  scripts/store-screenshots.sh   (every device class, English and German)
+// By hand, one device and one language (TEST_RUNNER_ hands the variable to the test runner):
+//       TEST_RUNNER_STORE_LANG=de xcodebuild test -project EndoApp.xcodeproj -scheme EndoApp \
 //         -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' \
 //         -only-testing:EndoAppUITests/StoreScreenshotTour \
 //         -resultBundlePath /tmp/store-shots.xcresult
@@ -27,6 +29,12 @@ final class StoreScreenshotTour: XCTestCase {
             "-uitest-seed-report",
             "-uitest-seed-recommendations",
         ]
+        // STORE_LANG picks the listing language; without it the simulator's own language is used.
+        switch ProcessInfo.processInfo.environment["STORE_LANG"] {
+        case "de": app.launchArguments += ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        case "en": app.launchArguments += ["-AppleLanguages", "(en-GB)", "-AppleLocale", "en_GB"]
+        default: break
+        }
         app.launch()
 
         let grant = app.buttons["consent.grantButton"]
@@ -38,6 +46,9 @@ final class StoreScreenshotTour: XCTestCase {
         sleep(1)
         shot(app, "01-home")
 
+        // New in 1.1: the companion picker, pushed from Home. Best effort, like the report below.
+        pushed(app, from: "home.avatarButton", shows: "avatar.cell.sheep", name: "11-companions")
+
         app.buttons["home.dailyCheckInButton"].tap()
         if app.descendants(matching: .any)["checkin.sheet"].waitForExistence(timeout: 10) {
             sleep(1)
@@ -46,8 +57,11 @@ final class StoreScreenshotTour: XCTestCase {
             shot(app, "03-check-in-factors")
             app.swipeDown()
             // Leave without recording anything: the seeds are the data we want, not our synthetic taps.
-            if app.buttons["checkin.cancelButton"].exists { app.buttons["checkin.cancelButton"].tap() }
-            else { app.swipeDown(velocity: .fast) }
+            // Cancel is the leading toolbar button; it has no id and its label is localized.
+            let cancel = app.navigationBars.buttons.matching(
+                NSPredicate(format: "label IN %@", ["Cancel", "Abbrechen"])).firstMatch
+            if cancel.exists { cancel.tap() } else { app.swipeDown(velocity: .fast) }
+            _ = app.buttons["home.dailyCheckInButton"].waitForExistence(timeout: 8)
         }
 
         openInsights(app)
@@ -85,8 +99,8 @@ final class StoreScreenshotTour: XCTestCase {
 
         // Report preview: Settings → Export report → generate. Best effort — a missing preview must not
         // fail the tour, the other screens are already captured.
-        // The Home tab carries no a11y id — its label is "Log".
-        tab(app, "Log").tap()
+        // The Home tab carries no a11y id and its label is localized, so it is found by position.
+        homeTab(app).tap()
         if app.buttons["home.settingsButton"].waitForExistence(timeout: 10) {
             app.buttons["home.settingsButton"].tap()
             var scrolls = 0
@@ -124,6 +138,30 @@ final class StoreScreenshotTour: XCTestCase {
     private func tab(_ app: XCUIApplication, _ id: String) -> XCUIElement {
         let inBar = app.tabBars.buttons[id]
         return inBar.exists ? inBar : app.descendants(matching: .any)[id].firstMatch
+    }
+
+    /// Opens a screen pushed from Home, photographs it and goes back.
+    private func pushed(_ app: XCUIApplication, from link: String, shows marker: String, name: String) {
+        let entry = app.descendants(matching: .any)[link].firstMatch
+        guard entry.waitForExistence(timeout: 5) else { return }
+        entry.tap()
+        if app.descendants(matching: .any)[marker].firstMatch.waitForExistence(timeout: 8) {
+            sleep(1)
+            shot(app, name)
+        }
+        let back = app.navigationBars.buttons.element(boundBy: 0)
+        if back.exists { back.tap() }
+        _ = app.buttons["home.dailyCheckInButton"].waitForExistence(timeout: 8)
+    }
+
+    private func homeTab(_ app: XCUIApplication) -> XCUIElement {
+        let first = app.tabBars.buttons.element(boundBy: 0)
+        if first.exists { return first }
+        for label in ["Log", "Tagebuch"] {
+            let byLabel = app.descendants(matching: .any)[label].firstMatch
+            if byLabel.exists { return byLabel }
+        }
+        return first
     }
 
     /// Opens one scatter axis menu and taps an option by position (the option ids embed the series id,
