@@ -18,7 +18,13 @@ struct TerminologyPreference: Codable, Equatable {
         case menstruation
 
         /// The resolved user-facing noun for this term.
-        var noun: String { rawValue }
+        var noun: String {
+            switch self {
+            case .bleeding:     return String(localized: "bleeding")
+            case .period:       return String(localized: "period")
+            case .menstruation: return String(localized: "menstruation")
+            }
+        }
     }
 
     /// The chosen bleeding term. Defaults to `.bleeding` (D-08 neutral default).

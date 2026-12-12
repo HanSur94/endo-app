@@ -115,9 +115,11 @@ extension L10nAuditTests {
     @Test func candidatesAreNotVacuous() throws {
         let root = try L10nSourceRegistry.repoRoot()
         let candidates = try L10nSourceRegistry.localizedCandidates(root: root).sorted()
-        #expect(candidates == ["l10n/README.md", "l10n/claims-policy.de.json", "l10n/claims-policy.es.json",
+        #expect(candidates == ["Sources/EndoApp/Resources/InfoPlist.xcstrings",
+                               "Sources/EndoApp/Resources/Localizable.xcstrings",
+                               "l10n/README.md", "l10n/claims-policy.de.json", "l10n/claims-policy.es.json",
                                "l10n/claims-policy.fr.json", "l10n/glossary.json"],
-                "the real iOS tree should yield exactly the five l10n/ files, got \(candidates)")
+                "the real iOS tree should yield the two string catalogs and the five l10n/ files, got \(candidates)")
         #expect(candidates.allSatisfy { L10nSourceRegistry.claim($0) != nil })
     }
 
@@ -128,7 +130,7 @@ extension L10nAuditTests {
             "Sources/EndoApp/Resources/de.lproj/Localizable.strings": "\"k\" = \"v\";\n",
             "Sources/EndoApp/Resources/fr-CA.lproj/Localizable.strings": "\"k\" = \"v\";\n",
             "Sources/EndoApp/Resources/es-419.lproj/Localizable.strings": "\"k\" = \"v\";\n",
-            "Sources/EndoApp/Resources/Localizable.xcstrings": "{}",
+            "Sources/EndoApp/Resources/Widgets.xcstrings": "{}",
             "android/app/src/main/res/values-b+es+419/strings.xml": "<resources/>",
             "fastlane/metadata/de-DE/description.txt": "copy",
             "docs/copy.fr.json": "{}",
@@ -140,7 +142,7 @@ extension L10nAuditTests {
             "Sources/EndoApp/Resources/de.lproj/Localizable.strings",
             "Sources/EndoApp/Resources/es-419.lproj/Localizable.strings",
             "Sources/EndoApp/Resources/fr-CA.lproj/Localizable.strings",
-            "Sources/EndoApp/Resources/Localizable.xcstrings",
+            "Sources/EndoApp/Resources/Widgets.xcstrings",
             "android/app/src/main/res/values-b+es+419/strings.xml",
             "docs/copy.fr.json",
             "fastlane/metadata/de-DE/description.txt",

@@ -9,7 +9,8 @@ import re, sys, pathlib, textwrap
 
 src = pathlib.Path('Sources/EndoApp/Content/PrivacyPolicyText.swift').read_text()
 email = re.search(r'contactEmail\s*=\s*"([^"]+)"', src).group(1)
-body = re.search(r'static let body: String = """\n(.*?)\n[ \t]*"""', src, re.S).group(1)
+# The English text is the catalog key since the German localization, so the literal may be wrapped.
+body = re.search(r'static let body: String = (?:String\(localized: )?"""\n(.*?)\n[ \t]*"""', src, re.S).group(1)
 body = textwrap.dedent(body)
 
 lines, out, buf = body.splitlines(), [], ''

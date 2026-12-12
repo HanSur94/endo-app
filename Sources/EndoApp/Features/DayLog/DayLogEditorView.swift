@@ -62,6 +62,7 @@ struct DayLogEditorView: View {
     @State private var loggingStress = false               // stress reveal opt-in (T-03-06)
     @State private var stress: Int?                         // 0...10; nil == not logged (D-07)
     @State private var mood: Int?                          // 1...5 valence; nil == not logged (D-08)
+    @State private var emotions: Set<EmotionTag> = []      // feelings; empty == not logged (261212-dar)
 
     private var terminology: Terminology {
         Terminology(preference: terminologyStore.preference)
@@ -82,6 +83,7 @@ struct DayLogEditorView: View {
             medicationSection
             stressSection
             moodSection
+            EmotionPickerSection(selection: $emotions, idPrefix: "daylog")
             noteSection
             deleteSection
         }
@@ -118,8 +120,8 @@ struct DayLogEditorView: View {
                 .accessibilityIdentifier("daylog.deleteConfirm")
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("This removes the symptoms, pain areas, bleeding, and note logged for this day. "
-                 + "It cannot be undone.")
+            // One literal (not a `+` of two) so the whole message is one catalog entry.
+            Text("This removes the symptoms, pain areas, bleeding, and note logged for this day. It cannot be undone.")
         }
         .onAppear(perform: loadExistingState)
     }
@@ -178,7 +180,7 @@ struct DayLogEditorView: View {
     }
 
     private var bleedingSection: some View {
-        Section(terminology.bleedingNoun.capitalized) {
+        Section(AppLanguage.asTitle(terminology.bleedingNoun)) {
             ForEach(FlowIntensity.allCases, id: \.self) { intensity in
                 Button {
                     flow = (flow == intensity) ? nil : intensity
@@ -242,23 +244,7 @@ struct DayLogEditorView: View {
     /// Unlogged until a type is chosen.
     private var activitySection: some View {
         Section("Activity") {
-            ForEach(ActivityType.allCases, id: \.self) { type in
-                Button {
-                    activityType = (activityType == type) ? nil : type
-                } label: {
-                    HStack {
-                        Text(type.plainLabel)
-                            .foregroundStyle(.primary)
-                        Spacer()
-                        if activityType == type {
-                            Image(systemName: "checkmark")
-                                .foregroundStyle(Color.plum)
-                        }
-                    }
-                }
-                .accessibilityIdentifier("daylog.factor.activity.type.\(type.rawValue)")
-                .accessibilityAddTraits(activityType == type ? .isSelected : [])
-            }
+            ActivityTypePicker(selection: $activityType, idStem: "daylog.factor.activity.type")
 
             if activityType != nil {
                 Stepper(value: $activityMinutes, in: 0...600, step: 5) {
@@ -331,7 +317,7 @@ struct DayLogEditorView: View {
                 ForEach(savedMeds, id: \.id) { med in
                     Toggle(isOn: medTakenBinding(for: med.id)) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(med.name ?? "Medication")
+                            Text(med.name ?? String(localized: "medication.unnamed", defaultValue: "Medication"))
                                 .foregroundStyle(.primary)
                             if let note = med.note, !note.isEmpty {
                                 Text(note)
@@ -430,11 +416,11 @@ struct DayLogEditorView: View {
 
     /// The 1–5 day-mood scale: value + plain text label + a non-color SF Symbol cue.
     private static let moodScale: [(value: Int, label: String, symbol: String)] = [
-        (1, "Very low", "cloud.rain"),
-        (2, "Low", "cloud"),
-        (3, "Okay", "cloud.sun"),
-        (4, "Good", "sun.max"),
-        (5, "Great", "sparkles"),
+        (1, String(localized: "Very low"), "cloud.rain"),
+        (2, String(localized: "Low"), "cloud"),
+        (3, String(localized: "Okay"), "cloud.sun"),
+        (4, String(localized: "Good"), "sun.max"),
+        (5, String(localized: "Great"), "sparkles"),
     ]
 
     private var noteSection: some View {
@@ -538,6 +524,7 @@ struct DayLogEditorView: View {
                 loggingStress = true
             }
             mood = factorDay.mood
+            emotions = Set(factorDay.emotions)
         }
         let hasFactorLog = factorDay != nil
 
@@ -588,6 +575,7 @@ struct DayLogEditorView: View {
         try? repo.setPRN(tookPRN, on: day)
         try? repo.setStress(loggingStress ? stress : nil, on: day)   // nil clears (D-07)
         try? repo.setMood(mood, on: day)                              // nil clears (D-08)
+        try? repo.setEmotions(Array(emotions), on: day)               // empty clears (261212-dar)
 
         // Note (bounded + empty -> nil at the seam). Always called so the day gets a `DayEntry`
         // anchor — even a symptom/bleeding-only day appears in the home `@Query(DayEntry)` history.

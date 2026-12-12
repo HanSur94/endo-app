@@ -55,6 +55,14 @@ object L10nSourceRegistry {
 
     private const val GLOSSARY_PATH = "l10n/glossary.json"
 
+    /** The iOS string catalogs: UI copy and the Info.plist usage texts. */
+    private val STRING_CATALOG = Regex("""Sources/EndoApp/Resources/(Localizable|InfoPlist)\.xcstrings""")
+
+    /** The comment prefix that takes a catalog entry out of the claims scan. */
+    private const val LEGAL_EXEMPT_MARK = "l10n:legal-exempt"
+
+    private val FORMAT_SPECIFIER = Regex("""%(\d+\$)?(\.\d+)?(lld|ld|d|@|f|lf|llu|lu|u)""")
+
     /** Every registered source. A new localized file needs a line here in the same change. */
     val sources: List<L10nSource> = listOf(
         L10nSource(
@@ -81,7 +89,20 @@ object L10nSourceRegistry {
                 "quotes forbidden terms on purpose to explain the rules.",
             extract = { emptyList() },
         ),
+        L10nSource(
+            pathPattern = STRING_CATALOG,
+            role = SourceRole.COPY,
+            reason = "The iOS string catalogs (quick 261212-deu): every de/fr/es value is copy. Format specifiers " +
+                "are replaced by a digit before the scan, so `%lld` is not read as a percent claim. An entry " +
+                "whose comment starts with `l10n:legal-exempt` is skipped: a disclaimer has to name what the " +
+                "app does NOT do. The iOS `L10nCatalogTests` pins which entries may carry that mark.",
+            extract = ::extractStringCatalog,
+        ),
     )
+
+    /** `%@`, `%lld`, `%1$@`, `%.1f` → "0", then `%%` → `%`. What is left is the text a person reads. */
+    internal fun withoutFormatSpecifiers(text: String): String =
+        FORMAT_SPECIFIER.replace(text, "0").replace("%%", "%")
 
     private const val TAGS = "de|fr|es"
 
@@ -194,6 +215,24 @@ object L10nSourceRegistry {
                 concept.forLanguage(lang).approved.map { form ->
                     L10nString(lang, form, "$GLOSSARY_PATH#${concept.id}.${lang.tag}")
                 }
+            }
+        }
+    }
+
+    /** Every de/fr/es value of a `.xcstrings` file, sorted by key. A localization without a plain
+     *  `stringUnit` (plural or device variations) is an error: this reader would not see its text. */
+    private fun extractStringCatalog(file: File): List<L10nString> {
+        val strings = Json.parseToJsonElement(file.readText(Charsets.UTF_8)).jsonObject.getValue("strings").jsonObject
+        return strings.keys.sorted().flatMap { key ->
+            val entry = strings.getValue(key).jsonObject
+            val comment = entry["comment"]?.jsonPrimitive?.content ?: ""
+            if (comment.startsWith(LEGAL_EXEMPT_MARK)) return@flatMap emptyList()
+            val localizations = entry["localizations"]?.jsonObject ?: return@flatMap emptyList()
+            PolicyLanguage.entries.mapNotNull { lang ->
+                val localization = localizations[lang.tag]?.jsonObject ?: return@mapNotNull null
+                val value = localization["stringUnit"]?.jsonObject?.get("value")?.jsonPrimitive?.content
+                    ?: throw AssertionError("${file.name}: '$key' has a ${lang.tag} localization this reader cannot scan")
+                L10nString(lang, withoutFormatSpecifiers(value), "${file.name}#${key.take(60)}")
             }
         }
     }

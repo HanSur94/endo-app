@@ -88,6 +88,9 @@ protocol Repository {
     func setStress(_ level: Int?, on day: Date) throws
     /// Set the day's mood 1...5 (D-08). `nil` CLEARS — absence ≠ neutral. Non-nil clamps 1...5.
     func setMood(_ level: Int?, on day: Date) throws
+    /// Set the day's feelings (quick 261212-dar). Replaces the day's existing `.emotion` readings: one
+    /// row per distinct tag. An empty list CLEARS — a day without feelings carries no `.emotion` row.
+    func setEmotions(_ tags: [EmotionTag], on day: Date) throws
     /// Ensure a `DayEntry` anchor exists for the day WITHOUT inventing symptom/factor data (D-15).
     func checkInMarker(on day: Date) throws
 
@@ -413,6 +416,22 @@ struct SwiftDataRepository: Repository {
         try setScaleReading(kind: .mood, level: level.map { Self.clampMood($0) }, on: day)
     }
 
+    func setEmotions(_ tags: [EmotionTag], on day: Date) throws {
+        assertConsented()
+        let anchor = Calendar.current.startOfDay(for: day)
+        // Replace the day's `.emotion` readings wholesale (the multi-select is a single edit unit),
+        // mirroring `setFood`. Distinct tags only, in declaration order, so a re-save is idempotent.
+        for existing in try factorReadings(on: day) where existing.kindRaw == FactorKind.emotion.rawValue {
+            context.delete(existing)
+        }
+        let chosen = Set(tags)
+        for tag in EmotionTag.allCases where chosen.contains(tag) {
+            context.insert(SchemaV1.FactorReading(
+                occurredOn: anchor, kindRaw: FactorKind.emotion.rawValue, valueRaw: tag.rawValue))
+        }
+        try context.save()
+    }
+
     func checkInMarker(on day: Date) throws {
         assertConsented()
         // Ensure a DayEntry anchor exists WITHOUT inventing any symptom/factor data (D-15). The bare
@@ -487,6 +506,7 @@ struct SwiftDataRepository: Repository {
         var tookPRN = false
         var stress: Int?
         var mood: Int?
+        var emotions: Set<EmotionTag> = []
 
         for reading in readings {
             switch FactorKind(raw: reading.kindRaw) {
@@ -514,6 +534,9 @@ struct SwiftDataRepository: Repository {
                 stress = reading.level   // nil stays nil (no reading ⇒ field never set)
             case .mood:
                 mood = reading.level
+            case .emotion:
+                // Unknown raw (a tag from a newer app version) is not shown — never mapped to another feeling.
+                if let tag = EmotionTag(raw: reading.valueRaw) { emotions.insert(tag) }
             case .other:
                 continue
             }
@@ -525,7 +548,8 @@ struct SwiftDataRepository: Repository {
             activityIntensity: activityIntensity,
             sleepHours: sleepHours, sleepQuality: sleepQuality,
             medicationsTaken: medicationsTaken, tookPRN: tookPRN,
-            stress: stress, mood: mood)
+            stress: stress, mood: mood,
+            emotions: EmotionTag.allCases.filter { emotions.contains($0) })
     }
 
     // MARK: - Phase 5 @Model → DaySnapshot mapping seam (D-10/D-14, INST-01)
@@ -549,7 +573,10 @@ struct SwiftDataRepository: Repository {
             bleedingByDay[cal.startOfDay(for: e.occurredAt), default: []].append(e)
         }
         var factorsByDay: [Date: [SchemaV1.FactorReading]] = [:]
-        for f in try context.fetch(FetchDescriptor<SchemaV1.FactorReading>()) {
+        // `.emotion` rows are left out of the union: the insights snapshot carries no feelings, so a
+        // feelings-only day must not add an all-empty DaySnapshot (quick 261212-dar).
+        for f in try context.fetch(FetchDescriptor<SchemaV1.FactorReading>())
+        where FactorKind(raw: f.kindRaw) != .emotion {
             factorsByDay[cal.startOfDay(for: f.occurredOn), default: []].append(f)
         }
         var noteDays: Set<Date> = []
@@ -990,8 +1017,8 @@ struct SwiftDataRepository: Repository {
                 stress = reading.level   // nil stays nil (no reading ⇒ field never set).
             case .mood:
                 mood = reading.level
-            case .other:
-                continue
+            case .emotion, .other:
+                continue   // feelings are not part of the insights snapshot (quick 261212-dar).
             }
         }
 

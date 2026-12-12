@@ -72,7 +72,22 @@ enum L10nSourceRegistry {
                 + "quotes forbidden terms on purpose to explain the rules.",
             extract: { _ in [] }
         ),
+        L10nSource(
+            pathPattern: stringCatalog,
+            role: .copy,
+            reason: "The iOS string catalogs (quick 261212-deu): every de/fr/es value is copy. Format specifiers "
+                + "are replaced by a digit before the scan, so `%lld` is not read as a percent claim. An entry "
+                + "whose comment starts with `l10n:legal-exempt` is skipped: a disclaimer has to name what the "
+                + "app does NOT do. `L10nCatalogTests` pins which entries may carry that mark.",
+            extract: extractStringCatalog
+        ),
     ]
+
+    /// The iOS string catalogs: UI copy and the Info.plist usage texts.
+    static let stringCatalog = #"Sources/EndoApp/Resources/(Localizable|InfoPlist)\.xcstrings"#
+
+    /// The comment prefix that takes a catalog entry out of the claims scan.
+    static let legalExemptMark = "l10n:legal-exempt"
 
     /// Android resource types that can carry a locale qualifier.
     private static let androidResTypes =
@@ -214,6 +229,66 @@ enum L10nSourceRegistry {
         }
         return framing.enumerated().map { index, entry in
             L10nString(lang: language, text: entry, origin: "l10n/\(name)#framing[\(index)]")
+        }
+    }
+
+    /// One catalog entry: the key, the English text, the comment and each de/fr/es value as shipped.
+    struct CatalogEntry: Equatable, Sendable {
+        let key: String
+        let english: String
+        let comment: String
+        let shouldTranslate: Bool
+        let values: [PolicyLanguage: String]
+
+        var isLegalExempt: Bool { comment.hasPrefix(L10nSourceRegistry.legalExemptMark) }
+    }
+
+    /// Every entry of a `.xcstrings` file, sorted by key. A localization without a plain `stringUnit`
+    /// (plural or device variations) is an error: this reader would not see its text.
+    static func catalogEntries(_ url: URL) throws -> [CatalogEntry] {
+        let name = url.lastPathComponent
+        guard let data = FileManager.default.contents(atPath: url.path),
+              let object = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let strings = object["strings"] as? [String: [String: Any]] else {
+            throw L10nRegistryError.message("\(name) is not a string catalog")
+        }
+        return try strings.keys.sorted().map { key in
+            let entry = strings[key] ?? [:]
+            let localizations = entry["localizations"] as? [String: [String: Any]] ?? [:]
+            func value(_ tag: String) throws -> String? {
+                guard let localization = localizations[tag] else { return nil }
+                guard let unit = localization["stringUnit"] as? [String: Any],
+                      let text = unit["value"] as? String else {
+                    throw L10nRegistryError.message("\(name): '\(key)' has a \(tag) localization this reader cannot scan")
+                }
+                return text
+            }
+            var values: [PolicyLanguage: String] = [:]
+            for language in PolicyLanguage.allCases {
+                if let text = try value(language.tag) { values[language] = text }
+            }
+            return CatalogEntry(key: key,
+                                english: try value("en") ?? key,
+                                comment: entry["comment"] as? String ?? "",
+                                shouldTranslate: entry["shouldTranslate"] as? Bool ?? true,
+                                values: values)
+        }
+    }
+
+    /// `%@`, `%lld`, `%1$@`, `%.1f` → "0", then `%%` → `%`. What is left is the text a person reads.
+    static func withoutFormatSpecifiers(_ text: String) -> String {
+        text.replacingOccurrences(of: #"%(\d+\$)?(\.\d+)?(lld|ld|d|@|f|lf|llu|lu|u)"#, with: "0", options: .regularExpression)
+            .replacingOccurrences(of: "%%", with: "%")
+    }
+
+    private static func extractStringCatalog(_ url: URL) throws -> [L10nString] {
+        let name = url.lastPathComponent
+        return try catalogEntries(url).filter { !$0.isLegalExempt }.flatMap { entry in
+            PolicyLanguage.allCases.compactMap { language in
+                entry.values[language].map {
+                    L10nString(lang: language, text: withoutFormatSpecifiers($0), origin: "\(name)#\(entry.key.prefix(60))")
+                }
+            }
         }
     }
 

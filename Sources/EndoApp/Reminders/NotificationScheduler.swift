@@ -22,10 +22,10 @@ import UserNotifications
 /// User-facing reminder copy. Kept here as constants so CopyAuditTests can read the exact strings.
 enum ReminderCopy {
     /// The notification title. Plain, non-diagnostic, non-coercive.
-    static let title = "Daily check-in"
+    static let title = String(localized: "Daily check-in")
     /// The notification body. Gentle framing — no streak/guilt pressure (D-21). Worded to avoid the
     /// "her" substring (e.g. "here's") so it passes the forbiddenGenderedTokens audit.
-    static let body = "Whenever you have a moment, your daily check-in is ready."
+    static let body = String(localized: "Whenever you have a moment, your daily check-in is ready.")
 
     /// Everything CopyAuditTests audits for forbidden verbs/gendered tokens.
     static var auditableStrings: [String] { [title, body] }

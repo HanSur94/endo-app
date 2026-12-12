@@ -60,6 +60,7 @@ import com.endoapp.app.designsystem.bloomBody
 import com.endoapp.app.designsystem.bloomButtonLabel
 import com.endoapp.app.designsystem.bloomCard
 import com.endoapp.app.designsystem.bloomH3
+import com.endoapp.app.domain.pickerOrder
 import com.endoapp.insights.ActivityIntensity
 import com.endoapp.insights.ActivityType
 import com.endoapp.insights.FlowIntensity
@@ -333,7 +334,7 @@ private fun FoodCard(draft: DayDraft, onDraft: (DayDraft) -> Unit) {
 @Composable
 private fun ActivityCard(draft: DayDraft, onDraft: (DayDraft) -> Unit) {
     DayLogSection(DayLogCopy.SECTION_ACTIVITY) {
-        ActivityType.entries.forEach { type ->
+        ActivityType.pickerOrder.forEach { type ->
             val selected = draft.activityType == type
             SingleSelectRow(
                 label = TrackingCopy.activityTypeLabels.getValue(type),

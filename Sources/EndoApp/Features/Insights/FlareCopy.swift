@@ -34,32 +34,32 @@ enum FlareCopy {
     /// The "Flare early-warning" section title. `"warning"` is DELIBERATELY allowed ONLY in the HEADER
     /// (D-07) — it is excluded from the alarmist list precisely so this header is legal; the IN-CARD copy
     /// below never uses it.
-    static let sectionFlare = "Flare early-warning"
+    static let sectionFlare = String(localized: "Flare early-warning")
 
     // MARK: The calm, uncertainty-first warning card (D-03/D-04)
 
     /// The headline. "more difficult days" deliberately avoids "higher" (the "her" gendered trap); no
     /// "predict"/"attack"/"certain"; uncertainty-first ("looks similar to times before").
-    static let headline = "Your recent pattern looks similar to times before more difficult days."
+    static let headline = String(localized: "Your recent pattern looks similar to times before more difficult days.")
 
     /// The detail line — the honest "your own data, keep an eye on it, discuss with your clinician"
     /// framing. "keep an eye on" / "discuss" carry no imperative substring (discuss has no "cut"/"use");
     /// "a pattern in your own data" matches `ClaimsPolicy.allowedFraming`. Deliberately OMITS "not a
     /// prediction" (which would trip "predict").
-    static let detail = "This is a pattern in your own data — something to keep an eye on and discuss with your clinician."
+    static let detail = String(localized: "This is a pattern in your own data — something to keep an eye on and discuss with your clinician.")
 
     /// The optional "what's contributing" line, appended ONLY when a secondary signal fired (derived from
     /// the TYPED engine signals, never parsed from copy). "rising pattern" / "factor" / "recently" are
     /// clean against every scan (no "predict"/causal/imperative/gendered).
-    static let contributing = "Based on a recent rising pattern and a factor you have logged recently."
+    static let contributing = String(localized: "Based on a recent rising pattern and a factor you have logged recently.")
 
     // MARK: The honest "not enough data yet" insufficiency notice (D-05 / A3 cusp)
 
     /// The insufficiency-notice title — reuses the `InsightsCopy.sparseTitle` wording for parity.
-    static let insufficientTitle = "Not enough data yet."
+    static let insufficientTitle = String(localized: "Not enough data yet.")
 
     /// The insufficiency-notice subtitle — the honest "keep logging" framing, never a fabricated value.
-    static let insufficientSubtitle = "Keep logging and this fills in over time."
+    static let insufficientSubtitle = String(localized: "Keep logging and this fills in over time.")
 
     /// Every fixed string this surface can show, the surface `CopyAuditTests` scans against the full
     /// alarmist ∪ causal ∪ imperative ∪ gendered ∪ numeric union.

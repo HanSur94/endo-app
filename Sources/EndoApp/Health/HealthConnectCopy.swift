@@ -20,55 +20,55 @@ enum HealthConnectCopy {
     // MARK: - Rationale screen (shown BEFORE Apple's system sheet — D-06)
 
     /// The rationale headline. Avoids "her"/forbidden-verb substrings ("Connect Apple Health" is safe).
-    static let rationaleHeadline = "Connect Apple Health"
+    static let rationaleHeadline = String(localized: "Connect Apple Health")
 
     /// The read-only line (D-06). "read" is fine; avoids any forbidden verb.
-    static let rationaleReadOnly = "OpenEndo only reads from Apple Health. It never changes or adds anything."
+    static let rationaleReadOnly = String(localized: "OpenEndo only reads from Apple Health. It never changes or adds anything.")
 
     /// The private line (D-06). "stays on your device and in your private iCloud" — no gendered token.
-    static let rationalePrivate = "Your data stays on your device and in your private iCloud. No one else can see it."
+    static let rationalePrivate = String(localized: "Your data stays on your device and in your private iCloud. No one else can see it.")
 
     /// The optional line (D-06). Plain "this is optional" framing.
-    static let rationaleOptional = "This is optional. On the next screen you choose what to share, and you can change it anytime in Settings."
+    static let rationaleOptional = String(localized: "This is optional. On the next screen you choose what to share, and you can change it anytime in Settings.")
 
     /// What gets read, plain list (D-14/D-15/D-16). No micronutrient/medical framing.
-    static let rationaleWhatItReads = "It can bring in your cycle, sleep, workouts, and meal days so you do not log them twice."
+    static let rationaleWhatItReads = String(localized: "It can bring in your cycle, sleep, workouts, and meal days so you do not log them twice.")
 
     // MARK: - Buttons
 
     /// "Continue" — the rationale's only button; it always proceeds to the system sheet (D-06,
     /// App Review 5.1.1(iv): no "Not now" exit before the permission request).
-    static let continueButton = "Continue"
+    static let continueButton = String(localized: "Continue")
     /// The passive connect affordance label (D-05/D-07). Reused in Settings + on logging surfaces.
-    static let connectButton = "Connect Apple Health"
+    static let connectButton = String(localized: "Connect Apple Health")
     /// The deep-link-to-Settings label for a previously-decided user (D-08; reads cannot be re-requested).
-    static let openSettingsButton = "Open Settings"
+    static let openSettingsButton = String(localized: "Open Settings")
     /// The "Refresh from Health" action label (D-10).
-    static let refreshButton = "Refresh from Health"
+    static let refreshButton = String(localized: "Refresh from Health")
 
     // MARK: - Provenance badge (D-03)
 
     /// The "from Apple Health" provenance label rendered next to an imported value (D-03). Pure source
     /// tag — never a claim about the value. Avoids any gendered token.
-    static let sourceBadge = "from Apple Health"
+    static let sourceBadge = String(localized: "from Apple Health")
 
     // MARK: - Section + footers (Settings — D-07)
 
     /// The Settings section title for the connect/refresh rows (D-07).
-    static let sectionTitle = "Apple Health"
+    static let sectionTitle = String(localized: "Apple Health")
 
     /// The Settings section footer: passive, non-nagging, states optional + private (D-07/D-08).
-    static let sectionFooter = "Connecting Apple Health is optional. When you connect, OpenEndo only reads your data, and it always stays in your private iCloud."
+    static let sectionFooter = String(localized: "Connecting Apple Health is optional. When you connect, OpenEndo only reads your data, and it always stays in your private iCloud.")
 
     /// The previously-decided footer line guiding the user to the Settings app (D-08). Apple does not let
     /// an app re-request a denied read, so the path is the system Settings — stated plainly, no nag.
-    static let deniedFooter = "If you want to change what Apple Health shares, you can update it anytime in the Settings app."
+    static let deniedFooter = String(localized: "If you want to change what Apple Health shares, you can update it anytime in the Settings app.")
 
     // MARK: - System-sheet usage string (source of truth for Info.plist — Task 1 mirrors this)
 
     /// The `NSHealthShareUsageDescription` literal (D-06). Task 1 places the SAME string in Info.plist;
     /// keeping it here lets the audit cover the system-sheet copy. Read-only + private + optional.
-    static let healthShareUsageDescription = "OpenEndo can read your cycle, sleep, workout, and meal-day records from Apple Health so you do not have to log them twice. It stays on your device and in your private iCloud, and it is entirely optional."
+    static let healthShareUsageDescription = String(localized: "OpenEndo can read your cycle, sleep, workout, and meal-day records from Apple Health so you do not have to log them twice. It stays on your device and in your private iCloud, and it is entirely optional.")
 
     // MARK: - Audit surface
 

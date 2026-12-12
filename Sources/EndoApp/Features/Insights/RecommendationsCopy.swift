@@ -27,7 +27,7 @@ enum RecommendationsCopy {
 
     // MARK: Section header (UI-SPEC) — the "Recommendations" section title.
 
-    static let sectionRecommendations = "Recommendations"
+    static let sectionRecommendations = String(localized: "Recommendations")
 
     // MARK: Direction-aware headlines (NON-prescriptive discussion prompts, D-03/D-04)
 
@@ -36,7 +36,7 @@ enum RecommendationsCopy {
     /// "feel better" / "tend" / "on days with" / "a pattern in your own data" contain NO causal verb, NO
     /// imperative substring (no take/stop/avoid/start/should/must/use/try/cut), NO gendered "her", NO digit.
     static func beneficialHeadline(factor: String) -> String {
-        "You tend to feel better on days with \(factor) — a pattern in your own data."
+        String(localized: "You tend to feel better on days with \(factor) — a pattern in your own data.")
     }
 
     /// AGGRAVATING framing: the factor's present-group fares WORSE → a DESCRIPTIVE prompt. Deliberately
@@ -44,12 +44,14 @@ enum RecommendationsCopy {
     /// might explore" (NOT "avoid"/"cut" — imperatives). `symptom` is lowercased so it reads naturally.
     /// Verified clean against the causal / imperative / gendered / numeric scans.
     static func aggravatingHeadline(symptom: String, factor: String) -> String {
-        "Your \(symptom.lowercased()) tends to be more intense on days with \(factor) — something you might explore."
+        // English lowercases the label so it reads naturally mid-sentence; German keeps the noun's capital.
+        let symptomLabel = AppLanguage.midSentence(symptom)
+        return String(localized: "Your \(symptomLabel) tends to be more intense on days with \(factor) — something you might explore.")
     }
 
     /// The shared detail line — the honest "your own data, not advice" framing. "discuss" carries no
     /// "cut"/"use" substring; "a pattern in your own data" matches `ClaimsPolicy.allowedFraming`.
-    static let detail = "This is a pattern in your own data, not advice — something to discuss with your clinician."
+    static let detail = String(localized: "This is a pattern in your own data, not advice — something to discuss with your clinician.")
 
     /// Every fixed string this surface can show PLUS representative templated outputs (so the audit covers
     /// the interpolated forms), exactly as `InsightsCopy.auditableStrings` appends a representative line.

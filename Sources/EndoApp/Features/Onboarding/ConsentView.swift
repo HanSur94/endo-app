@@ -14,12 +14,12 @@ struct ConsentView: View {
             Text("Ready when you are")
                 .bloomH2()
 
-            Text(
-                "To use OpenEndo, you consent to it processing the health information you log "
-                + "on this device, and — if you turn on sync — in your own private iCloud. "
-                + "Nothing is processed until you tap the button below, and you can withdraw "
-                + "your consent at any time in Settings."
-            )
+            Text("""
+                To use OpenEndo, you consent to it processing the health information you log \
+                on this device, and — if you turn on sync — in your own private iCloud. \
+                Nothing is processed until you tap the button below, and you can withdraw \
+                your consent at any time in Settings.
+                """)
             .font(.body)
             .multilineTextAlignment(.center)
             .foregroundStyle(Color.inkSecondary)

@@ -15,17 +15,41 @@ struct HealthSampleMappingTests {
 
     // MARK: - Workout activity-type mapping (D-15) — explicit table + `.other` fallback
 
-    @Test func walkingFamily_mapsToWalking() {
+    @Test func walkingAndHiking_keepTheirOwnTypes() {
         #expect(HealthSampleMapping.activityType(from: .walking) == .walking)
-        #expect(HealthSampleMapping.activityType(from: .hiking) == .walking)
+        #expect(HealthSampleMapping.activityType(from: .hiking) == .hiking)
+    }
+
+    @Test func enduranceSports_keepTheirOwnTypes() {
+        #expect(HealthSampleMapping.activityType(from: .running) == .running)
+        #expect(HealthSampleMapping.activityType(from: .cycling) == .cycling)
+        #expect(HealthSampleMapping.activityType(from: .handCycling) == .cycling)
+        #expect(HealthSampleMapping.activityType(from: .swimming) == .swimming)
     }
 
     @Test func cardioFamily_mapsToCardio() {
-        #expect(HealthSampleMapping.activityType(from: .running) == .cardio)
-        #expect(HealthSampleMapping.activityType(from: .cycling) == .cardio)
-        #expect(HealthSampleMapping.activityType(from: .swimming) == .cardio)
         #expect(HealthSampleMapping.activityType(from: .highIntensityIntervalTraining) == .cardio)
-        #expect(HealthSampleMapping.activityType(from: .rowing) == .cardio)
+        #expect(HealthSampleMapping.activityType(from: .elliptical) == .cardio)
+        #expect(HealthSampleMapping.activityType(from: .stairClimbing) == .cardio)
+        #expect(HealthSampleMapping.activityType(from: .mixedCardio) == .cardio)
+        #expect(HealthSampleMapping.activityType(from: .crossTraining) == .cardio)
+    }
+
+    @Test func sports_mapToTheirGroups() {
+        #expect(HealthSampleMapping.activityType(from: .soccer) == .teamSports)
+        #expect(HealthSampleMapping.activityType(from: .volleyball) == .teamSports)
+        #expect(HealthSampleMapping.activityType(from: .americanFootball) == .teamSports)
+        #expect(HealthSampleMapping.activityType(from: .tennis) == .racketSports)
+        #expect(HealthSampleMapping.activityType(from: .badminton) == .racketSports)
+        #expect(HealthSampleMapping.activityType(from: .martialArts) == .martialArts)
+        #expect(HealthSampleMapping.activityType(from: .boxing) == .martialArts)
+        #expect(HealthSampleMapping.activityType(from: .equestrianSports) == .horseRiding)
+        #expect(HealthSampleMapping.activityType(from: .downhillSkiing) == .winterSports)
+        #expect(HealthSampleMapping.activityType(from: .snowboarding) == .winterSports)
+        #expect(HealthSampleMapping.activityType(from: .rowing) == .waterSports)
+        #expect(HealthSampleMapping.activityType(from: .paddleSports) == .waterSports)
+        #expect(HealthSampleMapping.activityType(from: .cardioDance) == .dancing)
+        #expect(HealthSampleMapping.activityType(from: .socialDance) == .dancing)
     }
 
     @Test func strengthFamily_mapsToStrength() {
@@ -37,13 +61,14 @@ struct HealthSampleMappingTests {
     @Test func yogaFamily_mapsToYogaStretching() {
         #expect(HealthSampleMapping.activityType(from: .yoga) == .yogaStretching)
         #expect(HealthSampleMapping.activityType(from: .flexibility) == .yogaStretching)
-        #expect(HealthSampleMapping.activityType(from: .pilates) == .yogaStretching)
         #expect(HealthSampleMapping.activityType(from: .mindAndBody) == .yogaStretching)
+        #expect(HealthSampleMapping.activityType(from: .taiChi) == .yogaStretching)
+        #expect(HealthSampleMapping.activityType(from: .pilates) == .pilates)
     }
 
     @Test func unknownWorkout_mapsToOther_neverCrashes() {
         // DEFENSIVE (T-09-02): any unmapped HKWorkoutActivityType → .other (explicit fallback, D-15).
-        #expect(HealthSampleMapping.activityType(from: .americanFootball) == .other)
+        #expect(HealthSampleMapping.activityType(from: .archery) == .other)
         #expect(HealthSampleMapping.activityType(from: .fishing) == .other)
         #expect(HealthSampleMapping.activityType(from: .other) == .other)
     }

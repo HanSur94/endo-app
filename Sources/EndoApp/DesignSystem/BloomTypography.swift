@@ -75,12 +75,12 @@ extension View {
 #if DEBUG
 #Preview("Bloom Typography") {
     VStack(alignment: .leading, spacing: 16) {
-        Text("GOOD MORNING").bloomEyebrow()
-        Text("Display heading").bloomDisplay()
-        Text("Title heading").bloomTitle()
-        Text("Section heading").bloomH2()
-        Text("Sub heading").bloomH3()
-        Text("Body copy uses the default system sans and stays highly legible at any Dynamic Type size.")
+        Text(verbatim: "GOOD MORNING").bloomEyebrow()
+        Text(verbatim: "Display heading").bloomDisplay()
+        Text(verbatim: "Title heading").bloomTitle()
+        Text(verbatim: "Section heading").bloomH2()
+        Text(verbatim: "Sub heading").bloomH3()
+        Text(verbatim: "Body copy uses the default system sans and stays highly legible at any Dynamic Type size.")
             .font(.body)
             .foregroundStyle(Color.inkSecondary)
     }

@@ -26,6 +26,7 @@
 //                        valueRaw = "prn"                      (the PRN pain-relief marker)
 //   stress (LIFE-03)     level    = 0...10                     (ONE per day)
 //   mood (LIFE-03)       level    = 1...5                      (ONE per day)
+//   emotion (261212-dar) valueRaw = EmotionTag.rawValue        (MANY per day, one row per tag)
 //
 // HONESTY RULE (D-07/D-08): absence ≠ 0. A day with no `.stress` row has NO stress value at all; a
 // `.stress` row with `level == 0` means stress was logged AS zero. Never coerce nil → 0.

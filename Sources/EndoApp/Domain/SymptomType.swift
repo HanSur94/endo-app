@@ -31,17 +31,17 @@ enum SymptomType: String, CaseIterable, Sendable {
     /// tokens by CopyAuditTests.
     var plainLabel: String {
         switch self {
-        case .pelvicPain:  return "Pelvic / abdominal pain"
-        case .dysmenorrhea: return "Pain during bleeding"
-        case .dyspareunia: return "Pain during intimacy"
-        case .giEndoBelly: return "Bloating / nausea / gut"
-        case .urinary:     return "Urinary discomfort"
-        case .fatigue:     return "Fatigue"
-        case .brainFog:    return "Brain fog"
-        case .lowMood:     return "Low mood"
-        case .headache:    return "Headache"
-        case .backLegPain: return "Back / leg pain"
-        case .other:       return "Something else"
+        case .pelvicPain:  return String(localized: "Pelvic / abdominal pain")
+        case .dysmenorrhea: return String(localized: "Pain during bleeding")
+        case .dyspareunia: return String(localized: "Pain during intimacy")
+        case .giEndoBelly: return String(localized: "Bloating / nausea / gut")
+        case .urinary:     return String(localized: "Urinary discomfort")
+        case .fatigue:     return String(localized: "Fatigue")
+        case .brainFog:    return String(localized: "Brain fog")
+        case .lowMood:     return String(localized: "Low mood")
+        case .headache:    return String(localized: "Headache")
+        case .backLegPain: return String(localized: "Back / leg pain")
+        case .other:       return String(localized: "Something else")
         }
     }
 

@@ -30,16 +30,43 @@ enum HealthSampleMapping {
     /// explicitly; EVERYTHING else falls through to `.other` (D-15 explicit fallback, T-09-02).
     static func activityType(from hk: HKWorkoutActivityType) -> ActivityType {
         switch hk {
-        case .walking, .hiking:
+        case .walking:
             return .walking
-        case .running, .cycling, .swimming,
-             .highIntensityIntervalTraining, .rowing:
+        case .hiking:
+            return .hiking
+        case .running:
+            return .running
+        case .cycling, .handCycling:
+            return .cycling
+        case .swimming:
+            return .swimming
+        case .highIntensityIntervalTraining, .elliptical, .stairClimbing, .stairs,
+             .jumpRope, .mixedCardio, .crossTraining, .stepTraining:
             return .cardio
         case .traditionalStrengthTraining,
              .functionalStrengthTraining, .coreTraining:
             return .strength
-        case .yoga, .flexibility, .pilates, .mindAndBody:
+        case .yoga, .flexibility, .mindAndBody, .taiChi:
             return .yogaStretching
+        case .pilates:
+            return .pilates
+        case .cardioDance, .socialDance:
+            return .dancing
+        case .climbing:
+            return .climbing
+        case .soccer, .basketball, .volleyball, .handball, .hockey, .rugby, .baseball, .softball,
+             .americanFootball, .australianFootball, .lacrosse, .cricket:
+            return .teamSports
+        case .tennis, .badminton, .tableTennis, .squash, .racquetball, .pickleball:
+            return .racketSports
+        case .martialArts, .boxing, .kickboxing, .wrestling:
+            return .martialArts
+        case .equestrianSports:
+            return .horseRiding
+        case .downhillSkiing, .crossCountrySkiing, .snowboarding, .snowSports:
+            return .winterSports
+        case .rowing, .paddleSports:
+            return .waterSports
         default:
             // DEFENSIVE (T-09-02): any unmapped activity type → .other. Never crashes.
             return .other

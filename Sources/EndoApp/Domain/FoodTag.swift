@@ -29,15 +29,15 @@ enum FoodTag: String, CaseIterable, Sendable {
     /// Short, plain-language, non-diagnostic label. Audited by CopyAuditTests (no "trigger").
     var plainLabel: String {
         switch self {
-        case .dairy:            return "Dairy"
-        case .glutenWheat:      return "Gluten / wheat"
-        case .caffeine:         return "Caffeine"
-        case .alcohol:          return "Alcohol"
-        case .highSugar:        return "High sugar"
-        case .highFODMAP:       return "High FODMAP"
-        case .redProcessedMeat: return "Red / processed meat"
-        case .largeMeal:        return "Large meal"
-        case .other:            return "Something else"
+        case .dairy:            return String(localized: "Dairy")
+        case .glutenWheat:      return String(localized: "Gluten / wheat")
+        case .caffeine:         return String(localized: "Caffeine")
+        case .alcohol:          return String(localized: "Alcohol")
+        case .highSugar:        return String(localized: "High sugar")
+        case .highFODMAP:       return String(localized: "High FODMAP")
+        case .redProcessedMeat: return String(localized: "Red / processed meat")
+        case .largeMeal:        return String(localized: "Large meal")
+        case .other:            return String(localized: "Something else")
         }
     }
 

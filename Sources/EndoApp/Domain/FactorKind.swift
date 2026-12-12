@@ -24,18 +24,22 @@ enum FactorKind: String, CaseIterable, Sendable {
     case stress
     case mood
     case other
+    /// Feelings (quick 261212-dar): `valueRaw` = `EmotionTag.rawValue`, MANY per day (one row per tag).
+    /// Appended after `.other`; a 1.0.x install decodes this raw as `.other` and skips the row.
+    case emotion
 
     /// Short, plain-language, non-diagnostic label. Audited for forbidden verbs/gendered tokens by
     /// CopyAuditTests (no "trigger"/"causes"/"will").
     var plainLabel: String {
         switch self {
-        case .food:       return "Food & drink"
-        case .activity:   return "Activity"
-        case .sleep:      return "Sleep"
-        case .medication: return "Medication"
-        case .stress:     return "Stress"
-        case .mood:       return "Mood"
-        case .other:      return "Something else"
+        case .food:       return String(localized: "Food & drink")
+        case .activity:   return String(localized: "Activity")
+        case .sleep:      return String(localized: "Sleep")
+        case .medication: return String(localized: "Medication")
+        case .stress:     return String(localized: "Stress")
+        case .mood:       return String(localized: "Mood")
+        case .other:      return String(localized: "Something else")
+        case .emotion:    return String(localized: "Feelings")
         }
     }
 

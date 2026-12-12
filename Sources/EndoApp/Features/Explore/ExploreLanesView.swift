@@ -121,7 +121,10 @@ struct ExploreLanesView: View {
     /// The lane title carrying name + unit ("Sleep — h", "Stress — of 10") — the recorded inset
     /// mechanism's scale signal. Unit-less series (none on the quantitative path here) fall back to name.
     private func laneTitle(_ series: ExploreSeries) -> String {
-        series.unit.isEmpty ? series.displayName : "\(series.displayName) — \(series.unit)"
+        let name = series.displayName
+        let unit = series.unit
+        // A localizable pattern, so each language sets its own dash between name and unit.
+        return unit.isEmpty ? name : String(localized: "\(name) — \(unit)")
     }
 
     /// The shared scrub day (startOfDay) — `nil` when no active scrub. The single source the tooltip

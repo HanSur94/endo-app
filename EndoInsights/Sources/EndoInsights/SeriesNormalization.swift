@@ -75,7 +75,7 @@ public enum SeriesNormalization {
     public static func readout(_ value: Double, kind: ScaleKind, unit: String) -> String {
         let valueString = (value.rounded() == value)
             ? String(Int(value))   // whole number → no trailing ".0"
-            : "\(value)"           // genuine fractional → keep decimals (e.g. "6.5")
+            : loc("\(value)", de: "\(value)".replacingOccurrences(of: ".", with: ","))   // fractional → keep decimals ("6.5", German "6,5")
         return unit.isEmpty ? valueString : "\(valueString) \(unit)"
     }
 }

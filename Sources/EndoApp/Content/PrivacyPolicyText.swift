@@ -17,7 +17,7 @@ enum PrivacyPolicyText {
     /// Plain-language policy body. MUST state: on-device storage, private iCloud, no servers, no
     /// third-party sharing/analytics, and name the developer + contact email (enforced by
     /// `PrivacyPolicyTests`).
-    static let body: String = """
+    static let body: String = String(localized: """
     Your privacy is the whole point.
 
     Where your data lives
@@ -41,5 +41,5 @@ enum PrivacyPolicyText {
     You give explicit consent before any health data is processed, and you can withdraw that \
     consent at any time in Settings. Because your data lives on your device and in your private \
     iCloud, you stay in control of it.
-    """
+    """)
 }

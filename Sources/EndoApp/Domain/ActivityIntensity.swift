@@ -20,9 +20,9 @@ enum ActivityIntensity: String, CaseIterable, Sendable {
     /// Plain descriptive label. Audited for forbidden verbs/gendered tokens by CopyAuditTests.
     var plainLabel: String {
         switch self {
-        case .low:    return "Low"
-        case .medium: return "Medium"
-        case .high:   return "High"
+        case .low:    return String(localized: "Low")
+        case .medium: return String(localized: "Medium")
+        case .high:   return String(localized: "High")
         }
     }
 

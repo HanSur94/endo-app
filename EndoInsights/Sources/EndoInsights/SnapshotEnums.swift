@@ -34,17 +34,17 @@ public enum SymptomType: String, CaseIterable, Sendable {
     /// verbatim so a lane never renders a camelCase raw value such as "backLegPain severity".
     public var displayName: String {
         switch self {
-        case .pelvicPain:   return "Pelvic / abdominal pain"
-        case .dysmenorrhea: return "Pain during bleeding"
-        case .dyspareunia:  return "Pain during intimacy"
-        case .giEndoBelly:  return "Bloating / nausea / gut"
-        case .urinary:      return "Urinary discomfort"
-        case .fatigue:      return "Fatigue"
-        case .brainFog:     return "Brain fog"
-        case .lowMood:      return "Low mood"
-        case .headache:     return "Headache"
-        case .backLegPain:  return "Back / leg pain"
-        case .other:        return "Something else"
+        case .pelvicPain:   return loc("Pelvic / abdominal pain", de: "Unterleibs- / Bauchschmerzen")
+        case .dysmenorrhea: return loc("Pain during bleeding", de: "Schmerzen während der Blutung")
+        case .dyspareunia:  return loc("Pain during intimacy", de: "Schmerzen bei Intimität")
+        case .giEndoBelly:  return loc("Bloating / nausea / gut", de: "Blähbauch / Übelkeit / Darm")
+        case .urinary:      return loc("Urinary discomfort", de: "Beschwerden beim Wasserlassen")
+        case .fatigue:      return loc("Fatigue", de: "Erschöpfung")
+        case .brainFog:     return loc("Brain fog", de: "Gehirnnebel")
+        case .lowMood:      return loc("Low mood", de: "Gedrückte Stimmung")
+        case .headache:     return loc("Headache", de: "Kopfschmerzen")
+        case .backLegPain:  return loc("Back / leg pain", de: "Rücken- / Beinschmerzen")
+        case .other:        return loc("Something else", de: "Etwas anderes")
         }
     }
 
@@ -70,20 +70,72 @@ public enum BodyRegion: String, CaseIterable, Sendable {
     case bladder
     case chestDiaphragm
     case shoulder
+    case head
+    case neck
+    case shoulderLeft
+    case shoulderRight
+    case upperBack
+    case midBack
+    case ribsLeft
+    case ribsRight
+    case upperAbdomen
+    case midAbdomen
+    case flankLeft
+    case flankRight
+    case groinLeft
+    case groinRight
+    case pelvicFloor
+    case sacrumTailbone
+    case hipLeft
+    case hipRight
+    case buttockLeft
+    case buttockRight
+    case thighLeft
+    case thighRight
+    case backThighLeft
+    case backThighRight
+    case lowerLegLeft
+    case lowerLegRight
 
     /// Human label for UI surfaces; mirrors the app `BodyRegion` label copy verbatim.
     public var displayName: String {
         switch self {
-        case .lowerAbdomenPelvis: return "Lower abdomen / pelvis"
-        case .lowerQuadrantLeft:  return "Lower left side"
-        case .lowerQuadrantRight: return "Lower right side"
-        case .lowerBack:          return "Lower back"
-        case .hips:               return "Hips"
-        case .upperThighs:        return "Upper thighs"
-        case .rectalBowel:        return "Rectal / bowel"
-        case .bladder:            return "Bladder"
-        case .chestDiaphragm:     return "Chest / diaphragm"
-        case .shoulder:           return "Shoulder"
+        case .lowerAbdomenPelvis: return loc("Lower abdomen / pelvis", de: "Unterbauch / Becken")
+        case .lowerQuadrantLeft:  return loc("Lower left side", de: "Linker Unterbauch")
+        case .lowerQuadrantRight: return loc("Lower right side", de: "Rechter Unterbauch")
+        case .lowerBack:          return loc("Lower back", de: "Unterer Rücken")
+        case .hips:               return loc("Hips", de: "Hüften")
+        case .upperThighs:        return loc("Upper thighs", de: "Oberschenkel")
+        case .rectalBowel:        return loc("Rectal / bowel", de: "Enddarm / Darm")
+        case .bladder:            return loc("Bladder", de: "Blase")
+        case .chestDiaphragm:     return loc("Chest / diaphragm", de: "Brustkorb / Zwerchfell")
+        case .shoulder:           return loc("Shoulder", de: "Schulter")
+        case .head:               return loc("Head", de: "Kopf")
+        case .neck:               return loc("Neck", de: "Nacken")
+        case .shoulderLeft:       return loc("Left shoulder", de: "Linke Schulter")
+        case .shoulderRight:      return loc("Right shoulder", de: "Rechte Schulter")
+        case .upperBack:          return loc("Upper back", de: "Oberer Rücken")
+        case .midBack:            return loc("Mid back", de: "Mittlerer Rücken")
+        case .ribsLeft:           return loc("Left ribs", de: "Linke Rippen")
+        case .ribsRight:          return loc("Right ribs", de: "Rechte Rippen")
+        case .upperAbdomen:       return loc("Upper abdomen / stomach", de: "Oberbauch / Magen")
+        case .midAbdomen:         return loc("Around the navel", de: "Rund um den Nabel")
+        case .flankLeft:          return loc("Left flank", de: "Linke Flanke")
+        case .flankRight:         return loc("Right flank", de: "Rechte Flanke")
+        case .groinLeft:          return loc("Left groin", de: "Linke Leiste")
+        case .groinRight:         return loc("Right groin", de: "Rechte Leiste")
+        case .pelvicFloor:        return loc("Pelvic floor / genital area", de: "Beckenboden / Intimbereich")
+        case .sacrumTailbone:     return loc("Sacrum / tailbone", de: "Kreuzbein / Steißbein")
+        case .hipLeft:            return loc("Left hip", de: "Linke Hüfte")
+        case .hipRight:           return loc("Right hip", de: "Rechte Hüfte")
+        case .buttockLeft:        return loc("Left buttock", de: "Linke Gesäßhälfte")
+        case .buttockRight:       return loc("Right buttock", de: "Rechte Gesäßhälfte")
+        case .thighLeft:          return loc("Left thigh (front)", de: "Linker Oberschenkel (vorn)")
+        case .thighRight:         return loc("Right thigh (front)", de: "Rechter Oberschenkel (vorn)")
+        case .backThighLeft:      return loc("Left thigh (back)", de: "Linker Oberschenkel (hinten)")
+        case .backThighRight:     return loc("Right thigh (back)", de: "Rechter Oberschenkel (hinten)")
+        case .lowerLegLeft:       return loc("Left lower leg", de: "Linker Unterschenkel")
+        case .lowerLegRight:      return loc("Right lower leg", de: "Rechter Unterschenkel")
         }
     }
 
@@ -137,6 +189,20 @@ public enum ActivityType: String, CaseIterable, Sendable {
     case strength
     case yogaStretching
     case other
+    case climbing
+    case running
+    case cycling
+    case swimming
+    case hiking
+    case pilates
+    case pelvicFloor
+    case dancing
+    case teamSports
+    case racketSports
+    case martialArts
+    case horseRiding
+    case winterSports
+    case waterSports
 
     /// Defensive decode: an unknown or `nil` raw maps to `.other` (the free-text sink), never crashes.
     public init(raw: String?) {
