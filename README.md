@@ -10,9 +10,12 @@
 **A free, privacy-first endometriosis symptom tracker — native iOS and native Android.**
 No account, no backend, no analytics. Your data stays on your device and in your own private iCloud.
 
+**[Download OpenEndo on the App Store](https://apps.apple.com/app/id6830289220)** (free, iPhone & iPad) · [Website](https://hansur94.github.io/endo-app/)
+
 [![ios](https://github.com/HanSur94/endo-app/actions/workflows/ios.yml/badge.svg)](https://github.com/HanSur94/endo-app/actions/workflows/ios.yml)
 [![android](https://github.com/HanSur94/endo-app/actions/workflows/android.yml/badge.svg)](https://github.com/HanSur94/endo-app/actions/workflows/android.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![App Store](https://img.shields.io/itunes/v/6830289220?label=App%20Store&logo=apple)](https://apps.apple.com/app/id6830289220)
 
 <img src="design/exports/AppIcon-1024.png" width="120" alt="OpenEndo app icon">
 
@@ -99,7 +102,7 @@ gaslit about; the wording rules are the product, not a style preference.
 
 ## Status
 
-- iOS: app version 1.1.0 — English and German, following the device language.
+- iOS: live on the [App Store](https://apps.apple.com/app/id6830289220); app version 1.1.0 — English and German, following the device language.
 - Android: native port in English, heading for its first store release.
 - French and Spanish follow with the multilingual milestone.
 
