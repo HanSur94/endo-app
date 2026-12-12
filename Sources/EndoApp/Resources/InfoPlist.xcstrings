@@ -1,0 +1,42 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSHealthShareUsageDescription": {
+      "comment": "Shown by iOS when the app asks to read from Apple Health.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenEndo kann deine Einträge zu Zyklus, Schlaf, Training und Tagen mit Mahlzeiten aus Apple Health lesen, damit du sie nicht doppelt einträgst. Sie bleiben auf deinem Gerät und in deiner privaten iCloud, und das Ganze ist völlig freiwillig."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenEndo can read your cycle, sleep, workout, and meal-day records from Apple Health so you do not have to log them twice. It stays on your device and in your private iCloud, and it is entirely optional."
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription": {
+      "comment": "Required by iOS although the app never writes to Apple Health.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenEndo schreibt nichts in Apple Health. Dieser Hinweis ist nötig, da die App HealthKit für freiwillige, rein lesende Importe einbindet – die Daten, die du importierst, bleiben auf deinem Gerät und in deiner privaten iCloud."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenEndo does not write to Apple Health. This message is required because the app links HealthKit for optional, read-only imports — the data you import stays on your device and in your private iCloud."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

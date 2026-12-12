@@ -101,8 +101,8 @@ struct EyebrowLabel: View {
             EyebrowLabel(text: "Today")
 
             VStack(alignment: .leading, spacing: 10) {
-                Text("Card surface").bloomH3()
-                Text("White fill, soft plum shadow, subtle stroke.")
+                Text(verbatim: "Card surface").bloomH3()
+                Text(verbatim: "White fill, soft plum shadow, subtle stroke.")
                     .font(.subheadline)
                     .foregroundStyle(Color.inkSecondary)
                 HStack {
@@ -113,7 +113,7 @@ struct EyebrowLabel: View {
             }
             .bloomCard()
 
-            Button("Primary action") {}
+            Button {} label: { Text(verbatim: "Primary action") }
                 .bloomPrimaryButton()
         }
         .padding(24)

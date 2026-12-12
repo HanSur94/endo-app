@@ -1,4 +1,5 @@
 // Requirement: D-22 composition root + ONBD-01 consent gate as the app root + D-16 deep-link wiring.
+import EndoInsights
 import SwiftUI
 import UserNotifications
 
@@ -22,6 +23,9 @@ struct EndoAppApp: App {
     private let notificationDelegate: CheckInNotificationDelegate
 
     init() {
+        // The insights package writes its own sentences and series names. Tell it the app language
+        // FIRST: `AppDependencies` already reads the series catalog.
+        InsightLanguage.appDefault = AppLanguage.insights
         let deps = AppDependencies()
         _dependencies = State(initialValue: deps)
         let delegate = CheckInNotificationDelegate(router: deps.checkInRouter)

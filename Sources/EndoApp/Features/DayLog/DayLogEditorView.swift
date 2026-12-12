@@ -120,8 +120,8 @@ struct DayLogEditorView: View {
                 .accessibilityIdentifier("daylog.deleteConfirm")
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("This removes the symptoms, pain areas, bleeding, and note logged for this day. "
-                 + "It cannot be undone.")
+            // One literal (not a `+` of two) so the whole message is one catalog entry.
+            Text("This removes the symptoms, pain areas, bleeding, and note logged for this day. It cannot be undone.")
         }
         .onAppear(perform: loadExistingState)
     }
@@ -180,7 +180,7 @@ struct DayLogEditorView: View {
     }
 
     private var bleedingSection: some View {
-        Section(terminology.bleedingNoun.capitalized) {
+        Section(AppLanguage.asTitle(terminology.bleedingNoun)) {
             ForEach(FlowIntensity.allCases, id: \.self) { intensity in
                 Button {
                     flow = (flow == intensity) ? nil : intensity
@@ -317,7 +317,7 @@ struct DayLogEditorView: View {
                 ForEach(savedMeds, id: \.id) { med in
                     Toggle(isOn: medTakenBinding(for: med.id)) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(med.name ?? "Medication")
+                            Text(med.name ?? String(localized: "medication.unnamed", defaultValue: "Medication"))
                                 .foregroundStyle(.primary)
                             if let note = med.note, !note.isEmpty {
                                 Text(note)
@@ -416,11 +416,11 @@ struct DayLogEditorView: View {
 
     /// The 1–5 day-mood scale: value + plain text label + a non-color SF Symbol cue.
     private static let moodScale: [(value: Int, label: String, symbol: String)] = [
-        (1, "Very low", "cloud.rain"),
-        (2, "Low", "cloud"),
-        (3, "Okay", "cloud.sun"),
-        (4, "Good", "sun.max"),
-        (5, "Great", "sparkles"),
+        (1, String(localized: "Very low"), "cloud.rain"),
+        (2, String(localized: "Low"), "cloud"),
+        (3, String(localized: "Okay"), "cloud.sun"),
+        (4, String(localized: "Good"), "sun.max"),
+        (5, String(localized: "Great"), "sparkles"),
     ]
 
     private var noteSection: some View {

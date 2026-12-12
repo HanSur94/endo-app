@@ -53,7 +53,7 @@ struct BodyMapView: View {
 
     private enum Side: String, CaseIterable {
         case front, back
-        var label: String { self == .front ? "Front" : "Back" }
+        var label: String { self == .front ? String(localized: "Front") : String(localized: "Back") }
     }
 
     /// Minimum accessible hit target (Pitfall 4: ≥44pt effective).
@@ -358,7 +358,8 @@ struct BodyMapView: View {
     }
 
     private func accessibilityValue(for region: BodyRegion) -> String {
-        severities[region].map { "severity \($0) of 10" } ?? "not marked"
+        severities[region].map { value in String(localized: "severity \(value) of 10") }
+            ?? String(localized: "not marked")
     }
 
     /// Severity tint (paired ALWAYS with the numeric value — never color-only, Pitfall 4). Brand rose,

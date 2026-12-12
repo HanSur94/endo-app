@@ -38,13 +38,22 @@ enum InsightFingerprint {
     ///   - dismissed: the dismissed signalKeys to canonicalize into the fingerprint.
     /// - Returns: a stable, non-empty canonical string suitable for equality comparison against a cached
     ///   fingerprint.
-    static func make(snapshots: [DaySnapshot], dismissed: Set<String>) -> String {
+    ///
+    /// The insight sentences are written in a language, so a language other than English is a fourth
+    /// component (`|de`). English adds nothing, which keeps every fingerprint stored before German
+    /// existed valid.
+    static func make(
+        snapshots: [DaySnapshot],
+        dismissed: Set<String>,
+        language: InsightLanguage = .current
+    ) -> String {
         // `.max()` of an empty array is nil → `.distantPast` keeps the empty case well-formed (never a
         // crash, never an unstable value).
         let latestDay = snapshots.map(\.day).max() ?? .distantPast
         // Canonical (sorted) join — NOT `Set.hashValue` (per-process randomized, Pitfall 5). Sorting makes
         // the component order-independent so {"a","b"} and {"b","a"} are identical.
         let dismissedCanonical = dismissed.sorted().joined(separator: ",")
-        return "\(snapshots.count)|\(latestDay.timeIntervalSince1970)|\(dismissedCanonical)"
+        let base = "\(snapshots.count)|\(latestDay.timeIntervalSince1970)|\(dismissedCanonical)"
+        return language == .en ? base : "\(base)|\(language.rawValue)"
     }
 }

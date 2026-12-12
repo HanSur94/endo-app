@@ -62,7 +62,7 @@ struct SettingsView: View {
                 Section("How OpenEndo refers to things") {
                     Picker("Bleeding", selection: bleedingTermBinding) {
                         ForEach(TerminologyPreference.BleedingTerm.allCases, id: \.self) { term in
-                            Text(term.noun.capitalized).tag(term)
+                            Text(AppLanguage.asTitle(term.noun)).tag(term)
                         }
                     }
                     TextField("Pronouns (optional)", text: $pronouns)
@@ -101,11 +101,11 @@ struct SettingsView: View {
                     }
                     .accessibilityIdentifier("settings.suppressedToggle")
                 } footer: {
-                    Text(
-                        "Turn this on if you don't have a cycle right now — for example on continuous "
-                        + "treatment. OpenEndo stops showing any cycle estimate, and you can still log "
-                        + "symptoms and bleeding as usual."
-                    )
+                    Text("""
+                        Turn this on if you don't have a cycle right now — for example on continuous \
+                        treatment. OpenEndo stops showing any cycle estimate, and you can still log \
+                        symptoms and bleeding as usual.
+                        """)
                 }
 
                 // Connect Apple Health (D-07): a passive connect affordance + a "Refresh from Health"
@@ -135,15 +135,18 @@ struct SettingsView: View {
                     HStack {
                         Label("iCloud sync", systemImage: "icloud")
                         Spacer()
-                        Text(accountAvailability.isICloudAvailable ? "On" : "Off")
+                        Text(
+                            accountAvailability.isICloudAvailable
+                                ? String(localized: "On") : String(localized: "Off")
+                        )
                             .foregroundStyle(.secondary)
                             .accessibilityIdentifier("settings.sync.status")
                     }
                 } footer: {
-                    Text(
-                        "OpenEndo syncs only to your own private iCloud — no third party, no account. "
-                        + "When iCloud is off, everything stays on this device."
-                    )
+                    Text("""
+                        OpenEndo syncs only to your own private iCloud — no third party, no account. \
+                        When iCloud is off, everything stays on this device.
+                        """)
                 }
 
                 // Export report (RPRT-01/RPRT-03, D-07): the doctor-ready PDF builder. Placed near Privacy
@@ -179,12 +182,12 @@ struct SettingsView: View {
                     }
                     .accessibilityIdentifier("settings.withdrawButton")
                 } footer: {
-                    Text(
-                        "Withdrawing your consent returns the app to the welcome screen and stops "
-                        + "any further processing of your health data. Anything you have already "
-                        + "logged stays on your device until you choose to delete it; you can give "
-                        + "consent again at any time."
-                    )
+                    Text("""
+                        Withdrawing your consent returns the app to the welcome screen and stops \
+                        any further processing of your health data. Anything you have already \
+                        logged stays on your device until you choose to delete it; you can give \
+                        consent again at any time.
+                        """)
                 }
             }
             .scrollContentBackground(.hidden)
@@ -213,10 +216,10 @@ struct SettingsView: View {
                 }
                 Button("Keep consent", role: .cancel) {}
             } message: {
-                Text(
-                    "You'll return to the welcome screen and the app will stop processing your "
-                    + "health data. Your existing entries remain on your device until you delete them."
-                )
+                Text("""
+                    You'll return to the welcome screen and the app will stop processing your \
+                    health data. Your existing entries remain on your device until you delete them.
+                    """)
             }
             // Add-medication entry (D-06). Free-text bounded at the Repository seam on commit.
             .sheet(isPresented: $showingAddMed) { addMedSheet }
@@ -233,10 +236,10 @@ struct SettingsView: View {
                 Button("Remove", role: .destructive) { removeMed(med) }
                 Button("Cancel", role: .cancel) { medPendingRemoval = nil }
             } message: { _ in
-                Text(
-                    "This stops it from appearing in your daily check-in. "
-                    + "Days you already logged it as taken are not changed."
-                )
+                Text("""
+                    This stops it from appearing in your daily check-in. \
+                    Days you already logged it as taken are not changed.
+                    """)
             }
     }
 
@@ -324,11 +327,15 @@ struct SettingsView: View {
     /// The reminders-section footer copy, reflecting the current enabled state (WR-03).
     private var remindersFooterText: String {
         if reminders.enabled && authStatus != .denied {
-            return "Reminders are on. We'll send a gentle nudge to check in — always respecting your "
-                + "quiet hours."
+            return String(localized: """
+                Reminders are on. We'll send a gentle nudge to check in — always respecting your \
+                quiet hours.
+                """)
         } else {
-            return "Reminders are off. If you'd like a gentle nudge to check in, you can turn them on "
-                + "above — they always respect your quiet hours."
+            return String(localized: """
+                Reminders are off. If you'd like a gentle nudge to check in, you can turn them on \
+                above — they always respect your quiet hours.
+                """)
         }
     }
 
@@ -341,10 +348,10 @@ struct SettingsView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("No medications saved yet.")
                         .font(.headline)
-                    Text(
-                        "Add the medications you want to keep track of in Settings, and they'll "
-                        + "appear here to tick off each day."
-                    )
+                    Text("""
+                        Add the medications you want to keep track of in Settings, and they'll \
+                        appear here to tick off each day.
+                        """)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -353,7 +360,7 @@ struct SettingsView: View {
                 ForEach(savedMeds, id: \.id) { med in
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(med.name ?? "Medication")
+                            Text(med.name ?? String(localized: "medication.unnamed", defaultValue: "Medication"))
                             if let note = med.note, !note.isEmpty {
                                 Text(note)
                                     .font(.subheadline)

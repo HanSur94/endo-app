@@ -39,25 +39,25 @@ enum ActivityType: String, CaseIterable, Sendable {
     /// Short, plain-language, non-diagnostic label. Audited by CopyAuditTests.
     var plainLabel: String {
         switch self {
-        case .walking:        return "Walking"
-        case .cardio:         return "Cardio"
-        case .strength:       return "Strength"
-        case .yogaStretching: return "Yoga / stretching"
-        case .other:          return "Something else"
-        case .climbing:       return "Climbing / bouldering"
-        case .running:        return "Running"
-        case .cycling:        return "Cycling"
-        case .swimming:       return "Swimming"
-        case .hiking:         return "Hiking"
-        case .pilates:        return "Pilates"
-        case .pelvicFloor:    return "Pelvic floor exercises"
-        case .dancing:        return "Dancing"
-        case .teamSports:     return "Team sports"
-        case .racketSports:   return "Racket sports"
-        case .martialArts:    return "Martial arts"
-        case .horseRiding:    return "Horse riding"
-        case .winterSports:   return "Skiing / snowboarding"
-        case .waterSports:    return "Rowing / paddling"
+        case .walking:        return String(localized: "Walking")
+        case .cardio:         return String(localized: "Cardio")
+        case .strength:       return String(localized: "Strength")
+        case .yogaStretching: return String(localized: "Yoga / stretching")
+        case .other:          return String(localized: "Something else")
+        case .climbing:       return String(localized: "Climbing / bouldering")
+        case .running:        return String(localized: "Running")
+        case .cycling:        return String(localized: "Cycling")
+        case .swimming:       return String(localized: "Swimming")
+        case .hiking:         return String(localized: "Hiking")
+        case .pilates:        return String(localized: "Pilates")
+        case .pelvicFloor:    return String(localized: "Pelvic floor exercises")
+        case .dancing:        return String(localized: "Dancing")
+        case .teamSports:     return String(localized: "Team sports")
+        case .racketSports:   return String(localized: "Racket sports")
+        case .martialArts:    return String(localized: "Martial arts")
+        case .horseRiding:    return String(localized: "Horse riding")
+        case .winterSports:   return String(localized: "Skiing / snowboarding")
+        case .waterSports:    return String(localized: "Rowing / paddling")
         }
     }
 

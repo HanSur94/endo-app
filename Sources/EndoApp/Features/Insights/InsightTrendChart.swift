@@ -339,13 +339,17 @@ struct InsightTrendChart: View {
     /// plus the same date format the axis uses (a format, not a copy string).
     private func selectionReadout(_ sel: ChartScrubSelection.Resolution) -> String {
         let date = sel.day.formatted(.dateTime.month().day())
+        let readout: String
         if let point = sel.point {
             // IN-03 integer-domain assumption: severities are integers 0...10, so `rounded()` is
             // lossless here. A future fractional value would silently round — surface it honestly
             // rather than rounding (see the tooltip() note) to keep the no-fabrication contract.
-            return "\(date) — \(InsightsCopy.scrubSeverity(Int(point.value.rounded())))"
+            readout = InsightsCopy.scrubSeverity(Int(point.value.rounded()))
+        } else {
+            readout = InsightsCopy.scrubNotLogged
         }
-        return "\(date) — \(InsightsCopy.scrubNotLogged)"
+        // One localizable pattern for both cases, so each language sets its own dash.
+        return String(localized: "\(date) — \(readout)")
     }
 }
 
@@ -361,15 +365,16 @@ extension InsightTrendChart: @preconcurrency AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         let sorted = points.sorted { $0.date < $1.date }
         let xAxis = AXCategoricalDataAxisDescriptor(
-            title: "Day",
+            title: String(localized: "Day"),
             categoryOrder: sorted.map { $0.date.formatted(.dateTime.month().day()) }
         )
         let yAxis = AXNumericDataAxisDescriptor(
-            title: "Severity",
+            title: String(localized: "Severity"),
             range: 0...10,
             gridlinePositions: []
         ) { value in
-            "\(Int(value)) of 10"
+            let whole = Int(value)
+            return String(localized: "\(whole) of 10")
         }
         let series = AXDataSeriesDescriptor(
             name: headline,

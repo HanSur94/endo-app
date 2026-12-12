@@ -62,23 +62,23 @@ enum Avatar: String, CaseIterable, Sendable, Identifiable {
 
     var name: String {
         switch self {
-        case .sheep:    return "Sheep"
-        case .goat:     return "Goat"
-        case .chick:    return "Chick"
-        case .cow:      return "Cow"
-        case .chicken:  return "Chicken"
-        case .hamster:  return "Hamster"
-        case .duck:     return "Duck"
-        case .rabbit:   return "Rabbit"
-        case .cat:      return "Cat"
-        case .dog:      return "Dog"
-        case .deer:     return "Fawn"
-        case .horse:    return "Horse"
-        case .redPanda: return "Red panda"
-        case .hedgehog: return "Hedgehog"
-        case .fox:      return "Fox"
-        case .owl:      return "Owl"
-        case .koala:    return "Koala"
+        case .sheep:    return String(localized: "Sheep")
+        case .goat:     return String(localized: "Goat")
+        case .chick:    return String(localized: "Chick")
+        case .cow:      return String(localized: "Cow")
+        case .chicken:  return String(localized: "Chicken")
+        case .hamster:  return String(localized: "Hamster")
+        case .duck:     return String(localized: "Duck")
+        case .rabbit:   return String(localized: "Rabbit")
+        case .cat:      return String(localized: "Cat")
+        case .dog:      return String(localized: "Dog")
+        case .deer:     return String(localized: "Fawn")
+        case .horse:    return String(localized: "Horse")
+        case .redPanda: return String(localized: "Red panda")
+        case .hedgehog: return String(localized: "Hedgehog")
+        case .fox:      return String(localized: "Fox")
+        case .owl:      return String(localized: "Owl")
+        case .koala:    return String(localized: "Koala")
         }
     }
 
@@ -126,8 +126,8 @@ enum Avatar: String, CaseIterable, Sendable, Identifiable {
     var requirementText: String {
         switch requirement {
         case .starter:              return AvatarCopy.starter
-        case .totalDays(let days):  return "\(days) logged days"
-        case .streak(let days):     return "\(days) days in a row"
+        case .totalDays(let days):  return String(localized: "\(days) logged days")
+        case .streak(let days):     return String(localized: "\(days) days in a row")
         }
     }
 
@@ -156,15 +156,17 @@ enum AvatarPreference {
 
 /// User-facing avatar copy. Audited by `WellbeingCopyAuditTests`.
 enum AvatarCopy {
-    static let pickerTitle = "Companions"
-    static let starter = "With you from day one"
-    static let selected = "selected"
-    static let locked = "locked"
-    static let intro =
-        "Pick a companion for your home screen. More join as your logged days add up — and one that has joined stays."
+    static let pickerTitle = String(localized: "Companions")
+    static let starter = String(localized: "With you from day one")
+    static let selected = String(localized: "selected")
+    static let locked = String(localized: "locked")
+    static let intro = String(
+        localized: "Pick a companion for your home screen. More join as your logged days add up — and one that has joined stays.")
 
     /// "3 of 7" progress toward a locked companion.
-    static func progress(reached: Int, needed: Int) -> String { "\(reached) of \(needed)" }
+    static func progress(reached: Int, needed: Int) -> String {
+        String(localized: "\(reached) of \(needed)")
+    }
 
     static var auditableStrings: [String] {
         [pickerTitle, starter, selected, locked, intro, progress(reached: 3, needed: 7)]

@@ -160,7 +160,7 @@ struct HomeView: View {
             .accessibilityIdentifier("home.avatarButton")
 
             VStack(alignment: .leading, spacing: 4) {
-                EyebrowLabel(text: "Good morning")
+                EyebrowLabel(text: String(localized: "Good morning"))
                 Text(Date.now, format: .dateTime.weekday(.wide).month(.wide).day())
                     .bloomTitle()
             }
@@ -215,11 +215,11 @@ struct HomeView: View {
     private var cycleCard: some View {
         ZStack(alignment: .topTrailing) {
             VStack(alignment: .leading, spacing: 14) {
-                EyebrowLabel(text: "Your cycle", tint: .white.opacity(0.85))
+                EyebrowLabel(text: String(localized: "Your cycle"), tint: .white.opacity(0.85))
                 CycleSummaryView()
                     .environment(\.colorScheme, .dark)   // light text on the gradient (children stay)
                 BloomChip(
-                    text: "Estimate from your cycles",
+                    text: String(localized: "Estimate from your cycles"),
                     systemImage: "calendar",
                     background: .white.opacity(0.18),
                     foreground: .white,
@@ -273,7 +273,7 @@ struct HomeView: View {
             Button {
                 editingDay = Calendar.current.startOfDay(for: .now)
             } label: {
-                quickTile(symbol: "square.and.pencil", label: "Log today", tint: .plum)
+                quickTile(symbol: "square.and.pencil", label: String(localized: "Log today"), tint: .plum)
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("home.logTodayButton")
@@ -281,7 +281,7 @@ struct HomeView: View {
             Button {
                 presentingCheckIn = true
             } label: {
-                quickTile(symbol: "checkmark.circle", label: "Check in", tint: .rose)
+                quickTile(symbol: "checkmark.circle", label: String(localized: "Check in"), tint: .rose)
             }
             .buttonStyle(.plain)
             .accessibilityHidden(true)   // mirrors home.dailyCheckInButton; not a new contract id
@@ -309,9 +309,9 @@ struct HomeView: View {
     private var insightTeaser: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                EyebrowLabel(text: "Insights")
+                EyebrowLabel(text: String(localized: "Insights"))
                 Spacer()
-                BloomChip(text: "Not medical advice", systemImage: "info.circle")
+                BloomChip(text: String(localized: "Not medical advice"), systemImage: "info.circle")
             }
             Text("Your patterns build over time")
                 .bloomH3()
@@ -324,7 +324,7 @@ struct HomeView: View {
 
     private var historySection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            EyebrowLabel(text: "History")
+            EyebrowLabel(text: String(localized: "History"))
             if days.isEmpty {
                 Text("No days logged yet. Tap \u{201C}Log today\u{201D} to start.")
                     .font(.subheadline)
@@ -414,7 +414,7 @@ struct HomeView: View {
         } catch {
             // Don't fabricate "Note only" from a failed read — make the failure visible so a transient
             // store error never masquerades as "no data logged".
-            return "Couldn't load this day"
+            return String(localized: "Couldn't load this day")
         }
         let symptomCount = readings.filter { cal.isDate($0.occurredOn, inSameDayAs: date) }.count
 
@@ -423,19 +423,26 @@ struct HomeView: View {
 
         var parts: [String] = []
         if symptomCount > 0 {
-            parts.append("\(symptomCount) symptom\(symptomCount == 1 ? "" : "s")")
+            // Whole phrases per case (not a glued plural suffix) so each one can be translated.
+            parts.append(symptomCount == 1
+                ? String(localized: "1 symptom")
+                : String(localized: "\(symptomCount) symptoms"))
         }
         if let bleeding {
-            parts.append("\(terminology.bleedingNoun): \(bleeding.plainLabel.lowercased())")
+            // English lowercases the flow label mid-line; German keeps its capital (AppLanguage).
+            let flowLabel = AppLanguage.midSentence(bleeding.plainLabel)
+            parts.append("\(terminology.bleedingNoun): \(flowLabel)")
         }
         // Feelings logged that day (quick 261212-dar): a count only, like the symptoms.
         let feelingCount = Set(factors
             .filter { cal.isDate($0.occurredOn, inSameDayAs: date) && FactorKind(raw: $0.kindRaw) == .emotion }
             .compactMap { EmotionTag(raw: $0.valueRaw) }).count
         if feelingCount > 0 {
-            parts.append("\(feelingCount) feeling\(feelingCount == 1 ? "" : "s")")
+            parts.append(feelingCount == 1
+                ? String(localized: "1 feeling")
+                : String(localized: "\(feelingCount) feelings"))
         }
-        return parts.isEmpty ? "Note only" : parts.joined(separator: " \u{00B7} ")
+        return parts.isEmpty ? String(localized: "Note only") : parts.joined(separator: " \u{00B7} ")
     }
 }
 

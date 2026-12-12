@@ -29,19 +29,22 @@ import SwiftData
 
 /// User-facing check-in copy. Kept as constants so `CopyAuditTests` can read the exact strings (D-21).
 enum CheckInCopy {
-    /// The Home CTA + sheet title.
-    static let title = "Daily check-in"
+    /// The Home CTA.
+    static let title = String(localized: "Daily check-in")
+    /// The sheet title. Same words in English; its own key, because the bar between "Cancel" and
+    /// "Done for today" has room for less than the German button labels leave ("Check-in").
+    static let sheetTitle = String(localized: "checkin.sheetTitle", defaultValue: "Daily check-in")
     /// The gentle, non-coercive confirm label.
-    static let confirm = "Done for today"
+    static let confirm = String(localized: "Done for today")
     /// The sticky-context prefill control.
-    static let sameAsYesterday = "Same as yesterday"
+    static let sameAsYesterday = String(localized: "Same as yesterday")
     /// The sticky-context prefill subtitle — makes the honesty boundary explicit (D-14).
-    static let sameAsYesterdaySubtitle =
-        "Brings back your usual meds, sleep and activity. Symptoms and bleeding are never carried over."
+    static let sameAsYesterdaySubtitle = String(localized:
+        "Brings back your usual meds, sleep and activity. Symptoms and bleeding are never carried over.")
     /// The empty-confirm adherence confirmation (no data invented, D-15).
-    static let checkedIn = "Checked in for today."
+    static let checkedIn = String(localized: "Checked in for today.")
     /// The pain-areas section header — same name as the detailed editor's section (single-source posture).
-    static let painAreas = "Pain areas"
+    static let painAreas = String(localized: "Pain areas")
 
     /// Everything `CopyAuditTests` audits for forbidden verbs / gendered tokens.
     static var auditableStrings: [String] {
@@ -113,7 +116,7 @@ struct DailyCheckInView: View {
         .scrollContentBackground(.hidden)
         .background(Color.canvas)
         .accessibilityIdentifier("checkin.sheet")
-        .navigationTitle(CheckInCopy.title)
+        .navigationTitle(CheckInCopy.sheetTitle)
         .navigationBarTitleDisplayMode(.inline)
         .tint(Color.plum)
         .toolbar {
@@ -310,8 +313,8 @@ struct DailyCheckInView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("No medications saved yet.")
                         .font(.headline)
-                    Text("Add the medications you want to keep track of in Settings, and they'll "
-                         + "appear here to tick off each day.")
+                    // One literal (not a `+` of two) so the whole sentence is one catalog entry.
+                    Text("Add the medications you want to keep track of in Settings, and they'll appear here to tick off each day.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -320,7 +323,7 @@ struct DailyCheckInView: View {
                 ForEach(savedMeds, id: \.id) { med in
                     Toggle(isOn: medTakenBinding(for: med.id)) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(med.name ?? "Medication").foregroundStyle(.primary)
+                            Text(med.name ?? String(localized: "medication.unnamed", defaultValue: "Medication")).foregroundStyle(.primary)
                             if let note = med.note, !note.isEmpty {
                                 Text(note).font(.subheadline).foregroundStyle(.secondary)
                             }
@@ -421,7 +424,7 @@ struct DailyCheckInView: View {
                 .accessibilityIdentifier("checkin.clotsToggle")
                 .disabled(flow == nil)
         } header: {
-            Text(terminology.bleedingNoun.capitalized)
+            Text(AppLanguage.asTitle(terminology.bleedingNoun))
                 .accessibilityIdentifier("checkin.section.bleeding")
         }
     }
@@ -441,11 +444,11 @@ struct DailyCheckInView: View {
     }
 
     private static let moodScale: [(value: Int, label: String, symbol: String)] = [
-        (1, "Very low", "cloud.rain"),
-        (2, "Low", "cloud"),
-        (3, "Okay", "cloud.sun"),
-        (4, "Good", "sun.max"),
-        (5, "Great", "sparkles"),
+        (1, String(localized: "Very low"), "cloud.rain"),
+        (2, String(localized: "Low"), "cloud"),
+        (3, String(localized: "Okay"), "cloud.sun"),
+        (4, String(localized: "Good"), "sun.max"),
+        (5, String(localized: "Great"), "sparkles"),
     ]
 
     // MARK: - Bindings

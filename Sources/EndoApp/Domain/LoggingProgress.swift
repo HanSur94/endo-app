@@ -90,33 +90,33 @@ struct LoggingProgress: Equatable, Sendable {
 /// User-facing copy for the progress surfaces (Home week strip, progress screen). Constants so
 /// `WellbeingCopyAuditTests` can read the exact strings.
 enum ProgressCopy {
-    static let weekTitle = "Your week"
-    static let screenTitle = "Your progress"
-    static let openProgress = "See all days"
-    static let currentStreak = "Days in a row"
-    static let longestStreak = "Longest run"
-    static let totalDays = "Days logged"
-    static let calendarTitle = "Logged days"
-    static let logged = "logged"
-    static let notLogged = "not logged"
-    static let today = "today"
-    static let todayOpen = "Today is still open."
-    static let todayDone = "Today is logged."
+    static let weekTitle = String(localized: "Your week")
+    static let screenTitle = String(localized: "Your progress")
+    static let openProgress = String(localized: "See all days")
+    static let currentStreak = String(localized: "Days in a row")
+    static let longestStreak = String(localized: "Longest run")
+    static let totalDays = String(localized: "Days logged")
+    static let calendarTitle = String(localized: "Logged days")
+    static let logged = String(localized: "logged")
+    static let notLogged = String(localized: "not logged")
+    static let today = String(localized: "today")
+    static let todayOpen = String(localized: "Today is still open.")
+    static let todayDone = String(localized: "Today is logged.")
     /// The no-pressure note under the streak figures. A streak is a mirror, not a duty.
-    static let gentleNote =
-        "Rest days are part of it. A run simply picks up again on your next check-in."
-    static let avatarTitle = "Your companion"
-    static let chooseAvatar = "Choose a companion"
-    static let newAvatar = "New companion"
+    static let gentleNote = String(
+        localized: "Rest days are part of it. A run simply picks up again on your next check-in.")
+    static let avatarTitle = String(localized: "Your companion")
+    static let chooseAvatar = String(localized: "Choose a companion")
+    static let newAvatar = String(localized: "New companion")
 
     /// "3 days in a row" / "1 day in a row".
     static func streakLine(_ days: Int) -> String {
-        days == 1 ? "1 day in a row" : "\(days) days in a row"
+        days == 1 ? String(localized: "1 day in a row") : String(localized: "\(days) days in a row")
     }
 
     /// "12 days logged" / "1 day logged".
     static func totalLine(_ days: Int) -> String {
-        days == 1 ? "1 day logged" : "\(days) days logged"
+        days == 1 ? String(localized: "1 day logged") : String(localized: "\(days) days logged")
     }
 
     static var auditableStrings: [String] {

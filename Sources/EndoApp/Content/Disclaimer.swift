@@ -10,12 +10,12 @@ import SwiftUI
 enum Disclaimer {
     /// Plain-language, warm-but-honest framing. MUST contain both "not medical advice" and
     /// "not a medical device" (the auditable claim, enforced by `DisclaimerTests`).
-    static let text: String = """
+    static let text: String = String(localized: """
     OpenEndo is an informational self-tracking tool. It is not medical advice and \
     not a medical device. It does not diagnose, treat, cure, or prevent any condition. \
     The patterns it surfaces come from your own data and are meant to help you understand \
     your body and have better conversations with your clinician — not to replace professional care.
-    """
+    """)
 }
 
 /// A reusable banner that renders `Disclaimer.text` (D-05). Surfaced in onboarding now and reserved

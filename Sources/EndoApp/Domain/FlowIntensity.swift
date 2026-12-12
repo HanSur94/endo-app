@@ -18,10 +18,10 @@ enum FlowIntensity: String, CaseIterable, Sendable {
     /// Plain descriptive label. Audited for forbidden verbs/gendered tokens by CopyAuditTests.
     var plainLabel: String {
         switch self {
-        case .spotting: return "Spotting"
-        case .light:    return "Light"
-        case .medium:   return "Medium"
-        case .heavy:    return "Heavy"
+        case .spotting: return String(localized: "Spotting")
+        case .light:    return String(localized: "Light")
+        case .medium:   return String(localized: "Medium")
+        case .heavy:    return String(localized: "Heavy")
         }
     }
 

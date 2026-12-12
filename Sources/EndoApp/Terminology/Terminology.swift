@@ -21,7 +21,7 @@ struct Terminology {
     var bleedingNoun: String { preference.bleedingTerm.noun }
 
     /// The user-facing noun for the menstrual cycle. Always neutral "cycle" (D-08) — never gendered.
-    var cycleNoun: String { "cycle" }
+    var cycleNoun: String { String(localized: "cycle") }
 
     // Plan-body aliases (`bleedingWord`/`cycleWord`) for call sites that read it that way.
     var bleedingWord: String { bleedingNoun }

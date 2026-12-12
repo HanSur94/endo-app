@@ -19,9 +19,9 @@ enum SleepQuality: String, CaseIterable, Sendable {
     /// Plain descriptive label. Audited for forbidden verbs/gendered tokens by CopyAuditTests.
     var plainLabel: String {
         switch self {
-        case .poor: return "Poor"
-        case .okay: return "Okay"
-        case .good: return "Good"
+        case .poor: return String(localized: "Poor")
+        case .okay: return String(localized: "Okay")
+        case .good: return String(localized: "Good")
         }
     }
 

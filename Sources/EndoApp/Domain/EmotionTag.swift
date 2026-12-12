@@ -50,8 +50,8 @@ enum EmotionTag: String, CaseIterable, Sendable {
 
         var title: String {
             switch self {
-            case .heavy: return "Weighing on me"
-            case .light: return "Lifting me up"
+            case .heavy: return String(localized: "Weighing on me")
+            case .light: return String(localized: "Lifting me up")
             }
         }
     }
@@ -69,28 +69,28 @@ enum EmotionTag: String, CaseIterable, Sendable {
     /// Short, plain-language label. Audited by `WellbeingCopyAuditTests`.
     var plainLabel: String {
         switch self {
-        case .sad:           return "Sad"
-        case .tearful:       return "Tearful"
-        case .anxious:       return "Anxious"
-        case .worried:       return "Worried"
-        case .irritable:     return "Irritable"
-        case .angry:         return "Angry"
-        case .frustrated:    return "Frustrated"
-        case .overwhelmed:   return "Overwhelmed"
-        case .lonely:        return "Lonely"
-        case .hopeless:      return "Hopeless"
-        case .numb:          return "Numb / empty"
-        case .drained:       return "Emotionally drained"
-        case .selfConscious: return "Self-conscious"
-        case .calm:          return "Calm"
-        case .content:       return "Content"
-        case .happy:         return "Happy"
-        case .grateful:      return "Grateful"
-        case .hopeful:       return "Hopeful"
-        case .proud:         return "Proud"
-        case .energetic:     return "Energetic"
-        case .connected:     return "Connected / supported"
-        case .relieved:      return "Relieved"
+        case .sad:           return String(localized: "Sad")
+        case .tearful:       return String(localized: "Tearful")
+        case .anxious:       return String(localized: "Anxious")
+        case .worried:       return String(localized: "Worried")
+        case .irritable:     return String(localized: "Irritable")
+        case .angry:         return String(localized: "Angry")
+        case .frustrated:    return String(localized: "Frustrated")
+        case .overwhelmed:   return String(localized: "Overwhelmed")
+        case .lonely:        return String(localized: "Lonely")
+        case .hopeless:      return String(localized: "Hopeless")
+        case .numb:          return String(localized: "Numb / empty")
+        case .drained:       return String(localized: "Emotionally drained")
+        case .selfConscious: return String(localized: "Self-conscious")
+        case .calm:          return String(localized: "Calm")
+        case .content:       return String(localized: "Content")
+        case .happy:         return String(localized: "Happy")
+        case .grateful:      return String(localized: "Grateful")
+        case .hopeful:       return String(localized: "Hopeful")
+        case .proud:         return String(localized: "Proud")
+        case .energetic:     return String(localized: "Energetic")
+        case .connected:     return String(localized: "Connected / supported")
+        case .relieved:      return String(localized: "Relieved")
         }
     }
 
@@ -110,8 +110,8 @@ enum EmotionTag: String, CaseIterable, Sendable {
 
 /// User-facing copy for the feelings section, shared by the check-in and the day editor.
 enum EmotionCopy {
-    static let sectionTitle = "Feelings"
-    static let footer = "Pick as many as fit. Feelings are logged as they are, with no score."
+    static let sectionTitle = String(localized: "Feelings")
+    static let footer = String(localized: "Pick as many as fit. Feelings are logged as they are, with no score.")
 
     static var auditableStrings: [String] {
         [sectionTitle, footer] + EmotionTag.Group.allCases.map(\.title) + EmotionTag.allCases.map(\.plainLabel)

@@ -18,6 +18,10 @@ options:
 settings:
   SWIFT_VERSION: "6.0"
   IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+  # German UI (quick 261212-deu): the compiler extracts every localizable string of a target into
+  # `.stringsdata` files; `scripts/l10n-sync.sh` checks them against `Localizable.xcstrings`.
+  SWIFT_EMIT_LOC_STRINGS: YES
+  LOCALIZATION_PREFERS_STRING_CATALOGS: YES
 # Phase 5 (D-09): the Foundation-only local SPM package. Its Package.swift declares ZERO
 # dependencies — the compiler/linker is the SC1 boundary (no SwiftData/SwiftUI can sneak in).
 packages:
@@ -48,13 +52,6 @@ targets:
       CODE_SIGN_STYLE: Automatic
       ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
       DEVELOPMENT_TEAM: W2G432EDG7     # Hannes Suhr (Apple Developer Program, individual)
-    scheme:
-      testTargets:
-        - EndoAppTests
-        - EndoAppUITests
-        # THE KEY LINE (Phase 5 SC3) — run the package's Swift Testing tests in the app scheme.
-        # Syntax: package: <local-package-name>/<test-target-name> (XcodeGen >= 2.27.0; installed 2.45.4).
-        - package: EndoInsights/EndoInsightsTests
   EndoAppTests:
     type: bundle.unit-test
     platform: iOS
@@ -73,3 +70,28 @@ targets:
       GENERATE_INFOPLIST_FILE: YES   # UI-test bundle has no hand-written Info.plist; let Xcode synthesize one
     dependencies:
       - target: EndoApp
+schemes:
+  EndoApp:
+    build:
+      targets:
+        EndoApp: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      # Tests run in English wherever the Simulator or device is set to: the English copy audits and the
+      # UI tests read the source-language strings. German is audited from the catalog file itself. Running
+      # the app (the `run` action) follows the device language.
+      language: en
+      targets:
+        - EndoAppTests
+        - EndoAppUITests
+        # THE KEY LINE (Phase 5 SC3) — run the package's Swift Testing tests in the app scheme.
+        # Syntax: package: <local-package-name>/<test-target-name> (XcodeGen >= 2.27.0; installed 2.45.4).
+        - package: EndoInsights/EndoInsightsTests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

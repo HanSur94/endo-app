@@ -18,38 +18,38 @@ import Foundation
 enum Affirmations {
     /// The curated lines. Order matters only in that the day index walks it.
     static let all: [String] = [
-        "My pain is real, and so am I.",
-        "Resting is a way of caring for my body.",
-        "I am allowed to go slowly today.",
-        "My worth is not measured by what I get done.",
-        "I know my body better than anyone.",
-        "My small steps still count.",
-        "It is okay for me to ask for help.",
-        "I can be gentle with myself today.",
-        "This moment is hard, and it is not all of me.",
-        "I am more than my symptoms.",
-        "My feelings make sense.",
-        "I am doing what I can with the energy I have.",
-        "Saying no is one way I care for myself.",
-        "I am patient with my body as it finds its rhythm.",
-        "A slow day is still a day I lived.",
-        "I deserve comfort and kindness.",
-        "My body and I are on the same side.",
-        "I am learning what helps me, one day at a time.",
-        "My today can look different from my yesterday.",
-        "I am not alone in this.",
-        "My needs matter.",
-        "I notice the good moments, however small.",
-        "I trust myself to know when to rest.",
-        "Being kind to myself is never wasted.",
-        "I am proud of how I carry on.",
-        "Today I am listening to my body.",
-        "I can hold both the hard and the hopeful.",
-        "Every check-in is a small act of care for myself.",
-        "I am enough, exactly as I am today.",
-        "Breathing in, breathing out: that is plenty for me now.",
-        "Good days and hard days both belong to me.",
-        "I give myself permission to feel what I feel.",
+        String(localized: "My pain is real, and so am I."),
+        String(localized: "Resting is a way of caring for my body."),
+        String(localized: "I am allowed to go slowly today."),
+        String(localized: "My worth is not measured by what I get done."),
+        String(localized: "I know my body better than anyone."),
+        String(localized: "My small steps still count."),
+        String(localized: "It is okay for me to ask for help."),
+        String(localized: "I can be gentle with myself today."),
+        String(localized: "This moment is hard, and it is not all of me."),
+        String(localized: "I am more than my symptoms."),
+        String(localized: "My feelings make sense."),
+        String(localized: "I am doing what I can with the energy I have."),
+        String(localized: "Saying no is one way I care for myself."),
+        String(localized: "I am patient with my body as it finds its rhythm."),
+        String(localized: "A slow day is still a day I lived."),
+        String(localized: "I deserve comfort and kindness."),
+        String(localized: "My body and I are on the same side."),
+        String(localized: "I am learning what helps me, one day at a time."),
+        String(localized: "My today can look different from my yesterday."),
+        String(localized: "I am not alone in this."),
+        String(localized: "My needs matter."),
+        String(localized: "I notice the good moments, however small."),
+        String(localized: "I trust myself to know when to rest."),
+        String(localized: "Being kind to myself is never wasted."),
+        String(localized: "I am proud of how I carry on."),
+        String(localized: "Today I am listening to my body."),
+        String(localized: "I can hold both the hard and the hopeful."),
+        String(localized: "Every check-in is a small act of care for myself."),
+        String(localized: "I am enough, exactly as I am today."),
+        String(localized: "Breathing in, breathing out: that is plenty for me now."),
+        String(localized: "Good days and hard days both belong to me."),
+        String(localized: "I give myself permission to feel what I feel."),
     ]
 
     /// The line for the calendar day containing `date`, optionally stepped on by `offset`
@@ -64,10 +64,10 @@ enum Affirmations {
 
 /// The affirmation card's copy + its preference key.
 enum AffirmationCopy {
-    static let eyebrow = "A thought for today"
-    static let showAnother = "Show a different one"
-    static let settingsToggle = "Daily affirmation"
-    static let settingsFooter = "Shows one short, kind sentence on Home each day."
+    static let eyebrow = String(localized: "A thought for today")
+    static let showAnother = String(localized: "Show a different one")
+    static let settingsToggle = String(localized: "Daily affirmation")
+    static let settingsFooter = String(localized: "Shows one short, kind sentence on Home each day.")
     /// `UserDefaults` key for the Home card switch (default: shown).
     static let enabledKey = "affirmations.enabled"
 
