@@ -183,6 +183,7 @@ enum Factor: Equatable {
         case .strength:       return "strength training"
         case .yogaStretching: return "yoga / stretching"
         case .other:          return "other activity"
+        case .climbing:       return "climbing"
         }
     }
 

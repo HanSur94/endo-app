@@ -24,6 +24,9 @@ enum FactorKind: String, CaseIterable, Sendable {
     case stress
     case mood
     case other
+    /// Feelings (quick 261212-dar): `valueRaw` = `EmotionTag.rawValue`, MANY per day (one row per tag).
+    /// Appended after `.other`; a 1.0.x install decodes this raw as `.other` and skips the row.
+    case emotion
 
     /// Short, plain-language, non-diagnostic label. Audited for forbidden verbs/gendered tokens by
     /// CopyAuditTests (no "trigger"/"causes"/"will").
@@ -36,6 +39,7 @@ enum FactorKind: String, CaseIterable, Sendable {
         case .stress:     return "Stress"
         case .mood:       return "Mood"
         case .other:      return "Something else"
+        case .emotion:    return "Feelings"
         }
     }
 

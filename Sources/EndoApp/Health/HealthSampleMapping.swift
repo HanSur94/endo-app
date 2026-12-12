@@ -40,6 +40,8 @@ enum HealthSampleMapping {
             return .strength
         case .yoga, .flexibility, .pilates, .mindAndBody:
             return .yogaStretching
+        case .climbing:
+            return .climbing
         default:
             // DEFENSIVE (T-09-02): any unmapped activity type → .other. Never crashes.
             return .other

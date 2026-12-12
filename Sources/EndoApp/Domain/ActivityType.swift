@@ -18,6 +18,9 @@ enum ActivityType: String, CaseIterable, Sendable {
     case strength
     case yogaStretching
     case other
+    /// Climbing / bouldering (quick 261212-dar). Appended after `.other` so the declaration order of the
+    /// 1.0 cases — which the Kotlin parity test pins — is untouched.
+    case climbing
 
     /// Short, plain-language, non-diagnostic label. Audited by CopyAuditTests.
     var plainLabel: String {
@@ -27,8 +30,13 @@ enum ActivityType: String, CaseIterable, Sendable {
         case .strength:       return "Strength"
         case .yogaStretching: return "Yoga / stretching"
         case .other:          return "Something else"
+        case .climbing:       return "Climbing / bouldering"
         }
     }
+
+    /// The order the pickers show: the named types first, "Something else" last. `allCases` keeps the
+    /// persisted declaration order, where `.climbing` had to be appended after `.other`.
+    static let pickerOrder: [ActivityType] = allCases.filter { $0 != .other } + [.other]
 
     /// Defensive decode (T-03-02): an unknown or `nil` raw maps to `.other`, never crashes.
     init(raw: String?) {

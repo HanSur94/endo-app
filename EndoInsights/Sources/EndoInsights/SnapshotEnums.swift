@@ -70,6 +70,32 @@ public enum BodyRegion: String, CaseIterable, Sendable {
     case bladder
     case chestDiaphragm
     case shoulder
+    case head
+    case neck
+    case shoulderLeft
+    case shoulderRight
+    case upperBack
+    case midBack
+    case ribsLeft
+    case ribsRight
+    case upperAbdomen
+    case midAbdomen
+    case flankLeft
+    case flankRight
+    case groinLeft
+    case groinRight
+    case pelvicFloor
+    case sacrumTailbone
+    case hipLeft
+    case hipRight
+    case buttockLeft
+    case buttockRight
+    case thighLeft
+    case thighRight
+    case backThighLeft
+    case backThighRight
+    case lowerLegLeft
+    case lowerLegRight
 
     /// Human label for UI surfaces; mirrors the app `BodyRegion` label copy verbatim.
     public var displayName: String {
@@ -84,6 +110,32 @@ public enum BodyRegion: String, CaseIterable, Sendable {
         case .bladder:            return "Bladder"
         case .chestDiaphragm:     return "Chest / diaphragm"
         case .shoulder:           return "Shoulder"
+        case .head:               return "Head"
+        case .neck:               return "Neck"
+        case .shoulderLeft:       return "Left shoulder"
+        case .shoulderRight:      return "Right shoulder"
+        case .upperBack:          return "Upper back"
+        case .midBack:            return "Mid back"
+        case .ribsLeft:           return "Left ribs"
+        case .ribsRight:          return "Right ribs"
+        case .upperAbdomen:       return "Upper abdomen / stomach"
+        case .midAbdomen:         return "Around the navel"
+        case .flankLeft:          return "Left flank"
+        case .flankRight:         return "Right flank"
+        case .groinLeft:          return "Left groin"
+        case .groinRight:         return "Right groin"
+        case .pelvicFloor:        return "Pelvic floor / genital area"
+        case .sacrumTailbone:     return "Sacrum / tailbone"
+        case .hipLeft:            return "Left hip"
+        case .hipRight:           return "Right hip"
+        case .buttockLeft:        return "Left buttock"
+        case .buttockRight:       return "Right buttock"
+        case .thighLeft:          return "Left thigh (front)"
+        case .thighRight:         return "Right thigh (front)"
+        case .backThighLeft:      return "Left thigh (back)"
+        case .backThighRight:     return "Right thigh (back)"
+        case .lowerLegLeft:       return "Left lower leg"
+        case .lowerLegRight:      return "Right lower leg"
         }
     }
 
@@ -137,6 +189,7 @@ public enum ActivityType: String, CaseIterable, Sendable {
     case strength
     case yogaStretching
     case other
+    case climbing
 
     /// Defensive decode: an unknown or `nil` raw maps to `.other` (the free-text sink), never crashes.
     public init(raw: String?) {

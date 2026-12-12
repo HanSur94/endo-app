@@ -62,6 +62,7 @@ struct DayLogEditorView: View {
     @State private var loggingStress = false               // stress reveal opt-in (T-03-06)
     @State private var stress: Int?                         // 0...10; nil == not logged (D-07)
     @State private var mood: Int?                          // 1...5 valence; nil == not logged (D-08)
+    @State private var emotions: Set<EmotionTag> = []      // feelings; empty == not logged (261212-dar)
 
     private var terminology: Terminology {
         Terminology(preference: terminologyStore.preference)
@@ -82,6 +83,7 @@ struct DayLogEditorView: View {
             medicationSection
             stressSection
             moodSection
+            EmotionPickerSection(selection: $emotions, idPrefix: "daylog")
             noteSection
             deleteSection
         }
@@ -242,7 +244,7 @@ struct DayLogEditorView: View {
     /// Unlogged until a type is chosen.
     private var activitySection: some View {
         Section("Activity") {
-            ForEach(ActivityType.allCases, id: \.self) { type in
+            ForEach(ActivityType.pickerOrder, id: \.self) { type in
                 Button {
                     activityType = (activityType == type) ? nil : type
                 } label: {
@@ -538,6 +540,7 @@ struct DayLogEditorView: View {
                 loggingStress = true
             }
             mood = factorDay.mood
+            emotions = Set(factorDay.emotions)
         }
         let hasFactorLog = factorDay != nil
 
@@ -588,6 +591,7 @@ struct DayLogEditorView: View {
         try? repo.setPRN(tookPRN, on: day)
         try? repo.setStress(loggingStress ? stress : nil, on: day)   // nil clears (D-07)
         try? repo.setMood(mood, on: day)                              // nil clears (D-08)
+        try? repo.setEmotions(Array(emotions), on: day)               // empty clears (261212-dar)
 
         // Note (bounded + empty -> nil at the seam). Always called so the day gets a `DayEntry`
         // anchor — even a symptom/bleeding-only day appears in the home `@Query(DayEntry)` history.

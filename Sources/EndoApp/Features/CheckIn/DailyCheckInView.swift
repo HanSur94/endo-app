@@ -81,6 +81,8 @@ struct DailyCheckInView: View {
     @State private var loggingStress = false
     @State private var stress: Int?
     @State private var mood: Int?
+    /// Feelings (quick 261212-dar). Empty == not logged. A per-day event: never prefilled.
+    @State private var emotions: Set<EmotionTag> = []
 
     @State private var didLoad = false
     @State private var checkedInConfirmation = false   // shows the inline "Checked in for today." note
@@ -104,6 +106,7 @@ struct DailyCheckInView: View {
             medicationSection
             stressSection
             moodSection
+            EmotionPickerSection(selection: $emotions, idPrefix: "checkin")
             bleedingSection
             if checkedInConfirmation { confirmationSection }
         }
@@ -195,12 +198,14 @@ struct DailyCheckInView: View {
         }
     }
 
-    /// Pain-location symptoms (pelvic/abdominal pain, back/leg pain) carry a body location; the map
-    /// stays visible while any mark exists even if the symptom is deselected.
+    /// Symptoms that carry a body location. Since the finer body map (261212-dar) also offers head, neck
+    /// and pelvic-floor areas, headache and both period/intimacy pain symptoms reveal the map as well.
+    static let painLocationSymptoms: Set<SymptomType> =
+        [.pelvicPain, .dysmenorrhea, .dyspareunia, .headache, .backLegPain]
+
+    /// The map stays visible while any mark exists even if the symptom is deselected.
     private var showsPainAreas: Bool {
-        severities.keys.contains(.pelvicPain)
-            || severities.keys.contains(.backLegPain)
-            || !painSeverities.isEmpty
+        !Self.painLocationSymptoms.isDisjoint(with: severities.keys) || !painSeverities.isEmpty
     }
 
     /// Food & drink (LIFE-01, D-03): multi-select tags + optional free-text. Neutral category tags,
@@ -235,7 +240,7 @@ struct DailyCheckInView: View {
     /// Activity (LIFE-02, D-04): single-select type + duration + text-labelled intensity.
     private var activitySection: some View {
         Section {
-            ForEach(ActivityType.allCases, id: \.self) { type in
+            ForEach(ActivityType.pickerOrder, id: \.self) { type in
                 Button {
                     activityType = (activityType == type) ? nil : type
                 } label: {
@@ -523,7 +528,7 @@ struct DailyCheckInView: View {
         activityIntensity = snapshot.activityIntensity
 
         // NOTE: deliberately NOT prefilling foodTags/foodNote — food is a per-day event, not sticky
-        // context; and NOTHING touches symptoms or bleeding (D-14).
+        // context; and NOTHING touches symptoms, bleeding or feelings (D-14).
     }
 
     /// Pre-load today's existing state + the saved-med list so a re-opened check-in shows current
@@ -574,6 +579,7 @@ struct DailyCheckInView: View {
                 loggingStress = true
             }
             mood = factorDay.mood
+            emotions = Set(factorDay.emotions)
         }
     }
 
@@ -587,6 +593,7 @@ struct DailyCheckInView: View {
             || !medsTaken.isEmpty || tookPRN
             || (loggingStress && stress != nil)
             || mood != nil
+            || !emotions.isEmpty
     }
 
     /// "Done for today" (D-13/15/19b): commit each touched section through the SAME Repository; on an
@@ -636,6 +643,7 @@ struct DailyCheckInView: View {
             try? repo.setPRN(tookPRN, on: today)
             try? repo.setStress(loggingStress ? stress : nil, on: today)
             try? repo.setMood(mood, on: today)
+            try? repo.setEmotions(Array(emotions), on: today)
             // Always anchor a DayEntry so the day appears in the Home @Query(DayEntry) history.
             try? repo.checkInMarker(on: today)
             autoSuppressAndDismiss()
