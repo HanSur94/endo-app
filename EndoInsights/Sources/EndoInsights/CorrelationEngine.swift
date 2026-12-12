@@ -320,7 +320,7 @@ enum CorrelationEngine {
         let targetLabel: String
         switch target {
         case .symptom(let t): targetLabel = CyclePhaseMapper.displayName(t)
-        case .bleeding:       targetLabel = "bleeding"
+        case .bleeding:       targetLabel = loc("bleeding", de: "Blutungen")
         }
 
         return Candidate(
@@ -429,21 +429,32 @@ enum CorrelationEngine {
             case .severity(let meanDiff):
                 let points = abs(meanDiff).rounded()
                 let pointWord = points == 1 ? "point" : "points"
-                headline = "Higher \(targetLabel.lowercased()) severity possibly associated with logging \(factorLabel)"
-                detail = "On the days you logged \(factorLabel), \(targetLabel.lowercased()) severity averaged "
-                    + "~\(Int(points)) \(pointWord) higher than on other observed days — a descriptive co-occurrence only."
+                let dePointWord = points == 1 ? "Punkt" : "Punkte"
+                headline = loc(
+                    "Higher \(targetLabel.lowercased()) severity possibly associated with logging \(factorLabel)",
+                    de: "\(targetLabel): höhere Stärke \u{2013} möglicher Zusammenhang mit dem Eintrag \(quoted(factorLabel))")
+                detail = loc(
+                    "On the days you logged \(factorLabel), \(targetLabel.lowercased()) severity averaged "
+                        + "~\(Int(points)) \(pointWord) higher than on other observed days — a descriptive co-occurrence only.",
+                    de: "An Tagen mit dem Eintrag \(quoted(factorLabel)) lag die Stärke von \(targetLabel) im Schnitt etwa "
+                        + "\(Int(points)) \(dePointWord) höher als an anderen beobachteten Tagen \u{2013} eine reine Beschreibung des gemeinsamen Auftretens.")
 
             case .presence(let riskRatio):
                 let liftPhrase: String
                 if let rr = riskRatio, rr.isFinite, rr > 0 {
                     let times = (rr * 10).rounded() / 10
-                    liftPhrase = "about \(formatLift(times))× as often"
+                    liftPhrase = loc("about \(formatLift(times))× as often", de: "etwa \(formatLift(times))-mal so oft")
                 } else {
-                    liftPhrase = "more often"
+                    liftPhrase = loc("more often", de: "öfter")
                 }
-                headline = "\(targetLabel.capitalized) possibly associated with logging \(factorLabel)"
-                detail = "You logged \(targetLabel.lowercased()) \(liftPhrase) on the days you logged "
-                    + "\(factorLabel), across \(candidate.pairedDays) observed days — a descriptive co-occurrence only."
+                headline = loc(
+                    "\(targetLabel.capitalized) possibly associated with logging \(factorLabel)",
+                    de: "\(targetLabel) \u{2013} möglicher Zusammenhang mit dem Eintrag \(quoted(factorLabel))")
+                detail = loc(
+                    "You logged \(targetLabel.lowercased()) \(liftPhrase) on the days you logged "
+                        + "\(factorLabel), across \(candidate.pairedDays) observed days — a descriptive co-occurrence only.",
+                    de: "An Tagen mit dem Eintrag \(quoted(factorLabel)) hast du \(targetLabel) \(liftPhrase) eingetragen, "
+                        + "über \(candidate.pairedDays) beobachtete Tage hinweg \u{2013} eine reine Beschreibung des gemeinsamen Auftretens.")
             }
 
             return Insight.derived(
@@ -474,7 +485,7 @@ enum CorrelationEngine {
         }
 
         private func formatLift(_ value: Double) -> String {
-            value == value.rounded() ? String(Int(value)) : String(format: "%.1f", value)
+            value == value.rounded() ? String(Int(value)) : locDecimal(value)
         }
     }
 }

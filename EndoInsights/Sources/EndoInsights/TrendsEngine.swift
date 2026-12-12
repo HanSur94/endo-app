@@ -128,8 +128,12 @@ enum TrendsEngine {
                     // WR-02: the denominator is "days you logged ANYTHING", not "days you considered this
                     // symptom" — say so explicitly so the ratio is never misread as a per-symptom
                     // adherence rate (which would understate frequency on days you only logged elsewhere).
-                    headline: "\(label) logged on \(daysPresent) of \(daysWithAnyLog) days you tracked anything",
-                    detail: "You logged \(label.lowercased()) on \(daysPresent) of the \(daysWithAnyLog) days you tracked anything \(windowPhrase(window)).",
+                    headline: loc(
+                        "\(label) logged on \(daysPresent) of \(daysWithAnyLog) days you tracked anything",
+                        de: "\(label): an \(daysPresent) von \(daysWithAnyLog) Tagen mit Einträgen eingetragen"),
+                    detail: loc(
+                        "You logged \(label.lowercased()) on \(daysPresent) of the \(daysWithAnyLog) days you tracked anything \(windowPhrase(window)).",
+                        de: "\(windowLead(window)) hast du \(label) an \(daysPresent) von \(daysWithAnyLog) Tagen mit Einträgen eingetragen."),
                     confidence: confidence(forLoggedDays: daysPresent),
                     points: frequencyPoints(recent, predicate: { $0.symptoms.contains { $0.type == type } }),
                     // sampleSize = the days-with-any-log this trend self-gated on (>= minLoggedDays == 3 ==
@@ -154,8 +158,12 @@ enum TrendsEngine {
                 )
                 out.append(Insight.derived(
                     kind: .trend, window: window, signalKey: "symptom.\(type.rawValue).severity",
-                    headline: "\(label) severity averaged \(format(mean)) \(windowPhrase(window))",
-                    detail: "Average logged \(label.lowercased()) severity was \(format(mean))\(directionPhrase(dir, window: window)).",
+                    headline: loc(
+                        "\(label) severity averaged \(format(mean)) \(windowPhrase(window))",
+                        de: "\(label): Stärke im Schnitt \(format(mean)) \(windowPhrase(window))"),
+                    detail: loc(
+                        "Average logged \(label.lowercased()) severity was \(format(mean))\(directionPhrase(dir, window: window)).",
+                        de: "\(label): Die eingetragene Stärke lag im Schnitt bei \(format(mean))\(directionPhrase(dir, window: window))."),
                     confidence: confidence(forLoggedDays: severities.count),
                     // WR-04: `points` is the HONEST per-day reading series only. We do NOT splice the
                     // window mean in as a trailing point — that would collide on the latest tracked
@@ -180,13 +188,13 @@ enum TrendsEngine {
         // Stress mean (nil excluded).
         if let stressInsight = scaleMeanTrend(
             recent: recent, prior: prior, window: window,
-            value: { $0.stress.map(Double.init) }, label: "stress", signal: "factor.stress.mean") {
+            value: { $0.stress.map(Double.init) }, label: loc("stress", de: "Stress"), signal: "factor.stress.mean") {
             out.append(stressInsight)
         }
         // Mood mean (nil excluded).
         if let moodInsight = scaleMeanTrend(
             recent: recent, prior: prior, window: window,
-            value: { $0.mood.map(Double.init) }, label: "mood", signal: "factor.mood.mean") {
+            value: { $0.mood.map(Double.init) }, label: loc("mood", de: "Stimmung"), signal: "factor.mood.mean") {
             out.append(moodInsight)
         }
         // Poor-sleep-day frequency (denominator = days sleep quality was logged).
@@ -195,8 +203,12 @@ enum TrendsEngine {
         if sleepDays >= minLoggedDays && poorDays >= 1 {
             out.append(Insight.derived(
                 kind: .trend, window: window, signalKey: "factor.sleep.poor.frequency",
-                headline: "Poor sleep on \(poorDays) of \(sleepDays) logged sleep days",
-                detail: "You rated sleep poor on \(poorDays) of the \(sleepDays) days you logged sleep \(windowPhrase(window)).",
+                headline: loc(
+                    "Poor sleep on \(poorDays) of \(sleepDays) logged sleep days",
+                    de: "Schlechter Schlaf an \(poorDays) von \(sleepDays) Tagen mit Schlaf-Eintrag"),
+                detail: loc(
+                    "You rated sleep poor on \(poorDays) of the \(sleepDays) days you logged sleep \(windowPhrase(window)).",
+                    de: "\(windowLead(window)) hast du deinen Schlaf an \(poorDays) von \(sleepDays) Tagen mit Schlaf-Eintrag als schlecht bewertet."),
                 confidence: confidence(forLoggedDays: sleepDays),
                 points: frequencyPoints(recent.filter { $0.sleepQuality != nil }, predicate: { $0.sleepQuality == .poor }),
                 // sampleSize = the days sleep quality was logged this frequency self-gated on (>= 3).
@@ -216,8 +228,12 @@ enum TrendsEngine {
         let dir = direction(recentMean: mean, priorMean: priorMean, window: window)
         return Insight.derived(
             kind: .trend, window: window, signalKey: signal,
-            headline: "\(label.capitalized) averaged \(format(mean)) \(windowPhrase(window))",
-            detail: "Average logged \(label) was \(format(mean))\(directionPhrase(dir, window: window)).",
+            headline: loc(
+                "\(label.capitalized) averaged \(format(mean)) \(windowPhrase(window))",
+                de: "\(label) im Schnitt \(format(mean)) \(windowPhrase(window))"),
+            detail: loc(
+                "Average logged \(label) was \(format(mean))\(directionPhrase(dir, window: window)).",
+                de: "\(label): Der eingetragene Durchschnitt lag bei \(format(mean))\(directionPhrase(dir, window: window))."),
             confidence: confidence(forLoggedDays: readings.count),
             points: [InsightPoint(date: lastDay(recent), value: mean)],
             // sampleSize = the count of non-nil readings this mean self-gated on (>= 3).
@@ -236,8 +252,12 @@ enum TrendsEngine {
         let total = recent.count
         return [Insight.derived(
             kind: .trend, window: window, signalKey: "bleeding.frequency",
-            headline: "Bleeding logged on \(bleedingDayCount) of \(total) days",
-            detail: "You logged bleeding on \(bleedingDayCount) of the \(total) days you tracked \(windowPhrase(window)).",
+            headline: loc(
+                "Bleeding logged on \(bleedingDayCount) of \(total) days",
+                de: "Blutung an \(bleedingDayCount) von \(total) Tagen eingetragen"),
+            detail: loc(
+                "You logged bleeding on \(bleedingDayCount) of the \(total) days you tracked \(windowPhrase(window)).",
+                de: "\(windowLead(window)) hast du an \(bleedingDayCount) von \(total) Tagen mit Einträgen eine Blutung eingetragen."),
             confidence: confidence(forLoggedDays: bleedingDayCount),
             points: frequencyPoints(recent, predicate: { $0.flow != nil }),
             // sampleSize = the days tracked in this window this bleeding frequency self-gated on. A bleeding
@@ -252,8 +272,12 @@ enum TrendsEngine {
     static func notEnoughData(signal: String, label: String, window: TrendWindow, loggedDays: Int = 0) -> Insight {
         Insight.derived(
             kind: .trend, window: window, signalKey: "\(signal).insufficient",
-            headline: "\(label): not enough data yet",
-            detail: "Not enough data yet to describe \(label.lowercased()) \(windowPhrase(window)) — keep logging.",
+            headline: loc(
+                "\(label): not enough data yet",
+                de: "\(label): noch nicht genug Daten"),
+            detail: loc(
+                "Not enough data yet to describe \(label.lowercased()) \(windowPhrase(window)) — keep logging.",
+                de: "Noch nicht genug Daten, um \(label) \(windowPhrase(window)) zu beschreiben. Mit jedem weiteren Eintrag füllt sich das nach und nach."),
             confidence: .none,
             points: [],
             // The honest sub-threshold signal carries its actual (small) count. The typed
@@ -290,9 +314,9 @@ enum TrendsEngine {
     /// Descriptive, NON-CAUSAL, present/past-tense phrasing of a direction (no "trigger/cause/will").
     static func directionPhrase(_ dir: Direction, window: TrendWindow) -> String {
         switch dir {
-        case .up:     return ", higher than the prior period"
-        case .down:   return ", lower than the prior period"
-        case .steady: return ", about the same as the prior period"
+        case .up:     return loc(", higher than the prior period", de: ", höher als im Zeitraum davor")
+        case .down:   return loc(", lower than the prior period", de: ", niedriger als im Zeitraum davor")
+        case .steady: return loc(", about the same as the prior period", de: ", etwa so wie im Zeitraum davor")
         case .none:   return ""   // allTime / no prior window → omit direction entirely
         }
     }
@@ -307,31 +331,42 @@ enum TrendsEngine {
     }
 
     static func format(_ v: Double) -> String {
-        String(format: "%.1f", v)
+        locDecimal(v)
     }
 
     static func windowPhrase(_ window: TrendWindow) -> String {
         switch window {
-        case .last7:  return "in the last 7 days"
-        case .last30: return "in the last 30 days"
-        case .last90: return "in the last 90 days"
-        case .allTime: return "across all your logs"
+        case .last7:  return loc("in the last 7 days", de: "in den letzten 7 Tagen")
+        case .last30: return loc("in the last 30 days", de: "in den letzten 30 Tagen")
+        case .last90: return loc("in the last 90 days", de: "in den letzten 90 Tagen")
+        case .allTime: return loc("across all your logs", de: "über alle deine Einträge hinweg")
+        }
+    }
+
+    /// The same window as the opening of a German sentence ("In den letzten 7 Tagen hast du …"). German
+    /// puts the time first so the verb can follow it; English keeps `windowPhrase` at the end.
+    static func windowLead(_ window: TrendWindow) -> String {
+        switch window {
+        case .last7:  return "In den letzten 7 Tagen"
+        case .last30: return "In den letzten 30 Tagen"
+        case .last90: return "In den letzten 90 Tagen"
+        case .allTime: return "Über alle deine Einträge hinweg"
         }
     }
 
     static func displayName(_ type: SymptomType) -> String {
         switch type {
-        case .pelvicPain:  return "Pelvic pain"
-        case .dysmenorrhea: return "Period pain"
-        case .dyspareunia: return "Painful sex"
-        case .giEndoBelly: return "Endo belly / GI"
-        case .urinary:     return "Urinary symptoms"
-        case .fatigue:     return "Fatigue"
-        case .brainFog:    return "Brain fog"
-        case .lowMood:     return "Low mood"
-        case .headache:    return "Headache"
-        case .backLegPain: return "Back / leg pain"
-        case .other:       return "Other symptom"
+        case .pelvicPain:  return loc("Pelvic pain", de: "Unterleibsschmerzen")
+        case .dysmenorrhea: return loc("Period pain", de: "Periodenschmerzen")
+        case .dyspareunia: return loc("Painful sex", de: "Schmerzen beim Sex")
+        case .giEndoBelly: return loc("Endo belly / GI", de: "Endo-Bauch / Verdauung")
+        case .urinary:     return loc("Urinary symptoms", de: "Blasenbeschwerden")
+        case .fatigue:     return loc("Fatigue", de: "Erschöpfung")
+        case .brainFog:    return loc("Brain fog", de: "Gehirnnebel")
+        case .lowMood:     return loc("Low mood", de: "Gedrückte Stimmung")
+        case .headache:    return loc("Headache", de: "Kopfschmerzen")
+        case .backLegPain: return loc("Back / leg pain", de: "Rücken- / Beinschmerzen")
+        case .other:       return loc("Other symptom", de: "Anderes Symptom")
         }
     }
 

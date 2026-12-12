@@ -257,8 +257,12 @@ enum CyclePhaseMapper {
                     // Descriptive + non-causal: a logged co-occurrence count only. NOTE the copy itself must
                     // avoid the forbidden substrings (RESEARCH Pitfall 2: "cause" ⊂ "because") — phrase as a
                     // plain co-occurrence; the honesty-gate term scan (Plan 02) scans headline + detail.
-                    headline: "\(label) tended to co-occur with your \(phaseLabel) phase",
-                    detail: "\(label) was logged on \(logged) of \(totalDays) of your estimated \(phaseLabel)-phase days — a descriptive co-occurrence only.",
+                    headline: loc(
+                        "\(label) tended to co-occur with your \(phaseLabel) phase",
+                        de: "\(label) trat häufig zusammen mit deiner \(phaseLabel) auf"),
+                    detail: loc(
+                        "\(label) was logged on \(logged) of \(totalDays) of your estimated \(phaseLabel)-phase days — a descriptive co-occurrence only.",
+                        de: "\(label) wurde an \(logged) von \(totalDays) Tagen deiner geschätzten \(phaseLabel) eingetragen \u{2013} eine reine Beschreibung des gemeinsamen Auftretens."),
                     confidence: confidence,
                     points: [],
                     // sampleSize = the per-association logged-occurrence count — the REAL evidence count for
@@ -274,26 +278,26 @@ enum CyclePhaseMapper {
 
     static func displayName(_ type: SymptomType) -> String {
         switch type {
-        case .pelvicPain:   return "Pelvic pain"
-        case .dysmenorrhea: return "Period pain"
-        case .dyspareunia:  return "Painful sex"
-        case .giEndoBelly:  return "Endo belly / GI"
-        case .urinary:      return "Urinary symptoms"
-        case .fatigue:      return "Fatigue"
-        case .brainFog:     return "Brain fog"
-        case .lowMood:      return "Low mood"
-        case .headache:     return "Headache"
-        case .backLegPain:  return "Back / leg pain"
-        case .other:        return "Other symptom"
+        case .pelvicPain:   return loc("Pelvic pain", de: "Unterleibsschmerzen")
+        case .dysmenorrhea: return loc("Period pain", de: "Periodenschmerzen")
+        case .dyspareunia:  return loc("Painful sex", de: "Schmerzen beim Sex")
+        case .giEndoBelly:  return loc("Endo belly / GI", de: "Endo-Bauch / Verdauung")
+        case .urinary:      return loc("Urinary symptoms", de: "Blasenbeschwerden")
+        case .fatigue:      return loc("Fatigue", de: "Erschöpfung")
+        case .brainFog:     return loc("Brain fog", de: "Gehirnnebel")
+        case .lowMood:      return loc("Low mood", de: "Gedrückte Stimmung")
+        case .headache:     return loc("Headache", de: "Kopfschmerzen")
+        case .backLegPain:  return loc("Back / leg pain", de: "Rücken- / Beinschmerzen")
+        case .other:        return loc("Other symptom", de: "Anderes Symptom")
         }
     }
 
     static func phaseName(_ phase: CyclePhase) -> String {
         switch phase {
-        case .menstrual:  return "menstrual"
-        case .follicular: return "follicular"
-        case .ovulatory:  return "ovulatory"
-        case .luteal:     return "luteal"
+        case .menstrual:  return loc("menstrual", de: "Menstruationsphase")
+        case .follicular: return loc("follicular", de: "Follikelphase")
+        case .ovulatory:  return loc("ovulatory", de: "Ovulationsphase")
+        case .luteal:     return loc("luteal", de: "Lutealphase")
         }
     }
 }

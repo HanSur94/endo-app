@@ -121,6 +121,9 @@ enum ForbiddenTerms {
     /// (D-04, Phase 12) so a causal claim OR an instruction OR an alarmist/diagnostic/certain word in any
     /// emitted insight is withheld. Pure — value-in/value-out, no logging (V7).
     static func violation(in text: String) -> String? {
+        // German copy is checked with the German rules: the English substring lists misfire on German
+        // words ("Muster" contains "must") and miss every German claim.
+        if InsightLanguage.current == .de { return GermanForbiddenTerms.violation(in: text) }
         let lowered = text.lowercased()
         return causal.first { lowered.contains($0) }
             ?? imperative.first { lowered.contains($0) }
