@@ -179,17 +179,22 @@ enum RecommendationCopy {
 
     /// BENEFICIAL framing: the factor's present-group fares BETTER → the "feel better" discussion prompt.
     static func beneficialHeadline(factor: String) -> String {
-        "You tend to feel better on days with \(factor) — a pattern in your own data."
+        loc("You tend to feel better on days with \(factor) — a pattern in your own data.",
+            de: "An Tagen mit dem Eintrag \(quoted(factor)) geht es dir tendenziell besser \u{2013} ein Muster in deinen eigenen Daten.")
     }
 
     /// AGGRAVATING framing: the factor's present-group fares WORSE → a DESCRIPTIVE prompt. "more intense"
     /// (NOT "higher"/"lower" → the "her" trap), "something you might explore" (NOT "avoid"/"cut").
     static func aggravatingHeadline(symptom: String, factor: String) -> String {
-        "Your \(symptom.lowercased()) tends to be more intense on days with \(factor) — something you might explore."
+        loc("Your \(symptom.lowercased()) tends to be more intense on days with \(factor) — something you might explore.",
+            de: "\(symptom): an Tagen mit dem Eintrag \(quoted(factor)) tendenziell stärker \u{2013} etwas, das du dir genauer ansehen könntest.")
     }
 
     /// The shared detail line — the honest "your own data, not advice" framing (matches `ClaimsPolicy`).
-    static let detail = "This is a pattern in your own data, not advice — something to discuss with your clinician."
+    static var detail: String {
+        loc("This is a pattern in your own data, not advice — something to discuss with your clinician.",
+            de: "Das ist ein Muster in deinen eigenen Daten, kein Ratschlag \u{2013} etwas, das du mit deinem Behandlungsteam besprechen kannst.")
+    }
 }
 
 // MARK: - Cross-boundary drift-guard surface (WR-02 / WR-03) — the ONLY public window onto the mirrors.

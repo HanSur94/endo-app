@@ -364,23 +364,34 @@ enum FlareEngine {
 enum FlareCopyText {
 
     /// The "Flare early-warning" section title (the ONLY sanctioned use of "warning", D-07).
-    static let sectionFlare = "Flare early-warning"
+    static var sectionFlare: String { loc("Flare early-warning", de: "Hinweis auf einen möglichen Schub") }
 
     /// The calm, uncertainty-first headline ("more difficult days", NOT "higher-symptom days").
-    static let headline = "Your recent pattern looks similar to times before more difficult days."
+    static var headline: String {
+        loc("Your recent pattern looks similar to times before more difficult days.",
+            de: "Dein Muster der letzten Tage ähnelt Zeiten vor schwierigeren Tagen.")
+    }
 
     /// The honest "your own data, keep an eye on it, discuss with your clinician" detail line.
-    static let detail = "This is a pattern in your own data — something to keep an eye on and discuss with your clinician."
+    static var detail: String {
+        loc("This is a pattern in your own data — something to keep an eye on and discuss with your clinician.",
+            de: "Das ist ein Muster in deinen eigenen Daten \u{2013} etwas, das du im Blick behalten und mit deinem Behandlungsteam besprechen kannst.")
+    }
 
     /// The optional "what's contributing" line, appended ONLY when a secondary signal fired (from the TYPED
     /// engine signals, never parsed copy).
-    static let contributing = "Based on a recent rising pattern and a factor you have logged recently."
+    static var contributing: String {
+        loc("Based on a recent rising pattern and a factor you have logged recently.",
+            de: "Grundlage: ein zuletzt ansteigendes Muster und ein Faktor, den du kürzlich eingetragen hast.")
+    }
 
     /// The insufficiency-notice title (reuses the sparse-title wording for parity).
-    static let insufficientTitle = "Not enough data yet."
+    static var insufficientTitle: String { loc("Not enough data yet.", de: "Noch nicht genug Daten.") }
 
     /// The insufficiency-notice subtitle — the honest "keep logging" framing.
-    static let insufficientSubtitle = "Keep logging and this fills in over time."
+    static var insufficientSubtitle: String {
+        loc("Keep logging and this fills in over time.", de: "Mit jedem weiteren Eintrag füllt sich das nach und nach.")
+    }
 }
 
 // MARK: - Cross-boundary drift-guard surface (WR-02 / WR-03) — the ONLY public window onto the mirrors.

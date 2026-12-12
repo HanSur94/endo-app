@@ -94,8 +94,25 @@ final class InsightsCoordinator {
 
     /// Load the cached insights INSTANTLY (D-04) — no engine run, no off-main hop. The dashboard calls
     /// this on appear so the screen paints immediately, then drives an initial `dataChanged()`.
+    ///
+    /// The cached sentences were written in the language the app had when they were computed. After a
+    /// language change they are skipped, so the screen never shows the old language; the recompute that
+    /// follows on appear fills it in the new one.
     func loadCached() {
+        guard Self.cacheLanguage == InsightLanguage.current.rawValue else {
+            insights = []
+            return
+        }
         insights = loadCache()
+    }
+
+    /// Where the language of the persisted cache is remembered. Absent means English (every cache
+    /// written before German existed).
+    private static let cacheLanguageKey = "insights.cacheLanguage"
+
+    private static var cacheLanguage: String {
+        get { UserDefaults.standard.string(forKey: cacheLanguageKey) ?? InsightLanguage.en.rawValue }
+        set { UserDefaults.standard.set(newValue, forKey: cacheLanguageKey) }
     }
 
     /// Signal that the underlying data changed (a logging edit, a dismiss, or a foreground). Coalesces
@@ -146,6 +163,7 @@ final class InsightsCoordinator {
         lastFingerprint = fingerprint
         insights = fresh
         persist(fresh, asOf, fingerprint)
+        Self.cacheLanguage = InsightLanguage.current.rawValue
         isUpdating = false
     }
 

@@ -15,6 +15,10 @@ struct OnboardingView: View {
     private var terminology: Terminology { Terminology(preference: terminologyStore.preference) }
 
     var body: some View {
+        // Bound to plain constants so the sentence below is ONE localizable literal with two string
+        // placeholders (a German translation needs to move them and decline around them).
+        let nounForBleeding = terminology.bleedingNoun
+        let nounForCycle = terminology.cycleNoun
         NavigationStack {
             ScrollView {
                 VStack(spacing: 24) {
@@ -27,11 +31,11 @@ struct OnboardingView: View {
                             .bloomTitle()
                             .multilineTextAlignment(.center)
                         // Warm, validating, non-clinical (D-01). Copy routes through Terminology.
-                        Text(
-                            "A calm, private place to track your \(terminology.bleedingNoun), "
-                            + "symptoms, and \(terminology.cycleNoun) — and to slowly make sense "
-                            + "of your own patterns, at your own pace."
-                        )
+                        Text("""
+                            A calm, private place to track your \(nounForBleeding), \
+                            symptoms, and \(nounForCycle) — and to slowly make sense \
+                            of your own patterns, at your own pace.
+                            """)
                         .font(.body)
                         .multilineTextAlignment(.center)
                         .foregroundStyle(Color.inkSecondary)

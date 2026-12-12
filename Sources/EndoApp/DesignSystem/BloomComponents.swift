@@ -18,7 +18,7 @@ struct BloomCardModifier: ViewModifier {
                 RoundedRectangle(cornerRadius: 22, style: .continuous)
                     .stroke(Color.strokeSubtle, lineWidth: 1)
             )
-            .shadow(color: Color.plum.opacity(0.08), radius: 14, x: 0, y: 6)
+            .shadow(color: Color.plumFill.opacity(0.08), radius: 14, x: 0, y: 6)
     }
 }
 
@@ -70,7 +70,7 @@ struct BloomPrimaryButtonStyle: ButtonStyle {
             .frame(maxWidth: fullWidth ? .infinity : nil)
             .frame(height: 52)
             .padding(.horizontal, fullWidth ? 0 : 24)
-            .background(Color.plum, in: Capsule())
+            .background(Color.plumFill, in: Capsule())
             .opacity(configuration.isPressed ? 0.82 : 1.0)
             .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
     }
@@ -101,8 +101,8 @@ struct EyebrowLabel: View {
             EyebrowLabel(text: "Today")
 
             VStack(alignment: .leading, spacing: 10) {
-                Text("Card surface").bloomH3()
-                Text("White fill, soft plum shadow, subtle stroke.")
+                Text(verbatim: "Card surface").bloomH3()
+                Text(verbatim: "White fill, soft plum shadow, subtle stroke.")
                     .font(.subheadline)
                     .foregroundStyle(Color.inkSecondary)
                 HStack {
@@ -113,7 +113,7 @@ struct EyebrowLabel: View {
             }
             .bloomCard()
 
-            Button("Primary action") {}
+            Button {} label: { Text(verbatim: "Primary action") }
                 .bloomPrimaryButton()
         }
         .padding(24)

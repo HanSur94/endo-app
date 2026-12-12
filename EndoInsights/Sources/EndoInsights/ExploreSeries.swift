@@ -199,15 +199,27 @@ public enum ExploreSeriesCatalog {
     /// Every loggable series, in a stable order: per-symptom severity (11) → per-pain-region severity
     /// (10) → per-food-tag presence (9) → the singleton fields. Ids are unique, dotted, and
     /// value-independent (proven by `catalogIdsAreUnique`).
-    public static let all: [ExploreSeries] = {
+    public static var all: [ExploreSeries] {
+        InsightLanguage.current == .de ? german : english
+    }
+
+    /// The catalog with English names and units (the source language).
+    private static let english: [ExploreSeries] = InsightLanguage.$override.withValue(.en) { build() }
+
+    /// The same series, same ids and order, with German names and units.
+    private static let german: [ExploreSeries] = InsightLanguage.$override.withValue(.de) { build() }
+
+    /// Build the catalog in the current language. Ids, scale kinds and fields never depend on it.
+    private static func build() -> [ExploreSeries] {
         var series: [ExploreSeries] = []
+        let of10 = loc("of 10", de: "von 10")
 
         // Per-symptom-type severity — a DISTINCT selectable series each (NOT a lumped "symptoms").
         for type in SymptomType.allCases {
             series.append(ExploreSeries(
                 id: "symptom.\(type.rawValue).severity",
-                displayName: "\(type.displayName) severity",
-                unit: "of 10",
+                displayName: loc("\(type.displayName) severity", de: "\(type.displayName): Stärke"),
+                unit: of10,
                 scaleKind: .ordinal0to10,
                 field: .symptomSeverity(type)
             ))
@@ -217,8 +229,8 @@ public enum ExploreSeriesCatalog {
         for region in BodyRegion.allCases {
             series.append(ExploreSeries(
                 id: "pain.\(region.rawValue).severity",
-                displayName: "\(region.displayName) pain severity",
-                unit: "of 10",
+                displayName: loc("\(region.displayName) pain severity", de: "\(region.displayName): Schmerzstärke"),
+                unit: of10,
                 scaleKind: .ordinal0to10,
                 field: .painSeverity(region)
             ))
@@ -228,7 +240,7 @@ public enum ExploreSeriesCatalog {
         for tag in FoodTag.allCases {
             series.append(ExploreSeries(
                 id: "food.\(tag.rawValue)",
-                displayName: "\(tag.rawValue)",
+                displayName: foodName(tag),
                 unit: "",
                 scaleKind: .presenceEvent,
                 field: .food(tag)
@@ -237,33 +249,49 @@ public enum ExploreSeriesCatalog {
 
         // Singleton fields.
         series.append(ExploreSeries(
-            id: "sleep.hours", displayName: "Sleep", unit: "h",
+            id: "sleep.hours", displayName: loc("Sleep", de: "Schlaf"), unit: loc("h", de: "Std."),
             scaleKind: .continuousHours, field: .sleepHours))
         series.append(ExploreSeries(
-            id: "activity.minutes", displayName: "Activity", unit: "min",
+            id: "activity.minutes", displayName: loc("Activity", de: "Aktivität"), unit: loc("min", de: "Min."),
             scaleKind: .continuousMinutes, field: .activityMinutes))
         series.append(ExploreSeries(
-            id: "stress", displayName: "Stress", unit: "of 10",
+            id: "stress", displayName: "Stress", unit: of10,
             scaleKind: .ordinal0to10, field: .stress))
         series.append(ExploreSeries(
-            id: "mood", displayName: "Mood", unit: "of 5",
+            id: "mood", displayName: loc("Mood", de: "Stimmung"), unit: loc("of 5", de: "von 5"),
             scaleKind: .ordinal1to5, field: .mood))
         series.append(ExploreSeries(
-            id: "bleeding.intensity", displayName: "Bleeding intensity", unit: "",
+            id: "bleeding.intensity", displayName: loc("Bleeding intensity", de: "Blutungsstärke"), unit: "",
             scaleKind: .ordinalBleeding, field: .bleedingIntensity))
         series.append(ExploreSeries(
-            id: "bleeding.event", displayName: "Bleeding", unit: "",
+            id: "bleeding.event", displayName: loc("Bleeding", de: "Blutung"), unit: "",
             scaleKind: .presenceEvent, field: .bleedingEvent))
         series.append(ExploreSeries(
-            id: "clots", displayName: "Clots", unit: "",
+            id: "clots", displayName: loc("Clots", de: "Blutklümpchen"), unit: "",
             scaleKind: .presenceEvent, field: .clots))
         series.append(ExploreSeries(
-            id: "prn", displayName: "PRN pain relief", unit: "",
+            id: "prn", displayName: loc("PRN pain relief", de: "Schmerzmittel bei Bedarf"), unit: "",
             scaleKind: .presenceEvent, field: .prn))
         series.append(ExploreSeries(
-            id: "medication.taken", displayName: "Medication taken", unit: "",
+            id: "medication.taken", displayName: loc("Medication taken", de: "Medikament genommen"), unit: "",
             scaleKind: .presenceEvent, field: .medicationTaken))
 
         return series
-    }()
+    }
+
+    /// A food tag's series name. English keeps the raw tag (unchanged since 1.0); German has no use for
+    /// a camelCase English word, so it gets a real name.
+    private static func foodName(_ tag: FoodTag) -> String {
+        switch tag {
+        case .dairy:            return loc(tag.rawValue, de: "Milchprodukte")
+        case .glutenWheat:      return loc(tag.rawValue, de: "Gluten / Weizen")
+        case .caffeine:         return loc(tag.rawValue, de: "Koffein")
+        case .alcohol:          return loc(tag.rawValue, de: "Alkohol")
+        case .highSugar:        return loc(tag.rawValue, de: "Zuckerreiches Essen")
+        case .highFODMAP:       return loc(tag.rawValue, de: "FODMAP-reiches Essen")
+        case .redProcessedMeat: return loc(tag.rawValue, de: "Rotes / verarbeitetes Fleisch")
+        case .largeMeal:        return loc(tag.rawValue, de: "Große Mahlzeit")
+        case .other:            return loc(tag.rawValue, de: "Anderes Essen")
+        }
+    }
 }

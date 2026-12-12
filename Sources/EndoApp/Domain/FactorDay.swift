@@ -53,4 +53,8 @@ struct FactorDay: Sendable, Equatable {
     var stress: Int?
     /// Overall day mood on a 1...5 valence scale. `nil` = NOT logged (absence ≠ 0/neutral, D-08).
     var mood: Int?
+
+    // MARK: Feelings (quick 261212-dar)
+    /// The feelings logged for the day, deduplicated, in `EmotionTag` declaration order (may be empty).
+    var emotions: [EmotionTag] = []
 }

@@ -30,31 +30,31 @@ enum ExploreCopy {
 
     // MARK: Empty state — "pick a series" (EXPL-07, the default on first open)
 
-    static let emptyHeading = "Pick a series to begin."
-    static let emptyBody = "Choose one or more of your logged series from the chips above to plot them on a shared timeline. Each series keeps its own real scale."
+    static let emptyHeading = String(localized: "Pick a series to begin.")
+    static let emptyBody = String(localized: "Choose one or more of your logged series from the chips above to plot them on a shared timeline. Each series keeps its own real scale.")
 
     // MARK: Sparse state — "not enough data" (EXPL-07; matches the dashboard sparse wording, audit-clean)
 
-    static let sparseHeading = "Not enough data yet."
-    static let sparseBody = "Keep logging and these lanes fill in over time. Unlogged days stay as gaps — a gap is honest, not a zero."
+    static let sparseHeading = String(localized: "Not enough data yet.")
+    static let sparseBody = String(localized: "Keep logging and these lanes fill in over time. Unlogged days stay as gaps — a gap is honest, not a zero.")
 
     // MARK: Picker cap-reached helper (EXPL-02; states the remove-to-add affordance)
 
     // NB: the "another" form was REJECTED ("another" ⊃ "her" → forbiddenGenderedTokens); the curated
     // "…add a new one." form is substring-clean and states the same remove-to-add affordance.
-    static let capReached = "Up to four series at once. Tap a selected chip to remove one, then add a new one."
+    static let capReached = String(localized: "Up to four series at once. Tap a selected chip to remove one, then add a new one.")
 
     // MARK: Chip affordance copy (EXPL-02; a preference, not destruction — no red, no scary confirmation)
 
     /// The a11y label for the remove-from-timeline affordance on a selected chip.
-    static let removeSeries = "Remove series"
+    static let removeSeries = String(localized: "Remove series")
     /// The a11y hint for the add-to-timeline affordance on an unselected chip.
-    static let addToTimeline = "Add to the timeline."
+    static let addToTimeline = String(localized: "Add to the timeline.")
 
     // MARK: Scrub tooltip — event lane gap/presence lines (EXPL-05; gap-honest, never "0"/"No data")
 
     /// The presence-event "logged" value line for the scrubbed day on an event-marker lane.
-    static let eventTagged = "Logged"
+    static let eventTagged = String(localized: "Logged")
     /// The gap-day tooltip line — the explicit honest absence, reusing the LOCKED dashboard posture
     /// `InsightsCopy.scrubNotLogged`. Never "0", never "No data", never an error tone. Absence != zero.
     static let notLogged = InsightsCopy.scrubNotLogged
@@ -68,7 +68,7 @@ enum ExploreCopy {
     /// ("logged on … days" hosts no forbidden token). The count digit is a factual tally, legal exactly
     /// like `InsightsCopy.supportingEvidence`'s "Seen across {n} logged days".
     static func eventLaneSummary(name: String, occurrences: Int) -> String {
-        "\(name) — logged on \(occurrences) days"
+        String(localized: "\(name) — logged on \(occurrences) days")
     }
 
     // MARK: Scatter chrome (Phase 16 / SCAT-01..04 — the second Explore mode + the deep-link affordance)
@@ -89,29 +89,29 @@ enum ExploreCopy {
     // `InsightsCopy.supportingEvidence`) — never a statistic.
 
     /// The `Lanes` segment of the `Lanes | Scatter` mode toggle (SCAT-01).
-    static let modeLanes = "Lanes"
+    static let modeLanes = String(localized: "Lanes")
     /// The `Scatter` segment of the mode toggle (SCAT-01).
-    static let modeScatter = "Scatter"
+    static let modeScatter = String(localized: "Scatter")
     /// The placeholder shown on an axis selector before a series is chosen (SCAT-01).
-    static let scatterAxisPlaceholder = "Pick a factor"
+    static let scatterAxisPlaceholder = String(localized: "Pick a factor")
     /// The scatter empty-state heading — neither axis chosen yet (SCAT-03).
-    static let scatterEmptyHeading = "Pick two factors to compare."
+    static let scatterEmptyHeading = String(localized: "Pick two factors to compare.")
     /// The scatter empty-state body — states the both-logged-day basis + absence ≠ zero (SCAT-03).
-    static let scatterEmptyBody = "Choose a factor for each axis. Each dot is one day when both were logged — days missing a factor are left out, never counted as zero."
+    static let scatterEmptyBody = String(localized: "Choose a factor for each axis. Each dot is one day when both were logged — days missing a factor are left out, never counted as zero.")
     /// The scatter sparse-state heading — too few both-logged days to plot (SCAT-03).
-    static let scatterSparseHeading = "Not enough overlapping days yet."
+    static let scatterSparseHeading = String(localized: "Not enough overlapping days yet.")
     /// The scatter sparse-state body — honest "keep logging" framing (SCAT-03). NB: "together" was rejected
     /// (⊃ "her"); the FINAL wording is "on too few of the same days" (substring-clean).
-    static let scatterSparseBody = "These two factors were logged on too few of the same days to plot. Keep logging and this fills in over time."
+    static let scatterSparseBody = String(localized: "These two factors were logged on too few of the same days to plot. Keep logging and this fills in over time.")
     /// The correlation-card deep-link affordance label (SCAT-04). Non-causal — points at the raw evidence
     /// days, never restates or strengthens the association.
-    static let scatterLinkLabel = "See the days behind this"
+    static let scatterLinkLabel = String(localized: "See the days behind this")
 
     /// The neutral caption beneath the plot (SCAT-03). `{N}` is the both-logged-day tally (a factual count,
     /// same posture as `eventLaneSummary`), NEVER a statistic. "when both were logged" hosts no forbidden
     /// token (the "where" form was rejected: w-her-e ⊃ "her").
     static func scatterCaption(days: Int) -> String {
-        "Based on \(days) days when both were logged."
+        String(localized: "Based on \(days) days when both were logged.")
     }
 
     /// The one-line worded text-summary that gives a VoiceOver user the point count + both axis names + the
@@ -119,14 +119,14 @@ enum ExploreCopy {
     /// descriptive, non-causal (never "{X} against {Y}", which would read cause→effect). `{X}`/`{Y}` are
     /// catalog `displayName`s (already audit-safe); the count digit is a factual tally.
     static func scatterSummary(x: String, y: String, days: Int) -> String {
-        "\(x) compared with \(y), \(days) days when both were logged."
+        String(localized: "\(x) compared with \(y), \(days) days when both were logged.")
     }
 
     /// The per-point (per-cell) readout for one occupied `(x, y)` cell (SCAT-02 a11y). `{N}` is the cell's
     /// both-logged-day count (a factual tally); the value parts come from `SeriesNormalization.readout` at
     /// the call site (real unit, never a normalized number / statistic).
     static func scatterPointReadout(days: Int, xName: String, xReadout: String, yName: String, yReadout: String) -> String {
-        "\(days) days — \(xName) \(xReadout), \(yName) \(yReadout)"
+        String(localized: "\(days) days — \(xName) \(xReadout), \(yName) \(yReadout)")
     }
 
     /// The per-mark VoiceOver `.accessibilityLabel` for one occupied `(x, y)` cell (SCAT-02 a11y). Carries
@@ -147,10 +147,10 @@ enum ExploreCopy {
     /// range-preset control reuses the dashboard wording (EXPL-06).
     static func windowLabel(_ window: TrendWindow) -> String {
         switch window {
-        case .last7:   return "last 7 days"
-        case .last30:  return "last 30 days"
-        case .last90:  return "last 90 days"
-        case .allTime: return "all time"
+        case .last7:   return String(localized: "last 7 days")
+        case .last30:  return String(localized: "last 30 days")
+        case .last90:  return String(localized: "last 90 days")
+        case .allTime: return String(localized: "all time")
         }
     }
 

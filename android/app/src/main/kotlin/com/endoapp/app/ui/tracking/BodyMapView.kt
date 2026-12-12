@@ -8,6 +8,12 @@
 // THE NON-VISUAL PATH IS A HARD REQUIREMENT (mirrors iOS SYMP-02): severity is conveyed by NUMBER
 // (a centered badge) + tint, NEVER color alone; every region is reachable and operable through the
 // list fallback with no dependence on the silhouette.
+//
+// FINER AREAS (iOS quick 261212-dar): 19 front + 14 back hotspots, so the silhouette takes the full
+// available width (capped, aspect kept) to keep neighbouring targets apart. The three coarse 1.0 areas
+// a left/right pair replaces (`isSuperseded`) get no hotspot; a day that already carries one keeps it
+// in the marked summary and the list, both of which open the SAME severity sheet, so an earlier mark
+// can always be changed or cleared.
 package com.endoapp.app.ui.tracking
 
 import androidx.compose.foundation.Canvas
@@ -26,6 +32,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -63,6 +70,7 @@ import com.endoapp.app.designsystem.LocalBloomColors
 import com.endoapp.app.designsystem.bloomBody
 import com.endoapp.app.designsystem.bloomChipLabel
 import com.endoapp.app.designsystem.bloomH3
+import com.endoapp.app.domain.isSuperseded
 import com.endoapp.insights.BodyRegion
 
 /** The visible dot diameter inside the ≥48dp hit target (number + tint carry the meaning). */
@@ -70,6 +78,9 @@ private val DOT_SIZE = 26.dp
 
 /** The effective (≥48dp) hotspot hit target. */
 private val HOTSPOT_SIZE = 48.dp
+
+/** The widest the silhouette renders (iOS caps the same figure at 360pt); narrower screens use it all. */
+private val SILHOUETTE_MAX_WIDTH = 360.dp
 
 /**
  * The accessible BodyMap. [draft] carries the current `pain: Map<BodyRegion, Int?>`; [onSetRegion]
@@ -90,8 +101,13 @@ fun BodyMapView(
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         SideToggle(side = side, onSide = { side = it })
-        Silhouette(side = side, draft = draft, onOpen = { sheetRegion = it })
-        MarkedSummary(draft = draft)
+        Silhouette(
+            side = side,
+            draft = draft,
+            onOpen = { sheetRegion = it },
+            modifier = Modifier.align(Alignment.CenterHorizontally),
+        )
+        MarkedSummary(draft = draft, onOpen = { sheetRegion = it })
         ListFallback(
             expanded = listExpanded,
             onToggleExpanded = { listExpanded = !listExpanded },
@@ -139,19 +155,29 @@ private fun SideToggle(side: BodySide, onSide: (BodySide) -> Unit) {
     }
 }
 
-/** The Canvas silhouette with the current side's hotspots overlaid as ≥48dp focusable buttons. */
+/**
+ * The Canvas silhouette with the current side's hotspots overlaid as ≥48dp focusable buttons. It takes
+ * the full available width up to [SILHOUETTE_MAX_WIDTH] at the 200:440 aspect: neighbouring centres are
+ * ≥26 view-box units (0.13 of the width) apart, so a small figure would pile the targets together.
+ */
 @Composable
-private fun Silhouette(side: BodySide, draft: DayDraft, onOpen: (BodyRegion) -> Unit) {
+private fun Silhouette(
+    side: BodySide,
+    draft: DayDraft,
+    onOpen: (BodyRegion) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val colors = LocalBloomColors.current
     val hotspots = BodySilhouette.hotspotsFor(side)
     BoxWithConstraints(
-        modifier = Modifier
-            .fillMaxWidth(0.6f)
+        modifier = modifier
+            .widthIn(max = SILHOUETTE_MAX_WIDTH)
+            .fillMaxWidth()
             .aspectRatio(BodySilhouette.ASPECT)
             .clip(RoundedCornerShape(22.dp))
             .background(colors.surfaceSunken)
-            // Neighbouring ≥48dp hotspots overlap (the pelvic cluster sits ~0.12 of the width apart),
-            // so a tap goes to the NEAREST hotspot centre rather than whichever box is drawn on top.
+            // Neighbouring ≥48dp hotspots still overlap on a phone (centres sit 0.13 of the width
+            // apart), so a tap goes to the NEAREST hotspot centre rather than whichever box is on top.
             .pointerInput(side) {
                 detectTapGestures { tap ->
                     val maxReach = HOTSPOT_SIZE.toPx()
@@ -233,34 +259,58 @@ private fun Hotspot(
     }
 }
 
-/** The marked-areas summary — petal pills (region label + N/10); the value always carries meaning. */
+/**
+ * The marked-areas summary — one row per marked region (label + N/10); the value always carries
+ * meaning. Each row is a Role.Button (`bodymap.marked.<raw>`) opening the SAME severity sheet as its
+ * hotspot — for a superseded area, which has no hotspot any more, this and the list are the way in.
+ */
 @Composable
-private fun MarkedSummary(draft: DayDraft) {
+private fun MarkedSummary(draft: DayDraft, onOpen: (BodyRegion) -> Unit) {
     val colors = LocalBloomColors.current
-    val marked = BodyRegion.entries.mapNotNull { region ->
-        draft.pain[region]?.let { sev -> region to sev }
-    }
+    // A superseded area has no hotspot to show its mark, so it is listed here even when an earlier
+    // log left its severity unspecified (a `null` severity is still a mark).
+    val marked = BodyRegion.entries
+        .filter { region -> draft.pain[region] != null || (region.isSuperseded && draft.pain.containsKey(region)) }
+        .map { region -> region to draft.pain[region] }
     if (marked.isEmpty()) return
     Column(
         modifier = Modifier.fillMaxWidth().testTag("bodymap.markedSummary"),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         marked.forEach { (region, sev) ->
+            val label = TrackingCopy.bodyRegionLabels.getValue(region)
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .sizeIn(minHeight = HOTSPOT_SIZE)
+                    .clickable { onOpen(region) }
+                    .testTag("bodymap.marked.${region.raw}")
+                    .semantics(mergeDescendants = true) {
+                        role = Role.Button
+                        contentDescription = label
+                        stateDescription =
+                            sev?.let { TrackingCopy.severityStateDescription(it) } ?: TrackingCopy.NOT_MARKED
+                    },
                 horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(text = TrackingCopy.bodyRegionLabels.getValue(region), style = bloomBody, color = colors.ink)
-                Text(text = TrackingCopy.severitySummary(sev), style = bloomBody, color = colors.inkSecondary)
+                Text(text = label, style = bloomBody, color = colors.ink)
+                Text(
+                    text = sev?.let { TrackingCopy.severitySummary(it) } ?: TrackingCopy.UNSET_READOUT,
+                    style = bloomBody,
+                    color = colors.inkSecondary,
+                    modifier = Modifier.clearAndSetSemantics {},
+                )
             }
         }
     }
 }
 
 /**
- * The non-visual "All areas (list)" fallback — a disclosure listing ALL ten regions as Role.Button
- * rows (same contentDescription + stateDescription as the hotspots) opening the SAME severity sheet.
- * TalkBack users complete the pain map entirely through this list (SYMP-02).
+ * The non-visual "All areas (list)" fallback — a disclosure listing every area offered for a new mark
+ * (front, then back) plus any superseded area this day already carries ([BodySilhouette.listRegions])
+ * as Role.Button rows (same contentDescription + stateDescription as the hotspots) opening the SAME
+ * severity sheet. TalkBack users complete the pain map entirely through this list (SYMP-02).
  */
 @Composable
 private fun ListFallback(
@@ -284,7 +334,7 @@ private fun ListFallback(
                 .padding(vertical = 12.dp),
         )
         if (expanded) {
-            BodyRegion.entries.forEach { region ->
+            BodySilhouette.listRegions(draft.pain).forEach { region ->
                 val label = TrackingCopy.bodyRegionLabels.getValue(region)
                 val sev = draft.pain[region]
                 val state = sev?.let { TrackingCopy.severityStateDescription(it) } ?: TrackingCopy.NOT_MARKED

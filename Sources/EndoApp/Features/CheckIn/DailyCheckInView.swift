@@ -29,19 +29,22 @@ import SwiftData
 
 /// User-facing check-in copy. Kept as constants so `CopyAuditTests` can read the exact strings (D-21).
 enum CheckInCopy {
-    /// The Home CTA + sheet title.
-    static let title = "Daily check-in"
+    /// The Home CTA.
+    static let title = String(localized: "Daily check-in")
+    /// The sheet title. Same words in English; its own key, because the bar between "Cancel" and
+    /// "Done for today" has room for less than the German button labels leave ("Check-in").
+    static let sheetTitle = String(localized: "checkin.sheetTitle", defaultValue: "Daily check-in")
     /// The gentle, non-coercive confirm label.
-    static let confirm = "Done for today"
+    static let confirm = String(localized: "Done for today")
     /// The sticky-context prefill control.
-    static let sameAsYesterday = "Same as yesterday"
+    static let sameAsYesterday = String(localized: "Same as yesterday")
     /// The sticky-context prefill subtitle — makes the honesty boundary explicit (D-14).
-    static let sameAsYesterdaySubtitle =
-        "Brings back your usual meds, sleep and activity. Symptoms and bleeding are never carried over."
+    static let sameAsYesterdaySubtitle = String(localized:
+        "Brings back your usual meds, sleep and activity. Symptoms and bleeding are never carried over.")
     /// The empty-confirm adherence confirmation (no data invented, D-15).
-    static let checkedIn = "Checked in for today."
+    static let checkedIn = String(localized: "Checked in for today.")
     /// The pain-areas section header — same name as the detailed editor's section (single-source posture).
-    static let painAreas = "Pain areas"
+    static let painAreas = String(localized: "Pain areas")
 
     /// Everything `CopyAuditTests` audits for forbidden verbs / gendered tokens.
     static var auditableStrings: [String] {
@@ -81,6 +84,8 @@ struct DailyCheckInView: View {
     @State private var loggingStress = false
     @State private var stress: Int?
     @State private var mood: Int?
+    /// Feelings (quick 261212-dar). Empty == not logged. A per-day event: never prefilled.
+    @State private var emotions: Set<EmotionTag> = []
 
     @State private var didLoad = false
     @State private var checkedInConfirmation = false   // shows the inline "Checked in for today." note
@@ -104,13 +109,14 @@ struct DailyCheckInView: View {
             medicationSection
             stressSection
             moodSection
+            EmotionPickerSection(selection: $emotions, idPrefix: "checkin")
             bleedingSection
             if checkedInConfirmation { confirmationSection }
         }
         .scrollContentBackground(.hidden)
         .background(Color.canvas)
         .accessibilityIdentifier("checkin.sheet")
-        .navigationTitle(CheckInCopy.title)
+        .navigationTitle(CheckInCopy.sheetTitle)
         .navigationBarTitleDisplayMode(.inline)
         .tint(Color.plum)
         .toolbar {
@@ -195,12 +201,14 @@ struct DailyCheckInView: View {
         }
     }
 
-    /// Pain-location symptoms (pelvic/abdominal pain, back/leg pain) carry a body location; the map
-    /// stays visible while any mark exists even if the symptom is deselected.
+    /// Symptoms that carry a body location. Since the finer body map (261212-dar) also offers head, neck
+    /// and pelvic-floor areas, headache and both period/intimacy pain symptoms reveal the map as well.
+    static let painLocationSymptoms: Set<SymptomType> =
+        [.pelvicPain, .dysmenorrhea, .dyspareunia, .headache, .backLegPain]
+
+    /// The map stays visible while any mark exists even if the symptom is deselected.
     private var showsPainAreas: Bool {
-        severities.keys.contains(.pelvicPain)
-            || severities.keys.contains(.backLegPain)
-            || !painSeverities.isEmpty
+        !Self.painLocationSymptoms.isDisjoint(with: severities.keys) || !painSeverities.isEmpty
     }
 
     /// Food & drink (LIFE-01, D-03): multi-select tags + optional free-text. Neutral category tags,
@@ -235,21 +243,7 @@ struct DailyCheckInView: View {
     /// Activity (LIFE-02, D-04): single-select type + duration + text-labelled intensity.
     private var activitySection: some View {
         Section {
-            ForEach(ActivityType.allCases, id: \.self) { type in
-                Button {
-                    activityType = (activityType == type) ? nil : type
-                } label: {
-                    HStack {
-                        Text(type.plainLabel).foregroundStyle(.primary)
-                        Spacer()
-                        if activityType == type {
-                            Image(systemName: "checkmark").foregroundStyle(Color.plum)
-                        }
-                    }
-                }
-                .accessibilityIdentifier("checkin.activity.type.\(type.rawValue)")
-                .accessibilityAddTraits(activityType == type ? .isSelected : [])
-            }
+            ActivityTypePicker(selection: $activityType, idStem: "checkin.activity.type")
 
             if activityType != nil {
                 Stepper(value: $activityMinutes, in: 0...600, step: 5) {
@@ -319,8 +313,8 @@ struct DailyCheckInView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("No medications saved yet.")
                         .font(.headline)
-                    Text("Add the medications you want to keep track of in Settings, and they'll "
-                         + "appear here to tick off each day.")
+                    // One literal (not a `+` of two) so the whole sentence is one catalog entry.
+                    Text("Add the medications you want to keep track of in Settings, and they'll appear here to tick off each day.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -329,7 +323,7 @@ struct DailyCheckInView: View {
                 ForEach(savedMeds, id: \.id) { med in
                     Toggle(isOn: medTakenBinding(for: med.id)) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(med.name ?? "Medication").foregroundStyle(.primary)
+                            Text(med.name ?? String(localized: "medication.unnamed", defaultValue: "Medication")).foregroundStyle(.primary)
                             if let note = med.note, !note.isEmpty {
                                 Text(note).font(.subheadline).foregroundStyle(.secondary)
                             }
@@ -430,7 +424,7 @@ struct DailyCheckInView: View {
                 .accessibilityIdentifier("checkin.clotsToggle")
                 .disabled(flow == nil)
         } header: {
-            Text(terminology.bleedingNoun.capitalized)
+            Text(AppLanguage.asTitle(terminology.bleedingNoun))
                 .accessibilityIdentifier("checkin.section.bleeding")
         }
     }
@@ -450,11 +444,11 @@ struct DailyCheckInView: View {
     }
 
     private static let moodScale: [(value: Int, label: String, symbol: String)] = [
-        (1, "Very low", "cloud.rain"),
-        (2, "Low", "cloud"),
-        (3, "Okay", "cloud.sun"),
-        (4, "Good", "sun.max"),
-        (5, "Great", "sparkles"),
+        (1, String(localized: "Very low"), "cloud.rain"),
+        (2, String(localized: "Low"), "cloud"),
+        (3, String(localized: "Okay"), "cloud.sun"),
+        (4, String(localized: "Good"), "sun.max"),
+        (5, String(localized: "Great"), "sparkles"),
     ]
 
     // MARK: - Bindings
@@ -523,7 +517,7 @@ struct DailyCheckInView: View {
         activityIntensity = snapshot.activityIntensity
 
         // NOTE: deliberately NOT prefilling foodTags/foodNote — food is a per-day event, not sticky
-        // context; and NOTHING touches symptoms or bleeding (D-14).
+        // context; and NOTHING touches symptoms, bleeding or feelings (D-14).
     }
 
     /// Pre-load today's existing state + the saved-med list so a re-opened check-in shows current
@@ -574,6 +568,7 @@ struct DailyCheckInView: View {
                 loggingStress = true
             }
             mood = factorDay.mood
+            emotions = Set(factorDay.emotions)
         }
     }
 
@@ -587,6 +582,7 @@ struct DailyCheckInView: View {
             || !medsTaken.isEmpty || tookPRN
             || (loggingStress && stress != nil)
             || mood != nil
+            || !emotions.isEmpty
     }
 
     /// "Done for today" (D-13/15/19b): commit each touched section through the SAME Repository; on an
@@ -636,6 +632,7 @@ struct DailyCheckInView: View {
             try? repo.setPRN(tookPRN, on: today)
             try? repo.setStress(loggingStress ? stress : nil, on: today)
             try? repo.setMood(mood, on: today)
+            try? repo.setEmotions(Array(emotions), on: today)
             // Always anchor a DayEntry so the day appears in the Home @Query(DayEntry) history.
             try? repo.checkInMarker(on: today)
             autoSuppressAndDismiss()

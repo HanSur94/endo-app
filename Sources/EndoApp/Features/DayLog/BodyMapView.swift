@@ -17,6 +17,13 @@
 // region MODEL + accessibility contract are identical regardless of vector geometry, so the silhouette
 // geometry can iterate via screenshots later without any contract change.
 //
+// FINER AREAS (quick 261212-dar): the map now carries 19 front and 14 back hotspots (left/right splits,
+// head, neck, upper/mid back, ribs, upper/mid abdomen, groin, pelvic floor, flanks, sacrum, buttocks,
+// thighs, lower legs). The silhouette therefore uses the full row width, so neighbouring 44pt targets
+// stay distinct. The three coarse 1.0 areas that a left/right pair replaces (`isSuperseded`) get no
+// hotspot; a day that already carries one keeps it in the marked summary and the list, both of which
+// open the same severity sheet, so an earlier mark can always be changed or cleared.
+//
 // MV pattern (D-12): NO ViewModel. The view owns the draft `severities` dictionary and calls back to
 // the editor, which writes through the Repository on Save. Copy posture (D-14): region labels come
 // from the audited `BodyRegion.plainLabel`; no gendered/medical-purpose tokens.
@@ -46,7 +53,7 @@ struct BodyMapView: View {
 
     private enum Side: String, CaseIterable {
         case front, back
-        var label: String { self == .front ? "Front" : "Back" }
+        var label: String { self == .front ? String(localized: "Front") : String(localized: "Back") }
     }
 
     /// Minimum accessible hit target (Pitfall 4: ≥44pt effective).
@@ -84,9 +91,10 @@ struct BodyMapView: View {
                     }
                 }
                 .aspectRatio(200.0/440.0, contentMode: .fit)
-                .padding(12)
+                .frame(maxWidth: 360)
+                .padding(6)
             }
-            .frame(maxWidth: .infinity, minHeight: 360)
+            .frame(maxWidth: .infinity)
             .accessibilityElement(children: .contain)
 
             // Marked-areas list with severity mini-bars (mock parity). Petal pills echoing what's on the
@@ -95,19 +103,29 @@ struct BodyMapView: View {
             if !markedRegions.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
                     ForEach(markedRegions, id: \.self) { region in
-                        HStack(spacing: 8) {
-                            Text(region.plainLabel)
-                                .font(.subheadline.weight(.semibold))
-                            severityMiniBar(for: region)
-                            Spacer(minLength: 4)
-                            Text(valueText(for: region))
-                                .font(.subheadline.monospacedDigit())
+                        // A pill opens the same severity sheet as its hotspot — the only way to reach a
+                        // superseded area, which has no hotspot any more.
+                        Button {
+                            editingRegion = region
+                        } label: {
+                            HStack(spacing: 8) {
+                                Text(region.plainLabel)
+                                    .font(.subheadline.weight(.semibold))
+                                severityMiniBar(for: region)
+                                Spacer(minLength: 4)
+                                Text(valueText(for: region))
+                                    .font(.subheadline.monospacedDigit())
+                            }
+                            .foregroundStyle(BodyMapPalette.plum)
+                            .padding(.vertical, 6)
+                            .padding(.horizontal, 12)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(BodyMapPalette.pillBackground, in: Capsule())
                         }
-                        .foregroundStyle(BodyMapPalette.plum)
-                        .padding(.vertical, 6)
-                        .padding(.horizontal, 12)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(BodyMapPalette.pillBackground, in: Capsule())
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("bodymap.marked.\(region.rawValue)")
+                        .accessibilityLabel(Text(region.plainLabel))
+                        .accessibilityValue(Text(accessibilityValue(for: region)))
                     }
                 }
                 .accessibilityIdentifier("bodymap.markedSummary")
@@ -115,7 +133,7 @@ struct BodyMapView: View {
 
             // Non-map LIST fallback (Pitfall 4) — operable without the visual map, sets the SAME point.
             DisclosureGroup("All areas (list)") {
-                ForEach(BodyRegion.allCases, id: \.self) { region in
+                ForEach(listRegions, id: \.self) { region in
                     Button {
                         editingRegion = region
                     } label: {
@@ -162,7 +180,7 @@ struct BodyMapView: View {
                         .overlay(Circle().stroke(BodyMapPalette.plum, lineWidth: 1.5))
                     // …a solid plum badge gives the number a legible (high-contrast) ground (mock parity)…
                     Circle()
-                        .fill(BodyMapPalette.plum)
+                        .fill(Color.plumFill)
                         .frame(width: 17, height: 17)
                     // …and the number itself (severity NOT color-only, Pitfall 4).
                     Text("\(severity)")
@@ -186,28 +204,61 @@ struct BodyMapView: View {
         .accessibilityValue(Text(accessibilityValue(for: region)))
     }
 
-    /// Normalized (0...1) anatomical center of each region in the 200×440 silhouette view box.
-    /// EXHAUSTIVE over all ten cases (the compiler proves every region is placed). Exactly ONE element
-    /// per region — `.shoulder`/`.upperThighs`/`.hips` show two dots in the design but have ONE case,
-    /// so they render ONE dot at the single center below.
+    /// Anatomical center of each region in the 200×440 silhouette view box, normalized to 0...1.
+    /// EXHAUSTIVE over every case (the compiler proves each region is placed). "Left" is the viewer's
+    /// left on both sides. Neighbouring centers are at least 26 view-box units apart, which keeps the
+    /// 44pt targets distinct at the rendered width. The superseded areas keep their 1.0 centers for
+    /// completeness; they get no hotspot (`frontRegions`/`backRegions` leave them out).
     static func hotspotCenter(for region: BodyRegion) -> UnitPoint {
+        let point: (x: CGFloat, y: CGFloat)
         switch region {
         // FRONT
-        case .shoulder:            return UnitPoint(x: 0.500, y: 0.155)
-        case .chestDiaphragm:      return UnitPoint(x: 0.500, y: 0.239)
-        case .lowerAbdomenPelvis:  return UnitPoint(x: 0.500, y: 0.398)
-        case .lowerQuadrantLeft:   return UnitPoint(x: 0.380, y: 0.420)
-        case .lowerQuadrantRight:  return UnitPoint(x: 0.620, y: 0.420)
-        case .bladder:             return UnitPoint(x: 0.500, y: 0.482)
-        case .upperThighs:         return UnitPoint(x: 0.500, y: 0.595)
+        case .head:                point = (100, 26)
+        case .shoulderLeft:        point = (62, 78)
+        case .shoulderRight:       point = (138, 78)
+        case .chestDiaphragm:      point = (100, 106)
+        case .ribsLeft:            point = (78, 128)
+        case .ribsRight:           point = (122, 128)
+        case .upperAbdomen:        point = (100, 146)
+        case .midAbdomen:          point = (100, 172)
+        case .lowerQuadrantLeft:   point = (74, 192)
+        case .lowerQuadrantRight:  point = (126, 192)
+        case .lowerAbdomenPelvis:  point = (100, 198)
+        case .bladder:             point = (100, 224)
+        case .groinLeft:           point = (74, 232)
+        case .groinRight:          point = (126, 232)
+        case .pelvicFloor:         point = (100, 250)
+        case .thighLeft:           point = (82, 292)
+        case .thighRight:          point = (118, 292)
+        case .lowerLegLeft:        point = (84, 372)
+        case .lowerLegRight:       point = (116, 372)
         // BACK
-        case .lowerBack:           return UnitPoint(x: 0.500, y: 0.364)
-        case .hips:                return UnitPoint(x: 0.500, y: 0.445)
-        case .rectalBowel:         return UnitPoint(x: 0.500, y: 0.518)
+        case .neck:                point = (100, 54)
+        case .upperBack:           point = (100, 92)
+        case .midBack:             point = (100, 128)
+        case .flankLeft:           point = (74, 154)
+        case .flankRight:          point = (126, 154)
+        case .lowerBack:           point = (100, 166)
+        case .sacrumTailbone:      point = (100, 202)
+        case .hipLeft:             point = (70, 212)
+        case .hipRight:            point = (130, 212)
+        case .buttockLeft:         point = (80, 238)
+        case .buttockRight:        point = (120, 238)
+        case .rectalBowel:         point = (100, 256)
+        case .backThighLeft:       point = (82, 296)
+        case .backThighRight:      point = (118, 296)
+        // SUPERSEDED (no hotspot)
+        case .shoulder:            point = (100, 68)
+        case .upperThighs:         point = (100, 262)
+        case .hips:                point = (100, 196)
         }
+        return UnitPoint(x: point.x / viewBoxWidth, y: point.y / viewBoxHeight)
     }
 
     // MARK: - Severity sheet
+
+    /// The severity a freshly opened, not yet marked area shows (moderate).
+    static let defaultSeverity = 6
 
     private func regionSeveritySheet(_ region: BodyRegion) -> some View {
         NavigationStack {
@@ -230,7 +281,13 @@ struct BodyMapView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { editingRegion = nil }
+                    // "Done" keeps what the sheet shows: a first-time mark that was never adjusted is
+                    // stored at the displayed moderate default rather than silently dropped. Swiping
+                    // the sheet away still leaves the area unmarked.
+                    Button("Done") {
+                        if severities[region] == nil { severities[region] = Self.defaultSeverity }
+                        editingRegion = nil
+                    }
                         .accessibilityIdentifier("bodymap.region.\(region.rawValue).done")
                 }
             }
@@ -249,19 +306,30 @@ struct BodyMapView: View {
         BodyRegion.allCases.filter { severities[$0] != nil }
     }
 
-    /// Front-facing regions (the abdomen/pelvic/bladder cluster + referred shoulder).
-    private static let frontRegions: [BodyRegion] = [
-        .lowerAbdomenPelvis, .lowerQuadrantLeft, .lowerQuadrantRight,
-        .bladder, .upperThighs, .chestDiaphragm, .shoulder,
+    /// Front-facing hotspots, top to bottom. Internal (not private) so the placement test can read it.
+    static let frontRegions: [BodyRegion] = [
+        .head, .shoulderLeft, .shoulderRight, .chestDiaphragm, .ribsLeft, .ribsRight,
+        .upperAbdomen, .midAbdomen, .lowerQuadrantLeft, .lowerQuadrantRight, .lowerAbdomenPelvis,
+        .bladder, .groinLeft, .groinRight, .pelvicFloor,
+        .thighLeft, .thighRight, .lowerLegLeft, .lowerLegRight,
     ]
-    /// Back-facing regions.
-    private static let backRegions: [BodyRegion] = [
-        .lowerBack, .hips, .rectalBowel,
+    /// Back-facing hotspots, top to bottom.
+    static let backRegions: [BodyRegion] = [
+        .neck, .upperBack, .midBack, .flankLeft, .flankRight, .lowerBack, .sacrumTailbone,
+        .hipLeft, .hipRight, .buttockLeft, .buttockRight, .rectalBowel,
+        .backThighLeft, .backThighRight,
     ]
+
+    /// The list fallback: every area offered for a new mark (front, then back), plus any superseded
+    /// area this day already carries — so nothing marked is ever unreachable.
+    private var listRegions: [BodyRegion] {
+        Self.frontRegions + Self.backRegions
+            + BodyRegion.allCases.filter { $0.isSuperseded && severities[$0] != nil }
+    }
 
     private func severitySheetBinding(for region: BodyRegion) -> Binding<Int> {
         Binding(
-            get: { severities[region] ?? 6 },                       // moderate default on first mark
+            get: { severities[region] ?? Self.defaultSeverity },    // moderate default on first mark
             set: { severities[region] = min(10, max(0, $0)) }
         )
     }
@@ -290,7 +358,8 @@ struct BodyMapView: View {
     }
 
     private func accessibilityValue(for region: BodyRegion) -> String {
-        severities[region].map { "severity \($0) of 10" } ?? "not marked"
+        severities[region].map { value in String(localized: "severity \(value) of 10") }
+            ?? String(localized: "not marked")
     }
 
     /// Severity tint (paired ALWAYS with the numeric value — never color-only, Pitfall 4). Brand rose,

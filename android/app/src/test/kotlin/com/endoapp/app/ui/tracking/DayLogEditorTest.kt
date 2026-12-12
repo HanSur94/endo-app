@@ -61,6 +61,36 @@ class DayLogEditorTest {
     }
 
     @Test
+    fun activityPicker_offersAllNineteenTypes_inPickerOrder_somethingElseLast() {
+        composeRule.setContent {
+            BloomTheme {
+                DayLogEditorScreen(
+                    epochDay = day,
+                    loadDay = { null },
+                    persistDay = {},
+                    deleteDay = {},
+                    onDismiss = {},
+                )
+            }
+        }
+
+        // Every type after "other" is DECLARED after it (appended), but the picker shows the iOS
+        // `pickerOrder` with "Something else" last.
+        val shownOrder = listOf(
+            "walking", "hiking", "running", "cycling", "swimming",
+            "cardio", "strength", "yogaStretching", "pilates", "pelvicFloor",
+            "dancing", "climbing", "teamSports", "racketSports", "martialArts",
+            "horseRiding", "winterSports", "waterSports",
+            "other",
+        )
+        val tops = shownOrder.map { raw ->
+            composeRule.onNodeWithTag("daylog.activity.type.$raw").assertExists().fetchSemanticsNode().positionInRoot.y
+        }
+        assertEquals("activity rows must render top-to-bottom in picker order", tops.sorted(), tops)
+        assertEquals(shownOrder.size, tops.toSet().size)
+    }
+
+    @Test
     fun untouchedSection_readsNotLogged_neverZero() {
         composeRule.setContent {
             BloomTheme {

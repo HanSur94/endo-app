@@ -1,0 +1,4760 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+      "shouldTranslate" : false
+    },
+    "%.1f h" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.1f Std."
+          }
+        }
+      }
+    },
+    "%.1f hours" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.1f Stunden"
+          }
+        }
+      }
+    },
+    "%@ %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$lld"
+          }
+        }
+      }
+    },
+    "%@ compared with %@, %lld days when both were logged." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ im Vergleich mit %2$@, %3$lld Tage, an denen beides eingetragen wurde."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ compared with %2$@, %3$lld days when both were logged."
+          }
+        }
+      }
+    },
+    "%@ h" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Std."
+          }
+        }
+      }
+    },
+    "%@ min" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Min."
+          }
+        }
+      }
+    },
+    "%@ · %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ — %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ – %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ — %2$@"
+          }
+        }
+      }
+    },
+    "%@ — logged on %lld days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ – an %2$lld Tagen eingetragen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ — logged on %2$lld days"
+          }
+        }
+      }
+    },
+    "%@, %@ — %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@ – %3$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@ — %3$@."
+          }
+        }
+      }
+    },
+    "%@: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "%lld" : {
+      "shouldTranslate" : false
+    },
+    "%lld days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Tage"
+          }
+        }
+      }
+    },
+    "%lld days in a row" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Tage in Folge"
+          }
+        }
+      }
+    },
+    "%lld days logged" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Tage eingetragen"
+          }
+        }
+      }
+    },
+    "%lld days — %@ %@, %@ %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld Tage – %2$@ %3$@, %4$@ %5$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld days — %2$@ %3$@, %4$@ %5$@"
+          }
+        }
+      }
+    },
+    "%lld feelings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Gefühle"
+          }
+        }
+      }
+    },
+    "%lld logged days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld eingetragene Tage"
+          }
+        }
+      }
+    },
+    "%lld min" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Min."
+          }
+        }
+      }
+    },
+    "%lld minutes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Minuten"
+          }
+        }
+      }
+    },
+    "%lld of %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld von %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "%lld of 10" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld von 10"
+          }
+        }
+      }
+    },
+    "%lld symptoms" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Symptome"
+          }
+        }
+      }
+    },
+    "%lld/10" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/10"
+          }
+        }
+      }
+    },
+    "1 day in a row" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Tag in Folge"
+          }
+        }
+      }
+    },
+    "1 day logged" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Tag eingetragen"
+          }
+        }
+      }
+    },
+    "1 feeling" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Gefühl"
+          }
+        }
+      }
+    },
+    "1 symptom" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Symptom"
+          }
+        }
+      }
+    },
+    "1. Overview" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Überblick"
+          }
+        }
+      }
+    },
+    "2. Coverage" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Datengrundlage"
+          }
+        }
+      }
+    },
+    "3. Symptoms & pain" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Symptome & Schmerzen"
+          }
+        }
+      }
+    },
+    "4. Cycle & bleeding" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. Zyklus & Blutung"
+          }
+        }
+      }
+    },
+    "5. Daily factors" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5. Alltagsfaktoren"
+          }
+        }
+      }
+    },
+    "6. Patterns" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6. Muster"
+          }
+        }
+      }
+    },
+    "7. Source labels" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7. Quellenangaben"
+          }
+        }
+      }
+    },
+    "A calm, private place to track your %@, symptoms, and %@ — and to slowly make sense of your own patterns, at your own pace." : {
+      "comment" : "Legal text: have it reviewed before release.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein ruhiger, privater Ort, um deine %1$@, deine Symptome und deinen %2$@ festzuhalten – und nach und nach deine eigenen Muster zu verstehen, in deinem eigenen Tempo."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A calm, private place to track your %1$@, symptoms, and %2$@ — and to slowly make sense of your own patterns, at your own pace."
+          }
+        }
+      }
+    },
+    "A quick check-in keeps your patterns rich and personal." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit einem kurzen Check-in bleiben deine Muster aussagekräftig und persönlich."
+          }
+        }
+      }
+    },
+    "A slow day is still a day I lived." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auch ein langsamer Tag ist ein Tag, den ich gelebt habe."
+          }
+        }
+      }
+    },
+    "A thought for today" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Gedanke für heute"
+          }
+        }
+      }
+    },
+    "Activity" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktivität"
+          }
+        }
+      }
+    },
+    "Add a medication" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medikament hinzufügen"
+          }
+        }
+      }
+    },
+    "Add a time" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uhrzeit hinzufügen"
+          }
+        }
+      }
+    },
+    "Add the medications you want to keep track of in Settings, and they'll appear here to tick off each day." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medikamente, die du im Blick behalten möchtest, kannst du in den Einstellungen hinzufügen. Dann erscheinen sie hier zum täglichen Abhaken."
+          }
+        }
+      }
+    },
+    "Add to the timeline." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zur Zeitachse hinzufügen."
+          }
+        }
+      }
+    },
+    "Alcohol" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alkohol"
+          }
+        }
+      }
+    },
+    "All areas (list)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Bereiche (Liste)"
+          }
+        }
+      }
+    },
+    "Angry" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wütend"
+          }
+        }
+      }
+    },
+    "Anxious" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ängstlich"
+          }
+        }
+      }
+    },
+    "Anything else?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonst noch etwas?"
+          }
+        }
+      }
+    },
+    "Apple Health" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Health"
+          }
+        }
+      }
+    },
+    "Around the navel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rund um den Nabel"
+          }
+        }
+      }
+    },
+    "As you log your symptoms and daily factors, the app looks for patterns in your own data and shows them on this screen. Nothing to see yet — keep going." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Während du deine Symptome und täglichen Faktoren einträgst, sucht die App nach Mustern in deinen eigenen Daten und zeigt sie hier. Noch gibt es nichts zu sehen – das kommt mit der Zeit."
+          }
+        }
+      }
+    },
+    "As you log, the Insights tab surfaces trends and possible associations in your own data." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Während du einträgst, zeigt der Tab „Einblicke“ den Verlauf und mögliche Zusammenhänge in deinen eigenen Daten."
+          }
+        }
+      }
+    },
+    "As-needed pain relief" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schmerzmittel bei Bedarf"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinten"
+          }
+        }
+      }
+    },
+    "Back / leg pain" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rücken- / Beinschmerzen"
+          }
+        }
+      }
+    },
+    "Based on %lld days when both were logged." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grundlage: %lld Tage, an denen beides eingetragen wurde."
+          }
+        }
+      }
+    },
+    "Based on a recent rising pattern and a factor you have logged recently." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grundlage: ein zuletzt ansteigendes Muster und ein Faktor, den du kürzlich eingetragen hast."
+          }
+        }
+      }
+    },
+    "Based on your logs." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf Grundlage deiner Einträge."
+          }
+        }
+      }
+    },
+    "Being kind to myself is never wasted." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freundlichkeit mir selbst gegenüber ist nie verschwendet."
+          }
+        }
+      }
+    },
+    "Bladder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blase"
+          }
+        }
+      }
+    },
+    "Bleeding" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blutung"
+          }
+        }
+      }
+    },
+    "Bloating / nausea / gut" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blähbauch / Übelkeit / Darm"
+          }
+        }
+      }
+    },
+    "Body side" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Körperseite"
+          }
+        }
+      }
+    },
+    "Brain fog" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gehirnnebel"
+          }
+        }
+      }
+    },
+    "Breathing in, breathing out: that is plenty for me now." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einatmen, ausatmen: Das ist gerade genug für mich."
+          }
+        }
+      }
+    },
+    "Brings back your usual meds, sleep and activity. Symptoms and bleeding are never carried over." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übernimmt deine üblichen Medikamente, deinen Schlaf und deine Aktivität. Symptome und Blutung werden nie übernommen."
+          }
+        }
+      }
+    },
+    "Caffeine" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koffein"
+          }
+        }
+      }
+    },
+    "Calm" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruhig"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        }
+      }
+    },
+    "Cardio" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cardio"
+          }
+        }
+      }
+    },
+    "Cat" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Katze"
+          }
+        }
+      }
+    },
+    "Categories" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategorien"
+          }
+        }
+      }
+    },
+    "Category" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategorie"
+          }
+        }
+      }
+    },
+    "Check in" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check-in"
+          }
+        }
+      }
+    },
+    "Checked in for today." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check-in für heute erledigt."
+          }
+        }
+      }
+    },
+    "Chest / diaphragm" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brustkorb / Zwerchfell"
+          }
+        }
+      }
+    },
+    "Chick" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Küken"
+          }
+        }
+      }
+    },
+    "Chicken" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Huhn"
+          }
+        }
+      }
+    },
+    "Choose a companion" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begleiter auswählen"
+          }
+        }
+      }
+    },
+    "Choose a factor for each axis. Each dot is one day when both were logged — days missing a factor are left out, never counted as zero." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für jede Achse lässt sich ein Faktor wählen. Jeder Punkt steht für einen Tag, an dem beides eingetragen wurde – Tage, an denen ein Faktor fehlt, bleiben außen vor und zählen nie als Null."
+          }
+        }
+      }
+    },
+    "Choose one or more of your logged series from the chips above to plot them on a shared timeline. Each series keeps its own real scale." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über die Chips oben kannst du eine oder mehrere deiner eingetragenen Datenreihen auswählen und auf einer gemeinsamen Zeitachse anzeigen. Jede Datenreihe behält ihre eigene echte Skala."
+          }
+        }
+      }
+    },
+    "Clear stress" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stress-Eintrag entfernen"
+          }
+        }
+      }
+    },
+    "Clear this area" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markierung entfernen"
+          }
+        }
+      }
+    },
+    "Climbing / bouldering" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klettern / Bouldern"
+          }
+        }
+      }
+    },
+    "Clots" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blutklümpchen"
+          }
+        }
+      }
+    },
+    "Companions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begleiter"
+          }
+        }
+      }
+    },
+    "Confidence: high" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlässlichkeit: hoch"
+          }
+        }
+      }
+    },
+    "Confidence: low" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlässlichkeit: niedrig"
+          }
+        }
+      }
+    },
+    "Confidence: medium" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlässlichkeit: mittel"
+          }
+        }
+      }
+    },
+    "Connect Apple Health" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Health verbinden"
+          }
+        }
+      }
+    },
+    "Connected / supported" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbunden / unterstützt"
+          }
+        }
+      }
+    },
+    "Connecting Apple Health is optional. When you connect, OpenEndo only reads your data, and it always stays in your private iCloud." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Verbindung mit Apple Health ist freiwillig. Wenn du sie einrichtest, liest OpenEndo deine Daten nur, und sie bleiben immer in deiner privaten iCloud."
+          }
+        }
+      }
+    },
+    "Content" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zufrieden"
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter"
+          }
+        }
+      }
+    },
+    "Couldn't load this day" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Tag konnte nicht geladen werden"
+          }
+        }
+      }
+    },
+    "Cow" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuh"
+          }
+        }
+      }
+    },
+    "Create a PDF summary of a date range to share with your clinician. It is made on your device and only leaves it if you choose to share it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine PDF-Zusammenfassung eines Zeitraums, die du mit deinem Behandlungsteam teilen kannst. Sie entsteht auf deinem Gerät und verlässt es nur, wenn du sie teilst."
+          }
+        }
+      }
+    },
+    "Custom range" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Individuell"
+          }
+        }
+      }
+    },
+    "Cycle day" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zyklustag"
+          }
+        }
+      }
+    },
+    "Cycle day %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zyklustag %lld"
+          }
+        }
+      }
+    },
+    "Cycle phase" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zyklusphase"
+          }
+        }
+      }
+    },
+    "Cycle tracking is off" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zyklus-Tracking ist aus"
+          }
+        }
+      }
+    },
+    "Cycle tracking is off." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zyklus-Tracking ist aus."
+          }
+        }
+      }
+    },
+    "Cycling" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radfahren"
+          }
+        }
+      }
+    },
+    "Daily affirmation" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tägliche Affirmation"
+          }
+        }
+      }
+    },
+    "Daily check-in" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Täglicher Check-in"
+          }
+        }
+      }
+    },
+    "Daily reminders" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tägliche Erinnerungen"
+          }
+        }
+      }
+    },
+    "Dairy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Milchprodukte"
+          }
+        }
+      }
+    },
+    "Dancing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanzen"
+          }
+        }
+      }
+    },
+    "Date" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datum"
+          }
+        }
+      }
+    },
+    "Day" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tag"
+          }
+        }
+      }
+    },
+    "Days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tage"
+          }
+        }
+      }
+    },
+    "Days in a row" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tage in Folge"
+          }
+        }
+      }
+    },
+    "Days logged" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingetragene Tage"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löschen"
+          }
+        }
+      }
+    },
+    "Delete this day" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesen Tag löschen"
+          }
+        }
+      }
+    },
+    "Delete this day's log?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eintrag dieses Tages löschen?"
+          }
+        }
+      }
+    },
+    "Display name (optional)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anzeigename (optional)"
+          }
+        }
+      }
+    },
+    "Dog" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hund"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        }
+      }
+    },
+    "Done for today" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig für heute"
+          }
+        }
+      }
+    },
+    "Duck" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ente"
+          }
+        }
+      }
+    },
+    "Duration" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dauer"
+          }
+        }
+      }
+    },
+    "Emotionally drained" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emotional erschöpft"
+          }
+        }
+      }
+    },
+    "Energetic" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voller Energie"
+          }
+        }
+      }
+    },
+    "Estimate from your cycles" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schätzung aus deinen Zyklen"
+          }
+        }
+      }
+    },
+    "Estimated next window" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschätztes nächstes Zeitfenster"
+          }
+        }
+      }
+    },
+    "Every check-in is a small act of care for myself." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeder Check-in ist ein kleiner Akt der Fürsorge für mich selbst."
+          }
+        }
+      }
+    },
+    "Explore" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entdecken"
+          }
+        }
+      }
+    },
+    "Export report" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bericht exportieren"
+          }
+        }
+      }
+    },
+    "Fatigue" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erschöpfung"
+          }
+        }
+      }
+    },
+    "Fawn" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rehkitz"
+          }
+        }
+      }
+    },
+    "Feelings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gefühle"
+          }
+        }
+      }
+    },
+    "Flare early-warning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinweis auf einen möglichen Schub"
+          }
+        }
+      }
+    },
+    "Food & drink" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essen & Trinken"
+          }
+        }
+      }
+    },
+    "Food logged" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essen eingetragen"
+          }
+        }
+      }
+    },
+    "Fox" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuchs"
+          }
+        }
+      }
+    },
+    "From" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von"
+          }
+        }
+      }
+    },
+    "From Apple Health" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus Apple Health"
+          }
+        }
+      }
+    },
+    "From Apple Health — imported read-only from Apple Health." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus Apple Health – nur lesend aus Apple Health übernommen."
+          }
+        }
+      }
+    },
+    "Front" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorne"
+          }
+        }
+      }
+    },
+    "Frustrated" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frustriert"
+          }
+        }
+      }
+    },
+    "Generate PDF" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDF erstellen"
+          }
+        }
+      }
+    },
+    "Generated %@ · Covers %@ – %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erstellt am %1$@ · Zeitraum: %2$@ – %3$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generated %1$@ · Covers %2$@ – %3$@"
+          }
+        }
+      }
+    },
+    "Generating your report…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Bericht wird erstellt …"
+          }
+        }
+      }
+    },
+    "Gluten / wheat" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gluten / Weizen"
+          }
+        }
+      }
+    },
+    "Goat" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziege"
+          }
+        }
+      }
+    },
+    "Good" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gut"
+          }
+        }
+      }
+    },
+    "Good days and hard days both belong to me." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gute Tage und schwere Tage gehören beide zu mir."
+          }
+        }
+      }
+    },
+    "Good morning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guten Morgen"
+          }
+        }
+      }
+    },
+    "Grateful" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dankbar"
+          }
+        }
+      }
+    },
+    "Great" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sehr gut"
+          }
+        }
+      }
+    },
+    "Hamster" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hamster"
+          }
+        }
+      }
+    },
+    "Happy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glücklich"
+          }
+        }
+      }
+    },
+    "Head" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopf"
+          }
+        }
+      }
+    },
+    "Headache" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopfschmerzen"
+          }
+        }
+      }
+    },
+    "Heavy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stark"
+          }
+        }
+      }
+    },
+    "Hedgehog" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Igel"
+          }
+        }
+      }
+    },
+    "High" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoch"
+          }
+        }
+      }
+    },
+    "High FODMAP" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FODMAP-reich"
+          }
+        }
+      }
+    },
+    "High sugar" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viel Zucker"
+          }
+        }
+      }
+    },
+    "High — possible association" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoch – möglicher Zusammenhang"
+          }
+        }
+      }
+    },
+    "Hiking" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wandern"
+          }
+        }
+      }
+    },
+    "Hips" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hüften"
+          }
+        }
+      }
+    },
+    "History" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bisherige Einträge"
+          }
+        }
+      }
+    },
+    "Home screen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startseite"
+          }
+        }
+      }
+    },
+    "Hopeful" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoffnungsvoll"
+          }
+        }
+      }
+    },
+    "Hopeless" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoffnungslos"
+          }
+        }
+      }
+    },
+    "Horse" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pferd"
+          }
+        }
+      }
+    },
+    "Horse riding" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reiten"
+          }
+        }
+      }
+    },
+    "Hours" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stunden"
+          }
+        }
+      }
+    },
+    "How OpenEndo refers to things" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So nennt OpenEndo die Dinge"
+          }
+        }
+      }
+    },
+    "How was your day?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie war dein Tag?"
+          }
+        }
+      }
+    },
+    "I am allowed to go slowly today." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich darf es heute langsam angehen lassen."
+          }
+        }
+      }
+    },
+    "I am doing what I can with the energy I have." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich tue, was ich kann, mit der Kraft, die ich habe."
+          }
+        }
+      }
+    },
+    "I am enough, exactly as I am today." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich bin genug, genau so, wie ich heute bin."
+          }
+        }
+      }
+    },
+    "I am learning what helps me, one day at a time." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich lerne Tag für Tag, was mir guttut."
+          }
+        }
+      }
+    },
+    "I am more than my symptoms." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich bin mehr als meine Symptome."
+          }
+        }
+      }
+    },
+    "I am not alone in this." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich bin damit nicht allein."
+          }
+        }
+      }
+    },
+    "I am patient with my body as it finds its rhythm." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich habe Geduld mit meinem Körper, während er seinen Rhythmus findet."
+          }
+        }
+      }
+    },
+    "I am proud of how I carry on." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich bin stolz darauf, wie ich weitermache."
+          }
+        }
+      }
+    },
+    "I can be gentle with myself today." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich darf heute sanft mit mir sein."
+          }
+        }
+      }
+    },
+    "I can hold both the hard and the hopeful." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich kann beides halten: das Schwere und das Hoffnungsvolle."
+          }
+        }
+      }
+    },
+    "I consent" : {
+      "comment" : "Legal text: have it reviewed before release.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich willige ein"
+          }
+        }
+      }
+    },
+    "I deserve comfort and kindness." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich verdiene Geborgenheit und Freundlichkeit."
+          }
+        }
+      }
+    },
+    "I give myself permission to feel what I feel." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich erlaube mir, zu fühlen, was ich fühle."
+          }
+        }
+      }
+    },
+    "I know my body better than anyone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich kenne meinen Körper besser als irgendjemand sonst."
+          }
+        }
+      }
+    },
+    "I notice the good moments, however small." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich bemerke die guten Momente, so klein sie auch sind."
+          }
+        }
+      }
+    },
+    "I trust myself to know when to rest." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich vertraue darauf, dass ich spüre, wann ich Ruhe brauche."
+          }
+        }
+      }
+    },
+    "If you want to change what Apple Health shares, you can update it anytime in the Settings app." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du ändern möchtest, was Apple Health teilt, kannst du das jederzeit in der Einstellungen-App anpassen."
+          }
+        }
+      }
+    },
+    "Insight" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einblick"
+          }
+        }
+      }
+    },
+    "Insights" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einblicke"
+          }
+        }
+      }
+    },
+    "Intensity" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intensität"
+          }
+        }
+      }
+    },
+    "Irritable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reizbar"
+          }
+        }
+      }
+    },
+    "It can bring in your cycle, sleep, workouts, and meal days so you do not log them twice." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So lassen sich dein Zyklus, dein Schlaf, deine Trainings und deine Tage mit Mahlzeiten übernehmen, damit du sie nicht doppelt einträgst."
+          }
+        }
+      }
+    },
+    "It is okay for me to ask for help." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es ist in Ordnung, wenn ich um Hilfe bitte."
+          }
+        }
+      }
+    },
+    "Keep consent" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einwilligung behalten"
+          }
+        }
+      }
+    },
+    "Keep logging and these lanes fill in over time. Unlogged days stay as gaps — a gap is honest, not a zero." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit jedem weiteren Eintrag füllen sich diese Diagramme nach und nach. Nicht eingetragene Tage bleiben Lücken – eine Lücke ist ehrlich und keine Null."
+          }
+        }
+      }
+    },
+    "Keep logging and this fills in over time." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit jedem weiteren Eintrag füllt sich das nach und nach."
+          }
+        }
+      }
+    },
+    "Keep logging — insights appear once you have enough data." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einfach weiter eintragen – Einblicke erscheinen, sobald genug Daten da sind."
+          }
+        }
+      }
+    },
+    "Koala" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koala"
+          }
+        }
+      }
+    },
+    "Lanes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitachse"
+          }
+        }
+      }
+    },
+    "Large meal" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Große Mahlzeit"
+          }
+        }
+      }
+    },
+    "Last 30 days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte 30 Tage"
+          }
+        }
+      }
+    },
+    "Last 90 days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte 90 Tage"
+          }
+        }
+      }
+    },
+    "Left buttock" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linke Gesäßhälfte"
+          }
+        }
+      }
+    },
+    "Left flank" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linke Flanke"
+          }
+        }
+      }
+    },
+    "Left groin" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linke Leiste"
+          }
+        }
+      }
+    },
+    "Left hip" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linke Hüfte"
+          }
+        }
+      }
+    },
+    "Left lower leg" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linker Unterschenkel"
+          }
+        }
+      }
+    },
+    "Left ribs" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linke Rippen"
+          }
+        }
+      }
+    },
+    "Left shoulder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linke Schulter"
+          }
+        }
+      }
+    },
+    "Left thigh (back)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linker Oberschenkel (hinten)"
+          }
+        }
+      }
+    },
+    "Left thigh (front)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linker Oberschenkel (vorn)"
+          }
+        }
+      }
+    },
+    "Lifting me up" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was mir guttut"
+          }
+        }
+      }
+    },
+    "Light" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leicht"
+          }
+        }
+      }
+    },
+    "Log" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tagebuch"
+          }
+        }
+      }
+    },
+    "Log a few days in this range, then your report fills in. Try a wider range, or log a day first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobald in diesem Zeitraum ein paar Tage eingetragen sind, füllt sich dein Bericht. Du kannst einen größeren Zeitraum wählen oder zuerst einen Tag eintragen."
+          }
+        }
+      }
+    },
+    "Log stress" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stress eintragen"
+          }
+        }
+      }
+    },
+    "Log today" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute eintragen"
+          }
+        }
+      }
+    },
+    "Logged" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingetragen"
+          }
+        }
+      }
+    },
+    "Logged days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingetragene Tage"
+          }
+        }
+      }
+    },
+    "Logged days in this range: %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingetragene Tage in diesem Zeitraum: %lld"
+          }
+        }
+      }
+    },
+    "Lonely" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einsam"
+          }
+        }
+      }
+    },
+    "Longest run" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Längste Folge"
+          }
+        }
+      }
+    },
+    "Low" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niedrig"
+          }
+        }
+      }
+    },
+    "Low mood" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gedrückte Stimmung"
+          }
+        }
+      }
+    },
+    "Low — possible association" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niedrig – möglicher Zusammenhang"
+          }
+        }
+      }
+    },
+    "Low, Medium, and High describe how much of your own logged data supports a pattern. More logged days — and, for possible associations, a bigger difference between days — move a label from Low toward High. When your data is too sparse, a pattern is not shown at all. The label is descriptive only: it points to a possible association in your logs. It is not proof of a cause, and it is not medical advice." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niedrig, Mittel und Hoch beschreiben, wie viele deiner eigenen Einträge ein Muster stützen. Mehr eingetragene Tage – und, wenn es um mögliche Zusammenhänge geht, ein größerer Unterschied zwischen den Tagen – verschieben eine Angabe von Niedrig in Richtung Hoch. Sind noch zu wenige Daten da, wird ein Muster gar nicht gezeigt. Die Angabe ist rein beschreibend: ein Hinweis auf einen möglichen Zusammenhang in deinen Einträgen. Ein Beleg dafür, woher etwas kommt, ist das nicht – und auch keine medizinische Beratung."
+          }
+        }
+      }
+    },
+    "Lower abdomen / pelvis" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterbauch / Becken"
+          }
+        }
+      }
+    },
+    "Lower back" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterer Rücken"
+          }
+        }
+      }
+    },
+    "Lower left side" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linker Unterbauch"
+          }
+        }
+      }
+    },
+    "Lower right side" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechter Unterbauch"
+          }
+        }
+      }
+    },
+    "Manage meds" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medikamente verwalten"
+          }
+        }
+      }
+    },
+    "Martial arts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kampfsport"
+          }
+        }
+      }
+    },
+    "Medication" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medikamente"
+          }
+        }
+      }
+    },
+    "Medium" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mittel"
+          }
+        }
+      }
+    },
+    "Medium — possible association" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mittel – möglicher Zusammenhang"
+          }
+        }
+      }
+    },
+    "Mid back" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mittlerer Rücken"
+          }
+        }
+      }
+    },
+    "Mild" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leicht"
+          }
+        }
+      }
+    },
+    "Mixed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemischt"
+          }
+        }
+      }
+    },
+    "Mixed — both sources contributed to this period." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemischt – beide Quellen haben zu diesem Zeitraum beigetragen."
+          }
+        }
+      }
+    },
+    "Mode" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modus"
+          }
+        }
+      }
+    },
+    "Moderate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mittel"
+          }
+        }
+      }
+    },
+    "Mood" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stimmung"
+          }
+        }
+      }
+    },
+    "My body and I are on the same side." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mein Körper und ich stehen auf derselben Seite."
+          }
+        }
+      }
+    },
+    "My feelings make sense." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meine Gefühle ergeben Sinn."
+          }
+        }
+      }
+    },
+    "My needs matter." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meine Bedürfnisse sind wichtig."
+          }
+        }
+      }
+    },
+    "My pain is real, and so am I." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mein Schmerz ist echt, und ich bin es auch."
+          }
+        }
+      }
+    },
+    "My small steps still count." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auch meine kleinen Schritte zählen."
+          }
+        }
+      }
+    },
+    "My today can look different from my yesterday." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mein Heute darf anders aussehen als mein Gestern."
+          }
+        }
+      }
+    },
+    "My worth is not measured by what I get done." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mein Wert bemisst sich nicht daran, was ich schaffe."
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "Neck" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nacken"
+          }
+        }
+      }
+    },
+    "New companion" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Begleiter"
+          }
+        }
+      }
+    },
+    "Next month" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächster Monat"
+          }
+        }
+      }
+    },
+    "No days logged yet. Tap “Log today” to start." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Tage eingetragen. Mit „Heute eintragen“ geht es los."
+          }
+        }
+      }
+    },
+    "No medications saved yet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Medikamente gespeichert."
+          }
+        }
+      }
+    },
+    "No saved medications yet. Add one in Settings to mark it taken here." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Medikamente gespeichert. Sobald du eines in den Einstellungen hinzufügst, kannst du es hier als genommen markieren."
+          }
+        }
+      }
+    },
+    "Not enough data in this range." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht genug Daten in diesem Zeitraum."
+          }
+        }
+      }
+    },
+    "Not enough data to show insights for this range." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht genug Daten, um für diesen Zeitraum Einblicke zu zeigen."
+          }
+        }
+      }
+    },
+    "Not enough data yet to estimate your cycle." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nicht genug Daten, um deinen Zyklus einzuschätzen."
+          }
+        }
+      }
+    },
+    "Not enough data yet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nicht genug Daten."
+          }
+        }
+      }
+    },
+    "Not enough overlapping days yet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nicht genug gemeinsame Tage."
+          }
+        }
+      }
+    },
+    "Not logged" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht eingetragen"
+          }
+        }
+      }
+    },
+    "Not medical advice" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine medizinische Beratung"
+          }
+        }
+      }
+    },
+    "Note" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notiz"
+          }
+        }
+      }
+    },
+    "Note only" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur Notiz"
+          }
+        }
+      }
+    },
+    "Nothing to report yet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nichts zu berichten"
+          }
+        }
+      }
+    },
+    "Notifications are turned off for OpenEndo. You can turn them on anytime in Settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen sind für OpenEndo ausgeschaltet. Du kannst sie jederzeit in den Einstellungen einschalten."
+          }
+        }
+      }
+    },
+    "Numb / empty" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taub / leer"
+          }
+        }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus"
+          }
+        }
+      }
+    },
+    "Okay" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Okay"
+          }
+        }
+      }
+    },
+    "On" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen öffnen"
+          }
+        }
+      }
+    },
+    "OpenEndo can read your cycle, sleep, workout, and meal-day records from Apple Health so you do not have to log them twice. It stays on your device and in your private iCloud, and it is entirely optional." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenEndo kann deine Einträge zu Zyklus, Schlaf, Training und Tagen mit Mahlzeiten aus Apple Health lesen, damit du sie nicht doppelt einträgst. Sie bleiben auf deinem Gerät und in deiner privaten iCloud, und das Ganze ist völlig freiwillig."
+          }
+        }
+      }
+    },
+    "OpenEndo is an informational self-tracking tool. It is not medical advice and not a medical device. It does not diagnose, treat, cure, or prevent any condition. The patterns it surfaces come from your own data and are meant to help you understand your body and have better conversations with your clinician — not to replace professional care." : {
+      "comment" : "l10n:legal-exempt: a disclaimer has to name what the app does NOT do (diagnose, treat). Legal text: have it reviewed before release.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenEndo ist ein informatives Werkzeug zur Selbstbeobachtung. Es ist keine medizinische Beratung und kein Medizinprodukt. Es diagnostiziert, behandelt, heilt und verhindert keine Erkrankung. Die Muster, die es zeigt, stammen aus deinen eigenen Daten und sollen dir helfen, deinen Körper zu verstehen und bessere Gespräche mit deinem Behandlungsteam zu führen – nicht, professionelle Versorgung zu ersetzen."
+          }
+        }
+      }
+    },
+    "OpenEndo only reads from Apple Health. It never changes or adds anything." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenEndo liest nur aus Apple Health. Dort wird nie etwas geändert oder hinzugefügt."
+          }
+        }
+      }
+    },
+    "OpenEndo syncs only to your own private iCloud — no third party, no account. When iCloud is off, everything stays on this device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenEndo synchronisiert nur mit deiner eigenen privaten iCloud – keine Dritten, kein Konto. Wenn iCloud aus ist, bleibt alles auf diesem Gerät."
+          }
+        }
+      }
+    },
+    "OpenEndo — Self-Tracking Report" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenEndo – Bericht zur Selbstbeobachtung"
+          }
+        }
+      }
+    },
+    "Optional tags to spot patterns in your own data — not a calorie diary." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optionale Tags, um Muster in deinen eigenen Daten zu sehen – kein Kalorientagebuch."
+          }
+        }
+      }
+    },
+    "Overall mood for the day" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stimmung des Tages insgesamt"
+          }
+        }
+      }
+    },
+    "Overwhelmed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überfordert"
+          }
+        }
+      }
+    },
+    "Owl" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eule"
+          }
+        }
+      }
+    },
+    "Page %lld of %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seite %1$lld von %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Pain area" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schmerzbereich"
+          }
+        }
+      }
+    },
+    "Pain areas" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schmerzbereiche"
+          }
+        }
+      }
+    },
+    "Pain during bleeding" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schmerzen während der Blutung"
+          }
+        }
+      }
+    },
+    "Pain during intimacy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schmerzen bei Intimität"
+          }
+        }
+      }
+    },
+    "Patterns in your own data, as they build over time." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muster in deinen eigenen Daten, die sich mit der Zeit zeigen."
+          }
+        }
+      }
+    },
+    "Pelvic / abdominal pain" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterleibs- / Bauchschmerzen"
+          }
+        }
+      }
+    },
+    "Pelvic floor / genital area" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beckenboden / Intimbereich"
+          }
+        }
+      }
+    },
+    "Pelvic floor exercises" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beckenbodenübungen"
+          }
+        }
+      }
+    },
+    "Pick a companion for your home screen. More join as your logged days add up — and one that has joined stays." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier kannst du einen Begleiter für deine Startseite aussuchen. Mit jedem eingetragenen Tag kommen weitere dazu – und wer einmal da ist, bleibt."
+          }
+        }
+      }
+    },
+    "Pick a factor" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faktor wählen"
+          }
+        }
+      }
+    },
+    "Pick a series to begin." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Anfangen eine Datenreihe wählen."
+          }
+        }
+      }
+    },
+    "Pick an end date on or after the start date." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Enddatum kann nicht vor dem Startdatum liegen."
+          }
+        }
+      }
+    },
+    "Pick as many as fit. Feelings are logged as they are, with no score." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst so viele auswählen, wie gerade passen. Gefühle werden so eingetragen, wie sie sind – ohne Bewertung."
+          }
+        }
+      }
+    },
+    "Pick two factors to compare." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zwei Faktoren zum Vergleichen wählen."
+          }
+        }
+      }
+    },
+    "Pilates" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilates"
+          }
+        }
+      }
+    },
+    "Poor" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlecht"
+          }
+        }
+      }
+    },
+    "Possible associations" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mögliche Zusammenhänge"
+          }
+        }
+      }
+    },
+    "Previous month" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorheriger Monat"
+          }
+        }
+      }
+    },
+    "Privacy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutz"
+          }
+        }
+      }
+    },
+    "Pronouns (optional)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pronomen (optional)"
+          }
+        }
+      }
+    },
+    "Proud" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stolz"
+          }
+        }
+      }
+    },
+    "Quality" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qualität"
+          }
+        }
+      }
+    },
+    "Quiet hours" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruhezeit"
+          }
+        }
+      }
+    },
+    "Quiet hours end" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ende der Ruhezeit"
+          }
+        }
+      }
+    },
+    "Quiet hours start" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beginn der Ruhezeit"
+          }
+        }
+      }
+    },
+    "Rabbit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaninchen"
+          }
+        }
+      }
+    },
+    "Racket sports" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlägersport"
+          }
+        }
+      }
+    },
+    "Range" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitraum"
+          }
+        }
+      }
+    },
+    "Read how your data stays private" : {
+      "comment" : "Legal text: have it reviewed before release.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So bleiben deine Daten privat"
+          }
+        }
+      }
+    },
+    "Ready when you are" : {
+      "comment" : "Legal text: have it reviewed before release.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du so weit bist"
+          }
+        }
+      }
+    },
+    "Recommendations" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anregungen"
+          }
+        }
+      }
+    },
+    "Rectal / bowel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enddarm / Darm"
+          }
+        }
+      }
+    },
+    "Red / processed meat" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotes / verarbeitetes Fleisch"
+          }
+        }
+      }
+    },
+    "Red panda" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roter Panda"
+          }
+        }
+      }
+    },
+    "Refresh from Health" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus Health aktualisieren"
+          }
+        }
+      }
+    },
+    "Relieved" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erleichtert"
+          }
+        }
+      }
+    },
+    "Reminder time" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erinnerungszeit"
+          }
+        }
+      }
+    },
+    "Reminders" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erinnerungen"
+          }
+        }
+      }
+    },
+    "Reminders are off. If you'd like a gentle nudge to check in, you can turn them on above — they always respect your quiet hours." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erinnerungen sind aus. Wenn du sanft an deinen Check-in erinnert werden möchtest, kannst du sie oben einschalten – deine Ruhezeit wird dabei immer eingehalten."
+          }
+        }
+      }
+    },
+    "Reminders are on. We'll send a gentle nudge to check in — always respecting your quiet hours." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erinnerungen sind an. Wir erinnern dich sanft an deinen Check-in – und halten dabei immer deine Ruhezeit ein."
+          }
+        }
+      }
+    },
+    "Remove" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernen"
+          }
+        }
+      }
+    },
+    "Remove series" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenreihe entfernen"
+          }
+        }
+      }
+    },
+    "Remove this medication?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Medikament entfernen?"
+          }
+        }
+      }
+    },
+    "Rest days are part of it. A run simply picks up again on your next check-in." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruhetage gehören dazu. Eine Folge setzt mit deinem nächsten Check-in einfach wieder ein."
+          }
+        }
+      }
+    },
+    "Resting is a way of caring for my body." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausruhen ist eine Art, gut zu meinem Körper zu sein."
+          }
+        }
+      }
+    },
+    "Right buttock" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechte Gesäßhälfte"
+          }
+        }
+      }
+    },
+    "Right flank" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechte Flanke"
+          }
+        }
+      }
+    },
+    "Right groin" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechte Leiste"
+          }
+        }
+      }
+    },
+    "Right hip" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechte Hüfte"
+          }
+        }
+      }
+    },
+    "Right lower leg" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechter Unterschenkel"
+          }
+        }
+      }
+    },
+    "Right ribs" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechte Rippen"
+          }
+        }
+      }
+    },
+    "Right shoulder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechte Schulter"
+          }
+        }
+      }
+    },
+    "Right thigh (back)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechter Oberschenkel (hinten)"
+          }
+        }
+      }
+    },
+    "Right thigh (front)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechter Oberschenkel (vorn)"
+          }
+        }
+      }
+    },
+    "Rowing / paddling" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rudern / Paddeln"
+          }
+        }
+      }
+    },
+    "Run" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abschnitt"
+          }
+        }
+      }
+    },
+    "Running" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laufen"
+          }
+        }
+      }
+    },
+    "Sacrum / tailbone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kreuzbein / Steißbein"
+          }
+        }
+      }
+    },
+    "Sad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traurig"
+          }
+        }
+      }
+    },
+    "Same as yesterday" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie gestern"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speichern"
+          }
+        }
+      }
+    },
+    "Saying no is one way I care for myself." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nein zu sagen ist eine Art, gut für mich da zu sein."
+          }
+        }
+      }
+    },
+    "Scatter" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Streudiagramm"
+          }
+        }
+      }
+    },
+    "See all days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Tage ansehen"
+          }
+        }
+      }
+    },
+    "See the days behind this" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Tage dahinter ansehen"
+          }
+        }
+      }
+    },
+    "Seen across %lld logged days." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An %lld eingetragenen Tagen zu sehen."
+          }
+        }
+      }
+    },
+    "Selected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgewählt"
+          }
+        }
+      }
+    },
+    "Self-conscious" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verunsichert"
+          }
+        }
+      }
+    },
+    "Self-reported" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selbst berichtet"
+          }
+        }
+      }
+    },
+    "Self-reported — you logged this in OpenEndo." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selbst berichtet – das hast du in OpenEndo eingetragen."
+          }
+        }
+      }
+    },
+    "Self-tracked, not diagnostic · OpenEndo" : {
+      "comment" : "l10n:legal-exempt: a disclaimer has to name what the app does NOT do (diagnose, treat). Legal text: have it reviewed before release.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selbstbeobachtung, keine Diagnose · OpenEndo"
+          }
+        }
+      }
+    },
+    "Series" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenreihe"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen"
+          }
+        }
+      }
+    },
+    "Severe" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stark"
+          }
+        }
+      }
+    },
+    "Severity" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stärke"
+          }
+        }
+      }
+    },
+    "Severity %lld of 10" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stärke %lld von 10"
+          }
+        }
+      }
+    },
+    "Severity range" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stärke von–bis"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilen"
+          }
+        }
+      }
+    },
+    "Sheep" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schaf"
+          }
+        }
+      }
+    },
+    "Shoulder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schulter"
+          }
+        }
+      }
+    },
+    "Show a different one" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einen anderen zeigen"
+          }
+        }
+      }
+    },
+    "Shows one short, kind sentence on Home each day." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt jeden Tag einen kurzen, freundlichen Satz auf der Startseite."
+          }
+        }
+      }
+    },
+    "Skiing / snowboarding" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skifahren / Snowboarden"
+          }
+        }
+      }
+    },
+    "Sleep" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlaf"
+          }
+        }
+      }
+    },
+    "Something else" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etwas anderes"
+          }
+        }
+      }
+    },
+    "Something went wrong creating the PDF. Please try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Erstellen der PDF ist etwas schiefgegangen. Bitte noch einmal probieren."
+          }
+        }
+      }
+    },
+    "Source labels:" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quellenangaben:"
+          }
+        }
+      }
+    },
+    "Spotting" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schmierblutung"
+          }
+        }
+      }
+    },
+    "Strength" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krafttraining"
+          }
+        }
+      }
+    },
+    "Stress" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stress"
+          }
+        }
+      }
+    },
+    "Swimming" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schwimmen"
+          }
+        }
+      }
+    },
+    "Symptom" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Symptom"
+          }
+        }
+      }
+    },
+    "Symptoms" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Symptome"
+          }
+        }
+      }
+    },
+    "Take a moment for today" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Moment für heute"
+          }
+        }
+      }
+    },
+    "Team sports" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mannschaftssport"
+          }
+        }
+      }
+    },
+    "Tearful" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den Tränen nah"
+          }
+        }
+      }
+    },
+    "Thanks — we won't show that again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danke – das zeigen wir nicht mehr an."
+          }
+        }
+      }
+    },
+    "These two factors were logged on too few of the same days to plot. Keep logging and this fills in over time." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese beiden Faktoren wurden an zu wenigen gleichen Tagen eingetragen, um sie darzustellen. Mit jedem weiteren Eintrag füllt sich das nach und nach."
+          }
+        }
+      }
+    },
+    "This is a pattern in your own data — something to keep an eye on and discuss with your clinician." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist ein Muster in deinen eigenen Daten – etwas, das du im Blick behalten und mit deinem Behandlungsteam besprechen kannst."
+          }
+        }
+      }
+    },
+    "This is a pattern in your own data, not advice — something to discuss with your clinician." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist ein Muster in deinen eigenen Daten, kein Ratschlag – etwas, das du mit deinem Behandlungsteam besprechen kannst."
+          }
+        }
+      }
+    },
+    "This is optional. On the next screen you choose what to share, and you can change it anytime in Settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist freiwillig. Auf dem nächsten Bildschirm wählst du aus, was du teilen möchtest, und du kannst es jederzeit in den Einstellungen ändern."
+          }
+        }
+      }
+    },
+    "This isn't right" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das passt nicht"
+          }
+        }
+      }
+    },
+    "This moment is hard, and it is not all of me." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Moment ist schwer, und er ist nicht alles, was ich bin."
+          }
+        }
+      }
+    },
+    "This removes the symptoms, pain areas, bleeding, and note logged for this day. It cannot be undone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Damit werden die für diesen Tag eingetragenen Symptome, Schmerzbereiche, die Blutung und die Notiz entfernt. Das lässt sich nicht rückgängig machen."
+          }
+        }
+      }
+    },
+    "This stops it from appearing in your daily check-in. Days you already logged it as taken are not changed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es erscheint dann nicht mehr in deinem täglichen Check-in. Tage, an denen du es bereits als genommen eingetragen hast, bleiben unverändert."
+          }
+        }
+      }
+    },
+    "To" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bis"
+          }
+        }
+      }
+    },
+    "To use OpenEndo, you consent to it processing the health information you log on this device, and — if you turn on sync — in your own private iCloud. Nothing is processed until you tap the button below, and you can withdraw your consent at any time in Settings." : {
+      "comment" : "Legal text: have it reviewed before release.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um OpenEndo zu nutzen, willigst du ein, dass die App die Gesundheitsdaten, die du einträgst, auf diesem Gerät verarbeitet und – wenn du die Synchronisierung einschaltest – in deiner eigenen privaten iCloud. Es wird nichts verarbeitet, bis du auf die Schaltfläche unten tippst, und du kannst deine Einwilligung jederzeit in den Einstellungen widerrufen."
+          }
+        }
+      }
+    },
+    "Today I am listening to my body." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute höre ich meinem Körper zu."
+          }
+        }
+      }
+    },
+    "Today is logged." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute ist eingetragen."
+          }
+        }
+      }
+    },
+    "Today is still open." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute ist noch offen."
+          }
+        }
+      }
+    },
+    "Trends" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf"
+          }
+        }
+      }
+    },
+    "Try again" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch einmal probieren"
+          }
+        }
+      }
+    },
+    "Turn this on if you don't have a cycle right now — for example on continuous treatment. OpenEndo stops showing any cycle estimate, and you can still log symptoms and bleeding as usual." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das kannst du einschalten, wenn du gerade keinen Zyklus hast – zum Beispiel, wenn du durchgehend Medikamente nimmst. OpenEndo zeigt dann keine Zyklusschätzung mehr an, und du kannst Symptome und Blutung weiter wie gewohnt eintragen."
+          }
+        }
+      }
+    },
+    "Type or note (optional)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Art oder Notiz (optional)"
+          }
+        }
+      }
+    },
+    "Up to four series at once. Tap a selected chip to remove one, then add a new one." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bis zu vier Datenreihen gleichzeitig. Ein ausgewählter Chip lässt sich per Tippen entfernen, danach kann eine neue dazukommen."
+          }
+        }
+      }
+    },
+    "Updating…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird aktualisiert …"
+          }
+        }
+      }
+    },
+    "Upper abdomen / stomach" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oberbauch / Magen"
+          }
+        }
+      }
+    },
+    "Upper back" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oberer Rücken"
+          }
+        }
+      }
+    },
+    "Upper thighs" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oberschenkel"
+          }
+        }
+      }
+    },
+    "Urinary discomfort" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beschwerden beim Wasserlassen"
+          }
+        }
+      }
+    },
+    "Very low" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sehr niedrig"
+          }
+        }
+      }
+    },
+    "Walking" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gehen"
+          }
+        }
+      }
+    },
+    "We couldn't build the report" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Bericht konnte nicht erstellt werden"
+          }
+        }
+      }
+    },
+    "We couldn't update your insights just now. Your logs are safe — pull to refresh or try again in a moment." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Einblicke ließen sich gerade nicht aktualisieren. Deine Einträge sind sicher – zum Aktualisieren nach unten ziehen oder gleich noch einmal probieren."
+          }
+        }
+      }
+    },
+    "Weighing on me" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was mich belastet"
+          }
+        }
+      }
+    },
+    "Welcome to OpenEndo" : {
+      "comment" : "Legal text: have it reviewed before release.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Willkommen bei OpenEndo"
+          }
+        }
+      }
+    },
+    "What does this label mean?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was bedeutet diese Angabe?"
+          }
+        }
+      }
+    },
+    "Whenever you have a moment, your daily check-in is ready." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wann immer du einen Moment hast: Dein täglicher Check-in ist bereit."
+          }
+        }
+      }
+    },
+    "With you from day one" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von Anfang an dabei"
+          }
+        }
+      }
+    },
+    "Withdraw consent" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einwilligung widerrufen"
+          }
+        }
+      }
+    },
+    "Withdraw consent?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einwilligung widerrufen?"
+          }
+        }
+      }
+    },
+    "Withdrawing your consent returns the app to the welcome screen and stops any further processing of your health data. Anything you have already logged stays on your device until you choose to delete it; you can give consent again at any time." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du deine Einwilligung widerrufst, kehrt die App zum Willkommensbildschirm zurück und verarbeitet deine Gesundheitsdaten nicht weiter. Alles, was du bereits eingetragen hast, bleibt auf deinem Gerät, bis du es löschst; du kannst jederzeit wieder einwilligen."
+          }
+        }
+      }
+    },
+    "Worried" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Besorgt"
+          }
+        }
+      }
+    },
+    "Yes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja"
+          }
+        }
+      }
+    },
+    "Yoga / stretching" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yoga / Dehnen"
+          }
+        }
+      }
+    },
+    "You tend to feel better on days with %@ — a pattern in your own data." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An Tagen mit dem Eintrag „%@“ geht es dir tendenziell besser – ein Muster in deinen eigenen Daten."
+          }
+        }
+      }
+    },
+    "You'll return to the welcome screen and the app will stop processing your health data. Your existing entries remain on your device until you delete them." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kehrst zum Willkommensbildschirm zurück, und die App verarbeitet deine Gesundheitsdaten nicht mehr. Deine bisherigen Einträge bleiben auf deinem Gerät, bis du sie löschst."
+          }
+        }
+      }
+    },
+    "Your %@ tends to be more intense on days with %@ — something you might explore." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: an Tagen mit dem Eintrag „%2$@“ tendenziell stärker – etwas, das du dir genauer ansehen könntest."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your %1$@ tends to be more intense on days with %2$@ — something you might explore."
+          }
+        }
+      }
+    },
+    "Your companion" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Begleiter"
+          }
+        }
+      }
+    },
+    "Your cycle" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Zyklus"
+          }
+        }
+      }
+    },
+    "Your data stays on your device and in your private iCloud. No one else can see it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Daten bleiben auf deinem Gerät und in deiner privaten iCloud. Niemand sonst kann sie sehen."
+          }
+        }
+      }
+    },
+    "Your patterns build over time" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Muster entstehen mit der Zeit"
+          }
+        }
+      }
+    },
+    "Your privacy is the whole point.\n\nWhere your data lives\nEverything you log in OpenEndo is stored on-device. If you turn on sync, your data is kept only in your own private iCloud account — the same private storage your iPhone backups use. Apple cannot read it, and neither can we.\n\nNo servers, no accounts\nOpenEndo has no servers of its own. There is no account to create and no login. Your health data never travels to any backend we operate, because we do not operate one.\n\nNo third-party sharing, no analytics\nThere is no third-party sharing of your data and no third-party analytics or advertising. We do not embed tracking SDKs. We do not sell, rent, or share your information with anyone.\n\nWho is responsible\nThis app is built by an independent developer, who is the data controller for the purposes of data-protection law. You can get in touch at %@.\n\nYour control\nYou give explicit consent before any health data is processed, and you can withdraw that consent at any time in Settings. Because your data lives on your device and in your private iCloud, you stay in control of it." : {
+      "comment" : "Legal text: have it reviewed before release.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Privatsphäre steht im Mittelpunkt.\n\nWo deine Daten liegen\nAlles, was du in OpenEndo einträgst, wird auf deinem Gerät gespeichert. Wenn du die Synchronisierung einschaltest, liegen deine Daten ausschließlich in deinem eigenen privaten iCloud-Account – demselben privaten Speicher, den auch deine iPhone-Backups nutzen. Apple kann sie nicht lesen, und wir auch nicht.\n\nKeine Server, keine Konten\nOpenEndo hat keine eigenen Server. Es gibt kein Konto zum Anlegen und keine Anmeldung. Deine Gesundheitsdaten gelangen nie zu einem von uns betriebenen Backend, denn wir betreiben keines.\n\nKeine Weitergabe an Dritte, keine Analysedienste\nDeine Daten werden nicht an Dritte weitergegeben, und es gibt keine Analyse- oder Werbedienste von Dritten. Wir binden keine Tracking-SDKs ein. Wir verkaufen und vermieten deine Informationen nicht und teilen sie mit niemandem.\n\nWer verantwortlich ist\nDiese App wird von einer unabhängigen Einzelperson entwickelt. Sie ist im Sinne des Datenschutzrechts die für die Datenverarbeitung verantwortliche Stelle. Du erreichst sie unter %@.\n\nDeine Kontrolle\nDu gibst deine ausdrückliche Einwilligung, bevor Gesundheitsdaten verarbeitet werden, und du kannst diese Einwilligung jederzeit in den Einstellungen widerrufen. Da deine Daten auf deinem Gerät und in deiner privaten iCloud liegen, behältst du die Kontrolle darüber."
+          }
+        }
+      }
+    },
+    "Your progress" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Fortschritt"
+          }
+        }
+      }
+    },
+    "Your recent pattern looks similar to times before more difficult days." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Muster der letzten Tage ähnelt Zeiten vor schwierigeren Tagen."
+          }
+        }
+      }
+    },
+    "Your week" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Woche"
+          }
+        }
+      }
+    },
+    "all time" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gesamte Zeit"
+          }
+        }
+      }
+    },
+    "bleeding" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blutung"
+          }
+        }
+      }
+    },
+    "checkin.sheetTitle" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check-in"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily check-in"
+          }
+        }
+      }
+    },
+    "cycle" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zyklus"
+          }
+        }
+      }
+    },
+    "from Apple Health" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aus Apple Health"
+          }
+        }
+      }
+    },
+    "iCloud sync" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud-Sync"
+          }
+        }
+      }
+    },
+    "last 30 days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "letzte 30 Tage"
+          }
+        }
+      }
+    },
+    "last 7 days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "letzte 7 Tage"
+          }
+        }
+      }
+    },
+    "last 90 days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "letzte 90 Tage"
+          }
+        }
+      }
+    },
+    "locked" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gesperrt"
+          }
+        }
+      }
+    },
+    "logged" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "eingetragen"
+          }
+        }
+      }
+    },
+    "low confidence" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "geringe Verlässlichkeit"
+          }
+        }
+      }
+    },
+    "medication.unnamed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medikament"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medication"
+          }
+        }
+      }
+    },
+    "medium confidence" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mittlere Verlässlichkeit"
+          }
+        }
+      }
+    },
+    "menstruation" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menstruation"
+          }
+        }
+      }
+    },
+    "not logged" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nicht eingetragen"
+          }
+        }
+      }
+    },
+    "not marked" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nicht markiert"
+          }
+        }
+      }
+    },
+    "period" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periode"
+          }
+        }
+      }
+    },
+    "report.daysLogged" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anzahl Tage"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Days logged"
+          }
+        }
+      }
+    },
+    "selected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ausgewählt"
+          }
+        }
+      }
+    },
+    "severity %lld of 10" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stärke %lld von 10"
+          }
+        }
+      }
+    },
+    "steady" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gleichbleibend"
+          }
+        }
+      }
+    },
+    "strong confidence" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hohe Verlässlichkeit"
+          }
+        }
+      }
+    },
+    "today" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "heute"
+          }
+        }
+      }
+    },
+    "trending down" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf fallend"
+          }
+        }
+      }
+    },
+    "trending up" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf steigend"
+          }
+        }
+      }
+    },
+    "—" : {
+      "shouldTranslate" : false
+    },
+    "Squirrel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eichhörnchen"
+          }
+        }
+      }
+    },
+    "Pig" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schwein"
+          }
+        }
+      }
+    },
+    "Donkey" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esel"
+          }
+        }
+      }
+    },
+    "Otter" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otter"
+          }
+        }
+      }
+    },
+    "Alpaca" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alpaka"
+          }
+        }
+      }
+    },
+    "Capybara" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capybara"
+          }
+        }
+      }
+    },
+    "Unicorn" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einhorn"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -66,14 +66,14 @@ enum Factor: Equatable {
     var displayLabel: String {
         switch self {
         case .food(let tag):       return foodLabel(tag)
-        case .activityPresent:     return "activity"
+        case .activityPresent:     return loc("activity", de: "Aktivität")
         case .activity(let type):  return activityLabel(type)
-        case .sleepPoor:           return "poor sleep"
-        case .stressHigh:          return "high stress"
-        case .moodLow:             return "low mood"
-        case .medicationTaken:     return "medication"
-        case .prnTaken:            return "as-needed pain relief"
-        case .cyclePhase(let p):   return "\(phaseLabel(p)) phase"
+        case .sleepPoor:           return loc("poor sleep", de: "Schlechter Schlaf")
+        case .stressHigh:          return loc("high stress", de: "Hoher Stress")
+        case .moodLow:             return loc("low mood", de: "Gedrückte Stimmung")
+        case .medicationTaken:     return loc("medication", de: "Medikament")
+        case .prnTaken:            return loc("as-needed pain relief", de: "Schmerzmittel bei Bedarf")
+        case .cyclePhase(let p):   return loc("\(phaseLabel(p)) phase", de: phaseLabel(p))
         }
     }
 
@@ -164,34 +164,48 @@ enum Factor: Equatable {
 
     private func foodLabel(_ tag: FoodTag) -> String {
         switch tag {
-        case .dairy:            return "dairy"
-        case .glutenWheat:      return "gluten / wheat"
-        case .caffeine:         return "caffeine"
-        case .alcohol:          return "alcohol"
-        case .highSugar:        return "high-sugar food"
-        case .highFODMAP:       return "high-FODMAP food"
-        case .redProcessedMeat: return "red / processed meat"
-        case .largeMeal:        return "a large meal"
-        case .other:            return "other food"
+        case .dairy:            return loc("dairy", de: "Milchprodukte")
+        case .glutenWheat:      return loc("gluten / wheat", de: "Gluten / Weizen")
+        case .caffeine:         return loc("caffeine", de: "Koffein")
+        case .alcohol:          return loc("alcohol", de: "Alkohol")
+        case .highSugar:        return loc("high-sugar food", de: "Zuckerreiches Essen")
+        case .highFODMAP:       return loc("high-FODMAP food", de: "FODMAP-reiches Essen")
+        case .redProcessedMeat: return loc("red / processed meat", de: "Rotes / verarbeitetes Fleisch")
+        case .largeMeal:        return loc("a large meal", de: "Große Mahlzeit")
+        case .other:            return loc("other food", de: "Anderes Essen")
         }
     }
 
     private func activityLabel(_ type: ActivityType) -> String {
         switch type {
-        case .walking:        return "walking"
-        case .cardio:         return "cardio"
-        case .strength:       return "strength training"
-        case .yogaStretching: return "yoga / stretching"
-        case .other:          return "other activity"
+        case .walking:        return loc("walking", de: "Gehen")
+        case .cardio:         return loc("cardio", de: "Cardio")
+        case .strength:       return loc("strength training", de: "Krafttraining")
+        case .yogaStretching: return loc("yoga / stretching", de: "Yoga / Dehnen")
+        case .other:          return loc("other activity", de: "Andere Aktivität")
+        case .climbing:       return loc("climbing", de: "Klettern")
+        case .running:        return loc("running", de: "Laufen")
+        case .cycling:        return loc("cycling", de: "Radfahren")
+        case .swimming:       return loc("swimming", de: "Schwimmen")
+        case .hiking:         return loc("hiking", de: "Wandern")
+        case .pilates:        return loc("pilates", de: "Pilates")
+        case .pelvicFloor:    return loc("pelvic floor exercises", de: "Beckenbodenübungen")
+        case .dancing:        return loc("dancing", de: "Tanzen")
+        case .teamSports:     return loc("team sports", de: "Mannschaftssport")
+        case .racketSports:   return loc("racket sports", de: "Schlägersport")
+        case .martialArts:    return loc("martial arts", de: "Kampfsport")
+        case .horseRiding:    return loc("horse riding", de: "Reiten")
+        case .winterSports:   return loc("skiing / snowboarding", de: "Skifahren / Snowboarden")
+        case .waterSports:    return loc("rowing / paddling", de: "Rudern / Paddeln")
         }
     }
 
     private func phaseLabel(_ phase: CyclePhase) -> String {
         switch phase {
-        case .menstrual:  return "menstrual"
-        case .follicular: return "follicular"
-        case .ovulatory:  return "ovulatory"
-        case .luteal:     return "luteal"
+        case .menstrual:  return loc("menstrual", de: "Menstruationsphase")
+        case .follicular: return loc("follicular", de: "Follikelphase")
+        case .ovulatory:  return loc("ovulatory", de: "Ovulationsphase")
+        case .luteal:     return loc("luteal", de: "Lutealphase")
         }
     }
 }

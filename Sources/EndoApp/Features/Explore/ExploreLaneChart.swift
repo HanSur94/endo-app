@@ -137,7 +137,10 @@ struct ExploreLaneChart: View {
     /// The one-line text summary so the lane is NEVER the sole carrier of meaning (a11y full-text
     /// fallback): "{displayName} — {unit}" (the same scale signal the visible lane title carries).
     private var summaryText: String {
-        series.unit.isEmpty ? series.displayName : "\(series.displayName) — \(series.unit)"
+        let name = series.displayName
+        let unit = series.unit
+        // A localizable pattern, so each language sets its own dash between name and unit.
+        return unit.isEmpty ? name : String(localized: "\(name) — \(unit)")
     }
 
     private var chart: some View {
@@ -216,7 +219,7 @@ extension ExploreLaneChart: @preconcurrency AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         let sorted = points.sorted { $0.date < $1.date }
         let xAxis = AXCategoricalDataAxisDescriptor(
-            title: "Day",
+            title: String(localized: "Day"),
             categoryOrder: sorted.map { $0.date.formatted(.dateTime.month().day()) }
         )
         let domain = yDomain

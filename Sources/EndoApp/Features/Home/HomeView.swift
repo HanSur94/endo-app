@@ -14,6 +14,12 @@
 // is a RESTYLE: every @Query/@State/@Environment, the editingDay/presentingCheckIn sheets, the deep-link
 // router wiring, delete/summaryLine/hasAppleHealthSource, and EVERY accessibility identifier are unchanged.
 //
+// QUICK 261212-dar: the header carries the chosen companion avatar (→ picker), and two cards join the
+// stack — "Your week" (the last seven days with a checkmark on each logged one, the current run, a link
+// to the progress screen) and the optional daily affirmation. All of it is derived from the SAME
+// `days` @Query below via the pure `LoggingProgress`; nothing new is stored except two display
+// preferences in `UserDefaults`.
+//
 // MV pattern (D-12): the view reads `@Query` and presents the editor; no ViewModel.
 // Copy posture (D-14): the bleeding noun resolves through `Terminology`; no hard-coded gendered copy.
 import SwiftUI
@@ -36,6 +42,14 @@ struct HomeView: View {
     /// branch only (AppGate builds HomeView solely in `.consented`).
     @Environment(\.checkInRouter) private var router
 
+    // Display preferences (quick 261212-dar) — device-local, not health data.
+    @AppStorage(AvatarPreference.selectedKey) private var selectedAvatarRaw = Avatar.starter.rawValue
+    @AppStorage(AvatarPreference.seenUnlockedCountKey) private var seenUnlockedCount = 1
+    @AppStorage(AffirmationCopy.enabledKey) private var affirmationsEnabled = true
+
+    /// Logged days + streaks, derived from the `DayEntry` anchors (see `LoggingProgress`).
+    private var progress: LoggingProgress { LoggingProgress(dates: days.map(\.date)) }
+
     private var terminology: Terminology {
         Terminology(preference: terminologyStore.preference)
     }
@@ -51,6 +65,12 @@ struct HomeView: View {
 
                     // Prominent fast "Daily check-in" CTA (CHCK-01 / D-16) — the plum primary button.
                     checkInCard
+
+                    // Which days are logged + the current run (quick 261212-dar).
+                    weekCard
+
+                    // The optional daily affirmation (quick 261212-dar; Settings switch).
+                    if affirmationsEnabled { AffirmationCard() }
 
                     // Quick-log tile row — the "Log today" affordance (home.logTodayButton) lives here.
                     quickLogTiles
@@ -114,12 +134,80 @@ struct HomeView: View {
     /// "Good morning" eyebrow + a serif date heading. ("Good morning" passes ClaimsPolicy — no forbidden
     /// verb/gendered/imperative/alarmist substring.)
     private var header: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            EyebrowLabel(text: "Good morning")
-            Text(Date.now, format: .dateTime.weekday(.wide).month(.wide).day())
-                .bloomTitle()
+        let progress = progress
+        let avatar = Avatar.resolved(storedRaw: selectedAvatarRaw, progress: progress)
+        // A companion unlocked since the picker was last opened shows a small "new" dot on the badge.
+        let hasNewCompanion = Avatar.unlocked(with: progress).count > seenUnlockedCount
+
+        return HStack(spacing: 14) {
+            NavigationLink {
+                AvatarPickerView()
+            } label: {
+                AvatarBadge(avatar: avatar, size: 52)
+                    .overlay(alignment: .topTrailing) {
+                        if hasNewCompanion {
+                            Circle()
+                                .fill(Color.rose)
+                                .frame(width: 12, height: 12)
+                                .overlay(Circle().stroke(Color.canvas, lineWidth: 2))
+                        }
+                    }
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text("\(ProgressCopy.avatarTitle): \(avatar.name)"))
+            .accessibilityValue(Text(hasNewCompanion ? ProgressCopy.newAvatar : ""))
+            .accessibilityHint(Text(ProgressCopy.chooseAvatar))
+            .accessibilityIdentifier("home.avatarButton")
+
+            VStack(alignment: .leading, spacing: 4) {
+                EyebrowLabel(text: String(localized: "Good morning"))
+                Text(Date.now, format: .dateTime.weekday(.wide).month(.wide).day())
+                    .bloomTitle()
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// "Your week" (quick 261212-dar): the last seven days, a checkmark on each logged one, the current
+    /// run as a chip, and the way into the progress screen. Tapping a day opens it in the day editor —
+    /// the same sheet the history rows use. No chip at a run of 0: there is no "lost" state to show.
+    private var weekCard: some View {
+        let progress = progress
+        return VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                EyebrowLabel(text: ProgressCopy.weekTitle)
+                Spacer()
+                if progress.currentStreak > 0 {
+                    BloomChip(text: ProgressCopy.streakLine(progress.currentStreak), systemImage: "flame")
+                        .accessibilityIdentifier("home.week.streak")
+                }
+            }
+            WeekStripView(progress: progress) { day in
+                editingDay = day
+            }
+            HStack {
+                Text(progress.loggedToday ? ProgressCopy.todayDone : ProgressCopy.todayOpen)
+                    .font(.subheadline)
+                    .foregroundStyle(Color.inkSecondary)
+                Spacer()
+                NavigationLink {
+                    LoggingProgressView()
+                } label: {
+                    HStack(spacing: 4) {
+                        Text(ProgressCopy.openProgress)
+                        Image(systemName: "chevron.right").font(.caption.weight(.semibold))
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.plum)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("home.week.openProgress")
+            }
+        }
+        .bloomCard()
+        .accessibilityIdentifier("home.weekCard")
     }
 
     /// The rose→plum gradient cycle card wrapping `CycleSummaryView`, with a decorative progress ring
@@ -127,11 +215,11 @@ struct HomeView: View {
     private var cycleCard: some View {
         ZStack(alignment: .topTrailing) {
             VStack(alignment: .leading, spacing: 14) {
-                EyebrowLabel(text: "Your cycle", tint: .white.opacity(0.85))
+                EyebrowLabel(text: String(localized: "Your cycle"), tint: .white.opacity(0.85))
                 CycleSummaryView()
                     .environment(\.colorScheme, .dark)   // light text on the gradient (children stay)
                 BloomChip(
-                    text: "Estimate from your cycles",
+                    text: String(localized: "Estimate from your cycles"),
                     systemImage: "calendar",
                     background: .white.opacity(0.18),
                     foreground: .white,
@@ -152,12 +240,12 @@ struct HomeView: View {
         }
         .background(
             LinearGradient(
-                colors: [Color.rose, Color.plum],
+                colors: [Color.heroStart, Color.heroEnd],
                 startPoint: .topLeading, endPoint: .bottomTrailing
             ),
             in: RoundedRectangle(cornerRadius: 24, style: .continuous)
         )
-        .shadow(color: Color.plum.opacity(0.22), radius: 18, x: 0, y: 10)
+        .shadow(color: Color.plumFill.opacity(0.22), radius: 18, x: 0, y: 10)
     }
 
     /// The daily check-in card with the plum primary CTA (home.dailyCheckInButton unchanged).
@@ -185,7 +273,7 @@ struct HomeView: View {
             Button {
                 editingDay = Calendar.current.startOfDay(for: .now)
             } label: {
-                quickTile(symbol: "square.and.pencil", label: "Log today", tint: .plum)
+                quickTile(symbol: "square.and.pencil", label: String(localized: "Log today"), tint: .plum)
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("home.logTodayButton")
@@ -193,7 +281,7 @@ struct HomeView: View {
             Button {
                 presentingCheckIn = true
             } label: {
-                quickTile(symbol: "checkmark.circle", label: "Check in", tint: .rose)
+                quickTile(symbol: "checkmark.circle", label: String(localized: "Check in"), tint: .rose)
             }
             .buttonStyle(.plain)
             .accessibilityHidden(true)   // mirrors home.dailyCheckInButton; not a new contract id
@@ -221,9 +309,9 @@ struct HomeView: View {
     private var insightTeaser: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                EyebrowLabel(text: "Insights")
+                EyebrowLabel(text: String(localized: "Insights"))
                 Spacer()
-                BloomChip(text: "Not medical advice", systemImage: "info.circle")
+                BloomChip(text: String(localized: "Not medical advice"), systemImage: "info.circle")
             }
             Text("Your patterns build over time")
                 .bloomH3()
@@ -236,7 +324,7 @@ struct HomeView: View {
 
     private var historySection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            EyebrowLabel(text: "History")
+            EyebrowLabel(text: String(localized: "History"))
             if days.isEmpty {
                 Text("No days logged yet. Tap \u{201C}Log today\u{201D} to start.")
                     .font(.subheadline)
@@ -318,13 +406,15 @@ struct HomeView: View {
         let cal = Calendar.current
         let readings: [SchemaV1.SymptomReading]
         let events: [SchemaV1.BleedingEvent]
+        let factors: [SchemaV1.FactorReading]
         do {
             readings = try modelContext.fetch(FetchDescriptor<SchemaV1.SymptomReading>())
             events = try modelContext.fetch(FetchDescriptor<SchemaV1.BleedingEvent>())
+            factors = try modelContext.fetch(FetchDescriptor<SchemaV1.FactorReading>())
         } catch {
             // Don't fabricate "Note only" from a failed read — make the failure visible so a transient
             // store error never masquerades as "no data logged".
-            return "Couldn't load this day"
+            return String(localized: "Couldn't load this day")
         }
         let symptomCount = readings.filter { cal.isDate($0.occurredOn, inSameDayAs: date) }.count
 
@@ -333,12 +423,26 @@ struct HomeView: View {
 
         var parts: [String] = []
         if symptomCount > 0 {
-            parts.append("\(symptomCount) symptom\(symptomCount == 1 ? "" : "s")")
+            // Whole phrases per case (not a glued plural suffix) so each one can be translated.
+            parts.append(symptomCount == 1
+                ? String(localized: "1 symptom")
+                : String(localized: "\(symptomCount) symptoms"))
         }
         if let bleeding {
-            parts.append("\(terminology.bleedingNoun): \(bleeding.plainLabel.lowercased())")
+            // English lowercases the flow label mid-line; German keeps its capital (AppLanguage).
+            let flowLabel = AppLanguage.midSentence(bleeding.plainLabel)
+            parts.append("\(terminology.bleedingNoun): \(flowLabel)")
         }
-        return parts.isEmpty ? "Note only" : parts.joined(separator: " \u{00B7} ")
+        // Feelings logged that day (quick 261212-dar): a count only, like the symptoms.
+        let feelingCount = Set(factors
+            .filter { cal.isDate($0.occurredOn, inSameDayAs: date) && FactorKind(raw: $0.kindRaw) == .emotion }
+            .compactMap { EmotionTag(raw: $0.valueRaw) }).count
+        if feelingCount > 0 {
+            parts.append(feelingCount == 1
+                ? String(localized: "1 feeling")
+                : String(localized: "\(feelingCount) feelings"))
+        }
+        return parts.isEmpty ? String(localized: "Note only") : parts.joined(separator: " \u{00B7} ")
     }
 }
 

@@ -209,8 +209,8 @@ struct InsightsView: View {
         let total = coordinator.insights.filter { !$0.isInsufficiencyNotice }.count
         let kinds = Set(coordinator.insights.filter { !$0.isInsufficiencyNotice }.map(\.kind)).count
         return HStack(spacing: 12) {
-            statTile(value: "\(total)", label: total == 1 ? "Insight" : "Insights")
-            statTile(value: "\(kinds)", label: kinds == 1 ? "Category" : "Categories")
+            statTile(value: "\(total)", label: total == 1 ? String(localized: "Insight") : String(localized: "Insights"))
+            statTile(value: "\(kinds)", label: kinds == 1 ? String(localized: "Category") : String(localized: "Categories"))
         }
         .padding(.vertical, 4)
     }

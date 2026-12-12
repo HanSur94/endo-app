@@ -523,12 +523,22 @@ enum ReportPDFRenderer {
         guard life.sleepHours != nil || life.sleepQuality != nil else { return nil }
         var parts: [String] = []
         if let hours = life.sleepHours {
-            parts.append(String(format: "%.1f h", hours))
+            let hoursText = oneDecimal(hours)
+            parts.append(String(localized: "\(hoursText) h"))
         }
         if let quality = life.sleepQuality {
             parts.append(SleepQuality(raw: quality.rawValue)?.plainLabel ?? ReportCopy.notLogged)
         }
         return parts.joined(separator: " \u{00B7} ")
+    }
+
+    /// A value with one decimal for the PDF. It is rounded by `%.1f` exactly as before, so the English
+    /// text is unchanged ("7.3" for 7.35 — the format style alone rounds that tie to "7.4"), and then
+    /// written with the reader's decimal separator ("7.5" in English, "7,5" in German).
+    private static func oneDecimal(_ value: Double) -> String {
+        let fixed = String(format: "%.1f", value)
+        guard let rounded = Double(fixed) else { return fixed }
+        return rounded.formatted(.number.precision(.fractionLength(1)).grouping(.never))
     }
 
     private static func activityValue(_ life: LifestyleSection) -> String? {
@@ -538,7 +548,9 @@ enum ReportPDFRenderer {
             parts.append(ActivityType(raw: type.rawValue).plainLabel)
         }
         if let minutes = life.activityMinutes {
-            parts.append(String(format: "%.0f min", minutes))
+            // Whole minutes carry no decimal separator, so the digits read the same in every language.
+            let minutesText = String(format: "%.0f", minutes)
+            parts.append(String(localized: "\(minutesText) min"))
         }
         return parts.joined(separator: " \u{00B7} ")
     }

@@ -24,19 +24,19 @@ import SwiftData
 /// auditable surface (mirrors the Domain `plainLabel` audit). NO medical-purpose verb, NO gendered
 /// token, NO hard single-date phrasing.
 enum CycleSummaryCopy {
-    static let suppressed = "Cycle tracking is off."
-    static let notEnoughData = "Not enough data yet to estimate your cycle."
-    static let cycleDayPrefix = "Cycle day"
-    static let nextWindowLabel = "Estimated next window"
-    static let basisNote = "Based on your logs."
+    static let suppressed = String(localized: "Cycle tracking is off.")
+    static let notEnoughData = String(localized: "Not enough data yet to estimate your cycle.")
+    static let cycleDayPrefix = String(localized: "Cycle day")
+    static let nextWindowLabel = String(localized: "Estimated next window")
+    static let basisNote = String(localized: "Based on your logs.")
 
     static func confidenceWord(_ confidence: Confidence) -> String {
         // NB: avoid "higher"/"lower" — they contain the gendered substring "her" (ClaimsPolicy).
         switch confidence {
-        case .high:   return "strong confidence"
-        case .medium: return "medium confidence"
-        case .low:    return "low confidence"
-        case .none:   return "low confidence"
+        case .high:   return String(localized: "strong confidence")
+        case .medium: return String(localized: "medium confidence")
+        case .low:    return String(localized: "low confidence")
+        case .none:   return String(localized: "low confidence")
         }
     }
 

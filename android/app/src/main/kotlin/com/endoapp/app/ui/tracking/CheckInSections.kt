@@ -36,6 +36,7 @@ import com.endoapp.app.designsystem.LocalBloomColors
 import com.endoapp.app.designsystem.bloomBody
 import com.endoapp.app.designsystem.bloomCard
 import com.endoapp.app.designsystem.bloomH3
+import com.endoapp.app.domain.pickerOrder
 import com.endoapp.insights.ActivityIntensity
 import com.endoapp.insights.ActivityType
 import com.endoapp.insights.FlowIntensity
@@ -176,7 +177,7 @@ fun FoodSection(draft: DayDraft, onDraft: (DayDraft) -> Unit, modifier: Modifier
 @Composable
 fun ActivitySection(draft: DayDraft, onDraft: (DayDraft) -> Unit, modifier: Modifier = Modifier) {
     CheckInSection(CheckInCopy.SECTION_ACTIVITY, modifier) {
-        ActivityType.entries.forEach { type ->
+        ActivityType.pickerOrder.forEach { type ->
             val selected = draft.activityType == type
             SingleSelectRow(
                 label = TrackingCopy.activityTypeLabels.getValue(type),

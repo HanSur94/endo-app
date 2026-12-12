@@ -13,9 +13,13 @@ struct SeverityControl: View {
     /// The bound severity, always kept in `0...10`.
     @Binding var severity: Int
 
-    /// D-02 quick presets.
-    private static let presets: [(label: String, value: Int)] =
-        [("Mild", 3), ("Moderate", 6), ("Severe", 9)]
+    /// D-02 quick presets. `token` is the fixed English word the accessibility identifier is built
+    /// from (`daylog.severityPreset.mild` …), so the identifier never changes with the display language.
+    private static let presets: [(token: String, label: String, value: Int)] = [
+        ("mild", String(localized: "Mild"), 3),
+        ("moderate", String(localized: "Moderate"), 6),
+        ("severe", String(localized: "Severe"), 9),
+    ]
 
     private var clampedBinding: Binding<Double> {
         Binding(
@@ -52,9 +56,9 @@ struct SeverityControl: View {
                         .foregroundStyle(isSelected ? .white : Color.plum)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 7)
-                        .background(isSelected ? Color.plum : Color.petal, in: Capsule())
+                        .background(isSelected ? Color.plumFill : Color.petal, in: Capsule())
                         .overlay(Capsule().stroke(Color.petalLine, lineWidth: 1))
-                        .accessibilityIdentifier("daylog.severityPreset.\(preset.label.lowercased())")
+                        .accessibilityIdentifier("daylog.severityPreset.\(preset.token)")
                 }
             }
         }

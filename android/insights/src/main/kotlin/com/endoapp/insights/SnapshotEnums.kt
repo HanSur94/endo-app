@@ -44,7 +44,36 @@ enum class BodyRegion(val raw: String) {
     RECTAL_BOWEL("rectalBowel"),
     BLADDER("bladder"),
     CHEST_DIAPHRAGM("chestDiaphragm"),
-    SHOULDER("shoulder");
+    SHOULDER("shoulder"),
+
+    // Finer-grained areas (iOS quick 261212-dar). APPENDED, never reordered: the raw value is what is
+    // persisted (Room `regionRaw`), exported, and drift-guarded against the Swift case list.
+    HEAD("head"),
+    NECK("neck"),
+    SHOULDER_LEFT("shoulderLeft"),
+    SHOULDER_RIGHT("shoulderRight"),
+    UPPER_BACK("upperBack"),
+    MID_BACK("midBack"),
+    RIBS_LEFT("ribsLeft"),
+    RIBS_RIGHT("ribsRight"),
+    UPPER_ABDOMEN("upperAbdomen"),
+    MID_ABDOMEN("midAbdomen"),
+    FLANK_LEFT("flankLeft"),
+    FLANK_RIGHT("flankRight"),
+    GROIN_LEFT("groinLeft"),
+    GROIN_RIGHT("groinRight"),
+    PELVIC_FLOOR("pelvicFloor"),
+    SACRUM_TAILBONE("sacrumTailbone"),
+    HIP_LEFT("hipLeft"),
+    HIP_RIGHT("hipRight"),
+    BUTTOCK_LEFT("buttockLeft"),
+    BUTTOCK_RIGHT("buttockRight"),
+    THIGH_LEFT("thighLeft"),
+    THIGH_RIGHT("thighRight"),
+    BACK_THIGH_LEFT("backThighLeft"),
+    BACK_THIGH_RIGHT("backThighRight"),
+    LOWER_LEG_LEFT("lowerLegLeft"),
+    LOWER_LEG_RIGHT("lowerLegRight");
 
     companion object {
         /** Defensive decode: an unknown or `null` raw returns `null` (caller: "not marked"), never throws. */
@@ -92,7 +121,27 @@ enum class ActivityType(val raw: String) {
     CARDIO("cardio"),
     STRENGTH("strength"),
     YOGA_STRETCHING("yogaStretching"),
-    OTHER("other");
+    OTHER("other"),
+
+    /** Climbing / bouldering (iOS quick 261212-dar). Appended AFTER `OTHER` so the declaration order of
+     *  the 1.0 cases, which the parity test pins, is untouched. Pickers show `OTHER` last regardless. */
+    CLIMBING("climbing"),
+
+    // More sports (iOS quick 261212-spo). Appended in the Swift declaration order; the golden file
+    // mirrors it. The order the pickers show lives app-side (`ActivityType.pickerOrder`).
+    RUNNING("running"),
+    CYCLING("cycling"),
+    SWIMMING("swimming"),
+    HIKING("hiking"),
+    PILATES("pilates"),
+    PELVIC_FLOOR("pelvicFloor"),
+    DANCING("dancing"),
+    TEAM_SPORTS("teamSports"),
+    RACKET_SPORTS("racketSports"),
+    MARTIAL_ARTS("martialArts"),
+    HORSE_RIDING("horseRiding"),
+    WINTER_SPORTS("winterSports"),
+    WATER_SPORTS("waterSports");
 
     companion object {
         /** Defensive decode: an unknown or `null` raw maps to `OTHER` (the free-text sink), never throws. */

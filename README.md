@@ -39,6 +39,8 @@ medical device** — it does not diagnose, treat, or replace medical advice.
 - **Doctor-ready PDF** — a shareable summary with per-source labels and prominent
   "self-tracked, not diagnostic" framing. No silent upload; it goes through the system share sheet.
 - **Private iCloud sync** across *your* devices. There is no account because there is no server.
+- **Completed days and companions** — a week strip and a month calendar of logged days, days in a row,
+  and 24 illustrated companions that join as logged days add up. One that has joined stays.
 
 Hard rules the code enforces (and its tests audit): absence is never rendered as zero, no dual-axis
 charts, no fitted lines or r-values, no alarmist or diagnostic copy.
@@ -100,9 +102,9 @@ gaslit about; the wording rules are the product, not a style preference.
 
 ## Status
 
-- iOS: 1.0.0 is live on the [App Store](https://apps.apple.com/app/id6830289220); v1.1 is feature-complete (interactive charts + Explore).
-- Android: native port, heading for its first store release.
-- 1.0 on the stores will be English; German/French/Spanish follow with the multilingual milestone.
+- iOS: live on the [App Store](https://apps.apple.com/app/id6830289220); app version 1.1.0 — English and German, following the device language.
+- Android: native port in English, heading for its first store release.
+- French and Spanish follow with the multilingual milestone.
 
 ## License
 
