@@ -88,7 +88,9 @@ struct WellbeingCopyAuditTests {
     }
 
     @Test func newEnumLabels_clearThePolicyLists() {
-        #expect(hits(ActivityType.climbing.plainLabel, in: baseline).isEmpty)
+        for type in ActivityType.allCases {
+            #expect(hits(type.plainLabel, in: baseline).isEmpty, "\"\(type.plainLabel)\"")
+        }
         for region in BodyRegion.allCases {
             #expect(hits(region.plainLabel, in: baseline).isEmpty, "\"\(region.plainLabel)\"")
         }

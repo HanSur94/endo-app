@@ -184,6 +184,19 @@ enum Factor: Equatable {
         case .yogaStretching: return "yoga / stretching"
         case .other:          return "other activity"
         case .climbing:       return "climbing"
+        case .running:        return "running"
+        case .cycling:        return "cycling"
+        case .swimming:       return "swimming"
+        case .hiking:         return "hiking"
+        case .pilates:        return "pilates"
+        case .pelvicFloor:    return "pelvic floor exercises"
+        case .dancing:        return "dancing"
+        case .teamSports:     return "team sports"
+        case .racketSports:   return "racket sports"
+        case .martialArts:    return "martial arts"
+        case .horseRiding:    return "horse riding"
+        case .winterSports:   return "skiing / snowboarding"
+        case .waterSports:    return "rowing / paddling"
         }
     }
 

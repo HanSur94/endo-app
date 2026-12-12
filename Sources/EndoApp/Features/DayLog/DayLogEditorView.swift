@@ -244,23 +244,7 @@ struct DayLogEditorView: View {
     /// Unlogged until a type is chosen.
     private var activitySection: some View {
         Section("Activity") {
-            ForEach(ActivityType.pickerOrder, id: \.self) { type in
-                Button {
-                    activityType = (activityType == type) ? nil : type
-                } label: {
-                    HStack {
-                        Text(type.plainLabel)
-                            .foregroundStyle(.primary)
-                        Spacer()
-                        if activityType == type {
-                            Image(systemName: "checkmark")
-                                .foregroundStyle(Color.plum)
-                        }
-                    }
-                }
-                .accessibilityIdentifier("daylog.factor.activity.type.\(type.rawValue)")
-                .accessibilityAddTraits(activityType == type ? .isSelected : [])
-            }
+            ActivityTypePicker(selection: $activityType, idStem: "daylog.factor.activity.type")
 
             if activityType != nil {
                 Stepper(value: $activityMinutes, in: 0...600, step: 5) {

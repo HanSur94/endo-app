@@ -144,4 +144,39 @@ struct BodyRegionCatalogTests {
     @Test func healthKitClimbingWorkouts_mapToClimbing() {
         #expect(HealthSampleMapping.activityType(from: .climbing) == .climbing)
     }
+
+    // MARK: - More sports (quick 261212-spo)
+
+    /// The persisted declaration order: the 1.0 cases first, every later case appended. The Kotlin
+    /// enum and `enum-raw-values.golden.json` pin the same list.
+    @Test func activityTypes_keepTheirDeclarationOrder() {
+        let expected = [
+            "walking", "cardio", "strength", "yogaStretching", "other", "climbing",
+            "running", "cycling", "swimming", "hiking", "pilates", "pelvicFloor", "dancing",
+            "teamSports", "racketSports", "martialArts", "horseRiding", "winterSports", "waterSports",
+        ]
+        #expect(EndoApp.ActivityType.allCases.map(\.rawValue) == expected)
+        #expect(EndoInsights.ActivityType.allCases.map(\.rawValue) == expected)
+    }
+
+    @Test func activityLabels_areDistinctAndNonEmpty() {
+        let labels = EndoApp.ActivityType.allCases.map(\.plainLabel)
+        #expect(labels.allSatisfy { !$0.isEmpty })
+        #expect(Set(labels).count == labels.count)
+    }
+
+    @Test func everyNewSport_roundTripsThroughTheStore() throws {
+        let container = try makeModelContainer(inMemory: true)
+        let repo = SwiftDataRepository(context: ModelContext(container))
+        let start = Date(timeIntervalSince1970: 1_700_000_000)
+        let types = EndoApp.ActivityType.allCases
+        for (offset, type) in types.enumerated() {
+            let day = start.addingTimeInterval(Double(offset) * 86_400)
+            try repo.setActivity(type: type, minutes: 30, intensity: .medium, on: day)
+        }
+        let stored = try repo.factorDays().compactMap(\.activityType)
+        #expect(Set(stored) == Set(types))
+        let snapshots = try repo.daySnapshots().compactMap(\.activityType?.rawValue)
+        #expect(Set(snapshots) == Set(types.map(\.rawValue)))
+    }
 }

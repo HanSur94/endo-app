@@ -240,21 +240,7 @@ struct DailyCheckInView: View {
     /// Activity (LIFE-02, D-04): single-select type + duration + text-labelled intensity.
     private var activitySection: some View {
         Section {
-            ForEach(ActivityType.pickerOrder, id: \.self) { type in
-                Button {
-                    activityType = (activityType == type) ? nil : type
-                } label: {
-                    HStack {
-                        Text(type.plainLabel).foregroundStyle(.primary)
-                        Spacer()
-                        if activityType == type {
-                            Image(systemName: "checkmark").foregroundStyle(Color.plum)
-                        }
-                    }
-                }
-                .accessibilityIdentifier("checkin.activity.type.\(type.rawValue)")
-                .accessibilityAddTraits(activityType == type ? .isSelected : [])
-            }
+            ActivityTypePicker(selection: $activityType, idStem: "checkin.activity.type")
 
             if activityType != nil {
                 Stepper(value: $activityMinutes, in: 0...600, step: 5) {

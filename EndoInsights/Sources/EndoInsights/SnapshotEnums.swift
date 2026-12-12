@@ -190,6 +190,19 @@ public enum ActivityType: String, CaseIterable, Sendable {
     case yogaStretching
     case other
     case climbing
+    case running
+    case cycling
+    case swimming
+    case hiking
+    case pilates
+    case pelvicFloor
+    case dancing
+    case teamSports
+    case racketSports
+    case martialArts
+    case horseRiding
+    case winterSports
+    case waterSports
 
     /// Defensive decode: an unknown or `nil` raw maps to `.other` (the free-text sink), never crashes.
     public init(raw: String?) {

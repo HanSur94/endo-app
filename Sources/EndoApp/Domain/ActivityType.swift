@@ -21,6 +21,20 @@ enum ActivityType: String, CaseIterable, Sendable {
     /// Climbing / bouldering (quick 261212-dar). Appended after `.other` so the declaration order of the
     /// 1.0 cases — which the Kotlin parity test pins — is untouched.
     case climbing
+    // More sports (quick 261212-spo). Appended in this order; the Kotlin enum and its golden file mirror it.
+    case running
+    case cycling
+    case swimming
+    case hiking
+    case pilates
+    case pelvicFloor
+    case dancing
+    case teamSports
+    case racketSports
+    case martialArts
+    case horseRiding
+    case winterSports
+    case waterSports
 
     /// Short, plain-language, non-diagnostic label. Audited by CopyAuditTests.
     var plainLabel: String {
@@ -31,12 +45,33 @@ enum ActivityType: String, CaseIterable, Sendable {
         case .yogaStretching: return "Yoga / stretching"
         case .other:          return "Something else"
         case .climbing:       return "Climbing / bouldering"
+        case .running:        return "Running"
+        case .cycling:        return "Cycling"
+        case .swimming:       return "Swimming"
+        case .hiking:         return "Hiking"
+        case .pilates:        return "Pilates"
+        case .pelvicFloor:    return "Pelvic floor exercises"
+        case .dancing:        return "Dancing"
+        case .teamSports:     return "Team sports"
+        case .racketSports:   return "Racket sports"
+        case .martialArts:    return "Martial arts"
+        case .horseRiding:    return "Horse riding"
+        case .winterSports:   return "Skiing / snowboarding"
+        case .waterSports:    return "Rowing / paddling"
         }
     }
 
-    /// The order the pickers show: the named types first, "Something else" last. `allCases` keeps the
-    /// persisted declaration order, where `.climbing` had to be appended after `.other`.
-    static let pickerOrder: [ActivityType] = allCases.filter { $0 != .other } + [.other]
+    /// The order the pickers show: everyday movement first, then gym and studio, then sports, and
+    /// "Something else" last. `allCases` keeps the persisted declaration order, where every case added
+    /// after 1.0 had to be appended after `.other`. A unit test checks that this is a permutation of
+    /// `allCases`, so a new case cannot be forgotten here.
+    static let pickerOrder: [ActivityType] = [
+        .walking, .hiking, .running, .cycling, .swimming,
+        .cardio, .strength, .yogaStretching, .pilates, .pelvicFloor,
+        .dancing, .climbing, .teamSports, .racketSports, .martialArts,
+        .horseRiding, .winterSports, .waterSports,
+        .other,
+    ]
 
     /// Defensive decode (T-03-02): an unknown or `nil` raw maps to `.other`, never crashes.
     init(raw: String?) {
