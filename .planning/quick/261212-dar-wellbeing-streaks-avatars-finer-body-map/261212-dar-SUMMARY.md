@@ -48,7 +48,7 @@ drift tests require, plus the finer body map. Nothing changes the SwiftData sche
 | Too few body areas / finer body | 26 areas appended to `BodyRegion` (36 in all, 33 offered). Front has 19 hotspots, back 14, left and right kept apart. The three coarse areas (`shoulder`, `hips`, `upperThighs`) stay readable and editable where already marked but are not offered for new marks. The map uses the full card width. |
 | More to log for the psyche | 22 feelings in two groups ("Weighing on me", "Lifting me up"), many per day, in the check-in and the day editor. Stored as `FactorReading` rows with kind `emotion`. |
 | Positive affirmations | 32 first-person lines, one per calendar day, on a Home card with "Show a different one". Can be turned off in Settings. |
-| Avatars to choose and unlock | 16 companions (sheep from day one; goat, cow, chicken, duck, rabbit, pig, cat, dog, horse, donkey, alpaca, hedgehog, fox, owl, unicorn), unlocked by total logged days or by longest run. An unlocked companion stays unlocked. |
+| Avatars to choose and unlock | 17 illustrated companions (sheep from day one; goat, chick, cow, chicken, hamster, duck, rabbit, cat, dog, fawn, horse, red panda, hedgehog, fox, owl, koala), unlocked by total logged days or by longest run. An unlocked companion stays unlocked. |
 
 ## Two behaviour changes outside the literal list
 
@@ -66,7 +66,11 @@ drift tests require, plus the finer body map. Nothing changes the SwiftData sche
 - Feelings are excluded from `daySnapshots()`: the insights engine, Explore and the PDF report do not read
   them yet.
 - New enum cases are appended, never reordered, on both platforms (raw values are the parity contract).
-- Companions are platform emoji for now.
+- Companions are bundled illustrations, drawn on a pen.dev board from one shared style prompt
+  (`design/companions/README.md`, vector masters in `design/companions/svg`, PNG image sets in
+  `Assets.xcassets/Companions`). Seven more animals (squirrel, pig, donkey, otter, alpaca, capybara,
+  unicorn) are laid out on the board but have no artwork yet: the pen.dev plan's generation limit was
+  reached. Their rungs on the ladder are kept free.
 - UI copy is English, like the rest of iOS `main`, and written around the ClaimsPolicy substring scans.
   Companion names are audited with whole-word matching for the gendered list ("Sheep" contains "she").
 
@@ -85,7 +89,7 @@ hotspot coordinates, tappable marked-area rows, picker order, Health Connect roc
 
 ## Verification
 
-- `EndoAppTests`: 368 tests in 50 suites passed. `EndoInsightsTests`: 156 tests in 18 suites passed.
+- `EndoAppTests`: 370 tests in 50 suites passed. `EndoInsightsTests`: 156 tests in 18 suites passed.
 - `EndoAppUITests`: `CheckInFlowUITests` (4) and `LoggingFlowUITests` (4) passed; they cover the body map
   sheet whose "Done" behaviour changed.
 - Simulator (iPhone 17 Pro, iOS 26.5, demo seed), dark and light: Home (companion badge, week strip, streak

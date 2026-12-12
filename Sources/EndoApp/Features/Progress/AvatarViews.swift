@@ -1,6 +1,6 @@
 // Quick 261212-dar — the companion avatar: the round badge and the picker.
 //
-// `AvatarBadge` is the presentational circle (petal ground + the platform emoji). `AvatarPickerView`
+// `AvatarBadge` is the presentational circle (petal ground + the companion's illustration). `AvatarPickerView`
 // lists every companion: unlocked ones can be chosen, locked ones show what unlocks them and how far
 // along that is. Unlock state is DERIVED from the `DayEntry` anchors on every render
 // (`LoggingProgress` → `Avatar.isUnlocked`) — only the choice is stored (`AvatarPreference`).
@@ -21,9 +21,12 @@ struct AvatarBadge: View {
         ZStack {
             Circle().fill(Color.petal)
             Circle().stroke(Color.petalLine, lineWidth: 1)
-            Text(avatar.emoji)
-                .font(.system(size: size * 0.56))
-                .opacity(dimmed ? 0.3 : 1)
+            Image(avatar.imageName)
+                .resizable()
+                .interpolation(.high)
+                .scaledToFit()
+                .padding(size * 0.1)
+                .opacity(dimmed ? 0.5 : 1)
                 .grayscale(dimmed ? 1 : 0)
         }
         .frame(width: size, height: size)
@@ -78,7 +81,7 @@ struct AvatarPickerView: View {
             if unlocked { selectedRaw = avatar.rawValue }
         } label: {
             VStack(spacing: 8) {
-                AvatarBadge(avatar: avatar, size: 64, dimmed: !unlocked)
+                AvatarBadge(avatar: avatar, size: 76, dimmed: !unlocked)
                     .overlay(alignment: .bottomTrailing) {
                         if isSelected {
                             Image(systemName: "checkmark.circle.fill")
@@ -109,7 +112,7 @@ struct AvatarPickerView: View {
                         .foregroundStyle(Color.inkMuted)
                 }
             }
-            .frame(maxWidth: .infinity, minHeight: 168, alignment: .top)
+            .frame(maxWidth: .infinity, minHeight: 180, alignment: .top)
             .padding(12)
             .background(Color.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             .overlay(

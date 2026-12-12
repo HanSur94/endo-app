@@ -11,28 +11,36 @@
 // The only thing persisted is the CHOICE (`AvatarPreference`, device-local `UserDefaults`, like the
 // reminder and terminology preferences) — it is a display preference, not health data.
 //
-// The picture is the platform emoji: no bundled artwork, no licence to track, and it renders in the
-// system's own style in light and dark.
+// The picture is a bundled illustration (`imageName`, one image set per companion in
+// `Assets.xcassets/Companions`). The artwork was drawn on a pen.dev board from one shared style
+// prompt (`design/companions/README.md`; vector masters in `design/companions/svg`), so the set
+// reads as one family and sits well on the petal badge in light and dark.
 import Foundation
 
 /// A selectable companion. String-backed for the stored preference.
+///
+/// Only companions whose illustration is in the asset catalog are cases. Seven more are laid out on
+/// the design board and wait for their artwork: squirrel (5 days in a row), pig (21 logged days),
+/// donkey (60), otter (75), alpaca (30 days in a row), capybara (105) and unicorn (180). The ladder
+/// below already leaves their rungs free, so adding them later moves no existing requirement.
 enum Avatar: String, CaseIterable, Sendable, Identifiable {
     case sheep
     case goat
+    case chick
     case cow
     case chicken
+    case hamster
     case duck
     case rabbit
-    case pig
     case cat
     case dog
+    case deer
     case horse
-    case donkey
-    case alpaca
+    case redPanda
     case hedgehog
     case fox
     case owl
-    case unicorn
+    case koala
 
     var id: String { rawValue }
 
@@ -49,45 +57,28 @@ enum Avatar: String, CaseIterable, Sendable, Identifiable {
     /// The companion everyone starts with — and the fallback for a missing or locked choice.
     static let starter: Avatar = .sheep
 
-    var emoji: String {
-        switch self {
-        case .sheep:    return "🐑"
-        case .goat:     return "🐐"
-        case .cow:      return "🐄"
-        case .chicken:  return "🐔"
-        case .duck:     return "🦆"
-        case .rabbit:   return "🐇"
-        case .pig:      return "🐖"
-        case .cat:      return "🐈"
-        case .dog:      return "🐕"
-        case .horse:    return "🐎"
-        case .donkey:   return "🫏"
-        case .alpaca:   return "🦙"
-        case .hedgehog: return "🦔"
-        case .fox:      return "🦊"
-        case .owl:      return "🦉"
-        case .unicorn:  return "🦄"
-        }
-    }
+    /// The image set that pictures this companion (`Assets.xcassets/Companions`).
+    var imageName: String { "companion-\(rawValue)" }
 
     var name: String {
         switch self {
         case .sheep:    return "Sheep"
         case .goat:     return "Goat"
+        case .chick:    return "Chick"
         case .cow:      return "Cow"
         case .chicken:  return "Chicken"
+        case .hamster:  return "Hamster"
         case .duck:     return "Duck"
         case .rabbit:   return "Rabbit"
-        case .pig:      return "Pig"
         case .cat:      return "Cat"
         case .dog:      return "Dog"
+        case .deer:     return "Fawn"
         case .horse:    return "Horse"
-        case .donkey:   return "Donkey"
-        case .alpaca:   return "Alpaca"
+        case .redPanda: return "Red panda"
         case .hedgehog: return "Hedgehog"
         case .fox:      return "Fox"
         case .owl:      return "Owl"
-        case .unicorn:  return "Unicorn"
+        case .koala:    return "Koala"
         }
     }
 
@@ -96,20 +87,21 @@ enum Avatar: String, CaseIterable, Sendable, Identifiable {
         switch self {
         case .sheep:    return .starter
         case .goat:     return .totalDays(3)
+        case .chick:    return .totalDays(5)
         case .cow:      return .totalDays(7)
         case .chicken:  return .streak(3)
+        case .hamster:  return .totalDays(10)
         case .duck:     return .totalDays(14)
         case .rabbit:   return .streak(7)
-        case .pig:      return .totalDays(21)
         case .cat:      return .totalDays(30)
         case .dog:      return .streak(14)
+        case .deer:     return .totalDays(38)
         case .horse:    return .totalDays(45)
-        case .donkey:   return .totalDays(60)
-        case .alpaca:   return .streak(30)
+        case .redPanda: return .streak(21)
         case .hedgehog: return .totalDays(90)
         case .fox:      return .totalDays(120)
         case .owl:      return .streak(60)
-        case .unicorn:  return .totalDays(180)
+        case .koala:    return .totalDays(150)
         }
     }
 

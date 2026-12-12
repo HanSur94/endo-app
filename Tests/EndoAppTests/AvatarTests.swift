@@ -1,6 +1,7 @@
 // Quick 261212-dar — companion avatars: the unlock ladder and the resolved display choice.
 import Testing
 import Foundation
+import UIKit
 @testable import EndoApp
 
 @Suite("Companion avatars")
@@ -82,11 +83,25 @@ struct AvatarTests {
         #expect(goat?.reached == 3 && goat?.needed == 3)
     }
 
-    @Test func emojiAndNames_areDistinctAndNonEmpty() {
-        #expect(Set(Avatar.allCases.map(\.emoji)).count == Avatar.allCases.count)
+    @Test func names_areDistinctAndNonEmpty() {
+        #expect(Avatar.allCases.count == 17)
         #expect(Set(Avatar.allCases.map(\.name)).count == Avatar.allCases.count)
         for avatar in Avatar.allCases {
-            #expect(!avatar.emoji.isEmpty && !avatar.name.isEmpty && !avatar.requirementText.isEmpty)
+            #expect(!avatar.name.isEmpty && !avatar.requirementText.isEmpty)
         }
+    }
+
+    /// Every companion has its illustration in the asset catalog — a missing image set would show an
+    /// empty badge.
+    @Test func everyCompanion_hasItsIllustration() {
+        for avatar in Avatar.allCases {
+            #expect(UIImage(named: avatar.imageName) != nil, "Missing image set \(avatar.imageName)")
+        }
+    }
+
+    /// No two companions share a requirement, so each rung of the ladder brings exactly one.
+    @Test func requirements_areDistinct() {
+        let described = Avatar.allCases.map(\.requirementText)
+        #expect(Set(described).count == described.count)
     }
 }
