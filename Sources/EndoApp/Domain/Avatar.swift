@@ -12,17 +12,15 @@
 // reminder and terminology preferences) — it is a display preference, not health data.
 //
 // The picture is a bundled illustration (`imageName`, one image set per companion in
-// `Assets.xcassets/Companions`). The artwork was drawn on a pen.dev board from one shared style
-// prompt (`design/companions/README.md`; vector masters in `design/companions/svg`), so the set
-// reads as one family and sits well on the petal badge in light and dark.
+// `Assets.xcassets/Companions`). All companions follow one style brief
+// (`design/companions/README.md`; vector masters in `design/companions/svg`), so the set reads as
+// one family and sits well on the petal badge in light and dark.
 import Foundation
 
 /// A selectable companion. String-backed for the stored preference.
 ///
-/// Only companions whose illustration is in the asset catalog are cases. Seven more are laid out on
-/// the design board and wait for their artwork: squirrel (5 days in a row), pig (21 logged days),
-/// donkey (60), otter (75), alpaca (30 days in a row), capybara (105) and unicorn (180). The ladder
-/// below already leaves their rungs free, so adding them later moves no existing requirement.
+/// Every case has its illustration in the asset catalog (`everyCompanion_hasItsIllustration`).
+/// The order is the unlock ladder, as the picker shows it.
 enum Avatar: String, CaseIterable, Sendable, Identifiable {
     case sheep
     case goat
@@ -31,16 +29,23 @@ enum Avatar: String, CaseIterable, Sendable, Identifiable {
     case chicken
     case hamster
     case duck
+    case squirrel
     case rabbit
+    case pig
     case cat
     case dog
     case deer
     case horse
     case redPanda
+    case donkey
+    case otter
+    case alpaca
     case hedgehog
+    case capybara
     case fox
     case owl
     case koala
+    case unicorn
 
     var id: String { rawValue }
 
@@ -69,16 +74,23 @@ enum Avatar: String, CaseIterable, Sendable, Identifiable {
         case .chicken:  return String(localized: "Chicken")
         case .hamster:  return String(localized: "Hamster")
         case .duck:     return String(localized: "Duck")
+        case .squirrel: return String(localized: "Squirrel")
         case .rabbit:   return String(localized: "Rabbit")
+        case .pig:      return String(localized: "Pig")
         case .cat:      return String(localized: "Cat")
         case .dog:      return String(localized: "Dog")
         case .deer:     return String(localized: "Fawn")
         case .horse:    return String(localized: "Horse")
         case .redPanda: return String(localized: "Red panda")
+        case .donkey:   return String(localized: "Donkey")
+        case .otter:    return String(localized: "Otter")
+        case .alpaca:   return String(localized: "Alpaca")
         case .hedgehog: return String(localized: "Hedgehog")
+        case .capybara: return String(localized: "Capybara")
         case .fox:      return String(localized: "Fox")
         case .owl:      return String(localized: "Owl")
         case .koala:    return String(localized: "Koala")
+        case .unicorn:  return String(localized: "Unicorn")
         }
     }
 
@@ -92,16 +104,23 @@ enum Avatar: String, CaseIterable, Sendable, Identifiable {
         case .chicken:  return .streak(3)
         case .hamster:  return .totalDays(10)
         case .duck:     return .totalDays(14)
+        case .squirrel: return .streak(5)
         case .rabbit:   return .streak(7)
+        case .pig:      return .totalDays(21)
         case .cat:      return .totalDays(30)
         case .dog:      return .streak(14)
         case .deer:     return .totalDays(38)
         case .horse:    return .totalDays(45)
         case .redPanda: return .streak(21)
+        case .donkey:   return .totalDays(60)
+        case .otter:    return .totalDays(75)
+        case .alpaca:   return .streak(30)
         case .hedgehog: return .totalDays(90)
+        case .capybara: return .totalDays(105)
         case .fox:      return .totalDays(120)
         case .owl:      return .streak(60)
         case .koala:    return .totalDays(150)
+        case .unicorn:  return .totalDays(180)
         }
     }
 

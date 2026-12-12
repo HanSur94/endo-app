@@ -99,6 +99,8 @@ struct AvatarPickerView: View {
                 Text(avatar.name)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(unlocked ? Color.ink : Color.inkSecondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)   // a long name ("Eichhörnchen") shrinks instead of breaking the row
                 Text(avatar.requirementText)
                     .font(.caption)
                     .foregroundStyle(Color.inkSecondary)

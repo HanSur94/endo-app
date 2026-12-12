@@ -4684,6 +4684,76 @@
     },
     "—" : {
       "shouldTranslate" : false
+    },
+    "Squirrel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eichhörnchen"
+          }
+        }
+      }
+    },
+    "Pig" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schwein"
+          }
+        }
+      }
+    },
+    "Donkey" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esel"
+          }
+        }
+      }
+    },
+    "Otter" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otter"
+          }
+        }
+      }
+    },
+    "Alpaca" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alpaka"
+          }
+        }
+      }
+    },
+    "Capybara" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capybara"
+          }
+        }
+      }
+    },
+    "Unicorn" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einhorn"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

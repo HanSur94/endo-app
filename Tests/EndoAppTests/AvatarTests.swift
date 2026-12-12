@@ -48,6 +48,17 @@ struct AvatarTests {
         #expect(Avatar.rabbit.isUnlocked(with: run(7)))
         #expect(!Avatar.dog.isUnlocked(with: run(13)))
         #expect(Avatar.dog.isUnlocked(with: run(14)))
+        #expect(!Avatar.squirrel.isUnlocked(with: run(4)))
+        #expect(Avatar.squirrel.isUnlocked(with: run(5)))
+        #expect(!Avatar.alpaca.isUnlocked(with: run(29)))
+        #expect(Avatar.alpaca.isUnlocked(with: run(30)))
+    }
+
+    /// The last rung: a companion that needs every one of 180 logged days.
+    @Test func theLastCompanion_joinsAt180LoggedDays() {
+        #expect(!Avatar.unicorn.isUnlocked(with: scattered(179)))
+        #expect(Avatar.unicorn.isUnlocked(with: scattered(180)))
+        #expect(Avatar.allCases.last == .unicorn)
     }
 
     // The requirement is the LONGEST run, so a companion earned by a run stays after the run ends.
@@ -84,7 +95,7 @@ struct AvatarTests {
     }
 
     @Test func names_areDistinctAndNonEmpty() {
-        #expect(Avatar.allCases.count == 17)
+        #expect(Avatar.allCases.count == 24)
         #expect(Set(Avatar.allCases.map(\.name)).count == Avatar.allCases.count)
         for avatar in Avatar.allCases {
             #expect(!avatar.name.isEmpty && !avatar.requirementText.isEmpty)
