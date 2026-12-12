@@ -18,6 +18,9 @@
 // list and are reworded here (raw enum values — the parity contract — are untouched; only the
 // display labels live in this object):
 //   - BodyRegion.SHOULDER "Shoulder" ⊃ "should" → reworded to "Neck / collarbone" (front-top region).
+//   - BodyRegion.SHOULDER_LEFT / SHOULDER_RIGHT (iOS "Left shoulder" / "Right shoulder", same "should"
+//     collision) → reworded to "Left collarbone / upper arm" / "Right collarbone / upper arm". Every
+//     other finer-area label (quick 261212-dar) is the iOS `plainLabel` verbatim.
 //   - SymptomType.GI_ENDO_BELLY "Bloating / nausea / gut": "nausea" ⊃ "use" → reworded "queasy".
 // The three the UI-SPEC already reworded (here→dropped, stops→"keeps it out", treatment→"hormonal
 // medication") are per-screen strings and land in later plans; none are reintroduced here.
@@ -149,7 +152,8 @@ object TrackingCopy : AuditableCopy {
         SymptomType.OTHER to "Something else",
     )
 
-    /** BodyRegion (10) → label. `SHOULDER` reworded off "Shoulder" (⊃ "should"). */
+    /** BodyRegion (36) → label. `SHOULDER` and the `SHOULDER_LEFT`/`SHOULDER_RIGHT` pair are reworded
+     *  off "shoulder" (⊃ "should"); the rest mirror the iOS `BodyRegion.plainLabel` verbatim. */
     val bodyRegionLabels: Map<BodyRegion, String> = mapOf(
         BodyRegion.LOWER_ABDOMEN_PELVIS to "Lower abdomen / pelvis",
         BodyRegion.LOWER_QUADRANT_LEFT to "Lower left side",
@@ -161,6 +165,32 @@ object TrackingCopy : AuditableCopy {
         BodyRegion.BLADDER to "Bladder",
         BodyRegion.CHEST_DIAPHRAGM to "Chest / diaphragm",
         BodyRegion.SHOULDER to "Neck / collarbone",
+        BodyRegion.HEAD to "Head",
+        BodyRegion.NECK to "Neck",
+        BodyRegion.SHOULDER_LEFT to "Left collarbone / upper arm",
+        BodyRegion.SHOULDER_RIGHT to "Right collarbone / upper arm",
+        BodyRegion.UPPER_BACK to "Upper back",
+        BodyRegion.MID_BACK to "Mid back",
+        BodyRegion.RIBS_LEFT to "Left ribs",
+        BodyRegion.RIBS_RIGHT to "Right ribs",
+        BodyRegion.UPPER_ABDOMEN to "Upper abdomen / stomach",
+        BodyRegion.MID_ABDOMEN to "Around the navel",
+        BodyRegion.FLANK_LEFT to "Left flank",
+        BodyRegion.FLANK_RIGHT to "Right flank",
+        BodyRegion.GROIN_LEFT to "Left groin",
+        BodyRegion.GROIN_RIGHT to "Right groin",
+        BodyRegion.PELVIC_FLOOR to "Pelvic floor / genital area",
+        BodyRegion.SACRUM_TAILBONE to "Sacrum / tailbone",
+        BodyRegion.HIP_LEFT to "Left hip",
+        BodyRegion.HIP_RIGHT to "Right hip",
+        BodyRegion.BUTTOCK_LEFT to "Left buttock",
+        BodyRegion.BUTTOCK_RIGHT to "Right buttock",
+        BodyRegion.THIGH_LEFT to "Left thigh (front)",
+        BodyRegion.THIGH_RIGHT to "Right thigh (front)",
+        BodyRegion.BACK_THIGH_LEFT to "Left thigh (back)",
+        BodyRegion.BACK_THIGH_RIGHT to "Right thigh (back)",
+        BodyRegion.LOWER_LEG_LEFT to "Left lower leg",
+        BodyRegion.LOWER_LEG_RIGHT to "Right lower leg",
     )
 
     /** FoodTag (9) → label. */
@@ -176,13 +206,14 @@ object TrackingCopy : AuditableCopy {
         FoodTag.OTHER to "Something else",
     )
 
-    /** ActivityType (5) → label. */
+    /** ActivityType (6) → label. Pickers render these in `ActivityType.pickerOrder` ("Something else" last). */
     val activityTypeLabels: Map<ActivityType, String> = mapOf(
         ActivityType.WALKING to "Walking",
         ActivityType.CARDIO to "Cardio",
         ActivityType.STRENGTH to "Strength",
         ActivityType.YOGA_STRETCHING to "Yoga / stretching",
         ActivityType.OTHER to "Something else",
+        ActivityType.CLIMBING to "Climbing / bouldering",
     )
 
     /** ActivityIntensity (3) → label. */

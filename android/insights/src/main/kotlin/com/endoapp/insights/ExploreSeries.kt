@@ -172,7 +172,7 @@ object ExploreSeriesCatalog {
     // reached the Explore chips, lanes, and scatter axes. Symptom labels reuse
     // CyclePhaseMapper.displayName; region/food wording mirrors the app's body-map and food-tag copy.
 
-    /** Curated human pain-region label. */
+    /** Curated human pain-region label. Mirrors the Swift `BodyRegion.displayName` verbatim. */
     fun regionLabel(region: BodyRegion): String = when (region) {
         BodyRegion.LOWER_ABDOMEN_PELVIS -> "Lower abdomen / pelvis"
         BodyRegion.LOWER_QUADRANT_LEFT -> "Lower left side"
@@ -184,6 +184,32 @@ object ExploreSeriesCatalog {
         BodyRegion.BLADDER -> "Bladder"
         BodyRegion.CHEST_DIAPHRAGM -> "Chest / diaphragm"
         BodyRegion.SHOULDER -> "Shoulder"
+        BodyRegion.HEAD -> "Head"
+        BodyRegion.NECK -> "Neck"
+        BodyRegion.SHOULDER_LEFT -> "Left shoulder"
+        BodyRegion.SHOULDER_RIGHT -> "Right shoulder"
+        BodyRegion.UPPER_BACK -> "Upper back"
+        BodyRegion.MID_BACK -> "Mid back"
+        BodyRegion.RIBS_LEFT -> "Left ribs"
+        BodyRegion.RIBS_RIGHT -> "Right ribs"
+        BodyRegion.UPPER_ABDOMEN -> "Upper abdomen / stomach"
+        BodyRegion.MID_ABDOMEN -> "Around the navel"
+        BodyRegion.FLANK_LEFT -> "Left flank"
+        BodyRegion.FLANK_RIGHT -> "Right flank"
+        BodyRegion.GROIN_LEFT -> "Left groin"
+        BodyRegion.GROIN_RIGHT -> "Right groin"
+        BodyRegion.PELVIC_FLOOR -> "Pelvic floor / genital area"
+        BodyRegion.SACRUM_TAILBONE -> "Sacrum / tailbone"
+        BodyRegion.HIP_LEFT -> "Left hip"
+        BodyRegion.HIP_RIGHT -> "Right hip"
+        BodyRegion.BUTTOCK_LEFT -> "Left buttock"
+        BodyRegion.BUTTOCK_RIGHT -> "Right buttock"
+        BodyRegion.THIGH_LEFT -> "Left thigh (front)"
+        BodyRegion.THIGH_RIGHT -> "Right thigh (front)"
+        BodyRegion.BACK_THIGH_LEFT -> "Left thigh (back)"
+        BodyRegion.BACK_THIGH_RIGHT -> "Right thigh (back)"
+        BodyRegion.LOWER_LEG_LEFT -> "Left lower leg"
+        BodyRegion.LOWER_LEG_RIGHT -> "Right lower leg"
     }
 
     /** Curated human food-tag label. */
@@ -200,7 +226,7 @@ object ExploreSeriesCatalog {
     }
 
     /** Every loggable series, in a stable order: per-symptom severity (11) → per-pain-region severity
-     *  (10) → per-food-tag presence (9) → the singleton fields. Ids are unique, dotted, and
+     *  (one per `BodyRegion`, 36) → per-food-tag presence (9) → the singleton fields. Ids are unique, dotted, and
      *  value-independent. */
     val all: List<ExploreSeries> = buildList {
         // Per-symptom-type severity — a DISTINCT selectable series each (NOT a lumped "symptoms").

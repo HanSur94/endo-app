@@ -85,6 +85,7 @@ object HealthRecordMapping {
     const val EXERCISE_YOGA = 83
     const val EXERCISE_PILATES = 48
     const val EXERCISE_STRETCHING = 71
+    const val EXERCISE_ROCK_CLIMBING = 51
 
     /** GOLF(32) — an intentionally UNMAPPED type, referenced by the test to prove the OTHER fallback. */
     const val EXERCISE_GOLF_UNMAPPED = 32
@@ -97,6 +98,9 @@ object HealthRecordMapping {
     )
     private val STRENGTH_TYPES = setOf(EXERCISE_STRENGTH_TRAINING, EXERCISE_WEIGHTLIFTING, EXERCISE_CALISTHENICS)
     private val YOGA_STRETCHING_TYPES = setOf(EXERCISE_YOGA, EXERCISE_PILATES, EXERCISE_STRETCHING)
+
+    /** iOS maps `HKWorkoutActivityType.climbing`; Health Connect's one climbing type is ROCK_CLIMBING. */
+    private val CLIMBING_TYPES = setOf(EXERCISE_ROCK_CLIMBING)
 
     // ---- Shared primitives ----
 
@@ -134,6 +138,7 @@ object HealthRecordMapping {
         in CARDIO_TYPES -> ActivityType.CARDIO.raw
         in STRENGTH_TYPES -> ActivityType.STRENGTH.raw
         in YOGA_STRETCHING_TYPES -> ActivityType.YOGA_STRETCHING.raw
+        in CLIMBING_TYPES -> ActivityType.CLIMBING.raw
         else -> ActivityType.OTHER.raw
     }
 

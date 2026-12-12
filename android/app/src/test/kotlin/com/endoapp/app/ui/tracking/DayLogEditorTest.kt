@@ -61,6 +61,29 @@ class DayLogEditorTest {
     }
 
     @Test
+    fun activityPicker_offersClimbing_andKeepsSomethingElseLast() {
+        composeRule.setContent {
+            BloomTheme {
+                DayLogEditorScreen(
+                    epochDay = day,
+                    loadDay = { null },
+                    persistDay = {},
+                    deleteDay = {},
+                    onDismiss = {},
+                )
+            }
+        }
+
+        // "climbing" is DECLARED after "other" (appended), but the picker shows "Something else" last.
+        val shownOrder = listOf("walking", "cardio", "strength", "yogaStretching", "climbing", "other")
+        val tops = shownOrder.map { raw ->
+            composeRule.onNodeWithTag("daylog.activity.type.$raw").assertExists().fetchSemanticsNode().positionInRoot.y
+        }
+        assertEquals("activity rows must render top-to-bottom in picker order", tops.sorted(), tops)
+        assertEquals(shownOrder.size, tops.toSet().size)
+    }
+
+    @Test
     fun untouchedSection_readsNotLogged_neverZero() {
         composeRule.setContent {
             BloomTheme {

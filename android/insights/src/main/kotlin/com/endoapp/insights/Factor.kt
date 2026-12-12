@@ -195,6 +195,7 @@ private fun activityLabel(type: ActivityType): String = when (type) {
     ActivityType.STRENGTH -> "strength training"
     ActivityType.YOGA_STRETCHING -> "yoga / stretching"
     ActivityType.OTHER -> "other activity"
+    ActivityType.CLIMBING -> "climbing"
 }
 
 private fun phaseLabel(phase: CyclePhase): String = when (phase) {

@@ -144,6 +144,8 @@ class HealthRecordMappingTest {
         assertEquals("strength", typeRaw(HealthRecordMapping.EXERCISE_WEIGHTLIFTING))
         assertEquals("yogaStretching", typeRaw(HealthRecordMapping.EXERCISE_YOGA))
         assertEquals("yogaStretching", typeRaw(HealthRecordMapping.EXERCISE_PILATES))
+        // iOS maps HKWorkoutActivityType.climbing → .climbing; Health Connect's analog is ROCK_CLIMBING.
+        assertEquals("climbing", typeRaw(HealthRecordMapping.EXERCISE_ROCK_CLIMBING))
 
         val row = HealthRecordMapping.exerciseSample("e1", start, end, HealthRecordMapping.EXERCISE_RUNNING, berlin, fixedClock)
         assertEquals("workouts", row.domainRaw)
@@ -258,6 +260,7 @@ class HealthRecordMappingTest {
         assertEquals(ExerciseSessionRecord.EXERCISE_TYPE_RUNNING, HealthRecordMapping.EXERCISE_RUNNING)
         assertEquals(ExerciseSessionRecord.EXERCISE_TYPE_BIKING, HealthRecordMapping.EXERCISE_BIKING)
         assertEquals(ExerciseSessionRecord.EXERCISE_TYPE_ELLIPTICAL, HealthRecordMapping.EXERCISE_ELLIPTICAL)
+        assertEquals(ExerciseSessionRecord.EXERCISE_TYPE_ROCK_CLIMBING, HealthRecordMapping.EXERCISE_ROCK_CLIMBING)
         assertEquals(ExerciseSessionRecord.EXERCISE_TYPE_STRENGTH_TRAINING, HealthRecordMapping.EXERCISE_STRENGTH_TRAINING)
         assertEquals(ExerciseSessionRecord.EXERCISE_TYPE_WEIGHTLIFTING, HealthRecordMapping.EXERCISE_WEIGHTLIFTING)
         assertEquals(ExerciseSessionRecord.EXERCISE_TYPE_YOGA, HealthRecordMapping.EXERCISE_YOGA)
