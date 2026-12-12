@@ -116,6 +116,8 @@ Items carried forward from previous milestone closes (release/device/human-gated
 | 260708-u6d | Android port plan doc (`.planning/research/ANDROID-PORT-PLAN.md`) | complete ✓ | 2026-07-08 |
 | 261211-myi | Dark-mode support: adaptive Bloom palette (light unchanged) | complete ✓ (verified in Simulator) | 2026-12-11 |
 | 261212-dar | User-feedback round: climbing, completed days + streaks, finer body map, feelings, affirmations, companions | complete ✓ (verified in Simulator) | 2026-12-12 |
+| 261212-spo | Thirteen more sports on iOS and Android, chip picker, own types for Health imports | complete ✓ (verified in Simulator) | 2026-12-12 |
+| 261212-deu | German on iOS: string catalog, German insight sentences and honesty gate, catalog tests (legal texts are a draft) | complete ✓ (verified in Simulator) | 2026-12-12 |
 
 ## Session Continuity
 
