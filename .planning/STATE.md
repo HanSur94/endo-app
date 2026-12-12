@@ -119,6 +119,7 @@ Items carried forward from previous milestone closes (release/device/human-gated
 | 261212-spo | Thirteen more sports on iOS and Android, chip picker, own types for Health imports | complete ✓ (verified in Simulator) | 2026-12-12 |
 | 261212-deu | German on iOS: string catalog, German insight sentences and honesty gate, catalog tests (legal texts are a draft) | complete ✓ (verified in Simulator) | 2026-12-12 |
 | 261212-cmp | The seven companions that were waiting (squirrel, pig, donkey, otter, alpaca, capybara, unicorn), drawn by hand; 24 in the app | complete ✓ (verified in Simulator) | 2026-12-12 |
+| 261212-rel | Release 1.1.0 (iOS 104, Android 110), homepage section "New in 1.1", what's-new store copy, privacy parity check fixed | complete ✓ (App Store upload not part of it) | 2026-12-12 |
 
 ## Session Continuity
 
