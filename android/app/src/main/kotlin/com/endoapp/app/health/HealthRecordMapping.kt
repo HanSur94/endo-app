@@ -87,20 +87,73 @@ object HealthRecordMapping {
     const val EXERCISE_STRETCHING = 71
     const val EXERCISE_ROCK_CLIMBING = 51
 
+    // More sports (iOS quick 261212-spo). Every value below was read off the real
+    // `ExerciseSessionRecord` class (connect-client 1.1.0) and is pinned by the SDK-parity test.
+    const val EXERCISE_STAIR_CLIMBING = 68
+    const val EXERCISE_STAIR_CLIMBING_MACHINE = 69
+    const val EXERCISE_BOOT_CAMP = 10
+    const val EXERCISE_DANCING = 16
+    const val EXERCISE_SOCCER = 64
+    const val EXERCISE_BASKETBALL = 5
+    const val EXERCISE_VOLLEYBALL = 78
+    const val EXERCISE_HANDBALL = 35
+    const val EXERCISE_ICE_HOCKEY = 38
+    const val EXERCISE_ROLLER_HOCKEY = 52
+    const val EXERCISE_RUGBY = 55
+    const val EXERCISE_BASEBALL = 4
+    const val EXERCISE_SOFTBALL = 65
+    const val EXERCISE_FOOTBALL_AMERICAN = 28
+    const val EXERCISE_FOOTBALL_AUSTRALIAN = 29
+    const val EXERCISE_CRICKET = 14
+    const val EXERCISE_TENNIS = 76
+    const val EXERCISE_BADMINTON = 2
+    const val EXERCISE_TABLE_TENNIS = 75
+    const val EXERCISE_SQUASH = 66
+    const val EXERCISE_RACQUETBALL = 50
+    const val EXERCISE_MARTIAL_ARTS = 44
+    const val EXERCISE_BOXING = 11
+    const val EXERCISE_SKIING = 61
+    const val EXERCISE_SNOWBOARDING = 62
+    const val EXERCISE_PADDLING = 46
+
     /** GOLF(32) — an intentionally UNMAPPED type, referenced by the test to prove the OTHER fallback. */
     const val EXERCISE_GOLF_UNMAPPED = 32
 
-    private val WALKING_TYPES = setOf(EXERCISE_WALKING, EXERCISE_HIKING)
+    // One set per app type, in the order of the iOS switch. Health Connect has NO type for horse riding
+    // (iOS `.equestrianSports`), jump rope, lacrosse, pickleball, kickboxing or wrestling, and neither
+    // platform has a pelvic floor workout type — so `HORSE_RIDING` and `PELVIC_FLOOR` are never imported
+    // here; they are logged by hand. Types iOS also leaves on the fallback (golf, sailing, surfing,
+    // skating, fencing, water polo, ...) stay on "other", as do GUIDED_BREATHING, EXERCISE_CLASS and
+    // SNOWSHOEING, which have no clear counterpart in the iOS switch.
+    private val WALKING_TYPES = setOf(EXERCISE_WALKING)
+    private val HIKING_TYPES = setOf(EXERCISE_HIKING)
+    private val RUNNING_TYPES = setOf(EXERCISE_RUNNING, EXERCISE_RUNNING_TREADMILL)
+    private val CYCLING_TYPES = setOf(EXERCISE_BIKING, EXERCISE_BIKING_STATIONARY)
+    private val SWIMMING_TYPES = setOf(EXERCISE_SWIMMING_POOL, EXERCISE_SWIMMING_OPEN_WATER)
     private val CARDIO_TYPES = setOf(
-        EXERCISE_RUNNING, EXERCISE_RUNNING_TREADMILL, EXERCISE_BIKING, EXERCISE_BIKING_STATIONARY,
-        EXERCISE_SWIMMING_POOL, EXERCISE_SWIMMING_OPEN_WATER, EXERCISE_HIIT, EXERCISE_ROWING,
-        EXERCISE_ROWING_MACHINE, EXERCISE_ELLIPTICAL,
+        EXERCISE_HIIT, EXERCISE_ELLIPTICAL, EXERCISE_STAIR_CLIMBING, EXERCISE_STAIR_CLIMBING_MACHINE,
+        EXERCISE_BOOT_CAMP,
     )
     private val STRENGTH_TYPES = setOf(EXERCISE_STRENGTH_TRAINING, EXERCISE_WEIGHTLIFTING, EXERCISE_CALISTHENICS)
-    private val YOGA_STRETCHING_TYPES = setOf(EXERCISE_YOGA, EXERCISE_PILATES, EXERCISE_STRETCHING)
+    private val YOGA_STRETCHING_TYPES = setOf(EXERCISE_YOGA, EXERCISE_STRETCHING)
+    private val PILATES_TYPES = setOf(EXERCISE_PILATES)
+    private val DANCING_TYPES = setOf(EXERCISE_DANCING)
 
     /** iOS maps `HKWorkoutActivityType.climbing`; Health Connect's one climbing type is ROCK_CLIMBING. */
     private val CLIMBING_TYPES = setOf(EXERCISE_ROCK_CLIMBING)
+    private val TEAM_SPORTS_TYPES = setOf(
+        EXERCISE_SOCCER, EXERCISE_BASKETBALL, EXERCISE_VOLLEYBALL, EXERCISE_HANDBALL, EXERCISE_ICE_HOCKEY,
+        EXERCISE_ROLLER_HOCKEY, EXERCISE_RUGBY, EXERCISE_BASEBALL, EXERCISE_SOFTBALL,
+        EXERCISE_FOOTBALL_AMERICAN, EXERCISE_FOOTBALL_AUSTRALIAN, EXERCISE_CRICKET,
+    )
+    private val RACKET_SPORTS_TYPES = setOf(
+        EXERCISE_TENNIS, EXERCISE_BADMINTON, EXERCISE_TABLE_TENNIS, EXERCISE_SQUASH, EXERCISE_RACQUETBALL,
+    )
+    private val MARTIAL_ARTS_TYPES = setOf(EXERCISE_MARTIAL_ARTS, EXERCISE_BOXING)
+    private val WINTER_SPORTS_TYPES = setOf(EXERCISE_SKIING, EXERCISE_SNOWBOARDING)
+
+    /** iOS `.rowing` covers the boat and the machine; Health Connect splits them. */
+    private val WATER_SPORTS_TYPES = setOf(EXERCISE_ROWING, EXERCISE_ROWING_MACHINE, EXERCISE_PADDLING)
 
     // ---- Shared primitives ----
 
@@ -135,10 +188,21 @@ object HealthRecordMapping {
     /** ActivityType raw for an `ExerciseSessionRecord.exerciseType` int; unmapped → "other" (A3). */
     fun activityTypeRaw(exerciseType: Int): String = when (exerciseType) {
         in WALKING_TYPES -> ActivityType.WALKING.raw
+        in HIKING_TYPES -> ActivityType.HIKING.raw
+        in RUNNING_TYPES -> ActivityType.RUNNING.raw
+        in CYCLING_TYPES -> ActivityType.CYCLING.raw
+        in SWIMMING_TYPES -> ActivityType.SWIMMING.raw
         in CARDIO_TYPES -> ActivityType.CARDIO.raw
         in STRENGTH_TYPES -> ActivityType.STRENGTH.raw
         in YOGA_STRETCHING_TYPES -> ActivityType.YOGA_STRETCHING.raw
+        in PILATES_TYPES -> ActivityType.PILATES.raw
+        in DANCING_TYPES -> ActivityType.DANCING.raw
         in CLIMBING_TYPES -> ActivityType.CLIMBING.raw
+        in TEAM_SPORTS_TYPES -> ActivityType.TEAM_SPORTS.raw
+        in RACKET_SPORTS_TYPES -> ActivityType.RACKET_SPORTS.raw
+        in MARTIAL_ARTS_TYPES -> ActivityType.MARTIAL_ARTS.raw
+        in WINTER_SPORTS_TYPES -> ActivityType.WINTER_SPORTS.raw
+        in WATER_SPORTS_TYPES -> ActivityType.WATER_SPORTS.raw
         else -> ActivityType.OTHER.raw
     }
 

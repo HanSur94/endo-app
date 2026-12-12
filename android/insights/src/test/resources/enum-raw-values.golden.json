@@ -5,7 +5,7 @@
   "BodyRegion": ["lowerAbdomenPelvis", "lowerQuadrantLeft", "lowerQuadrantRight", "lowerBack", "hips", "upperThighs", "rectalBowel", "bladder", "chestDiaphragm", "shoulder", "head", "neck", "shoulderLeft", "shoulderRight", "upperBack", "midBack", "ribsLeft", "ribsRight", "upperAbdomen", "midAbdomen", "flankLeft", "flankRight", "groinLeft", "groinRight", "pelvicFloor", "sacrumTailbone", "hipLeft", "hipRight", "buttockLeft", "buttockRight", "thighLeft", "thighRight", "backThighLeft", "backThighRight", "lowerLegLeft", "lowerLegRight"],
   "FlowIntensity": ["spotting", "light", "medium", "heavy"],
   "FoodTag": ["dairy", "glutenWheat", "caffeine", "alcohol", "highSugar", "highFODMAP", "redProcessedMeat", "largeMeal", "other"],
-  "ActivityType": ["walking", "cardio", "strength", "yogaStretching", "other", "climbing"],
+  "ActivityType": ["walking", "cardio", "strength", "yogaStretching", "other", "climbing", "running", "cycling", "swimming", "hiking", "pilates", "pelvicFloor", "dancing", "teamSports", "racketSports", "martialArts", "horseRiding", "winterSports", "waterSports"],
   "ActivityIntensity": ["low", "medium", "high"],
   "SleepQuality": ["poor", "okay", "good"],
   "CyclePhase": ["menstrual", "follicular", "ovulatory", "luteal"]

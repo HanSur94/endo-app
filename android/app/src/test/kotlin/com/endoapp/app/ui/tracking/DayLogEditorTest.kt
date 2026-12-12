@@ -61,7 +61,7 @@ class DayLogEditorTest {
     }
 
     @Test
-    fun activityPicker_offersClimbing_andKeepsSomethingElseLast() {
+    fun activityPicker_offersAllNineteenTypes_inPickerOrder_somethingElseLast() {
         composeRule.setContent {
             BloomTheme {
                 DayLogEditorScreen(
@@ -74,8 +74,15 @@ class DayLogEditorTest {
             }
         }
 
-        // "climbing" is DECLARED after "other" (appended), but the picker shows "Something else" last.
-        val shownOrder = listOf("walking", "cardio", "strength", "yogaStretching", "climbing", "other")
+        // Every type after "other" is DECLARED after it (appended), but the picker shows the iOS
+        // `pickerOrder` with "Something else" last.
+        val shownOrder = listOf(
+            "walking", "hiking", "running", "cycling", "swimming",
+            "cardio", "strength", "yogaStretching", "pilates", "pelvicFloor",
+            "dancing", "climbing", "teamSports", "racketSports", "martialArts",
+            "horseRiding", "winterSports", "waterSports",
+            "other",
+        )
         val tops = shownOrder.map { raw ->
             composeRule.onNodeWithTag("daylog.activity.type.$raw").assertExists().fetchSemanticsNode().positionInRoot.y
         }

@@ -196,6 +196,19 @@ private fun activityLabel(type: ActivityType): String = when (type) {
     ActivityType.YOGA_STRETCHING -> "yoga / stretching"
     ActivityType.OTHER -> "other activity"
     ActivityType.CLIMBING -> "climbing"
+    ActivityType.RUNNING -> "running"
+    ActivityType.CYCLING -> "cycling"
+    ActivityType.SWIMMING -> "swimming"
+    ActivityType.HIKING -> "hiking"
+    ActivityType.PILATES -> "pilates"
+    ActivityType.PELVIC_FLOOR -> "pelvic floor exercises"
+    ActivityType.DANCING -> "dancing"
+    ActivityType.TEAM_SPORTS -> "team sports"
+    ActivityType.RACKET_SPORTS -> "racket sports"
+    ActivityType.MARTIAL_ARTS -> "martial arts"
+    ActivityType.HORSE_RIDING -> "horse riding"
+    ActivityType.WINTER_SPORTS -> "skiing / snowboarding"
+    ActivityType.WATER_SPORTS -> "rowing / paddling"
 }
 
 private fun phaseLabel(phase: CyclePhase): String = when (phase) {

@@ -50,4 +50,20 @@ class TrackingCopyLabelsTest {
         assertEquals("Climbing / bouldering", TrackingCopy.activityTypeLabels[ActivityType.CLIMBING])
         assertEquals("Something else", TrackingCopy.activityTypeLabels[ActivityType.OTHER])
     }
+
+    @Test
+    fun activityTypeLabels_matchTheIosPlainLabels() {
+        // `Sources/EndoApp/Domain/ActivityType.swift` `plainLabel`, verbatim, in declaration order.
+        assertEquals(
+            listOf(
+                "Walking", "Cardio", "Strength", "Yoga / stretching", "Something else",
+                "Climbing / bouldering", "Running", "Cycling", "Swimming", "Hiking", "Pilates",
+                "Pelvic floor exercises", "Dancing", "Team sports", "Racket sports", "Martial arts",
+                "Horse riding", "Skiing / snowboarding", "Rowing / paddling",
+            ),
+            ActivityType.entries.map { TrackingCopy.activityTypeLabels.getValue(it) },
+        )
+        // No two types share a label (the report and the pickers show the label alone).
+        assertEquals(ActivityType.entries.size, TrackingCopy.activityTypeLabels.values.toSet().size)
+    }
 }

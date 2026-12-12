@@ -46,17 +46,30 @@ class CatalogPresentationTest {
     }
 
     @Test
-    fun activityPickerOrder_keepsSomethingElseLast() {
-        // Declaration (persisted) order has CLIMBING appended AFTER OTHER...
-        assertEquals(ActivityType.CLIMBING, ActivityType.entries.last())
-        // ...but the pickers show the named types first and "Something else" last.
+    fun activityPickerOrder_matchesIos_andKeepsSomethingElseLast() {
+        // Declaration (persisted) order has every later case appended AFTER OTHER...
+        assertEquals(4, ActivityType.entries.indexOf(ActivityType.OTHER))
+        assertEquals(ActivityType.WATER_SPORTS, ActivityType.entries.last())
+        // ...but the pickers show the iOS `pickerOrder`: everyday movement, gym and studio, sports,
+        // and "Something else" last.
         assertEquals(
             listOf(
-                ActivityType.WALKING, ActivityType.CARDIO, ActivityType.STRENGTH,
-                ActivityType.YOGA_STRETCHING, ActivityType.CLIMBING, ActivityType.OTHER,
+                "walking", "hiking", "running", "cycling", "swimming",
+                "cardio", "strength", "yogaStretching", "pilates", "pelvicFloor",
+                "dancing", "climbing", "teamSports", "racketSports", "martialArts",
+                "horseRiding", "winterSports", "waterSports",
+                "other",
             ),
-            ActivityType.pickerOrder,
+            ActivityType.pickerOrder.map { it.raw },
         )
+        assertEquals(ActivityType.OTHER, ActivityType.pickerOrder.last())
+    }
+
+    @Test
+    fun activityPickerOrder_isAPermutationOfEveryType() {
+        // A case added to the enum but forgotten in the picker order fails here.
+        assertEquals(19, ActivityType.entries.size)
+        assertEquals(ActivityType.entries.size, ActivityType.pickerOrder.size)
         assertEquals(ActivityType.entries.toSet(), ActivityType.pickerOrder.toSet())
     }
 }

@@ -30,12 +30,21 @@ private val selectableBodyRegions: List<BodyRegion> = BodyRegion.entries.filterN
 /** The areas offered for a NEW mark, in declaration order (iOS `BodyRegion.selectable`). */
 val BodyRegion.Companion.selectable: List<BodyRegion> get() = selectableBodyRegions
 
-private val activityPickerOrder: List<ActivityType> =
-    ActivityType.entries.filter { it != ActivityType.OTHER } + ActivityType.OTHER
+private val activityPickerOrder: List<ActivityType> = listOf(
+    ActivityType.WALKING, ActivityType.HIKING, ActivityType.RUNNING, ActivityType.CYCLING, ActivityType.SWIMMING,
+    ActivityType.CARDIO, ActivityType.STRENGTH, ActivityType.YOGA_STRETCHING, ActivityType.PILATES,
+    ActivityType.PELVIC_FLOOR,
+    ActivityType.DANCING, ActivityType.CLIMBING, ActivityType.TEAM_SPORTS, ActivityType.RACKET_SPORTS,
+    ActivityType.MARTIAL_ARTS,
+    ActivityType.HORSE_RIDING, ActivityType.WINTER_SPORTS, ActivityType.WATER_SPORTS,
+    ActivityType.OTHER,
+)
 
 /**
- * The order the activity pickers show (iOS `ActivityType.pickerOrder`): the named types first,
- * "Something else" LAST. `entries` keeps the persisted declaration order, where `CLIMBING` had to be
- * appended after `OTHER`.
+ * The order the activity pickers show (iOS `ActivityType.pickerOrder`, same sequence): everyday
+ * movement first, then gym and studio, then sports, and "Something else" LAST. `entries` keeps the
+ * persisted declaration order, where every case added after 1.0 had to be appended after `OTHER`.
+ * `CatalogPresentationTest` checks that this is a permutation of `entries`, so a new case cannot be
+ * forgotten here.
  */
 val ActivityType.Companion.pickerOrder: List<ActivityType> get() = activityPickerOrder

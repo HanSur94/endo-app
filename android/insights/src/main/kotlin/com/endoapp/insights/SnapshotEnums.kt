@@ -125,7 +125,23 @@ enum class ActivityType(val raw: String) {
 
     /** Climbing / bouldering (iOS quick 261212-dar). Appended AFTER `OTHER` so the declaration order of
      *  the 1.0 cases, which the parity test pins, is untouched. Pickers show `OTHER` last regardless. */
-    CLIMBING("climbing");
+    CLIMBING("climbing"),
+
+    // More sports (iOS quick 261212-spo). Appended in the Swift declaration order; the golden file
+    // mirrors it. The order the pickers show lives app-side (`ActivityType.pickerOrder`).
+    RUNNING("running"),
+    CYCLING("cycling"),
+    SWIMMING("swimming"),
+    HIKING("hiking"),
+    PILATES("pilates"),
+    PELVIC_FLOOR("pelvicFloor"),
+    DANCING("dancing"),
+    TEAM_SPORTS("teamSports"),
+    RACKET_SPORTS("racketSports"),
+    MARTIAL_ARTS("martialArts"),
+    HORSE_RIDING("horseRiding"),
+    WINTER_SPORTS("winterSports"),
+    WATER_SPORTS("waterSports");
 
     companion object {
         /** Defensive decode: an unknown or `null` raw maps to `OTHER` (the free-text sink), never throws. */

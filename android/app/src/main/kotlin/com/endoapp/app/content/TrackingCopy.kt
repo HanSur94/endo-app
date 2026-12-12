@@ -206,7 +206,7 @@ object TrackingCopy : AuditableCopy {
         FoodTag.OTHER to "Something else",
     )
 
-    /** ActivityType (6) → label. Pickers render these in `ActivityType.pickerOrder` ("Something else" last). */
+    /** ActivityType (19) → label. Pickers render these in `ActivityType.pickerOrder` ("Something else" last). */
     val activityTypeLabels: Map<ActivityType, String> = mapOf(
         ActivityType.WALKING to "Walking",
         ActivityType.CARDIO to "Cardio",
@@ -214,6 +214,19 @@ object TrackingCopy : AuditableCopy {
         ActivityType.YOGA_STRETCHING to "Yoga / stretching",
         ActivityType.OTHER to "Something else",
         ActivityType.CLIMBING to "Climbing / bouldering",
+        ActivityType.RUNNING to "Running",
+        ActivityType.CYCLING to "Cycling",
+        ActivityType.SWIMMING to "Swimming",
+        ActivityType.HIKING to "Hiking",
+        ActivityType.PILATES to "Pilates",
+        ActivityType.PELVIC_FLOOR to "Pelvic floor exercises",
+        ActivityType.DANCING to "Dancing",
+        ActivityType.TEAM_SPORTS to "Team sports",
+        ActivityType.RACKET_SPORTS to "Racket sports",
+        ActivityType.MARTIAL_ARTS to "Martial arts",
+        ActivityType.HORSE_RIDING to "Horse riding",
+        ActivityType.WINTER_SPORTS to "Skiing / snowboarding",
+        ActivityType.WATER_SPORTS to "Rowing / paddling",
     )
 
     /** ActivityIntensity (3) → label. */
