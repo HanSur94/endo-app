@@ -403,23 +403,27 @@ struct HomeView: View {
     /// empty result would misreport a day that actually has logged symptoms/bleeding as "Note only",
     /// misrepresenting the user's own health data. On failure we say so explicitly instead.
     private func summaryLine(for date: Date) -> String {
-        let cal = Calendar.current
+        // Each row asks the store for ITS day only (issue #39). Loading the three whole tables per row
+        // made the history list cost rows × all records.
+        let (start, end) = SwiftDataRepository.dayBounds(date)
         let readings: [SchemaV1.SymptomReading]
         let events: [SchemaV1.BleedingEvent]
         let factors: [SchemaV1.FactorReading]
         do {
-            readings = try modelContext.fetch(FetchDescriptor<SchemaV1.SymptomReading>())
-            events = try modelContext.fetch(FetchDescriptor<SchemaV1.BleedingEvent>())
-            factors = try modelContext.fetch(FetchDescriptor<SchemaV1.FactorReading>())
+            readings = try modelContext.fetch(FetchDescriptor<SchemaV1.SymptomReading>(
+                predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))
+            events = try modelContext.fetch(FetchDescriptor<SchemaV1.BleedingEvent>(
+                predicate: #Predicate { $0.occurredAt >= start && $0.occurredAt < end }))
+            factors = try modelContext.fetch(FetchDescriptor<SchemaV1.FactorReading>(
+                predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))
         } catch {
             // Don't fabricate "Note only" from a failed read — make the failure visible so a transient
             // store error never masquerades as "no data logged".
             return String(localized: "Couldn't load this day")
         }
-        let symptomCount = readings.filter { cal.isDate($0.occurredOn, inSameDayAs: date) }.count
+        let symptomCount = readings.count
 
-        let bleeding = events.first { cal.isDate($0.occurredAt, inSameDayAs: date) }
-            .flatMap { FlowIntensity(raw: $0.flowRaw) }
+        let bleeding = events.first.flatMap { FlowIntensity(raw: $0.flowRaw) }
 
         var parts: [String] = []
         if symptomCount > 0 {
@@ -435,7 +439,7 @@ struct HomeView: View {
         }
         // Feelings logged that day (quick 261212-dar): a count only, like the symptoms.
         let feelingCount = Set(factors
-            .filter { cal.isDate($0.occurredOn, inSameDayAs: date) && FactorKind(raw: $0.kindRaw) == .emotion }
+            .filter { FactorKind(raw: $0.kindRaw) == .emotion }
             .compactMap { EmotionTag(raw: $0.valueRaw) }).count
         if feelingCount > 0 {
             parts.append(feelingCount == 1

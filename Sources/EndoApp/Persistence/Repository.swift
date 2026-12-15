@@ -474,9 +474,9 @@ struct SwiftDataRepository: Repository {
 
     func factorReadings(on day: Date) throws -> [SchemaV1.FactorReading] {
         assertConsented()   // WR-05: reads health rows — assert the ONBD-01 precondition like its siblings.
-        let cal = Calendar.current
-        return try context.fetch(FetchDescriptor<SchemaV1.FactorReading>())
-            .filter { cal.isDate($0.occurredOn, inSameDayAs: day) }
+        let (start, end) = Self.dayBounds(day)
+        return try context.fetch(FetchDescriptor<SchemaV1.FactorReading>(
+            predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))
     }
 
     func factorDays() throws -> [FactorDay] {
@@ -709,9 +709,9 @@ struct SwiftDataRepository: Repository {
 
     func importedSamples(on day: Date) throws -> [SchemaV1.ImportedSample] {
         assertConsented()   // ONBD-01 / V4 — first statement, like every sibling read.
-        let cal = Calendar.current
-        return try context.fetch(FetchDescriptor<SchemaV1.ImportedSample>())
-            .filter { cal.isDate($0.day, inSameDayAs: day) }
+        let (start, end) = Self.dayBounds(day)
+        return try context.fetch(FetchDescriptor<SchemaV1.ImportedSample>(
+            predicate: #Predicate { $0.day >= start && $0.day < end }))
     }
 
     func upsertImportedSample(_ value: ImportedSampleValue) throws {
@@ -729,8 +729,8 @@ struct SwiftDataRepository: Repository {
     /// responsible for exactly one `context.save()` so a batch is all-or-nothing.
     private func applyUpsert(_ value: ImportedSampleValue) throws {
         let uuidString = value.hkUUID.uuidString
-        let existing = try context.fetch(FetchDescriptor<SchemaV1.ImportedSample>())
-            .filter { $0.hkSampleUUID == uuidString }
+        let existing = try context.fetch(FetchDescriptor<SchemaV1.ImportedSample>(
+            predicate: #Predicate { $0.hkSampleUUID == uuidString }))
         let row = existing.first ?? {
             let created = SchemaV1.ImportedSample(hkSampleUUID: uuidString)
             context.insert(created)
@@ -1115,30 +1115,39 @@ struct SwiftDataRepository: Repository {
 
     private static func clampSeverity(_ value: Int) -> Int { min(10, max(0, value)) }
 
+    /// The half-open range `[start of day, start of next day)` in the user's calendar. The per-day reads
+    /// below push this range into the store as a predicate, so they load one day's rows instead of the
+    /// whole table (issue #39). Same day semantics as `Calendar.isDate(_:inSameDayAs:)`.
+    static func dayBounds(_ day: Date, calendar: Calendar = .current) -> (start: Date, end: Date) {
+        let start = calendar.startOfDay(for: day)
+        let end = calendar.date(byAdding: .day, value: 1, to: start) ?? start.addingTimeInterval(86_400)
+        return (start, end)
+    }
+
     /// All symptom readings recorded on `day` (consumed by the editor preload + edit/delete tests).
     func symptomReadings(on day: Date) throws -> [SchemaV1.SymptomReading] {
-        let cal = Calendar.current
-        return try context.fetch(FetchDescriptor<SchemaV1.SymptomReading>())
-            .filter { cal.isDate($0.occurredOn, inSameDayAs: day) }
+        let (start, end) = Self.dayBounds(day)
+        return try context.fetch(FetchDescriptor<SchemaV1.SymptomReading>(
+            predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))
     }
 
     /// All pain points recorded on `day` (consumed by the body-map preload + SYMP-02 binding tests).
     func painPoints(on day: Date) throws -> [SchemaV1.PainPoint] {
-        let cal = Calendar.current
-        return try context.fetch(FetchDescriptor<SchemaV1.PainPoint>())
-            .filter { cal.isDate($0.occurredOn, inSameDayAs: day) }
+        let (start, end) = Self.dayBounds(day)
+        return try context.fetch(FetchDescriptor<SchemaV1.PainPoint>(
+            predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))
     }
 
     private func bleedingEvents(on day: Date) throws -> [SchemaV1.BleedingEvent] {
-        let cal = Calendar.current
-        return try context.fetch(FetchDescriptor<SchemaV1.BleedingEvent>())
-            .filter { cal.isDate($0.occurredAt, inSameDayAs: day) }
+        let (start, end) = Self.dayBounds(day)
+        return try context.fetch(FetchDescriptor<SchemaV1.BleedingEvent>(
+            predicate: #Predicate { $0.occurredAt >= start && $0.occurredAt < end }))
     }
 
     private func dayEntries(on day: Date) throws -> [SchemaV1.DayEntry] {
-        let cal = Calendar.current
-        return try context.fetch(FetchDescriptor<SchemaV1.DayEntry>())
-            .filter { cal.isDate($0.date, inSameDayAs: day) }
+        let (start, end) = Self.dayBounds(day)
+        return try context.fetch(FetchDescriptor<SchemaV1.DayEntry>(
+            predicate: #Predicate { $0.date >= start && $0.date < end }))
     }
 
     private func dayEntry(on day: Date) throws -> SchemaV1.DayEntry? {
