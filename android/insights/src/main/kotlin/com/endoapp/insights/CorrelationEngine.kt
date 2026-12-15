@@ -51,8 +51,28 @@ object CorrelationEngine {
 
     /** The `.correlation` `List<Insight>` for these snapshots as of the injected [asOf] day (never read from
      *  the clock inside → deterministic). Maps the shared survivor pipeline to public insights. */
-    fun insights(from: List<DaySnapshot>, asOf: LocalDate): List<Insight> =
-        scoredSurvivors(from = from, asOf = asOf).map { it.makeInsight() }
+    fun insights(from: List<DaySnapshot>, asOf: LocalDate): List<Insight> {
+        val result = pipeline(from = from, asOf = asOf)
+        // Issue #25: after the gated findings, the few EARLY patterns — pairs that are not there yet but
+        // clear a looser, stated bar. Worded as early, at the lowest confidence, never re-framed as a
+        // recommendation ([scoredCandidates] returns the gated survivors only).
+        return result.survivors.map { it.makeInsight() } + result.emerging.map { it.makeEmergingInsight() }
+    }
+
+    // MARK: - Early patterns (GitHub issue #25)
+
+    /** False-discovery rate for an EARLY pattern: about one in four of them is expected to be chance.
+     *  The gated findings keep [fdrQ] (one in ten). */
+    const val emergingQ: Double = 0.25
+
+    /** At most this many early patterns are shown. */
+    const val emergingTopN: Int = 2
+
+    /** With this many observed days a pattern is no longer "early": it either cleared the gate or it did not. */
+    const val emergingMaxDays: Int = 60
+
+    /** The observed days the early card names as "a firmer picture". */
+    const val firmerPictureDays: Int = 30
 
     /** PACKAGE-INTERNAL typed accessor for `RecommendationsEngine` (Phase 11 / plan 07). Returns EXACTLY the
      *  same survivors [insights] emits, in the SAME deterministic order, but as typed [CorrelationFinding]s
@@ -64,7 +84,13 @@ object CorrelationEngine {
     /** The SINGLE shared survivor pipeline (steps 0–6) feeding BOTH [insights] and [scoredCandidates]. Returns
      *  the sorted, gate-filtered (`confidence >= LOW`), top-N survivors. The public `.correlation` behavior
      *  stays byte-identical whichever entry point calls it. */
-    private fun scoredSurvivors(from: List<DaySnapshot>, asOf: LocalDate): List<ScoredCandidate> {
+    private fun scoredSurvivors(from: List<DaySnapshot>, asOf: LocalDate): List<ScoredCandidate> =
+        pipeline(from = from, asOf = asOf).survivors
+
+    private class PipelineResult(val survivors: List<ScoredCandidate>, val emerging: List<Candidate>)
+
+    /** Steps 0–6 once, for both outputs: the gated `survivors` and the `emerging` early patterns. */
+    private fun pipeline(from: List<DaySnapshot>, asOf: LocalDate): PipelineResult {
         // (0) DEFEND THE PACKAGE BOUNDARY (CR-01/WR-04): a caller that supplies two snapshots with the same
         //     `day` (un-normalized dates, a repository mapping bug, a fixture) must NOT crash the pipeline.
         //     Collapse to ONE snapshot per `day` deterministically — keep the LAST by input order
@@ -103,7 +129,7 @@ object CorrelationEngine {
             }
         }
 
-        if (candidates.isEmpty()) return emptyList()
+        if (candidates.isEmpty()) return PipelineResult(emptyList(), emptyList())
 
         // (3) Collect ALL K p-values and run BH-FDR ONCE over the full candidate set (NEVER per-pair).
         val pValues = candidates.map { it.pValue }
@@ -133,9 +159,31 @@ object CorrelationEngine {
         // (6) Emit ONLY the top-5 surviving candidates whose confidence >= LOW. Below-gate (`NONE`) pairs are
         //     NOT emitted at all — so "the engine surfaces zero false positives" is direct and the top-N cap
         //     is over gate-ELIGIBLE survivors only (a withheld `NONE` never occupies a slot).
-        return sorted
+        val survivors = sorted
             .filter { it.confidence >= InsightConfidence.LOW }
             .take(topN)
+
+        // (7) Early patterns (issue #25): pairs the gate withheld that still have a medium effect and clear
+        //     the looser `emergingQ` over the SAME family of tests, while the data is young. A pair already
+        //     shown as a finding (by either arm) is not repeated as an early pattern.
+        val emergingPasses = CorrelationStats.benjaminiHochbergPasses(pValues, q = emergingQ)
+        val namedPairs = survivors.map { it.candidate.pairName }.toMutableSet()
+        val emerging = mutableListOf<Candidate>()
+        val eligible = candidates
+            .filterIndexed { idx, c ->
+                emergingPasses.contains(idx) && !passingIndices.contains(idx) &&
+                    c.effectMagnitude >= c.mediumFloor && c.pairedDays < emergingMaxDays
+            }
+            .sortedWith(
+                compareBy<Candidate> { it.pValue }
+                    .thenByDescending { it.effectMagnitude }
+                    .thenBy { it.signalKey },
+            )
+        for (candidate in eligible) {
+            if (emerging.size >= emergingTopN) break
+            if (namedPairs.add(candidate.pairName)) emerging.add(candidate)
+        }
+        return PipelineResult(survivors, emerging)
     }
 
     // MARK: - (1) Cycle-phase labelling — reuse CyclePhaseMapper's windows VERBATIM (D-04/D-17).
@@ -369,7 +417,39 @@ object CorrelationEngine {
         val pValue: Double,
         val mediumFloor: Double,
         val largeFloor: Double,
-    )
+    ) {
+        /** The factor and target, whichever arm tested them. */
+        val pairName: String get() = "$factorLabel\u001F$targetLabel"
+
+        /** The EARLY-pattern card (issue #25): says what was seen, on how many days, that it may fade, and
+         *  how many more days give a firmer picture. Lowest confidence; its own signal key, so dismissing
+         *  the early card does not hide a later gated finding. */
+        fun makeEmergingInsight(): Insight {
+            val target = targetLabel.lowercase()
+            val headline = when (val a = arm) {
+                is Arm.Severity ->
+                    if (a.meanDiff.isFinite() && a.meanDiff < 0) "Early pattern: lower $target severity on days you logged $factorLabel"
+                    else "Early pattern: higher $target severity on days you logged $factorLabel"
+                is Arm.Presence ->
+                    if (a.direction == RecommendationDirection.BENEFICIAL) "Early pattern: $target logged less often on days you logged $factorLabel"
+                    else "Early pattern: $target logged more often on days you logged $factorLabel"
+            }
+            val remaining = firmerPictureDays - pairedDays
+            var detail = "Based on $pairedDays observed days so far \u2014 too few to be sure, and it may fade as you log more."
+            if (remaining == 1) detail += " One more observed day gives a firmer picture."
+            else if (remaining > 1) detail += " About $remaining more observed days give a firmer picture."
+            return Insight.derived(
+                kind = InsightKind.CORRELATION,
+                window = TrendWindow.ALL_TIME,
+                signalKey = "emerging.$signalKey",
+                headline = headline,
+                detail = detail,
+                confidence = InsightConfidence.LOW,
+                points = emptyList(),
+                sampleSize = pairedDays,
+            )
+        }
+    }
 
     /** A candidate with its computed `InsightConfidence` (`NONE` ⇒ withheld, never emitted). */
     private data class ScoredCandidate(val candidate: Candidate, val confidence: InsightConfidence) {

@@ -50,8 +50,24 @@ enum CorrelationEngine {
         // `.correlation` `[Insight]` via `makeInsight()`; `scoredCandidates(...)` maps the SAME survivors
         // to typed `[CorrelationFinding]`. A finding exists iff the correlation insight exists, with
         // identical signalKey/confidence/pairedDays — the math runs once.
-        scoredSurvivors(from: rawSnapshots, asOf: today, calendar: calendar).map { $0.makeInsight() }
+        let result = pipeline(from: rawSnapshots, asOf: today, calendar: calendar)
+        // Issue #25: after the gated findings, the few EARLY patterns — pairs that are not there yet but
+        // clear a looser, stated bar. Worded as early, at the lowest confidence, never re-framed as a
+        // recommendation (`scoredCandidates` returns the gated survivors only).
+        return result.survivors.map { $0.makeInsight() } + result.emerging.map { $0.makeEmergingInsight() }
     }
+
+    // MARK: - Early patterns (GitHub issue #25)
+
+    /// False-discovery rate for an EARLY pattern: about one in four of them is expected to be chance.
+    /// The gated findings keep `fdrQ` (one in ten).
+    static let emergingQ = 0.25
+    /// At most this many early patterns are shown.
+    static let emergingTopN = 2
+    /// With this many observed days a pattern is no longer "early": it either cleared the gate or it did not.
+    static let emergingMaxDays = 60
+    /// The observed days the early card names as "a firmer picture".
+    static let firmerPictureDays = 30
 
     /// PACKAGE-INTERNAL (NOT public) typed accessor for `RecommendationsEngine` (Phase 11, INST-05, D-01;
     /// RESEARCH Pattern 2 Option A). Returns EXACTLY the same survivors `insights(...)` emits, in the SAME
@@ -76,6 +92,15 @@ enum CorrelationEngine {
         asOf today: Date,
         calendar: Calendar
     ) -> [ScoredCandidate] {
+        pipeline(from: rawSnapshots, asOf: today, calendar: calendar).survivors
+    }
+
+    /// Steps 0–6 once, for both outputs: the gated `survivors` and the `emerging` early patterns.
+    private static func pipeline(
+        from rawSnapshots: [DaySnapshot],
+        asOf today: Date,
+        calendar: Calendar
+    ) -> (survivors: [ScoredCandidate], emerging: [Candidate]) {
         // (0) DEFEND THE PACKAGE BOUNDARY (CR-01/WR-04): the `DaySnapshot` header documents "one per
         //     calendar day," but nothing upstream enforces it. A caller that supplies two snapshots with
         //     the same `day` (un-normalized dates, a repository mapping bug, a fixture) must NOT crash the
@@ -128,7 +153,7 @@ enum CorrelationEngine {
             }
         }
 
-        guard !candidates.isEmpty else { return [] }
+        guard !candidates.isEmpty else { return ([], []) }
 
         // (3) Collect ALL K p-values and run BH-FDR ONCE over the full candidate set (NEVER per-pair).
         let pValues = candidates.map(\.pValue)
@@ -163,10 +188,29 @@ enum CorrelationEngine {
         // (6) Emit ONLY the top-5 surviving candidates whose confidence >= .low. Below-gate (`.none`) pairs
         //     are NOT emitted at all — so "the engine surfaces zero false positives" is direct and the
         //     top-N cap is over gate-ELIGIBLE survivors only (a withheld `.none` never occupies a slot).
-        return scored
-            .filter { $0.confidence >= .low }
-            .prefix(topN)
-            .map { $0 }
+        let survivors = Array(scored.filter { $0.confidence >= .low }.prefix(topN))
+
+        // (7) Early patterns (issue #25): pairs the gate withheld that still have a medium effect and
+        //     clear the looser `emergingQ` over the SAME family of tests, while the data is young. A pair
+        //     already shown as a finding (by either arm) is not repeated as an early pattern.
+        let emergingPasses = CorrelationStats.benjaminiHochbergPasses(pValues, q: emergingQ)
+        var namedPairs = Set(survivors.map { $0.candidate.pairName })
+        var emerging: [Candidate] = []
+        let eligible = candidates.enumerated()
+            .filter { idx, c in
+                emergingPasses.contains(idx) && !passingIndices.contains(idx)
+                    && c.effectMagnitude >= c.mediumFloor && c.pairedDays < emergingMaxDays
+            }
+            .map(\.element)
+            .sorted { a, b in
+                if a.pValue != b.pValue { return a.pValue < b.pValue }
+                if a.effectMagnitude != b.effectMagnitude { return a.effectMagnitude > b.effectMagnitude }
+                return a.signalKey < b.signalKey
+            }
+        for candidate in eligible where emerging.count < emergingTopN {
+            if namedPairs.insert(candidate.pairName).inserted { emerging.append(candidate) }
+        }
+        return (survivors, emerging)
     }
 
     // MARK: - (1) Cycle-phase labelling — reuse CyclePhaseMapper's windows VERBATIM (D-04/D-17).
@@ -422,6 +466,51 @@ enum CorrelationEngine {
         let pValue: Double
         let mediumFloor: Double
         let largeFloor: Double
+
+        /// The factor and target, whichever arm tested them.
+        var pairName: String { "\(factorLabel)\u{1F}\(targetLabel)" }
+
+        /// The EARLY-pattern card (issue #25): says what was seen, on how many days, that it may fade,
+        /// and how many more days give a firmer picture. Lowest confidence; its own signal key, so
+        /// dismissing the early card does not hide a later gated finding.
+        func makeEmergingInsight() -> Insight {
+            let headline: String
+            switch arm {
+            case .severity(let meanDiff):
+                headline = (meanDiff.isFinite && meanDiff < 0)
+                    ? loc("Early pattern: lower \(targetLabel.lowercased()) severity on days you logged \(factorLabel)",
+                          de: "Frühes Muster: \(targetLabel) \u{2013} niedrigere Stärke an Tagen mit dem Eintrag \(quoted(factorLabel))")
+                    : loc("Early pattern: higher \(targetLabel.lowercased()) severity on days you logged \(factorLabel)",
+                          de: "Frühes Muster: \(targetLabel) \u{2013} höhere Stärke an Tagen mit dem Eintrag \(quoted(factorLabel))")
+            case .presence:
+                headline = arm.direction == .beneficial
+                    ? loc("Early pattern: \(targetLabel.lowercased()) logged less often on days you logged \(factorLabel)",
+                          de: "Frühes Muster: \(targetLabel) seltener eingetragen an Tagen mit dem Eintrag \(quoted(factorLabel))")
+                    : loc("Early pattern: \(targetLabel.lowercased()) logged more often on days you logged \(factorLabel)",
+                          de: "Frühes Muster: \(targetLabel) öfter eingetragen an Tagen mit dem Eintrag \(quoted(factorLabel))")
+            }
+            let remaining = CorrelationEngine.firmerPictureDays - pairedDays
+            var detail = loc(
+                "Based on \(pairedDays) observed days so far \u{2014} too few to be sure, and it may fade as you log more.",
+                de: "Bisher \(pairedDays) beobachtete Tage \u{2013} zu wenige für ein sicheres Bild; das Muster kann sich mit weiteren Einträgen wieder auflösen.")
+            if remaining > 0 {
+                detail += remaining == 1
+                    ? loc(" One more observed day gives a firmer picture.",
+                          de: " Mit einem weiteren beobachteten Tag wird das Bild klarer.")
+                    : loc(" About \(remaining) more observed days give a firmer picture.",
+                          de: " Mit etwa \(remaining) weiteren beobachteten Tagen wird das Bild klarer.")
+            }
+            return Insight.derived(
+                kind: .correlation,
+                window: .allTime,
+                signalKey: "emerging.\(signalKey)",
+                headline: headline,
+                detail: detail,
+                confidence: .low,
+                points: [],
+                sampleSize: pairedDays
+            )
+        }
     }
 
     /// A candidate with its computed `InsightConfidence` (`.none` ⇒ withheld, never emitted).

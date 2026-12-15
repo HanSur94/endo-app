@@ -115,6 +115,7 @@ They are standing structural / cross-platform-drift guards.
 |------------|------------:|-------------|-------------:|--------|
 | `DirectionAndCycleRegressionTests.swift` | 22 | `DirectionAndCycleRegressionTests.kt` | 21 | ✅ done |
 | `FlareFalseAlarmTests.swift` | 3 | `FlareFalseAlarmTests.kt` | 3 | ✅ done |
+| `EarlyPatternsTests.swift` | 11 | `EarlyPatternsTests.kt` | 11 | ✅ done |
 
 One Swift case has no Kotlin mirror on purpose: `beneficialSeverityFinding_german_saysNiedriger` (the Kotlin
 engine is English only). The behaviour covered on both sides: severity copy follows the sign of the
@@ -129,3 +130,11 @@ The 157-case table above is the Phase 17 snapshot and has not been recounted sin
 report the same rates to the last digit: a warning in 4–5% of weeks on steady data, a sustained 3-point
 rise noticed in 20 of 20 runs and a 2-point rise in 15 of 20. The Swift case is one parameterised test
 with four argument sets; the Kotlin case loops over the same four.
+
+`EarlyPatternsTests` (issue #25) covers the overview cards (usual level, highest and lowest weekday, what
+changed) and the early patterns of the correlation engine. Both sides run the same seeded simulation and
+report the same shares: with nothing going with anything, an early pattern appears for 0–3.5% of 200
+simulated loggers (days 14, 21, 30, 45); with pelvic pain 3 points higher on caffeine days, the pair is
+shown (early or gated) for 16.5% at day 14, 64.5% at day 21 and 94.5% at day 30, against 0.5%, 42% and
+84.5% for the gated finding alone. The Swift copy test also checks German; the Kotlin engine is English
+only. The Swift simulation cases are parameterised; the Kotlin cases loop over the same arguments.
