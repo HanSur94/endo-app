@@ -87,7 +87,11 @@ struct DailyCheckInView: View {
     /// Feelings (quick 261212-dar). Empty == not logged. A per-day event: never prefilled.
     @State private var emotions: Set<EmotionTag> = []
 
+    /// After a successful check-in the insights are recomputed (debounced), as after a day edit.
+    @Environment(\.insightsCoordinator) private var insightsCoordinator
     @State private var didLoad = false
+    /// A failed save keeps the sheet open and shows an alert (issue #39).
+    @State private var saveFailed = false
     @State private var checkedInConfirmation = false   // shows the inline "Checked in for today." note
 
     private var terminology: Terminology {
@@ -133,6 +137,11 @@ struct DailyCheckInView: View {
             }
         }
         .onAppear(perform: loadExistingState)
+        .alert(SaveFailureCopy.title, isPresented: $saveFailed) {
+            Button(SaveFailureCopy.ok, role: .cancel) {}
+        } message: {
+            Text(SaveFailureCopy.message)
+        }
     }
 
     // MARK: - Sections
@@ -492,8 +501,7 @@ struct DailyCheckInView: View {
     private func applySameAsYesterday() {
         let cal = Calendar.current
         guard let yesterday = cal.date(byAdding: .day, value: -1, to: today) else { return }
-        guard let snapshot = (try? repository.factorDays())?
-            .first(where: { cal.isDate($0.day, inSameDayAs: yesterday) }) else { return }
+        guard let snapshot = try? repository.factorDay(on: yesterday) else { return }
 
         // WR-04: prefill must FULLY REPLACE the sticky-context draft with yesterday's snapshot — never
         // blend yesterday's values with whatever `loadExistingState` left behind. Every sticky field is
@@ -554,8 +562,7 @@ struct DailyCheckInView: View {
         }
 
         savedMeds = (try? repo.savedMedications()) ?? []
-        if let factorDay = (try? repo.factorDays())?
-            .first(where: { cal.isDate($0.day, inSameDayAs: today) }) {
+        if let factorDay = try? repo.factorDay(on: today) {
             foodTags = Set(factorDay.foodTags)
             foodNote = factorDay.foodNote ?? ""
             activityType = factorDay.activityType
@@ -597,56 +604,66 @@ struct DailyCheckInView: View {
     private func confirm() {
         let repo = repository
 
-        if hasAnyInput {
+        // All writes are saved together, once (issue #39). If anything fails, nothing of this check-in
+        // is kept, the sheet stays open and the user is told.
+        let hadInput = hasAnyInput
+        do {
+            try repo.saveTogether {
+        if hadInput {
             // Symptoms (events): upsert selected, remove deselected.
             for type in SymptomType.allCases {
                 if let severity = severities[type] {
-                    try? repo.upsertSymptom(type: type, severity: severity, on: today)
+                    try repo.upsertSymptom(type: type, severity: severity, on: today)
                 } else {
-                    try? repo.removeSymptom(type: type, on: today)
+                    try repo.removeSymptom(type: type, on: today)
                 }
             }
             // Pain areas: a marked region writes a PainPoint; an unmarked region is removed
             // (mirrors DayLogEditorView — the loaded draft keeps existing marks intact).
             for region in BodyRegion.allCases {
                 if let severity = painSeverities[region] {
-                    try? repo.setPainPoint(region: region, severity: severity, on: today)
+                    try repo.setPainPoint(region: region, severity: severity, on: today)
                 } else {
-                    try? repo.removePainPoint(region: region, on: today)
+                    try repo.removePainPoint(region: region, on: today)
                 }
             }
             // Bleeding (event): nil flow clears the day's bleeding.
-            try? repo.setBleeding(intensity: flow, clots: flow == nil ? false : clots, on: today)
+            try repo.setBleeding(intensity: flow, clots: flow == nil ? false : clots, on: today)
             // Lifestyle factors — same setters as the detailed editor; nil-able drafts clear honestly.
-            try? repo.setFood(
+            try repo.setFood(
                 tags: Array(foodTags),
                 freeText: foodNote.isEmpty ? nil : foodNote,
                 on: today)
-            try? repo.setActivity(
+            try repo.setActivity(
                 type: activityType,
                 minutes: activityType == nil ? nil : activityMinutes,
                 intensity: activityType == nil ? nil : activityIntensity,
                 on: today)
-            try? repo.setSleep(
+            try repo.setSleep(
                 hours: sleepHoursSet ? sleepHours : nil,
                 quality: sleepQuality,
                 on: today)
             for med in savedMeds {
-                try? repo.setMedicationTaken(medID: med.id, taken: medsTaken.contains(med.id), on: today)
+                try repo.setMedicationTaken(medID: med.id, taken: medsTaken.contains(med.id), on: today)
             }
-            try? repo.setPRN(tookPRN, on: today)
-            try? repo.setStress(loggingStress ? stress : nil, on: today)
-            try? repo.setMood(mood, on: today)
-            try? repo.setEmotions(Array(emotions), on: today)
+            try repo.setPRN(tookPRN, on: today)
+            try repo.setStress(loggingStress ? stress : nil, on: today)
+            try repo.setMood(mood, on: today)
+            try repo.setEmotions(Array(emotions), on: today)
             // Always anchor a DayEntry so the day appears in the Home @Query(DayEntry) history.
-            try? repo.checkInMarker(on: today)
-            autoSuppressAndDismiss()
+            try repo.checkInMarker(on: today)
         } else {
             // Empty confirm (D-15): record ONLY the adherence marker — invent NO symptom/factor data.
-            try? repo.checkInMarker(on: today)
-            checkedInConfirmation = true
-            autoSuppressAndDismiss()
+            try repo.checkInMarker(on: today)
         }
+            }
+        } catch {
+            saveFailed = true
+            return
+        }
+        if !hadInput { checkedInConfirmation = true }
+        insightsCoordinator.dataChanged()
+        autoSuppressAndDismiss()
     }
 
     /// Auto-suppress today's reminder (D-19b) and dismiss. WR-06: dismissal is NOT gated on the

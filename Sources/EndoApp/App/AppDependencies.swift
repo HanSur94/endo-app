@@ -350,7 +350,14 @@ final class AppDependencies {
         #endif
 
         self.insightsCoordinator = InsightsCoordinator(
-            loadSnapshots: { try insightsRepo.daySnapshots() },
+            // The whole history is read OFF the main thread, on a context of its own (issue #39). Every
+            // write in the app is saved before `dataChanged()` fires, so a fresh context sees it. Only
+            // `Sendable` values (the container in, the snapshots out) cross the boundary.
+            loadSnapshots: { [container = self.modelContainer] in
+                try await Task.detached(priority: .userInitiated) {
+                    try SwiftDataRepository(context: ModelContext(container)).daySnapshots()
+                }.value
+            },
             loadDismissed: { try insightsRepo.dismissedSignalKeys() },
             persist: { insights, computedAt, fingerprint in
                 // Best-effort persist: a cache write failure must never crash the app; the next recompute

@@ -2745,6 +2745,16 @@
         }
       }
     },
+    "Nothing was changed. You can keep this screen open and save again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es wurde nichts geändert. Du kannst das Fenster offen lassen und noch einmal speichern."
+          }
+        }
+      }
+    },
     "Notifications are turned off for OpenEndo. You can turn them on anytime in Settings." : {
       "localizations" : {
         "de" : {
@@ -2771,6 +2781,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aus"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
           }
         }
       }
@@ -3745,6 +3765,16 @@
         }
       }
     },
+    "Show earlier days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frühere Tage anzeigen"
+          }
+        }
+      }
+    },
     "Shows one short, kind sentence on Home each day." : {
       "localizations" : {
         "de" : {
@@ -4359,6 +4389,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deine früheren Einträge konnten nicht gelesen werden"
+          }
+        }
+      }
+    },
+    "Your entry could not be saved." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Eintrag konnte nicht gespeichert werden."
           }
         }
       }

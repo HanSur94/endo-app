@@ -36,8 +36,8 @@ final class InsightsCoordinator {
 
     // MARK: - Injected seams (real impls supplied by AppDependencies; tests inject fakes)
 
-    /// Read the per-day snapshots on the MAIN actor (repo.daySnapshots()).
-    private let loadSnapshots: () throws -> [DaySnapshot]
+    /// Read the per-day snapshots. Async: the app reads them on a background context (issue #39).
+    private let loadSnapshots: () async throws -> [DaySnapshot]
     /// Read the dismissed signalKeys on the MAIN actor (repo.dismissedSignalKeys()).
     private let loadDismissed: () throws -> Set<String>
     /// Persist a dismissal on the MAIN actor THROUGH THE COORDINATOR'S OWN context (repo.dismissInsight),
@@ -67,7 +67,7 @@ final class InsightsCoordinator {
     /// - Parameters mirror the seams above. The `engine`/`sleep` defaults are the real impls so production
     ///   construction only supplies the store/clock closures.
     init(
-        loadSnapshots: @escaping () throws -> [DaySnapshot],
+        loadSnapshots: @escaping () async throws -> [DaySnapshot],
         loadDismissed: @escaping () throws -> Set<String>,
         persist: @escaping ([Insight], Date, String) -> Void,
         loadCache: @escaping () -> [Insight],
@@ -141,8 +141,10 @@ final class InsightsCoordinator {
     /// Recompute the insights: read inputs on the main actor, compute the fingerprint, SKIP on a cache hit,
     /// else run the PURE engine OFF the main thread and publish + persist on the main actor.
     func recompute() async {
-        // MAIN-actor reads (the only place the store is touched).
-        guard let snapshots = try? loadSnapshots(),
+        // The whole history is read through an async seam (issue #39): the app supplies a read on a
+        // background context, so a long history no longer blocks the main thread after every edit. The
+        // small dismissed set is still read on the main actor.
+        guard let snapshots = try? await loadSnapshots(),
               let dismissed = try? loadDismissed() else { return }
 
         let fingerprint = InsightFingerprint.make(snapshots: snapshots, dismissed: dismissed)

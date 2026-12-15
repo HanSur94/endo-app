@@ -61,9 +61,10 @@ struct InsightsView: View {
     /// posture). A `(try? …) ?? false` per-view read mirroring `ExploreView.suppressed`; a read failure
     /// degrades to "not suppressed" (the resolver still HIDES a bleeding axis only when suppressed, so a
     /// failure can never EXPOSE a bleeding axis it should hide — it just keeps the normal gate).
-    private var suppressed: Bool {
-        ((try? SwiftDataRepository(context: modelContext).daySnapshots())?.last?.suppressed) ?? false
-    }
+    ///
+    /// Read once per appearance from the treatment state (issue #39). It used to be computed in `body`
+    /// by loading every day of history, for this one flag.
+    @State private var suppressed = false
 
     // MARK: - Screen order state (issue #45)
 
@@ -184,6 +185,7 @@ struct InsightsView: View {
             // Instant cache load (D-04), then kick a debounced off-main recompute (08-02).
             coordinator.loadCached()
             coordinator.dataChanged()
+            suppressed = (try? SwiftDataRepository(context: modelContext).isSuppressed()) ?? false
             newKeys = InsightsLayout.newKeys(coordinator.insights, seen: InsightsLayout.decodeSeen(seenKeysStored))
         }
         // A visit ends when the user switches to another tab or leaves the app while on this one. Tied
