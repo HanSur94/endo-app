@@ -526,23 +526,28 @@ struct DailyCheckInView: View {
         guard !didLoad else { return }
         didLoad = true
         let cal = Calendar.current
+        // One day's rows only (issue #39), not the whole table.
+        let (start, end) = SwiftDataRepository.dayBounds(today)
         let repo = repository
 
-        let readings = (try? modelContext.fetch(FetchDescriptor<SchemaV1.SymptomReading>())) ?? []
+        let readings = (try? modelContext.fetch(FetchDescriptor<SchemaV1.SymptomReading>(
+            predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))) ?? []
         for reading in readings where cal.isDate(reading.occurredOn, inSameDayAs: today) {
             if let raw = reading.typeRaw, let value = SymptomType(rawValue: raw) {
                 severities[value] = reading.severity ?? 6
             }
         }
 
-        let points = (try? modelContext.fetch(FetchDescriptor<SchemaV1.PainPoint>())) ?? []
+        let points = (try? modelContext.fetch(FetchDescriptor<SchemaV1.PainPoint>(
+            predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))) ?? []
         for point in points where cal.isDate(point.occurredOn, inSameDayAs: today) {
             if let region = BodyRegion(raw: point.regionRaw) {
                 painSeverities[region] = point.severity ?? 6
             }
         }
 
-        let events = (try? modelContext.fetch(FetchDescriptor<SchemaV1.BleedingEvent>())) ?? []
+        let events = (try? modelContext.fetch(FetchDescriptor<SchemaV1.BleedingEvent>(
+            predicate: #Predicate { $0.occurredAt >= start && $0.occurredAt < end }))) ?? []
         if let dayEvent = events.first(where: { cal.isDate($0.occurredAt, inSameDayAs: today) }) {
             flow = FlowIntensity(raw: dayEvent.flowRaw)
             clots = dayEvent.clots ?? false

@@ -472,8 +472,11 @@ struct DayLogEditorView: View {
         guard !didLoad else { return }
         didLoad = true
         let cal = Calendar.current
+        // One day's rows only (issue #39), not the whole table.
+        let (start, end) = SwiftDataRepository.dayBounds(day)
 
-        let readings = (try? modelContext.fetch(FetchDescriptor<SchemaV1.SymptomReading>())) ?? []
+        let readings = (try? modelContext.fetch(FetchDescriptor<SchemaV1.SymptomReading>(
+            predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))) ?? []
         let dayReadings = readings.filter { cal.isDate($0.occurredOn, inSameDayAs: day) }
         for reading in dayReadings {
             if let raw = reading.typeRaw, let value = SymptomType(rawValue: raw) {
@@ -481,7 +484,8 @@ struct DayLogEditorView: View {
             }
         }
 
-        let points = (try? modelContext.fetch(FetchDescriptor<SchemaV1.PainPoint>())) ?? []
+        let points = (try? modelContext.fetch(FetchDescriptor<SchemaV1.PainPoint>(
+            predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))) ?? []
         let dayPoints = points.filter { cal.isDate($0.occurredOn, inSameDayAs: day) }
         for point in dayPoints {
             if let region = BodyRegion(raw: point.regionRaw) {
@@ -489,14 +493,16 @@ struct DayLogEditorView: View {
             }
         }
 
-        let events = (try? modelContext.fetch(FetchDescriptor<SchemaV1.BleedingEvent>())) ?? []
+        let events = (try? modelContext.fetch(FetchDescriptor<SchemaV1.BleedingEvent>(
+            predicate: #Predicate { $0.occurredAt >= start && $0.occurredAt < end }))) ?? []
         let dayEvent = events.first { cal.isDate($0.occurredAt, inSameDayAs: day) }
         if let dayEvent {
             flow = FlowIntensity(raw: dayEvent.flowRaw)
             clots = dayEvent.clots ?? false
         }
 
-        let entries = (try? modelContext.fetch(FetchDescriptor<SchemaV1.DayEntry>())) ?? []
+        let entries = (try? modelContext.fetch(FetchDescriptor<SchemaV1.DayEntry>(
+            predicate: #Predicate { $0.date >= start && $0.date < end }))) ?? []
         let dayEntry = entries.first { cal.isDate($0.date, inSameDayAs: day) }
         if let dayEntry {
             note = dayEntry.note ?? ""
