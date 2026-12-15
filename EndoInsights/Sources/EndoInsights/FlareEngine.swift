@@ -141,7 +141,63 @@ enum FlareEngine {
         let dir = TrendsEngine.direction(recentMean: recentMean, priorMean: priorMean, window: .last7)
         guard dir == .up else { return nil }
 
+        // Issue #23: a mean over one or two readings is not a week. Both weeks need enough readings.
+        guard loggedSeverityDays(recent7, dominant) >= minWindowReadings,
+              loggedSeverityDays(prior7, dominant) >= minWindowReadings else { return nil }
+
+        // Issue #23: "higher than last week" happens all the time by chance. The recent week must also
+        // stand clearly above this person's OWN usual week-to-week range.
+        guard exceedsPersonalRange(recentMean: recentMean, type: dominant, snapshots: snapshots,
+                                   today0: today0, calendar: calendar) else { return nil }
+
         return RisingSignal(symptom: dominant, loggedDays: loggedSeverityDays(recent30, dominant))
+    }
+
+    // MARK: - Personal baseline (issue #23)
+
+    /// Readings a 7-day window needs before its mean is used.
+    static let minWindowReadings = 4
+    /// How far back the personal baseline looks, in days before the recent week.
+    static let baselineDays = 90
+    /// Earlier 7-day means needed before a baseline exists. Fewer → no warning.
+    static let minBaselineWindows = 8
+    /// The recent week must exceed the baseline mean by this many standard deviations of the earlier
+    /// weekly means. Set with `FlareFalseAlarmTests`: at 3.0, steady data shows a warning in about 1 week in 20
+    /// (it was more than 1 week in 2 before), and a sustained 2-point rise is still noticed in 3 of 4 runs.
+    static let baselineDeviations = 3.0
+
+    /// `true` when `recentMean` is above the user's usual range of weekly means for `type`.
+    ///
+    /// The baseline is every 7-day mean ending between 7 and `7 + baselineDays` days ago (so none of
+    /// them overlaps the recent week) that rests on at least `minWindowReadings` readings. Without
+    /// `minBaselineWindows` such means there is no baseline, and the answer is `false`: no warning.
+    static func exceedsPersonalRange(
+        recentMean: Double,
+        type: SymptomType,
+        snapshots: [DaySnapshot],
+        today0: Date,
+        calendar: Calendar
+    ) -> Bool {
+        // Severity by "days ago" for this symptom (0 = today).
+        var severityByAge: [Int: Double] = [:]
+        for snap in snapshots {
+            guard let severity = snap.symptoms.first(where: { $0.type == type })?.severity,
+                  let age = calendar.dateComponents([.day], from: calendar.startOfDay(for: snap.day), to: today0).day,
+                  age >= 7, age < 7 + baselineDays + 7 else { continue }
+            severityByAge[age] = Double(severity)
+        }
+        var weeklyMeans: [Double] = []
+        for newest in 7..<(7 + baselineDays) {
+            let readings = (newest..<(newest + 7)).compactMap { severityByAge[$0] }
+            guard readings.count >= minWindowReadings else { continue }
+            weeklyMeans.append(readings.reduce(0, +) / Double(readings.count))
+        }
+        guard weeklyMeans.count >= minBaselineWindows else { return false }
+        let mean = weeklyMeans.reduce(0, +) / Double(weeklyMeans.count)
+        let variance = weeklyMeans.reduce(0) { $0 + ($1 - mean) * ($1 - mean) } / Double(weeklyMeans.count)
+        // A perfectly flat history has no spread; the trend band is then the smallest step that counts.
+        let margin = max(baselineDeviations * variance.squareRoot(), TrendsEngine.directionBand)
+        return recentMean > mean + margin
     }
 
     // MARK: - Signal B: currently-active aggravating triggers (reuse CorrelationEngine, never re-derive).

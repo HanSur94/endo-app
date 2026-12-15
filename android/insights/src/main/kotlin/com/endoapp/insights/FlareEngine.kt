@@ -34,6 +34,7 @@
 package com.endoapp.insights
 
 import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 
 /** Pure `.flare` early-warning producer. No store, no UI, no I/O, no logging — value-in / value-out. */
 object FlareEngine {
@@ -112,7 +113,62 @@ object FlareEngine {
         val dir = TrendsEngine.direction(recentMean = recentMean, priorMean = priorMean, window = TrendWindow.LAST7)
         if (dir != TrendsEngine.Direction.UP) return null
 
+        // Issue #23: a mean over one or two readings is not a week. Both weeks need enough readings.
+        if (loggedSeverityDays(recent7, dominant) < minWindowReadings ||
+            loggedSeverityDays(prior7, dominant) < minWindowReadings
+        ) return null
+
+        // Issue #23: "higher than last week" happens all the time by chance. The recent week must also
+        // stand clearly above this person's OWN usual week-to-week range.
+        if (!exceedsPersonalRange(recentMean, dominant, snapshots, today0)) return null
+
         return RisingSignal(symptom = dominant, loggedDays = loggedSeverityDays(recent30, dominant))
+    }
+
+    // MARK: - Personal baseline (issue #23) — mirrors the Swift FlareEngine constants and rule.
+
+    /** Readings a 7-day window needs before its mean is used. */
+    const val minWindowReadings: Int = 4
+
+    /** How far back the personal baseline looks, in days before the recent week. */
+    const val baselineDays: Int = 90
+
+    /** Earlier 7-day means needed before a baseline exists. Fewer → no warning. */
+    const val minBaselineWindows: Int = 8
+
+    /** The recent week must exceed the baseline mean by this many standard deviations of the earlier weekly
+     *  means. Set with `FlareFalseAlarmTests`: at 3.0, steady data shows a warning in about 1 week in 20. */
+    const val baselineDeviations: Double = 3.0
+
+    /** `true` when [recentMean] is above the user's usual range of weekly means for [type]. The baseline is
+     *  every 7-day mean ending between 7 and `7 + baselineDays` days ago with at least [minWindowReadings]
+     *  readings. Without [minBaselineWindows] such means there is no baseline → `false` (no warning). */
+    internal fun exceedsPersonalRange(
+        recentMean: Double,
+        type: SymptomType,
+        snapshots: List<DaySnapshot>,
+        today0: LocalDate,
+    ): Boolean {
+        // Severity by "days ago" for this symptom (0 = today).
+        val severityByAge = HashMap<Int, Double>()
+        for (snap in snapshots) {
+            val severity = snap.symptoms.firstOrNull { it.type == type }?.severity ?: continue
+            val age = ChronoUnit.DAYS.between(snap.day, today0).toInt()
+            if (age < 7 || age >= 7 + baselineDays + 7) continue
+            severityByAge[age] = severity.toDouble()
+        }
+        val weeklyMeans = ArrayList<Double>()
+        for (newest in 7 until 7 + baselineDays) {
+            val readings = (newest until newest + 7).mapNotNull { severityByAge[it] }
+            if (readings.size < minWindowReadings) continue
+            weeklyMeans.add(readings.sum() / readings.size)
+        }
+        if (weeklyMeans.size < minBaselineWindows) return false
+        val mean = weeklyMeans.sum() / weeklyMeans.size
+        val variance = weeklyMeans.sumOf { (it - mean) * (it - mean) } / weeklyMeans.size
+        // A perfectly flat history has no spread; the trend band is then the smallest step that counts.
+        val margin = maxOf(baselineDeviations * Math.sqrt(variance), TrendsEngine.directionBand)
+        return recentMean > mean + margin
     }
 
     // MARK: - Signal B: currently-active aggravating triggers (reuse CorrelationEngine, never re-derive).

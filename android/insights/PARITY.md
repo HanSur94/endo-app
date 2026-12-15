@@ -114,6 +114,7 @@ They are standing structural / cross-platform-drift guards.
 | Swift file | Swift @Test | Kotlin file | Kotlin count | Status |
 |------------|------------:|-------------|-------------:|--------|
 | `DirectionAndCycleRegressionTests.swift` | 22 | `DirectionAndCycleRegressionTests.kt` | 21 | ✅ done |
+| `FlareFalseAlarmTests.swift` | 3 | `FlareFalseAlarmTests.kt` | 3 | ✅ done |
 
 One Swift case has no Kotlin mirror on purpose: `beneficialSeverityFinding_german_saysNiedriger` (the Kotlin
 engine is English only). The behaviour covered on both sides: severity copy follows the sign of the
@@ -123,3 +124,8 @@ skipped day, bleeding between periods and one odd old cycle.
 
 The 157-case table above is the Phase 17 snapshot and has not been recounted since; `GermanCopyTests.swift`
 (Swift only) and later Kotlin guard tests are not in it.
+
+`FlareFalseAlarmTests` (issue #23) runs the same seeded simulation on both sides and the two engines
+report the same rates to the last digit: a warning in 4–5% of weeks on steady data, a sustained 3-point
+rise noticed in 20 of 20 runs and a 2-point rise in 15 of 20. The Swift case is one parameterised test
+with four argument sets; the Kotlin case loops over the same four.
