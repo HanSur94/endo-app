@@ -17,6 +17,8 @@
 // and presentation is therefore gated by this switch: a deep-link can never surface the check-in sheet
 // before opt-in. In the `.notConsented` branch the router flag is simply not observed (no health UI).
 import SwiftUI
+import SwiftData
+import CoreData
 
 struct AppGate: View {
     @Environment(\.consentStore) private var consent
@@ -67,6 +69,8 @@ private struct ConsentedShell: View {
 
     /// What this launch is saving to. Anything but `.persistent` shows a banner above every tab (#33).
     @Environment(\.storeHealth) private var storeHealth
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
 
     // Apply the Bloom palette to the stock tab bar ONCE (petal-tinted appearance + plum selection) so
     // the chrome matches the reskin while the native tab items — and the `tab.insights` id on the
@@ -86,6 +90,21 @@ private struct ConsentedShell: View {
             tabs
         }
         .background(Color.canvas.ignoresSafeArea())
+        // Issue #32: the same day logged on two devices arrives as two rows after sync. Fold them at
+        // launch, on returning to the app, and shortly after the store reports a change from iCloud.
+        .task { collapseDuplicates() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { collapseDuplicates() }
+        }
+        .onReceive(
+            NotificationCenter.default.publisher(for: .NSPersistentStoreRemoteChange)
+                .debounce(for: .seconds(3), scheduler: RunLoop.main)
+        ) { _ in collapseDuplicates() }
+    }
+
+    private func collapseDuplicates() {
+        // Best-effort: a failure leaves the rows as they are and is retried at the next trigger.
+        _ = try? SwiftDataRepository(context: modelContext).collapseDuplicates()
     }
 
     private var tabs: some View {

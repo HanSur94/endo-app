@@ -27,6 +27,11 @@ struct SettingsView: View {
     @Environment(\.healthImportService) private var healthImportService
 
     @State private var showingWithdrawConfirmation = false
+    // Your data (issue #31): CSV export and erase-all.
+    @State private var csvExport: CSVExportFile?
+    @State private var showingEraseConfirmation = false
+    @State private var eraseFailed = false
+    @Environment(\.insightsCoordinator) private var insightsCoordinator
 
     /// The Home affirmation card switch (quick 261212-dar). Device-local display preference.
     @AppStorage(AffirmationCopy.enabledKey) private var affirmationsEnabled = true
@@ -164,6 +169,8 @@ struct SettingsView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
+                yourDataSection
+
                 // (c) Privacy reachable from Settings (ONBD-04).
                 Section {
                     NavigationLink {
@@ -206,6 +213,25 @@ struct SettingsView: View {
             .onChange(of: displayName) { _, newValue in commitFreeText(displayName: newValue, pronouns: pronouns) }
             .onChange(of: pronouns) { _, newValue in commitFreeText(displayName: displayName, pronouns: newValue) }
             .confirmationDialog(
+                "Erase all data?",
+                isPresented: $showingEraseConfirmation,
+                titleVisibility: .visible
+            ) {
+                Button("Erase everything", role: .destructive) { eraseAllData() }
+                Button("Keep my data", role: .cancel) {}
+            } message: {
+                Text("""
+                    This deletes every entry, saved medication and imported Health record from this \
+                    device. If iCloud sync is on, they are deleted from your iCloud and your other \
+                    devices too. This cannot be undone.
+                    """)
+            }
+            .alert("Your data could not be erased", isPresented: $eraseFailed) {
+                Button("Close", role: .cancel) {}
+            } message: {
+                Text("Nothing was deleted.")
+            }
+            .confirmationDialog(
                 "Withdraw consent?",
                 isPresented: $showingWithdrawConfirmation,
                 titleVisibility: .visible
@@ -246,6 +272,61 @@ struct SettingsView: View {
     // MARK: - Reminders section (CHCK-02, D-17..21)
 
     @ViewBuilder
+    // MARK: - Your data (issue #31)
+
+    private var yourDataSection: some View {
+        Section {
+            if let csvExport {
+                ShareLink(item: csvExport, preview: SharePreview(csvExport.fileName)) {
+                    Label("Share CSV file", systemImage: "square.and.arrow.up")
+                }
+                .accessibilityIdentifier("settings.data.shareCSV")
+            } else {
+                Button {
+                    prepareCSVExport()
+                } label: {
+                    Label("Export as CSV", systemImage: "tablecells")
+                }
+                .accessibilityIdentifier("settings.data.exportCSV")
+            }
+            Button(role: .destructive) {
+                showingEraseConfirmation = true
+            } label: {
+                Text("Erase all data")
+            }
+            .accessibilityIdentifier("settings.data.eraseAll")
+        } header: {
+            Text("Your data")
+        } footer: {
+            Text("The CSV file holds what you logged yourself, one row per day, and is not encrypted. Anyone who gets the file can read it.")
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    /// Build the CSV in memory; the share link then replaces the button. Nothing leaves the app until
+    /// the user picks a destination in the system share sheet.
+    private func prepareCSVExport() {
+        guard let text = try? DataExportCSV.make(context: modelContext) else { return }
+        let stamp = Date.now.formatted(.iso8601.year().month().day())
+        csvExport = CSVExportFile(text: text, fileName: "openendo-\(stamp).csv")
+    }
+
+    private func eraseAllData() {
+        do {
+            try SwiftDataRepository(context: modelContext).eraseAllData()
+        } catch {
+            eraseFailed = true
+            return
+        }
+        // Forget the Health import position too, so turning the import on again starts from scratch.
+        let anchors = HealthAnchorStore()
+        for domain in HealthDomain.allCases { anchors.setAnchor(nil, for: domain) }
+        csvExport = nil
+        suppressed = false
+        reloadMeds()
+        insightsCoordinator.dataChanged()
+    }
+
     private var remindersSection: some View {
         Section {
             Toggle(isOn: reminderEnabledBinding) {

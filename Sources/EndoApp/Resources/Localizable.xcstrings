@@ -4794,6 +4794,126 @@
           }
         }
       }
+    },
+    "Your data" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Daten"
+          }
+        }
+      }
+    },
+    "Export as CSV" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als CSV exportieren"
+          }
+        }
+      }
+    },
+    "Share CSV file" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV-Datei teilen"
+          }
+        }
+      }
+    },
+    "Erase all data" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Daten löschen"
+          }
+        }
+      }
+    },
+    "Erase all data?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Daten löschen?"
+          }
+        }
+      }
+    },
+    "Erase everything" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles löschen"
+          }
+        }
+      }
+    },
+    "Keep my data" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daten behalten"
+          }
+        }
+      }
+    },
+    "This deletes every entry, saved medication and imported Health record from this device. If iCloud sync is on, they are deleted from your iCloud and your other devices too. This cannot be undone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Damit werden alle Einträge, gespeicherten Medikamente und aus Apple Health importierten Daten von diesem Gerät gelöscht. Ist die iCloud-Synchronisierung eingeschaltet, werden sie auch aus deiner iCloud und von deinen anderen Geräten gelöscht. Das lässt sich nicht rückgängig machen."
+          }
+        }
+      }
+    },
+    "Your data could not be erased" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Daten konnten nicht gelöscht werden"
+          }
+        }
+      }
+    },
+    "The CSV file holds what you logged yourself, one row per day, and is not encrypted. Anyone who gets the file can read it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die CSV-Datei enthält deine eigenen Einträge, eine Zeile pro Tag, und ist nicht verschlüsselt. Wer die Datei erhält, kann sie lesen."
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließen"
+          }
+        }
+      }
+    },
+    "Nothing was deleted." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es wurde nichts gelöscht."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
