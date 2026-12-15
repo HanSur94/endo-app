@@ -338,7 +338,7 @@ struct HomeView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .bloomCard()
             } else {
-                LazyVStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: 12) {   // not lazy: a page is 30 rows, and rows below the fold must exist for VoiceOver and the UI tests
                     ForEach(Array(days.prefix(visibleDayCount).enumerated()), id: \.element.id) { index, day in
                         Button {
                             editingDay = Calendar.current.startOfDay(for: day.date)
