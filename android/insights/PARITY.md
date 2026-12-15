@@ -108,3 +108,18 @@ They are standing structural / cross-platform-drift guards.
 - Day identity is `java.time.LocalDate` throughout (the injected Swift `Calendar` is
   dropped per the locked decision); the DST/non-UTC fixture (17-08) proves no
   `Instant`/epoch math leaked in.
+
+## After Phase 17 — review regressions (December 2026, issues #18–#22)
+
+| Swift file | Swift @Test | Kotlin file | Kotlin count | Status |
+|------------|------------:|-------------|-------------:|--------|
+| `DirectionAndCycleRegressionTests.swift` | 22 | `DirectionAndCycleRegressionTests.kt` | 21 | ✅ done |
+
+One Swift case has no Kotlin mirror on purpose: `beneficialSeverityFinding_german_saysNiedriger` (the Kotlin
+engine is English only). The behaviour covered on both sides: severity copy follows the sign of the
+difference, "never logged on those days" is not worded "more often", definitional and backwards pairs are
+never tested, phase windows exist for every recorded cycle, and period detection tolerates spotting, a
+skipped day, bleeding between periods and one odd old cycle.
+
+The 157-case table above is the Phase 17 snapshot and has not been recounted since; `GermanCopyTests.swift`
+(Swift only) and later Kotlin guard tests are not in it.

@@ -254,24 +254,14 @@ enum FlareEngine {
         return todayPhase == highest
     }
 
-    /// Re-derive the current cycle's estimated phase windows the SAME way `CyclePhaseMapper.insights` does
-    /// (lines 36–61), reused verbatim (D-04/D-17). Suppressed/irregular/<2-cycle → `[]` (no proximity).
+    /// The estimated phase windows of every recorded cycle, from the shared `CyclePhaseMapper.cycleModel`.
+    /// Suppressed/irregular/<2-cycle → `[]` (no proximity).
     private static func estimatedPhaseWindows(
         _ snapshots: [DaySnapshot],
         today0: Date,
         calendar: Calendar
     ) -> [CyclePhaseMapper.PhaseWindow] {
-        let bleedingDays = snapshots.filter { $0.flow != nil }.map(\.day)
-        let runs = CyclePhaseMapper.periodRuns(bleedingDays, calendar: calendar)
-        let starts = runs.compactMap(\.first)
-        let gaps = CyclePhaseMapper.consecutiveGaps(starts, calendar: calendar)
-        guard gaps.count >= 2, let lastStart = starts.last, let lastRun = runs.last else { return [] }
-        let median = CyclePhaseMapper.medianInt(gaps)
-        let spread = CyclePhaseMapper.spread(gaps)
-        guard CyclePhaseMapper.phaseConfidence(cycleCount: gaps.count, spread: spread) != nil else { return [] }
-        return CyclePhaseMapper.phaseWindows(
-            lastStart: lastStart, lastRun: lastRun, median: median, spread: spread, calendar: calendar
-        )
+        CyclePhaseMapper.cycleModel(from: snapshots, calendar: calendar)?.windows ?? []
     }
 
     // MARK: - Bounded combine (D-03 — start .low, +1 notch each, CAP .medium, NEVER .high).

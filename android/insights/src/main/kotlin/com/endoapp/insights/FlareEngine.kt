@@ -206,17 +206,7 @@ object FlareEngine {
     /** Re-derive the current cycle's estimated phase windows the SAME way `CyclePhaseMapper.insights` does,
      *  reused verbatim (D-04/D-17). Suppressed/irregular/<2-cycle → `[]` (no proximity). */
     private fun estimatedPhaseWindows(snapshots: List<DaySnapshot>, today0: LocalDate): List<CyclePhaseMapper.PhaseWindow> {
-        val bleedingDays = snapshots.filter { it.flow != null }.map { it.day }
-        val runs = CyclePhaseMapper.periodRuns(bleedingDays)
-        val starts = runs.mapNotNull { it.firstOrNull() }
-        val gaps = CyclePhaseMapper.consecutiveGaps(starts)
-        val lastStart = starts.lastOrNull()
-        val lastRun = runs.lastOrNull()
-        if (gaps.size < 2 || lastStart == null || lastRun == null) return emptyList()
-        val median = CyclePhaseMapper.medianInt(gaps)
-        val spread = CyclePhaseMapper.spread(gaps)
-        if (CyclePhaseMapper.phaseConfidence(cycleCount = gaps.size, spread = spread) == null) return emptyList()
-        return CyclePhaseMapper.phaseWindows(lastStart = lastStart, lastRun = lastRun, median = median, spread = spread)
+        return CyclePhaseMapper.cycleModel(snapshots)?.windows ?: emptyList()
     }
 
     // MARK: - Bounded combine (D-03 — start LOW, +1 notch each, CAP MEDIUM, NEVER HIGH).

@@ -91,11 +91,16 @@ object CorrelationEngine {
             }
 
             // Severity arm + presence arm, per symptom; bleeding presence arm (OQ3). Sorted for determinism.
+            // Excluded pairs are skipped BEFORE they become candidates, so they neither surface nor count
+            // toward the number of tests the FDR step corrects for.
             for (symptom in SymptomType.entries) {
+                if (isExcludedPair(factor, symptom)) continue
                 severityCandidate(factor, symptom, snapshots, stateByDay)?.let { candidates.add(it) }
                 presenceCandidate(factor, PresenceTarget.Symptom(symptom), snapshots, stateByDay)?.let { candidates.add(it) }
             }
-            presenceCandidate(factor, PresenceTarget.Bleeding, snapshots, stateByDay)?.let { candidates.add(it) }
+            if (!isExcludedPair(factor, null)) {
+                presenceCandidate(factor, PresenceTarget.Bleeding, snapshots, stateByDay)?.let { candidates.add(it) }
+            }
         }
 
         if (candidates.isEmpty()) return emptyList()
@@ -143,26 +148,29 @@ object CorrelationEngine {
         val labels = HashMap<LocalDate, CyclePhase?>()
         for (snap in snapshots) labels[snap.day] = null // default: outside any window
 
-        val anySuppressed = snapshots.any { it.suppressed }
-        if (anySuppressed) return labels // suppressed → no windows (D-04)
-
-        val bleedingDays = snapshots.filter { it.flow != null }.map { it.day }
-        val runs = CyclePhaseMapper.periodRuns(bleedingDays)
-        val starts = runs.mapNotNull { it.firstOrNull() }
-        val gaps = CyclePhaseMapper.consecutiveGaps(starts)
-        val lastStart = starts.lastOrNull()
-        val lastRun = runs.lastOrNull()
-        if (gaps.size < 2 || lastStart == null || lastRun == null) return labels
-
-        val median = CyclePhaseMapper.medianInt(gaps)
-        val spread = CyclePhaseMapper.spread(gaps)
-        if (CyclePhaseMapper.phaseConfidence(cycleCount = gaps.size, spread = spread) == null) return labels
-
-        val windows = CyclePhaseMapper.phaseWindows(lastStart = lastStart, lastRun = lastRun, median = median, spread = spread)
+        // Suppressed / irregular / under-sampled → no model → every label stays null (D-04).
+        val windows = CyclePhaseMapper.cycleModel(snapshots)?.windows ?: return labels
         if (windows.isEmpty()) return labels
 
         for (snap in snapshots) labels[snap.day] = CyclePhaseMapper.phase(snap.day, windows)
         return labels
+    }
+
+    // MARK: - Pairs that are never tested (mirrors Swift `isExcludedPair`).
+
+    /** `true` for a (factor, target) pair whose association says nothing the user does not already know, or
+     *  that reads backwards. `symptom == null` is the bleeding target.
+     *    - medication / as-needed pain relief × anything: people take them BECAUSE of the symptom, so a
+     *      same-day co-occurrence would read as "pain is higher on days with pain relief".
+     *    - low mood (the factor) × low mood (the symptom): the same thing logged twice.
+     *    - any cycle phase × bleeding: the phases are derived from the bleeding days.
+     *    - menstrual phase × period pain: period pain is pain during the period by definition. */
+    internal fun isExcludedPair(factor: Factor, symptom: SymptomType?): Boolean = when (factor) {
+        Factor.MedicationTaken, Factor.PrnTaken -> true
+        Factor.MoodLow -> symptom == SymptomType.LOW_MOOD
+        is Factor.CyclePhaseFactor ->
+            symptom == null || (factor.phase == CyclePhase.MENSTRUAL && symptom == SymptomType.DYSMENORRHEA)
+        is Factor.Food, Factor.ActivityPresent, is Factor.Activity, Factor.SleepPoor, Factor.StressHigh -> false
     }
 
     // MARK: - (2) Factor enumeration — the bounded factor set (D-09), in a deterministic order.
@@ -377,24 +385,39 @@ object CorrelationEngine {
 
             when (val arm = candidate.arm) {
                 is Arm.Severity -> {
+                    // The sentence follows the SIGN of the difference: the gate passes on the size of the
+                    // effect, so a finding can just as well be "lower on those days".
+                    val lower = arm.meanDiff.isFinite() && arm.meanDiff < 0
+                    val word = if (lower) "lower" else "higher"
                     val points = abs(arm.meanDiff).roundedAwayFromZero()
-                    val pointWord = if (points == 1.0) "point" else "points"
-                    headline = "Higher ${targetLabel.lowercase()} severity possibly associated with logging $factorLabel"
+                    val amount = if (points >= 1) {
+                        val pointWord = if (points == 1.0) "point" else "points"
+                        "~${points.toInt()} $pointWord $word"
+                    } else {
+                        "slightly $word" // a consistent but small difference: never print "~0 points"
+                    }
+                    headline = "${if (lower) "Lower" else "Higher"} ${targetLabel.lowercase()} severity possibly associated with logging $factorLabel"
                     detail = "On the days you logged $factorLabel, ${targetLabel.lowercase()} severity averaged " +
-                        "~${points.toInt()} $pointWord higher than on other observed days — a descriptive co-occurrence only."
+                        "$amount than on other observed days — a descriptive co-occurrence only."
                 }
 
                 is Arm.Presence -> {
                     val rr = arm.riskRatio
-                    val liftPhrase: String = if (rr != null && rr.isFinite() && rr > 0) {
-                        val times = (rr * 10).roundedAwayFromZero() / 10
-                        "about ${formatLift(times)}× as often"
-                    } else {
-                        "more often"
-                    }
                     headline = "${targetLabel.capitalizedLikeSwift()} possibly associated with logging $factorLabel"
-                    detail = "You logged ${targetLabel.lowercase()} $liftPhrase on the days you logged " +
-                        "$factorLabel, across ${candidate.pairedDays} observed days — a descriptive co-occurrence only."
+                    if (rr != null && rr.isFinite() && rr == 0.0) {
+                        // Never logged on the factor days: say exactly that.
+                        detail = "You did not log ${targetLabel.lowercase()} on any of the days you logged " +
+                            "$factorLabel, across ${candidate.pairedDays} observed days — a descriptive co-occurrence only."
+                    } else {
+                        val liftPhrase: String = if (rr != null && rr.isFinite()) {
+                            val times = (rr * 10).roundedAwayFromZero() / 10
+                            if (times > 0) "about ${formatLift(times)}× as often" else "far less often"
+                        } else {
+                            "more often" // no finite ratio: not logged at all on the other observed days
+                        }
+                        detail = "You logged ${targetLabel.lowercase()} $liftPhrase on the days you logged " +
+                            "$factorLabel, across ${candidate.pairedDays} observed days — a descriptive co-occurrence only."
+                    }
                 }
             }
 

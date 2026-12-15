@@ -112,7 +112,9 @@ enum CorrelationEngine {
             )
 
             // Severity arm + presence arm, per symptom; bleeding presence arm (OQ3). Sorted for determinism.
-            for symptom in SymptomType.allCases {
+            // Excluded pairs are skipped BEFORE they become candidates, so they neither surface nor
+            // count toward the number of tests the FDR step corrects for.
+            for symptom in SymptomType.allCases where !isExcludedPair(factor, symptom: symptom) {
                 if let c = severityCandidate(factor: factor, symptom: symptom, snapshots: snapshots, stateByDay: stateByDay) {
                     candidates.append(c)
                 }
@@ -120,7 +122,8 @@ enum CorrelationEngine {
                     candidates.append(c)
                 }
             }
-            if let c = presenceCandidate(factor: factor, target: .bleeding, snapshots: snapshots, stateByDay: stateByDay) {
+            if !isExcludedPair(factor, symptom: nil),
+               let c = presenceCandidate(factor: factor, target: .bleeding, snapshots: snapshots, stateByDay: stateByDay) {
                 candidates.append(c)
             }
         }
@@ -168,8 +171,8 @@ enum CorrelationEngine {
 
     // MARK: - (1) Cycle-phase labelling — reuse CyclePhaseMapper's windows VERBATIM (D-04/D-17).
 
-    /// Per-day estimated `CyclePhase?` label. Re-derives runs/starts/gaps/median/spread the SAME way
-    /// `CyclePhaseMapper.insights` does (lines 36–61), then labels each day via `phase(for:in:calendar:)`.
+    /// Per-day estimated `CyclePhase?` label from the shared `CyclePhaseMapper.cycleModel`, which covers
+    /// every recorded cycle, not only the current one.
     /// Suppressed/irregular/under-sampled → `[]` windows → every label is `nil` → no phase factor (D-04).
     private static func cyclePhaseLabels(
         _ snapshots: [DaySnapshot],
@@ -179,23 +182,10 @@ enum CorrelationEngine {
         var labels: [Date: CyclePhase?] = [:]
         for snap in snapshots { labels[snap.day] = .some(nil) }   // default: outside any window
 
-        let bleedingDays = snapshots.filter { $0.flow != nil }.map(\.day)
-        let anySuppressed = snapshots.contains { $0.suppressed }
-        guard !anySuppressed else { return labels }               // suppressed → no windows (D-04)
-
-        let runs = CyclePhaseMapper.periodRuns(bleedingDays, calendar: calendar)
-        let starts = runs.compactMap(\.first)
-        let gaps = CyclePhaseMapper.consecutiveGaps(starts, calendar: calendar)
-        guard gaps.count >= 2, let lastStart = starts.last, let lastRun = runs.last else { return labels }
-
-        let median = CyclePhaseMapper.medianInt(gaps)
-        let spread = CyclePhaseMapper.spread(gaps)
-        guard CyclePhaseMapper.phaseConfidence(cycleCount: gaps.count, spread: spread) != nil else { return labels }
-
-        let windows = CyclePhaseMapper.phaseWindows(
-            lastStart: lastStart, lastRun: lastRun, median: median, spread: spread, calendar: calendar
-        )
-        guard !windows.isEmpty else { return labels }
+        // Suppressed / irregular / under-sampled → no model → every label stays nil (D-04).
+        guard let windows = CyclePhaseMapper.cycleModel(from: snapshots, calendar: calendar)?.windows else {
+            return labels
+        }
 
         for snap in snapshots {
             labels[snap.day] = .some(CyclePhaseMapper.phase(for: snap.day, in: windows, calendar: calendar))
@@ -230,6 +220,29 @@ enum CorrelationEngine {
 
         // Deterministic key order (Pitfall 4) — sort the whole set by stable key before testing.
         return factors.sorted { $0.key < $1.key }
+    }
+
+    // MARK: - Pairs that are never tested.
+
+    /// `true` for a (factor, target) pair whose association says nothing the user does not already know,
+    /// or that reads backwards. `symptom == nil` is the bleeding target.
+    ///   • medication / as-needed pain relief × anything: people take them BECAUSE of the symptom, so a
+    ///     same-day co-occurrence would read as "pain is higher on days with pain relief".
+    ///   • low mood (the factor) × low mood (the symptom): the same thing logged twice.
+    ///   • any cycle phase × bleeding: the phases are derived from the bleeding days.
+    ///   • menstrual phase × period pain: period pain is pain during the period by definition.
+    static func isExcludedPair(_ factor: Factor, symptom: SymptomType?) -> Bool {
+        switch factor {
+        case .medicationTaken, .prnTaken:
+            return true
+        case .moodLow:
+            return symptom == .lowMood
+        case .cyclePhase(let phase):
+            guard let symptom else { return true }
+            return phase == .menstrual && symptom == .dysmenorrhea
+        case .food, .activityPresent, .activity, .sleepPoor, .stressHigh:
+            return false
+        }
     }
 
     // MARK: - (3) Per-pair candidate construction (severity arm + presence arm).
@@ -427,34 +440,66 @@ enum CorrelationEngine {
 
             switch candidate.arm {
             case .severity(let meanDiff):
+                // The sentence follows the SIGN of the difference: the gate passes on the size of the
+                // effect, so a finding can just as well be "lower on those days".
+                let lower = meanDiff.isFinite && meanDiff < 0
                 let points = abs(meanDiff).rounded()
-                let pointWord = points == 1 ? "point" : "points"
-                let dePointWord = points == 1 ? "Punkt" : "Punkte"
-                headline = loc(
-                    "Higher \(targetLabel.lowercased()) severity possibly associated with logging \(factorLabel)",
-                    de: "\(targetLabel): höhere Stärke \u{2013} möglicher Zusammenhang mit dem Eintrag \(quoted(factorLabel))")
+                let amount: String
+                if points >= 1 {
+                    let pointWord = points == 1 ? "point" : "points"
+                    let dePointWord = points == 1 ? "Punkt" : "Punkte"
+                    amount = lower
+                        ? loc("~\(Int(points)) \(pointWord) lower", de: "etwa \(Int(points)) \(dePointWord) niedriger")
+                        : loc("~\(Int(points)) \(pointWord) higher", de: "etwa \(Int(points)) \(dePointWord) höher")
+                } else {
+                    // A consistent but small difference: never print "~0 points".
+                    amount = lower
+                        ? loc("slightly lower", de: "etwas niedriger")
+                        : loc("slightly higher", de: "etwas höher")
+                }
+                headline = lower
+                    ? loc(
+                        "Lower \(targetLabel.lowercased()) severity possibly associated with logging \(factorLabel)",
+                        de: "\(targetLabel): niedrigere Stärke \u{2013} möglicher Zusammenhang mit dem Eintrag \(quoted(factorLabel))")
+                    : loc(
+                        "Higher \(targetLabel.lowercased()) severity possibly associated with logging \(factorLabel)",
+                        de: "\(targetLabel): höhere Stärke \u{2013} möglicher Zusammenhang mit dem Eintrag \(quoted(factorLabel))")
                 detail = loc(
                     "On the days you logged \(factorLabel), \(targetLabel.lowercased()) severity averaged "
-                        + "~\(Int(points)) \(pointWord) higher than on other observed days — a descriptive co-occurrence only.",
-                    de: "An Tagen mit dem Eintrag \(quoted(factorLabel)) lag die Stärke von \(targetLabel) im Schnitt etwa "
-                        + "\(Int(points)) \(dePointWord) höher als an anderen beobachteten Tagen \u{2013} eine reine Beschreibung des gemeinsamen Auftretens.")
+                        + "\(amount) than on other observed days — a descriptive co-occurrence only.",
+                    de: "An Tagen mit dem Eintrag \(quoted(factorLabel)) lag die Stärke von \(targetLabel) im Schnitt "
+                        + "\(amount) als an anderen beobachteten Tagen \u{2013} eine reine Beschreibung des gemeinsamen Auftretens.")
 
             case .presence(let riskRatio):
-                let liftPhrase: String
-                if let rr = riskRatio, rr.isFinite, rr > 0 {
-                    let times = (rr * 10).rounded() / 10
-                    liftPhrase = loc("about \(formatLift(times))× as often", de: "etwa \(formatLift(times))-mal so oft")
-                } else {
-                    liftPhrase = loc("more often", de: "öfter")
-                }
                 headline = loc(
                     "\(targetLabel.capitalized) possibly associated with logging \(factorLabel)",
                     de: "\(targetLabel) \u{2013} möglicher Zusammenhang mit dem Eintrag \(quoted(factorLabel))")
-                detail = loc(
-                    "You logged \(targetLabel.lowercased()) \(liftPhrase) on the days you logged "
-                        + "\(factorLabel), across \(candidate.pairedDays) observed days — a descriptive co-occurrence only.",
-                    de: "An Tagen mit dem Eintrag \(quoted(factorLabel)) hast du \(targetLabel) \(liftPhrase) eingetragen, "
-                        + "über \(candidate.pairedDays) beobachtete Tage hinweg \u{2013} eine reine Beschreibung des gemeinsamen Auftretens.")
+                if let rr = riskRatio, rr.isFinite, rr == 0 {
+                    // Never logged on the factor days: say exactly that.
+                    detail = loc(
+                        "You did not log \(targetLabel.lowercased()) on any of the days you logged "
+                            + "\(factorLabel), across \(candidate.pairedDays) observed days — a descriptive co-occurrence only.",
+                        de: "An Tagen mit dem Eintrag \(quoted(factorLabel)) hast du \(targetLabel) an keinem Tag eingetragen, "
+                            + "über \(candidate.pairedDays) beobachtete Tage hinweg \u{2013} eine reine Beschreibung des gemeinsamen Auftretens.")
+                } else {
+                    let liftPhrase: String
+                    if let rr = riskRatio, rr.isFinite {
+                        let times = (rr * 10).rounded() / 10
+                        if times > 0 {
+                            liftPhrase = loc("about \(formatLift(times))× as often", de: "etwa \(formatLift(times))-mal so oft")
+                        } else {
+                            liftPhrase = loc("far less often", de: "deutlich seltener")
+                        }
+                    } else {
+                        // No finite ratio: it was not logged at all on the other observed days.
+                        liftPhrase = loc("more often", de: "öfter")
+                    }
+                    detail = loc(
+                        "You logged \(targetLabel.lowercased()) \(liftPhrase) on the days you logged "
+                            + "\(factorLabel), across \(candidate.pairedDays) observed days — a descriptive co-occurrence only.",
+                        de: "An Tagen mit dem Eintrag \(quoted(factorLabel)) hast du \(targetLabel) \(liftPhrase) eingetragen, "
+                            + "über \(candidate.pairedDays) beobachtete Tage hinweg \u{2013} eine reine Beschreibung des gemeinsamen Auftretens.")
+                }
             }
 
             return Insight.derived(
