@@ -76,6 +76,15 @@ enum FlareEngine {
 
         // 3. SIGNAL B — currently-active aggravating triggers (count only). Reuse
         //    CorrelationEngine.scoredCandidates; never re-derive correlation stats.
+        // Issue #23: say what a harder stretch is, and look back at how often this same pattern was
+        // followed by one. A pattern that mostly was NOT followed by one is withheld.
+        let threshold = hardDayThreshold(type: rising.symptom, snapshots: snapshots, upTo: today0, calendar: calendar)
+        let record = threshold == nil ? nil : trackRecord(snapshots, today0: today0, calendar: calendar)
+        if let record, record.signals >= minScoredSignals,
+           Double(record.held) / Double(record.signals) < minHeldShare {
+            return []
+        }
+
         let activeTriggerCount = activeAggravatingTriggers(snapshots, today0: today0, calendar: calendar)
 
         // 4. SIGNAL C — cycle-phase proximity (boolean). Reuse CyclePhaseMapper.phaseWindows.
@@ -87,7 +96,12 @@ enum FlareEngine {
         guard confidence >= .low else { return [] }   // bias to withhold (defensive; .low is the floor).
 
         let note = contributingNote(activeTriggerCount: activeTriggerCount, nearHigherPhase: nearHigherPhase)
-        return [makeFlareInsight(confidence: confidence, evidence: evidence, contributing: note)]
+        var extra: [String] = []
+        if let threshold {
+            extra.append(FlareCopyText.definition(symptom: TrendsEngine.displayName(rising.symptom), above: threshold))
+        }
+        if let record { extra.append(FlareCopyText.trackRecord(signals: record.signals, held: record.held)) }
+        return [makeFlareInsight(confidence: confidence, evidence: evidence, contributing: note, extra: extra)]
     }
 
     // MARK: - Signal A: the REQUIRED rising-severity spine (compose TrendsEngine, never re-derive).
@@ -100,12 +114,12 @@ enum FlareEngine {
     ///     coarse, banded, non-causal direction the trends engine uses — composed, not re-derived).
     ///   • loggedDays = the days-with-a-logged-severity for that symptom in the `.last30` recent bucket —
     ///     the substantial-personal-history evidence the 21-day floor is measured against.
-    private struct RisingSignal {
+    struct RisingSignal {
         let symptom: SymptomType
         let loggedDays: Int
     }
 
-    private static func risingSeveritySignal(
+    static func risingSeveritySignal(
         _ snapshots: [DaySnapshot],
         today0: Date,
         calendar: Calendar
@@ -206,6 +220,85 @@ enum FlareEngine {
     /// recent (`.last30`) day. Reuses `CorrelationEngine.scoredCandidates` — runs NO correlation stats of
     /// its own (D-01). "Currently active" means the factor still shows up in the recent window, so a stale
     /// trigger the user no longer logs does not inflate the warning.
+    // MARK: - What a harder stretch is, and how often the pattern held (issue #23)
+
+    /// A harder stretch: at least this many hard days …
+    static let hardDaysNeeded = 2
+    /// … within this many days after the pattern showed.
+    static let followUpDays = 7
+    /// The readings the personal level is taken from: this many days up to the day in question.
+    static let thresholdLookbackDays = 90
+    static let minThresholdReadings = 14
+    /// How far back the pattern is replayed.
+    static let backtestDays = 365
+    /// With at least this many earlier occurrences the card is withheld unless a harder stretch followed
+    /// in at least `minHeldShare` of them.
+    static let minScoredSignals = 3
+    static let minHeldShare = 0.5
+
+    /// The severity a day has to EXCEED to count as hard: the nearest-rank 80th percentile of the
+    /// symptom's readings in the 90 days up to and including `day0`. Only readings up to `day0` are
+    /// read, so a past day is judged by what was known then. `nil` with too few readings.
+    static func hardDayThreshold(
+        type: SymptomType,
+        snapshots: [DaySnapshot],
+        upTo day0: Date,
+        calendar: Calendar
+    ) -> Int? {
+        var readings: [Int] = []
+        for snap in snapshots {
+            guard let severity = snap.symptoms.first(where: { $0.type == type })?.severity,
+                  let age = calendar.dateComponents([.day], from: calendar.startOfDay(for: snap.day), to: day0).day,
+                  age >= 0, age < thresholdLookbackDays else { continue }
+            readings.append(severity)
+        }
+        guard readings.count >= minThresholdReadings else { return nil }
+        readings.sort()
+        let rank = (readings.count * 4 + 4) / 5   // nearest rank for 80%, in whole numbers
+        return readings[max(0, min(readings.count - 1, rank - 1))]
+    }
+
+    struct TrackRecord: Equatable {
+        /// Earlier occurrences of the same pattern. Days in a row, or less than a week apart, are one.
+        let signals: Int
+        /// How many of those were followed by a harder stretch.
+        let held: Int
+    }
+
+    /// Replay the rising-pattern check on every day of the past year that has a full week after it, each
+    /// time with only the entries up to that day, and count how often a harder stretch followed.
+    static func trackRecord(_ snapshots: [DaySnapshot], today0: Date, calendar: Calendar) -> TrackRecord {
+        let horizon = backtestDays + baselineDays + 2 * 7 + 30
+        var byAge: [(age: Int, snap: DaySnapshot)] = []
+        for snap in snapshots {
+            guard let age = calendar.dateComponents([.day], from: calendar.startOfDay(for: snap.day), to: today0).day,
+                  age >= 0, age <= horizon else { continue }
+            byAge.append((age, snap))
+        }
+        var signals = 0
+        var held = 0
+        var lastShownAge: Int?
+        for age in stride(from: backtestDays, through: followUpDays, by: -1) {
+            guard let day = calendar.date(byAdding: .day, value: -age, to: today0) else { continue }
+            let visible = byAge.filter { $0.age >= age }.map(\.snap)
+            guard let rising = risingSeveritySignal(visible, today0: day, calendar: calendar),
+                  let threshold = hardDayThreshold(type: rising.symptom, snapshots: visible, upTo: day, calendar: calendar)
+            else { continue }
+            // One occurrence per run: days on which the pattern keeps showing, or shows again within a
+            // week, belong to the occurrence that began the run.
+            let continuesRun = lastShownAge.map { $0 - age <= followUpDays } ?? false
+            lastShownAge = age
+            if continuesRun { continue }
+            signals += 1
+            let hardDays = byAge.filter { entry in
+                entry.age < age && entry.age >= age - followUpDays
+                    && (entry.snap.symptoms.first { $0.type == rising.symptom }?.severity ?? Int.min) > threshold
+            }.count
+            if hardDays >= hardDaysNeeded { held += 1 }
+        }
+        return TrackRecord(signals: signals, held: held)
+    }
+
     private static func activeAggravatingTriggers(
         _ snapshots: [DaySnapshot],
         today0: Date,
@@ -350,9 +443,10 @@ enum FlareEngine {
     private static func makeFlareInsight(
         confidence: InsightConfidence,
         evidence: Int,
-        contributing: String?
+        contributing: String?,
+        extra: [String] = []
     ) -> Insight {
-        let detail = contributing.map { "\(FlareCopyText.detail) \($0)" } ?? FlareCopyText.detail
+        let detail = ([FlareCopyText.detail] + (contributing.map { [$0] } ?? []) + extra).joined(separator: " ")
         return Insight.derived(
             kind: .flare,
             window: .allTime,
@@ -432,6 +526,28 @@ enum FlareCopyText {
     }
 
     /// The insufficiency-notice title (reuses the sparse-title wording for parity).
+    /// What a harder stretch means for this user, in their own numbers.
+    static func definition(symptom: String, above threshold: Int) -> String {
+        loc("\(symptom): a harder stretch here means two or more days within a week above \(threshold), a level you stayed at or below on at least four of five logged days.",
+            de: "\(symptom): Eine schwierigere Phase bedeutet hier zwei oder mehr Tage innerhalb einer Woche über \(threshold) \u{2013} ein Wert, den du an mindestens vier von fünf eingetragenen Tagen nicht überschritten hast.")
+    }
+    /// How often the same pattern was followed by a harder stretch in the user's own past year.
+    static func trackRecord(signals: Int, held: Int) -> String {
+        switch signals {
+        case 0:
+            return loc("This pattern has not shown in your earlier entries, so there is no record yet of how often a harder stretch followed.",
+                       de: "In deinen früheren Einträgen war dieses Muster noch nicht zu sehen. Wie oft danach eine schwierigere Phase folgte, lässt sich deshalb noch nicht sagen.")
+        case 1:
+            return held == 1
+                ? loc("The one earlier time this pattern showed, a harder stretch followed within a week.",
+                      de: "Das eine Mal, als dieses Muster früher zu sehen war, folgte innerhalb einer Woche eine schwierigere Phase.")
+                : loc("The one earlier time this pattern showed, no harder stretch followed within a week.",
+                      de: "Das eine Mal, als dieses Muster früher zu sehen war, folgte innerhalb einer Woche keine schwierigere Phase.")
+        default:
+            return loc("Looking back over the past year, a harder stretch followed within a week on \(held) of the \(signals) earlier occasions this pattern showed.",
+                       de: "Im Rückblick auf das letzte Jahr folgte in \(held) von \(signals) früheren Fällen, in denen dieses Muster zu sehen war, innerhalb einer Woche eine schwierigere Phase.")
+        }
+    }
     static var insufficientTitle: String { loc("Not enough data yet.", de: "Noch nicht genug Daten.") }
 
     /// The insufficiency-notice subtitle — the honest "keep logging" framing.

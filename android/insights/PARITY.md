@@ -116,6 +116,7 @@ They are standing structural / cross-platform-drift guards.
 | `DirectionAndCycleRegressionTests.swift` | 22 | `DirectionAndCycleRegressionTests.kt` | 21 | ✅ done |
 | `FlareFalseAlarmTests.swift` | 3 | `FlareFalseAlarmTests.kt` | 3 | ✅ done |
 | `EarlyPatternsTests.swift` | 11 | `EarlyPatternsTests.kt` | 11 | ✅ done |
+| `FlareTrackRecordTests.swift` | 8 | `FlareTrackRecordTests.kt` | 8 | ✅ done |
 
 One Swift case has no Kotlin mirror on purpose: `beneficialSeverityFinding_german_saysNiedriger` (the Kotlin
 engine is English only). The behaviour covered on both sides: severity copy follows the sign of the
@@ -128,8 +129,16 @@ The 157-case table above is the Phase 17 snapshot and has not been recounted sin
 
 `FlareFalseAlarmTests` (issue #23) runs the same seeded simulation on both sides and the two engines
 report the same rates to the last digit: a warning in 4–5% of weeks on steady data, a sustained 3-point
-rise noticed in 20 of 20 runs and a 2-point rise in 15 of 20. The Swift case is one parameterised test
+rise noticed in 19 of 20 runs and a 2-point rise in 15 of 20 (20 of 20 before the track-record gate of
+`FlareTrackRecordTests`, which withholds one run because of earlier chance occurrences). The Swift case is one parameterised test
 with four argument sets; the Kotlin case loops over the same four.
+
+`FlareTrackRecordTests` (issue #23) covers what a harder stretch is (two or more days in a week above
+the level the user stayed at or below on four of five logged days) and the look-back over the past
+year. The seeded histories give the same counts on both sides: six earlier occurrences with five
+followed by a harder stretch for ten-day stretches, six with one for five-day bursts (card withheld),
+and a real 3-point rise after a steady year shown for 18 of 20 simulated people. The Swift copy test
+runs once per language (EN, DE); the Kotlin one covers English.
 
 `EarlyPatternsTests` (issue #25) covers the overview cards (usual level, highest and lowest weekday, what
 changed) and the early patterns of the correlation engine. Both sides run the same seeded simulation and

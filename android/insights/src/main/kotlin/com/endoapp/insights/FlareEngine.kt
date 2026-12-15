@@ -78,16 +78,99 @@ object FlareEngine {
         if (confidence < InsightConfidence.LOW) return emptyList() // bias to withhold (defensive; LOW is the floor).
 
         val note = contributingNote(activeTriggerCount = activeTriggerCount, nearHigherPhase = nearHigherPhase)
-        return listOf(makeFlareInsight(confidence = confidence, evidence = evidence, contributing = note))
+
+        // Issue #23: say what a harder stretch is, and look back at how often this same pattern was
+        // followed by one. A pattern that mostly was NOT followed by one is withheld.
+        val threshold = hardDayThreshold(rising.symptom, from, upTo = today0)
+        val record = if (threshold == null) null else trackRecord(from, today0 = today0)
+        if (record != null && record.signals >= minScoredSignals &&
+            record.held.toDouble() / record.signals < minHeldShare
+        ) return emptyList()
+
+        val extra = ArrayList<String>()
+        if (threshold != null) extra.add(FlareCopyText.definition(TrendsEngine.displayName(rising.symptom), threshold))
+        if (record != null) extra.add(FlareCopyText.trackRecord(record.signals, record.held))
+        return listOf(makeFlareInsight(confidence = confidence, evidence = evidence, contributing = note, extra = extra))
+    }
+
+    // MARK: - What a harder stretch is, and how often the pattern held (issue #23)
+
+    /** A harder stretch: at least this many hard days … */
+    const val hardDaysNeeded: Int = 2
+    /** … within this many days after the pattern showed. */
+    const val followUpDays: Int = 7
+    /** The readings the personal level is taken from: this many days up to the day in question. */
+    const val thresholdLookbackDays: Int = 90
+    const val minThresholdReadings: Int = 14
+    /** How far back the pattern is replayed. */
+    const val backtestDays: Int = 365
+    /** With at least this many earlier occurrences the card is withheld unless a harder stretch followed in at
+     *  least [minHeldShare] of them. */
+    const val minScoredSignals: Int = 3
+    const val minHeldShare: Double = 0.5
+
+    /** The severity a day has to EXCEED to count as hard: the nearest-rank 80th percentile of the symptom's
+     *  readings in the 90 days up to and including [upTo]. Only readings up to that day are read, so a past
+     *  day is judged by what was known then. `null` with too few readings. */
+    internal fun hardDayThreshold(type: SymptomType, snapshots: List<DaySnapshot>, upTo: LocalDate): Int? {
+        val readings = ArrayList<Int>()
+        for (snap in snapshots) {
+            val severity = snap.symptoms.firstOrNull { it.type == type }?.severity ?: continue
+            val age = ChronoUnit.DAYS.between(snap.day, upTo).toInt()
+            if (age < 0 || age >= thresholdLookbackDays) continue
+            readings.add(severity)
+        }
+        if (readings.size < minThresholdReadings) return null
+        readings.sort()
+        val rank = (readings.size * 4 + 4) / 5 // nearest rank for 80%, in whole numbers
+        return readings[(rank - 1).coerceIn(0, readings.size - 1)]
+    }
+
+    /** [signals]: earlier occurrences of the same pattern (days in a row, or less than a week apart, are
+     *  one). [held]: how many of those were followed by a harder stretch. */
+    internal data class TrackRecord(val signals: Int, val held: Int)
+
+    /** Replay the rising-pattern check on every day of the past year that has a full week after it, each time
+     *  with only the entries up to that day, and count how often a harder stretch followed. */
+    internal fun trackRecord(snapshots: List<DaySnapshot>, today0: LocalDate): TrackRecord {
+        val horizon = backtestDays + baselineDays + 2 * 7 + 30
+        val byAge = ArrayList<Pair<Int, DaySnapshot>>()
+        for (snap in snapshots) {
+            val age = ChronoUnit.DAYS.between(snap.day, today0).toInt()
+            if (age < 0 || age > horizon) continue
+            byAge.add(age to snap)
+        }
+        var signals = 0
+        var held = 0
+        var lastShownAge: Int? = null
+        for (age in backtestDays downTo followUpDays) {
+            val day = today0.minusDays(age.toLong())
+            val visible = byAge.filter { it.first >= age }.map { it.second }
+            val rising = risingSeveritySignal(visible, today0 = day) ?: continue
+            val threshold = hardDayThreshold(rising.symptom, visible, upTo = day) ?: continue
+            // One occurrence per run: days on which the pattern keeps showing, or shows again within a week,
+            // belong to the occurrence that began the run.
+            val last = lastShownAge
+            val continuesRun = last != null && last - age <= followUpDays
+            lastShownAge = age
+            if (continuesRun) continue
+            signals += 1
+            val hardDays = byAge.count { (entryAge, snap) ->
+                entryAge < age && entryAge >= age - followUpDays &&
+                    (snap.symptoms.firstOrNull { it.type == rising.symptom }?.severity ?: Int.MIN_VALUE) > threshold
+            }
+            if (hardDays >= hardDaysNeeded) held += 1
+        }
+        return TrackRecord(signals = signals, held = held)
     }
 
     // MARK: - Signal A: the REQUIRED rising-severity spine (compose TrendsEngine, never re-derive).
 
     /** The dominant logged symptom whose RECENT severity is rising, with the evidence day-count it is based
      *  on. */
-    private data class RisingSignal(val symptom: SymptomType, val loggedDays: Int)
+    internal data class RisingSignal(val symptom: SymptomType, val loggedDays: Int)
 
-    private fun risingSeveritySignal(snapshots: List<DaySnapshot>, today0: LocalDate): RisingSignal? {
+    internal fun risingSeveritySignal(snapshots: List<DaySnapshot>, today0: LocalDate): RisingSignal? {
         // The recent vs immediately-prior short windows (TrendsEngine's bucket math, composed verbatim).
         val recent7 = TrendsEngine.bucket(snapshots, window = TrendWindow.LAST7, endingAt = today0)
         val prior7 = TrendsEngine.priorBucket(snapshots, window = TrendWindow.LAST7, endingAt = today0) ?: return null
@@ -290,8 +373,13 @@ object FlareEngine {
 
     /** The one bounded `.flare` warning. Stable window-independent signalKey "flare.warning" (D-07);
      *  `.allTime` window; words-only (`points: []`); `sampleSize == evidence`. */
-    private fun makeFlareInsight(confidence: InsightConfidence, evidence: Int, contributing: String?): Insight {
-        val detail = if (contributing != null) "${FlareCopyText.detail} $contributing" else FlareCopyText.detail
+    private fun makeFlareInsight(
+        confidence: InsightConfidence,
+        evidence: Int,
+        contributing: String?,
+        extra: List<String> = emptyList(),
+    ): Insight {
+        val detail = (listOf(FlareCopyText.detail) + listOfNotNull(contributing) + extra).joinToString(" ")
         return Insight.derived(
             kind = InsightKind.FLARE,
             window = TrendWindow.ALL_TIME,
@@ -349,6 +437,21 @@ internal object FlareCopyText {
      *  engine signals, never parsed copy). */
     const val contributing: String =
         "Based on a recent rising pattern and a factor you have logged recently."
+
+    /** What a harder stretch means for this user, in their own numbers. */
+    fun definition(symptom: String, above: Int): String =
+        "$symptom: a harder stretch here means two or more days within a week above $above, a level you stayed " +
+            "at or below on at least four of five logged days."
+
+    /** How often the same pattern was followed by a harder stretch in the user's own past year. */
+    fun trackRecord(signals: Int, held: Int): String = when (signals) {
+        0 -> "This pattern has not shown in your earlier entries, so there is no record yet of how often a " +
+            "harder stretch followed."
+        1 -> if (held == 1) "The one earlier time this pattern showed, a harder stretch followed within a week."
+        else "The one earlier time this pattern showed, no harder stretch followed within a week."
+        else -> "Looking back over the past year, a harder stretch followed within a week on $held of the " +
+            "$signals earlier occasions this pattern showed."
+    }
 
     /** The insufficiency-notice title (reuses the sparse-title wording for parity). */
     const val insufficientTitle: String = "Not enough data yet."
