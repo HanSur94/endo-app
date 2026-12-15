@@ -598,6 +598,16 @@
         }
       }
     },
+    "At least 8 characters." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mindestens 8 Zeichen."
+          }
+        }
+      }
+    },
     "Back" : {
       "localizations" : {
         "de" : {
@@ -848,6 +858,16 @@
         }
       }
     },
+    "Choose a passphrase" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passphrase wählen"
+          }
+        }
+      }
+    },
     "Choose one or more of your logged series from the chips above to plot them on a shared timeline. Each series keeps its own real scale." : {
       "localizations" : {
         "de" : {
@@ -1014,6 +1034,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eine PDF-Zusammenfassung eines Zeitraums, die du mit deinem Behandlungsteam teilen kannst. Sie entsteht auf deinem Gerät und verlässt es nur, wenn du sie teilst."
+          }
+        }
+      }
+    },
+    "Create backup" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sicherung erstellen"
+          }
+        }
+      }
+    },
+    "Create encrypted backup" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschlüsselte Sicherung erstellen"
           }
         }
       }
@@ -1294,6 +1334,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voller Energie"
+          }
+        }
+      }
+    },
+    "Entries already on this device are kept. Days that are in both are merged." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einträge, die schon auf diesem Gerät sind, bleiben erhalten. Tage, die es in beiden gibt, werden zusammengeführt."
           }
         }
       }
@@ -2896,6 +2946,16 @@
         }
       }
     },
+    "Opening your file…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datei wird geöffnet …"
+          }
+        }
+      }
+    },
     "Optional tags to spot patterns in your own data — not a calorie diary." : {
       "localizations" : {
         "de" : {
@@ -2988,6 +3048,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schmerzen bei Intimität"
+          }
+        }
+      }
+    },
+    "Passphrase of this backup" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passphrase dieser Sicherung"
           }
         }
       }
@@ -3118,6 +3188,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mögliche Zusammenhänge"
+          }
+        }
+      }
+    },
+    "Preparing your backup…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sicherung wird vorbereitet …"
           }
         }
       }
@@ -3384,6 +3464,16 @@
         }
       }
     },
+    "Repeat the passphrase" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passphrase wiederholen"
+          }
+        }
+      }
+    },
     "Rest days are part of it. A run simply picks up again on your next check-in." : {
       "localizations" : {
         "de" : {
@@ -3400,6 +3490,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ausruhen ist eine Art, gut zu meinem Körper zu sein."
+          }
+        }
+      }
+    },
+    "Restore" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederherstellen"
+          }
+        }
+      }
+    },
+    "Restore from a backup" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus einer Sicherung wiederherstellen"
+          }
+        }
+      }
+    },
+    "Restored entries for %lld days." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einträge für %lld Tage wiederhergestellt."
+          }
+        }
+      }
+    },
+    "Restored entries for 1 day." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einträge für 1 Tag wiederhergestellt."
           }
         }
       }
@@ -3935,12 +4065,102 @@
         }
       }
     },
+    "That passphrase didn't match, or the file is damaged." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Passphrase passt nicht, oder die Datei ist beschädigt."
+          }
+        }
+      }
+    },
+    "The backup could not be created. Nothing was saved." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Sicherung konnte nicht erstellt werden. Es wurde nichts gespeichert."
+          }
+        }
+      }
+    },
+    "The backup could not be restored. Nothing was changed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Sicherung konnte nicht wiederhergestellt werden. Es wurde nichts geändert."
+          }
+        }
+      }
+    },
+    "The backup file is encrypted with your passphrase and also opens in the Android app." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Sicherungsdatei ist mit deiner Passphrase verschlüsselt und lässt sich auch in der Android-App öffnen."
+          }
+        }
+      }
+    },
+    "The backup was restored." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Sicherung wurde wiederhergestellt."
+          }
+        }
+      }
+    },
+    "The file could not be read." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datei konnte nicht gelesen werden."
+          }
+        }
+      }
+    },
+    "The two passphrases don't match." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die beiden Passphrasen stimmen nicht überein."
+          }
+        }
+      }
+    },
     "These two factors were logged on too few of the same days to plot. Keep logging and this fills in over time." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese beiden Faktoren wurden an zu wenigen gleichen Tagen eingetragen, um sie darzustellen. Mit jedem weiteren Eintrag füllt sich das nach und nach."
+          }
+        }
+      }
+    },
+    "This backup was made by a newer version of the app." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Sicherung stammt von einer neueren Version der App."
+          }
+        }
+      }
+    },
+    "This doesn't look like an OpenEndo backup." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das sieht nicht nach einer OpenEndo-Sicherung aus."
           }
         }
       }
@@ -4353,6 +4573,16 @@
         }
       }
     },
+    "Your backup is saved." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Sicherung ist gespeichert."
+          }
+        }
+      }
+    },
     "Your companion" : {
       "localizations" : {
         "de" : {
@@ -4399,6 +4629,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dein Eintrag konnte nicht gespeichert werden."
+          }
+        }
+      }
+    },
+    "Your passphrase cannot be recovered. If it is lost, this file cannot be opened. The app does not store it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Passphrase lässt sich nicht wiederherstellen. Geht sie verloren, kann diese Datei nicht mehr geöffnet werden. Die App speichert sie nicht."
           }
         }
       }

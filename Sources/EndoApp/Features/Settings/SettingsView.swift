@@ -31,6 +31,11 @@ struct SettingsView: View {
     @State private var csvExport: CSVExportFile?
     @State private var showingEraseConfirmation = false
     @State private var eraseFailed = false
+    // Encrypted backup, same file format as the Android app (issue #31).
+    @State private var showingBackupExport = false
+    @State private var showingBackupFilePicker = false
+    @State private var pickedBackup: PickedBackup?
+    @State private var backupFileUnreadable = false
     @Environment(\.insightsCoordinator) private var insightsCoordinator
 
     /// The Home affirmation card switch (quick 261212-dar). Device-local display preference.
@@ -226,6 +231,25 @@ struct SettingsView: View {
                     devices too. This cannot be undone.
                     """)
             }
+            .sheet(isPresented: $showingBackupExport) {
+                NavigationStack { BackupExportSheet() }
+            }
+            .sheet(item: $pickedBackup) { picked in
+                NavigationStack {
+                    BackupImportSheet(fileData: picked.data) {
+                        suppressed = (try? SwiftDataRepository(context: modelContext).isSuppressed()) ?? false
+                        csvExport = nil
+                        reloadMeds()
+                        insightsCoordinator.dataChanged()
+                    }
+                }
+            }
+            .fileImporter(isPresented: $showingBackupFilePicker, allowedContentTypes: [.data]) { result in
+                readPickedBackup(result)
+            }
+            .alert(BackupCopy.unreadable, isPresented: $backupFileUnreadable) {
+                Button("Close", role: .cancel) {}
+            }
             .alert("Your data could not be erased", isPresented: $eraseFailed) {
                 Button("Close", role: .cancel) {}
             } message: {
@@ -276,6 +300,18 @@ struct SettingsView: View {
 
     private var yourDataSection: some View {
         Section {
+            Button {
+                showingBackupExport = true
+            } label: {
+                Label(BackupCopy.create, systemImage: "lock.doc")
+            }
+            .accessibilityIdentifier("settings.data.backup")
+            Button {
+                showingBackupFilePicker = true
+            } label: {
+                Label(BackupCopy.restore, systemImage: "arrow.down.doc")
+            }
+            .accessibilityIdentifier("settings.data.restore")
             if let csvExport {
                 ShareLink(item: csvExport, preview: SharePreview(csvExport.fileName)) {
                     Label("Share CSV file", systemImage: "square.and.arrow.up")
@@ -298,8 +334,11 @@ struct SettingsView: View {
         } header: {
             Text("Your data")
         } footer: {
-            Text("The CSV file holds what you logged yourself, one row per day, and is not encrypted. Anyone who gets the file can read it.")
-                .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(BackupCopy.footer)
+                Text("The CSV file holds what you logged yourself, one row per day, and is not encrypted. Anyone who gets the file can read it.")
+            }
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -309,6 +348,19 @@ struct SettingsView: View {
         guard let text = try? DataExportCSV.make(context: modelContext) else { return }
         let stamp = Date.now.formatted(.iso8601.year().month().day())
         csvExport = CSVExportFile(text: text, fileName: "openendo-\(stamp).csv")
+    }
+
+    /// Read the file the user picked (at most 64 MB) and open the passphrase sheet for it.
+    private func readPickedBackup(_ result: Result<URL, Error>) {
+        guard case .success(let url) = result else { return }
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        let size = (try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
+        guard size <= 64 * 1024 * 1024, let data = try? Data(contentsOf: url), !data.isEmpty else {
+            backupFileUnreadable = true
+            return
+        }
+        pickedBackup = PickedBackup(data: data)
     }
 
     private func eraseAllData() {
@@ -689,4 +741,10 @@ struct SettingsView: View {
             }
         }
     }
+}
+
+/// The bytes of a picked backup file, identified so a sheet can be presented for it.
+private struct PickedBackup: Identifiable {
+    let id = UUID()
+    let data: Data
 }
