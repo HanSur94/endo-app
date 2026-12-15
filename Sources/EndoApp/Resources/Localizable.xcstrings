@@ -778,26 +778,6 @@
         }
       }
     },
-    "Categories" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kategorien"
-          }
-        }
-      }
-    },
-    "Category" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kategorie"
-          }
-        }
-      }
-    },
     "Check in" : {
       "localizations" : {
         "de" : {
@@ -1971,16 +1951,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wenn du ändern möchtest, was Apple Health teilt, kannst du das jederzeit in der Einstellungen-App anpassen."
-          }
-        }
-      }
-    },
-    "Insight" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Einblick"
           }
         }
       }
@@ -4911,6 +4881,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Es wurde nichts gelöscht."
+          }
+        }
+      }
+    },
+    "Strongest patterns" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deutlichste Muster"
+          }
+        }
+      }
+    },
+    "New" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu"
+          }
+        }
+      }
+    },
+    "Show fewer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weniger anzeigen"
+          }
+        }
+      }
+    },
+    "Show all %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle %lld anzeigen"
+          }
+        }
+      }
+    },
+    "Read the full note" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganzen Hinweis lesen"
+          }
+        }
+      }
+    },
+    "1 pattern needs more logged days." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Muster braucht mehr eingetragene Tage."
+          }
+        }
+      }
+    },
+    "%lld patterns need more logged days." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Muster brauchen mehr eingetragene Tage."
           }
         }
       }

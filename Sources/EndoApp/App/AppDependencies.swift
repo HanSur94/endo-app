@@ -72,6 +72,10 @@ final class AppDependencies {
             // starts with the FRESH passive connect affordance (`health.connect.button`), not the
             // previously-decided deep-link state — otherwise the flag leaks across same-simulator runs.
             UserDefaults.standard.removeObject(forKey: "health.connect.decided")
+            // The Insights screen remembers the last visit (issue #45): forget it, so every UI run is a
+            // first visit with the full not-medical-advice text and no "new" marks.
+            UserDefaults.standard.removeObject(forKey: "insights.disclaimerSeen")
+            UserDefaults.standard.removeObject(forKey: "insights.seenSignalKeys")
         }
         // Test-only, launch-arg-guarded insights seed (used by the dashboard E2E). When present we insert
         // a deterministic threshold-crossing fixture (≥14 consecutive days of one symptom severity, well

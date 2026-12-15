@@ -73,6 +73,21 @@ final class InsightsDashboardUITests: XCTestCase {
         return app.descendants(matching: .any).matching(predicate).firstMatch
     }
 
+    /// Wait for the first card, scrolling down to it: since issue #45 the screen opens with the short
+    /// "Strongest patterns" list, so on a small screen the first card can start below the fold, and a
+    /// SwiftUI `List` only builds the rows that are on screen.
+    @discardableResult
+    private func revealFirstInsightCard(in app: XCUIApplication, timeout: TimeInterval = 15) -> Bool {
+        let card = firstInsightCard(in: app)
+        if card.waitForExistence(timeout: timeout) { return true }
+        let dashboard = app.descendants(matching: .any)["insights.screen"].firstMatch
+        for _ in 0..<4 {
+            if dashboard.exists { dashboard.swipeUp() } else { app.swipeUp() }
+            if card.waitForExistence(timeout: 3) { return true }
+        }
+        return false
+    }
+
     /// Count of rendered insight cards (one `.confidence`/`.insufficient` marker per card).
     private func insightCardCount(in app: XCUIApplication) -> Int {
         let predicate = NSPredicate(format: "identifier BEGINSWITH 'insights.card.' AND (identifier ENDSWITH '.confidence' OR identifier ENDSWITH '.insufficient')")
@@ -95,7 +110,7 @@ final class InsightsDashboardUITests: XCTestCase {
         // The seed logs 21 consecutive pelvicPain days (well past minSample(.trend) == 3), so the engine
         // emits ≥1 `.trend` card in the Trends section.
         let card = firstInsightCard(in: app)
-        XCTAssertTrue(card.waitForExistence(timeout: 15),
+        XCTAssertTrue(revealFirstInsightCard(in: app),
                       "Seeded threshold-crossing data must render at least one insight card.")
         XCTAssertTrue(app.descendants(matching: .any)["insights.section.trends"].exists,
                       "Seeded trend data must render the Trends section.")
@@ -128,7 +143,7 @@ final class InsightsDashboardUITests: XCTestCase {
         let app = launchAndOpenInsights(["-uitest-reset", "-uitest-seed-insights"])
 
         // Wait for the dashboard to have rendered (a trend card exists) before asserting the absence.
-        XCTAssertTrue(firstInsightCard(in: app).waitForExistence(timeout: 15),
+        XCTAssertTrue(revealFirstInsightCard(in: app),
                       "The seeded dashboard must render (a trend card) before asserting cycle-phase absence.")
         let cyclePhaseSection = app.descendants(matching: .any)["insights.section.cyclePhase"]
         XCTAssertFalse(cyclePhaseSection.exists,
@@ -143,7 +158,7 @@ final class InsightsDashboardUITests: XCTestCase {
         let app = launchAndOpenInsights(["-uitest-reset", "-uitest-seed-insights"])
 
         let card = firstInsightCard(in: app)
-        XCTAssertTrue(card.waitForExistence(timeout: 15),
+        XCTAssertTrue(revealFirstInsightCard(in: app),
                       "The seeded dashboard must render a card to dismiss.")
         // Derive the card's stable signalKey root from its `.confidence` sub-element id, so we can target
         // its dismiss affordance and later assert its SPECIFIC (not generic-first) non-existence.
@@ -188,7 +203,7 @@ final class InsightsDashboardUITests: XCTestCase {
         if !insightsTab.exists { insightsTab = app.descendants(matching: .any)["tab.insights"].firstMatch }
         insightsTab.tap()
         // The remaining cards render again, but the dismissed card stays gone (recompute still excludes it).
-        XCTAssertTrue(firstInsightCard(in: app).waitForExistence(timeout: 15),
+        XCTAssertTrue(revealFirstInsightCard(in: app),
                       "On re-entry the dashboard must still render the non-dismissed cards.")
         XCTAssertFalse(app.descendants(matching: .any)["\(signalRoot).confidence"].exists,
                        "The dismissed card must STAY gone after leaving and re-entering the Insights tab (D-09).")
@@ -207,7 +222,7 @@ final class InsightsDashboardUITests: XCTestCase {
         let app = launchAndOpenInsights(["-uitest-reset", "-uitest-seed-recommendations"])
 
         // Wait for the dashboard to render any card first (the seeded correlation/recommendation pipeline).
-        XCTAssertTrue(firstInsightCard(in: app).waitForExistence(timeout: 15),
+        XCTAssertTrue(revealFirstInsightCard(in: app),
                       "The seeded dashboard must render at least one card before asserting the recommendations section.")
 
         // The Recommendations section is the LAST section (after Trends + Possible associations), so on a
@@ -241,7 +256,7 @@ final class InsightsDashboardUITests: XCTestCase {
         let app = launchAndOpenInsights(["-uitest-reset", "-uitest-seed-flare"])
 
         // Wait for the dashboard to render any card first (the seeded flare/trend pipeline).
-        XCTAssertTrue(firstInsightCard(in: app).waitForExistence(timeout: 15),
+        XCTAssertTrue(revealFirstInsightCard(in: app),
                       "The seeded dashboard must render at least one card before asserting the flare section.")
 
         // The flare section is the FIRST section, so it is at/near the top of the dashboard. SwiftUI's

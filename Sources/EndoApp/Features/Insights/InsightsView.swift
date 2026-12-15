@@ -65,8 +65,21 @@ struct InsightsView: View {
         ((try? SwiftDataRepository(context: modelContext).daySnapshots())?.last?.suppressed) ?? false
     }
 
+    // MARK: - Screen order state (issue #45)
+
+    /// Categories the user opened with "Show all". Ephemeral: a fresh visit starts folded again.
+    @State private var expandedKinds: Set<InsightKind> = []
+    /// The full not-medical-advice text is shown on the first visit; afterwards one line that opens it.
+    @AppStorage("insights.disclaimerSeen") private var disclaimerSeen = false
+    @State private var showingFullDisclaimer = false
+    /// The finding keys that were on screen at the last visit (one per line); `nil` before the first.
+    @AppStorage("insights.seenSignalKeys") private var seenKeysStored: String?
+    /// The "new" marks of THIS visit, fixed on appear so they do not vanish while the user is reading.
+    @State private var newKeys: Set<String> = []
+
     var body: some View {
         NavigationStack {
+            ScrollViewReader { proxy in
             List {
                 // Serif header + honest subtitle (presentational chrome). The subtitle reuses neutral,
                 // ClaimsPolicy-clean vocabulary ("patterns in your own data") — no forbidden verb,
@@ -81,26 +94,35 @@ struct InsightsView: View {
                     .listRowBackground(Color.clear)
                 }
 
-                // At-a-glance stat strip — presentational chrome derived from the already-loaded
-                // coordinator.insights (no new data source, no fabricated stats).
-                if !coordinator.insights.isEmpty {
-                    Section {
-                        statStrip
-                            .listRowBackground(Color.clear)
-                            .listRowInsets(EdgeInsets())
-                    }
-                }
-
-                // Pinned not-medical-advice disclaimer (D-12) — always visible with the insights.
+                // Not-medical-advice framing (D-12) — always on screen with the insights. The full text
+                // on the first visit; afterwards one line that opens the full text (issue #45).
                 Section {
-                    DisclaimerBanner()
+                    if !disclaimerSeen || showingFullDisclaimer {
+                        DisclaimerBanner()
+                            .accessibilityIdentifier("insights.disclaimer")
+                    } else {
+                        Button {
+                            showingFullDisclaimer = true
+                        } label: {
+                            HStack(spacing: 8) {
+                                Image(systemName: "info.circle").accessibilityHidden(true)
+                                Text(InsightsCopy.disclaimerShort).font(.footnote.weight(.semibold))
+                                Spacer(minLength: 8)
+                                Text(InsightsCopy.disclaimerReadFull).font(.footnote)
+                                Image(systemName: "chevron.down").font(.caption2).accessibilityHidden(true)
+                            }
+                            .foregroundStyle(Color.plum)
+                        }
+                        .buttonStyle(.plain)
                         .accessibilityIdentifier("insights.disclaimer")
+                    }
                 }
 
                 if coordinator.insights.isEmpty {
                     // Warm empty state (NOT empty sections) — nothing gated yet.
                     emptyState
                 } else {
+                    highlightsSection(proxy: proxy)
                     // The kind-sections, in order. Each is omitted entirely when it has zero
                     // insights (so suppressed → NO cycle-phase section — D-07).
                     // Flare early-warning is placed FIRST (D-07 / UI-SPEC §A): the most time-sensitive
@@ -133,7 +155,9 @@ struct InsightsView: View {
                         title: RecommendationsCopy.sectionRecommendations,
                         identifier: "insights.section.recommendations",
                         kind: .recommendation)
+                    pendingSection
                 }
+            }
             }
             .scrollContentBackground(.hidden)
             .background(Color.canvas)
@@ -160,11 +184,19 @@ struct InsightsView: View {
             // Instant cache load (D-04), then kick a debounced off-main recompute (08-02).
             coordinator.loadCached()
             coordinator.dataChanged()
+            newKeys = InsightsLayout.newKeys(coordinator.insights, seen: InsightsLayout.decodeSeen(seenKeysStored))
+        }
+        // A visit ends when the user switches to another tab or leaves the app while on this one. Tied
+        // to those two events, not to `onDisappear`, which a `TabView` can fire without a real visit.
+        .onChange(of: selectedTab.wrappedValue) { old, new in
+            if old == .insights && new != .insights { endVisit() }
         }
         // Foreground recompute (D-01): a return-to-active refreshes the insights non-blockingly.
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 coordinator.dataChanged()
+            } else if phase == .background && selectedTab.wrappedValue == .insights {
+                endVisit()
             }
         }
     }
@@ -175,7 +207,10 @@ struct InsightsView: View {
     /// insights (so the section never renders as an empty shell — the suppressed cycle-phase case).
     @ViewBuilder
     private func section(title: String, identifier: String, kind: InsightKind) -> some View {
-        let kindInsights = coordinator.insights.filter { $0.kind == kind }
+        // Strongest first; a long category shows its first few and folds the rest (issue #45). The
+        // "not enough data yet" notices are gathered into one progress card at the end instead.
+        let ranked = InsightsLayout.ranked(coordinator.insights, kind: kind)
+        let kindInsights = InsightsLayout.visible(ranked, expanded: expandedKinds.contains(kind))
         if !kindInsights.isEmpty {
             // Read the suppression flag ONCE per section render (not per card) — the same value gates every
             // card's scatter affordance (SCAT-04).
@@ -196,37 +231,90 @@ struct InsightsView: View {
                         }
                     )
                 }
+                if ranked.count > InsightsLayout.visible(ranked, expanded: false).count {
+                    let isExpanded = expandedKinds.contains(kind)
+                    Button(isExpanded ? InsightsCopy.showFewer : InsightsCopy.showAll(ranked.count)) {
+                        if isExpanded { expandedKinds.remove(kind) } else { expandedKinds.insert(kind) }
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.plum)
+                    .accessibilityIdentifier("\(identifier).showAll")
+                }
             }
             .accessibilityIdentifier(identifier)
         }
     }
 
-    // MARK: - At-a-glance stat strip (presentational; derived from coordinator.insights)
-
-    /// A small strip of derived counts (total surfaced + distinct kinds). Purely presentational chrome
-    /// over the already-loaded `coordinator.insights` — no new data source, no fabricated values.
-    private var statStrip: some View {
-        let total = coordinator.insights.filter { !$0.isInsufficiencyNotice }.count
-        let kinds = Set(coordinator.insights.filter { !$0.isInsufficiencyNotice }.map(\.kind)).count
-        return HStack(spacing: 12) {
-            statTile(value: "\(total)", label: total == 1 ? String(localized: "Insight") : String(localized: "Insights"))
-            statTile(value: "\(kinds)", label: kinds == 1 ? String(localized: "Category") : String(localized: "Categories"))
+    /// The visit is over: the full note has been shown once, and what was on screen now counts as seen.
+    private func endVisit() {
+        disclaimerSeen = true
+        showingFullDisclaimer = false
+        if !coordinator.insights.isEmpty {
+            seenKeysStored = InsightsLayout.encodeSeen(coordinator.insights)
         }
-        .padding(.vertical, 4)
+        newKeys = []
     }
 
-    private func statTile(value: String, label: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(value)
-                .font(.system(size: 26, weight: .semibold))
-                .fontDesign(.serif)
-                .foregroundStyle(Color.plum)
-            Text(label)
-                .font(.caption)
-                .foregroundStyle(Color.inkSecondary)
+    // MARK: - Strongest patterns + progress card (issue #45)
+
+    /// The few strongest findings by name, each a jump to its card below. Rows, not a second copy of
+    /// the cards, so a finding is on screen once.
+    @ViewBuilder
+    private func highlightsSection(proxy: ScrollViewProxy) -> some View {
+        let highlights = InsightsLayout.highlights(coordinator.insights)
+        if highlights.count > 1 {
+            Section(InsightsCopy.highlightsTitle) {
+                // Keyed by signalKey, NOT by the insight id the cards below use: with the same id twice
+                // in one list, the jump would land on the row that was just tapped.
+                ForEach(highlights, id: \.signalKey) { insight in
+                    Button {
+                        withAnimation { proxy.scrollTo(insight.id, anchor: .top) }
+                    } label: {
+                        HStack(alignment: .firstTextBaseline, spacing: 8) {
+                            Text(insight.headline)
+                                .font(.subheadline)
+                                .foregroundStyle(Color.ink)
+                                .multilineTextAlignment(.leading)
+                            Spacer(minLength: 8)
+                            if newKeys.contains(insight.signalKey) {
+                                Text(InsightsCopy.newBadge)
+                                    .font(.caption2.weight(.semibold))
+                                    .foregroundStyle(Color.plum)
+                                    .padding(.horizontal, 8).padding(.vertical, 3)
+                                    .background(Color.petal, in: Capsule())
+                            }
+                            Image(systemName: "chevron.down")
+                                .font(.caption2)
+                                .foregroundStyle(Color.inkMuted)
+                                .accessibilityHidden(true)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .accessibilityIdentifier("insights.section.highlights")
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .bloomCard(padding: 14)
+    }
+
+    /// One card for every pattern that still lacks data, instead of one card each.
+    @ViewBuilder
+    private var pendingSection: some View {
+        let pending = InsightsLayout.pendingCount(coordinator.insights)
+        if pending > 0 {
+            Section {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(InsightsCopy.pendingPatterns(pending))
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Color.ink)
+                    Text(InsightsCopy.sparseSubtitle)
+                        .font(.footnote)
+                        .foregroundStyle(Color.inkSecondary)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("insights.card.pending.insufficient")
+            }
+        }
     }
 
     // MARK: - Empty state (UI-SPEC §C — warm, full-screen, NOT empty sections)
