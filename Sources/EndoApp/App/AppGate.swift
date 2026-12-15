@@ -65,6 +65,9 @@ private struct ConsentedShell: View {
     /// `TabView(selection:)` so the scatter deep-link affordance can programmatically switch to `.explore`.
     @State private var selectedTab: ConsentedTab = .log
 
+    /// What this launch is saving to. Anything but `.persistent` shows a banner above every tab (#33).
+    @Environment(\.storeHealth) private var storeHealth
+
     // Apply the Bloom palette to the stock tab bar ONCE (petal-tinted appearance + plum selection) so
     // the chrome matches the reskin while the native tab items — and the `tab.insights` id on the
     // Insights tab-item label — stay exactly as the XCUITest queries expect (quick task 260615-wld).
@@ -75,6 +78,17 @@ private struct ConsentedShell: View {
     }
 
     var body: some View {
+        // The banner sits ABOVE the tabs in a stack (not as a safe-area inset), so every tab's own
+        // header and toolbar are pushed down instead of being covered. It renders nothing normally.
+        VStack(spacing: 0) {
+            StoreHealthBanner(health: storeHealth)
+                .padding(.bottom, storeHealth == .persistent ? 0 : 8)
+            tabs
+        }
+        .background(Color.canvas.ignoresSafeArea())
+    }
+
+    private var tabs: some View {
         TabView(selection: $selectedTab) {
             HomeView()
                 .tabItem {

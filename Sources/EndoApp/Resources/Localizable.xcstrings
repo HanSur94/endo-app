@@ -2755,6 +2755,16 @@
         }
       }
     },
+    "Nothing is being saved right now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerade wird nichts gespeichert"
+          }
+        }
+      }
+    },
     "Nothing to report yet" : {
       "localizations" : {
         "de" : {
@@ -2835,6 +2845,16 @@
         }
       }
     },
+    "OpenEndo could not open your stored data, so it is running without saving. What you log now is gone when the app closes. Your stored data was not changed. Close the app completely and open it again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenEndo konnte deine gespeicherten Daten nicht öffnen und läuft deshalb ohne Speichern. Was du jetzt einträgst, ist weg, sobald die App geschlossen wird. Deine gespeicherten Daten wurden nicht verändert. Schließe die App vollständig und öffne sie erneut."
+          }
+        }
+      }
+    },
     "OpenEndo is an informational self-tracking tool. It is not medical advice and not a medical device. It does not diagnose, treat, cure, or prevent any condition. The patterns it surfaces come from your own data and are meant to help you understand your body and have better conversations with your clinician — not to replace professional care." : {
       "comment" : "l10n:legal-exempt: a disclaimer has to name what the app does NOT do (diagnose, treat). Legal text: have it reviewed before release.",
       "localizations" : {
@@ -2852,6 +2872,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OpenEndo liest nur aus Apple Health. Dort wird nie etwas geändert oder hinzugefügt."
+          }
+        }
+      }
+    },
+    "OpenEndo started with an empty record so you can keep logging. The file it could not read was kept on this device, not deleted." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenEndo hat mit einem leeren Verlauf neu begonnen, damit du weiter eintragen kannst. Die nicht lesbare Datei wurde auf diesem Gerät aufbewahrt und nicht gelöscht."
           }
         }
       }
@@ -4349,6 +4379,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deine Daten bleiben auf deinem Gerät und in deiner privaten iCloud. Niemand sonst kann sie sehen."
+          }
+        }
+      }
+    },
+    "Your earlier entries could not be read" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine früheren Einträge konnten nicht gelesen werden"
           }
         }
       }

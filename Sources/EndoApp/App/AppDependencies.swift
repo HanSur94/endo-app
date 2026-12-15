@@ -16,6 +16,8 @@ import EndoInsights   // ExploreSeriesCatalog (the -uitest-scatter-axes seam res
 final class AppDependencies {
     /// The SwiftData container (local-only `.none` in Phase 1, behind the SyncMode flag).
     let modelContainer: ModelContainer
+    /// What this launch is persisting to (issue #33). Anything but `.persistent` is shown to the user.
+    let storeHealth: StoreHealth
     /// The consent gate's persistence seam (ONBD-01). Concrete UserDefaults-backed impl.
     let consentStore: UserDefaultsConsentStore
     /// The terminology/identity preference store (ONBD-03, D-07). UserDefaults-backed, outside the
@@ -198,54 +200,61 @@ final class AppDependencies {
         self.accountAvailability = availability
         let syncMode = SyncMode.resolve(availability)
 
+        var resolvedHealth: StoreHealth
         do {
             self.modelContainer = try makeModelContainer(syncMode: syncMode, inMemory: uiTestReset)
+            resolvedHealth = .persistent
         } catch {
             // The expected path on a healthy or migratable store is success. A failure here means the
             // on-disk store could not be opened/migrated at all (e.g. a corrupt or pre-versioning
             // store left by an interrupted run, or an irrecoverable migration error — SwiftData
-            // error 134504 "unknown model version"). We must NEVER hard-crash here: an
-            // `assertionFailure` traps in DEBUG builds and would brick the app for that user — the
-            // very crash this fallback is meant to prevent. Instead, recover: first discard the
-            // unreadable on-disk store and recreate a FRESH on-disk store (so logging still
-            // persists), and only as a last resort fall back to in-memory.
+            // error 134504 "unknown model version"). We must NEVER hard-crash here, and we must never
+            // lose data silently (issue #33):
+            //   • local-only: the unreadable store is SET ASIDE (renamed, kept on disk) and a fresh
+            //     on-disk store is created, so logging persists again → `.startedFresh`.
+            //   • CloudKit: the store may be mid-sync, so it is left untouched and the app runs on an
+            //     in-memory store this launch → `.memoryOnly`.
+            // Both states are shown to the user by `StoreHealthBanner`.
             //
             // NOTE: only the error TYPE is logged (never `error` verbatim) — SwiftDataError describes
             // the store/migration, not record contents, so no health values are surfaced.
             print("⚠️ OpenEndo: \(syncMode) ModelContainer failed to open (\(type(of: error))); recovering.")
-            // Destructive store deletion is SAFE only on the local-only path: there is no synced copy,
-            // so a fresh on-disk store loses nothing the user could recover elsewhere. On the `.cloudKit`
-            // path the failing store may be MID-SYNC, so we must NOT silently wipe it (data not yet
-            // pushed to iCloud would be lost). `discardUnreadableStore` returns whether it actually
-            // removed the store; we only retry on-disk when a clean store was established, otherwise we
-            // skip straight to (and SURFACE) the in-memory fallback so we never loop on the same corrupt
-            // store nor pretend the cloud store recovered.
-            let cleared = Self.discardUnreadableStore(syncMode: syncMode, inMemory: uiTestReset)
             var recovered: ModelContainer?
-            if cleared {
+            if Self.setAsideUnreadableStore(syncMode: syncMode, inMemory: uiTestReset) {
                 do {
-                    // Retry on-disk against the now-clean store so future data still persists across launches.
                     recovered = try makeModelContainer(syncMode: syncMode, inMemory: uiTestReset)
                 } catch {
                     print("⚠️ OpenEndo: on-disk recovery failed (\(type(of: error))); using in-memory store.")
                 }
             } else {
-                // `.cloudKit` failure with no safe wipe — surface it loudly. The in-memory fallback keeps
-                // the app usable this launch WITHOUT touching the possibly-mid-sync on-disk store; on the
-                // next launch a healed iCloud/store state can open normally.
-                print("⚠️ OpenEndo: \(syncMode) store not safely recoverable on disk (left intact); using in-memory store this launch.")
+                print("⚠️ OpenEndo: \(syncMode) store left intact; using in-memory store this launch.")
             }
             if let recovered {
                 self.modelContainer = recovered
+                resolvedHealth = .startedFresh
             } else {
                 do {
                     self.modelContainer = try makeModelContainer(syncMode: syncMode, inMemory: true)
+                    // A UI-test launch asked for an in-memory store; that is not a degraded state.
+                    resolvedHealth = uiTestReset ? .persistent : .memoryOnly
                 } catch {
                     // An in-memory container should never fail; if it does the schema itself is invalid.
                     fatalError("Failed to build even an in-memory ModelContainer: \(type(of: error))")
                 }
             }
         }
+        #if DEBUG
+        // UI-test / preview hook: show the store-health banner without having to corrupt a store.
+        if let index = ProcessInfo.processInfo.arguments.firstIndex(of: "-uitest-store-health"),
+           ProcessInfo.processInfo.arguments.indices.contains(index + 1) {
+            switch ProcessInfo.processInfo.arguments[index + 1] {
+            case "memoryOnly":   resolvedHealth = .memoryOnly
+            case "startedFresh": resolvedHealth = .startedFresh
+            default:             break
+            }
+        }
+        #endif
+        self.storeHealth = resolvedHealth
         self.consentStore = UserDefaultsConsentStore()
         self.terminologyStore = TerminologyStore()
         self.notificationScheduler = SystemNotificationScheduler()
@@ -685,42 +694,46 @@ final class AppDependencies {
         }
     }
 
-    /// Recovery helper (D-22 resilience): delete an unreadable SwiftData store (and its WAL/SHM
-    /// sidecars) so a fresh on-disk store can be created after an unrecoverable open/migration failure.
+    /// Set an unreadable on-disk store ASIDE so a fresh one can be created — the store is renamed and
+    /// kept, never deleted (issue #33). A user (or a later version) can still recover from the kept file.
     ///
-    /// PHASE 4 SAFETY (WR-02): CloudKit private-database sync is now live, so this can run on a
-    /// `.cloudKit`-mode failure where the on-disk store may be MID-SYNC. Wiping such a store could
-    /// drop data not yet pushed to iCloud, so the destructive removal is gated to `.localOnly` ONLY —
-    /// the path with no synced copy, where a fresh store loses nothing recoverable elsewhere. On the
-    /// `.cloudKit` path we leave the store intact and return `false` so the caller surfaces the failure
-    /// and uses an in-memory store this launch instead of silently looping on the corrupt store.
+    /// Only the `.localOnly` store is touched. With CloudKit sync on, the failing store may be MID-SYNC,
+    /// so it is left exactly where it is and `false` is returned: the caller falls back to an in-memory
+    /// store for this launch and says so, instead of looping on the same store or pretending it healed.
     ///
-    /// The store filename is DISCOVERED from a `ModelConfiguration` (matching whatever URL SwiftData
-    /// actually uses) rather than hardcoding `default.store`, which would silently miss a relocated or
-    /// CloudKit-mirrored store. Best-effort — file-removal failures are ignored.
+    /// The store location is DISCOVERED from a `ModelConfiguration` (the URL SwiftData actually uses)
+    /// rather than hardcoding `default.store`; `storeURL` overrides it for tests.
     ///
-    /// - Returns: `true` when a store was (or could be) cleared so an on-disk retry is worthwhile;
-    ///   `false` when removal was deliberately skipped (`.cloudKit`) and the caller must fall back.
-    static func discardUnreadableStore(syncMode: SyncMode, inMemory: Bool) -> Bool {
-        // Never delete anything for an in-memory (UI-test) store — there is no on-disk file to clear.
+    /// - Returns: `true` when the on-disk location is free for a fresh store; `false` when the store was
+    ///   deliberately left alone (CloudKit, in-memory) or could not be moved.
+    static func setAsideUnreadableStore(
+        syncMode: SyncMode,
+        inMemory: Bool,
+        storeURL: URL? = nil,
+        now: Date = .now
+    ) -> Bool {
+        // Nothing on disk for an in-memory (UI-test) store.
         guard !inMemory else { return false }
-        // Only `.localOnly` may be safely wiped; a `.cloudKit` store may be mid-sync (data not yet
-        // uploaded), so leave it intact and signal the caller to fall back to in-memory.
         guard syncMode == .localOnly else { return false }
 
         let fm = FileManager.default
-        // Discover the actual on-disk store URL SwiftData would use for this schema/config, instead of
-        // assuming `default.store`. The local-only configuration mirrors `makeModelContainer`'s `.none`
-        // path so the resolved URL matches the store that just failed to open.
-        let schema = Schema(versionedSchema: SchemaV3.self)
-        let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false,
-                                               cloudKitDatabase: .none)
-        let storeURL = configuration.url
-        // Remove the store plus its SQLite WAL/SHM sidecars (same basename, suffixed).
+        let url = storeURL ?? ModelConfiguration(
+            schema: Schema(versionedSchema: SchemaV6.self), isStoredInMemoryOnly: false, cloudKitDatabase: .none
+        ).url
+        let stamp = Int(now.timeIntervalSince1970)
+        // The store plus its SQLite WAL/SHM sidecars (same basename, suffixed) move together.
         for suffix in ["", "-shm", "-wal"] {
-            let sidecar = storeURL.deletingLastPathComponent()
-                .appending(path: storeURL.lastPathComponent + suffix)
-            try? fm.removeItem(at: sidecar)
+            let source = url.deletingLastPathComponent().appending(path: url.lastPathComponent + suffix)
+            guard fm.fileExists(atPath: source.path) else { continue }
+            let kept = url.deletingLastPathComponent()
+                .appending(path: "\(url.lastPathComponent).unreadable-\(stamp)\(suffix)")
+            do {
+                try fm.moveItem(at: source, to: kept)
+            } catch {
+                // The main store file must move for a fresh store to be created; a stuck sidecar alone
+                // does not block that.
+                if suffix.isEmpty { return false }
+            }
         }
         return true
     }
