@@ -83,13 +83,22 @@ object FlareEngine {
         // followed by one. A pattern that mostly was NOT followed by one is withheld.
         val threshold = hardDayThreshold(rising.symptom, from, upTo = today0)
         val record = if (threshold == null) null else trackRecord(from, today0 = today0)
+        // A poor record withholds the card, with one exception: a rise clearly larger than every earlier
+        // occasion that was NOT followed by a harder stretch. Those earlier occasions say little about a
+        // rise of this size, so a real first rise is not swallowed by a few small chance ones.
+        var largerThanMisses = false
         if (record != null && record.signals >= minScoredSignals &&
             record.held.toDouble() / record.signals < minHeldShare
-        ) return emptyList()
+        ) {
+            val largestMiss = record.largestMissedRise ?: return emptyList()
+            if (!(rising.rise > largestMiss + TrendsEngine.directionBand)) return emptyList()
+            largerThanMisses = true
+        }
 
         val extra = ArrayList<String>()
         if (threshold != null) extra.add(FlareCopyText.definition(TrendsEngine.displayName(rising.symptom), threshold))
         if (record != null) extra.add(FlareCopyText.trackRecord(record.signals, record.held))
+        if (largerThanMisses) extra.add(FlareCopyText.largerThanMisses)
         return listOf(makeFlareInsight(confidence = confidence, evidence = evidence, contributing = note, extra = extra))
     }
 
@@ -127,8 +136,10 @@ object FlareEngine {
     }
 
     /** [signals]: earlier occurrences of the same pattern (days in a row, or less than a week apart, are
-     *  one). [held]: how many of those were followed by a harder stretch. */
-    internal data class TrackRecord(val signals: Int, val held: Int)
+     *  one). [held]: how many of those were followed by a harder stretch. [largestMissedRise]: the largest
+     *  rise (see [RisingSignal.rise]) among the occurrences that were NOT followed by one, or `null` when
+     *  every occurrence was. */
+    internal data class TrackRecord(val signals: Int, val held: Int, val largestMissedRise: Double? = null)
 
     /** Replay the rising-pattern check on every day of the past year that has a full week after it, each time
      *  with only the entries up to that day, and count how often a harder stretch followed. */
@@ -142,6 +153,8 @@ object FlareEngine {
         }
         var signals = 0
         var held = 0
+        var largestMissedRise: Double? = null
+        var runHeld = true          // whether the occurrence the current run belongs to was followed by one
         var lastShownAge: Int? = null
         for (age in backtestDays downTo followUpDays) {
             val day = today0.minusDays(age.toLong())
@@ -153,22 +166,31 @@ object FlareEngine {
             val last = lastShownAge
             val continuesRun = last != null && last - age <= followUpDays
             lastShownAge = age
-            if (continuesRun) continue
+            if (continuesRun) {
+                // The rise can keep growing during a run; the occurrence counts with its largest.
+                if (!runHeld) largestMissedRise = maxOf(largestMissedRise ?: rising.rise, rising.rise)
+                continue
+            }
             signals += 1
             val hardDays = byAge.count { (entryAge, snap) ->
                 entryAge < age && entryAge >= age - followUpDays &&
                     (snap.symptoms.firstOrNull { it.type == rising.symptom }?.severity ?: Int.MIN_VALUE) > threshold
             }
-            if (hardDays >= hardDaysNeeded) held += 1
+            runHeld = hardDays >= hardDaysNeeded
+            if (runHeld) {
+                held += 1
+            } else {
+                largestMissedRise = maxOf(largestMissedRise ?: rising.rise, rising.rise)
+            }
         }
-        return TrackRecord(signals = signals, held = held)
+        return TrackRecord(signals = signals, held = held, largestMissedRise = largestMissedRise)
     }
 
     // MARK: - Signal A: the REQUIRED rising-severity spine (compose TrendsEngine, never re-derive).
 
     /** The dominant logged symptom whose RECENT severity is rising, with the evidence day-count it is based
-     *  on. */
-    internal data class RisingSignal(val symptom: SymptomType, val loggedDays: Int)
+     *  on. [rise]: severity points the recent week's mean lies above this person's usual weekly mean. */
+    internal data class RisingSignal(val symptom: SymptomType, val loggedDays: Int, val rise: Double)
 
     internal fun risingSeveritySignal(snapshots: List<DaySnapshot>, today0: LocalDate): RisingSignal? {
         // The recent vs immediately-prior short windows (TrendsEngine's bucket math, composed verbatim).
@@ -203,9 +225,12 @@ object FlareEngine {
 
         // Issue #23: "higher than last week" happens all the time by chance. The recent week must also
         // stand clearly above this person's OWN usual week-to-week range.
-        if (!exceedsPersonalRange(recentMean, dominant, snapshots, today0)) return null
+        val range = personalRange(dominant, snapshots, today0) ?: return null
+        if (!(recentMean > range.first + range.second)) return null
 
-        return RisingSignal(symptom = dominant, loggedDays = loggedSeverityDays(recent30, dominant))
+        return RisingSignal(
+            symptom = dominant, loggedDays = loggedSeverityDays(recent30, dominant), rise = recentMean - range.first,
+        )
     }
 
     // MARK: - Personal baseline (issue #23) — mirrors the Swift FlareEngine constants and rule.
@@ -232,6 +257,13 @@ object FlareEngine {
         snapshots: List<DaySnapshot>,
         today0: LocalDate,
     ): Boolean {
+        val range = personalRange(type, snapshots, today0) ?: return false
+        return recentMean > range.first + range.second
+    }
+
+    /** The user's usual weekly mean for [type] and the margin a week must exceed it by (mean to margin), or
+     *  `null` when there is no baseline yet. */
+    internal fun personalRange(type: SymptomType, snapshots: List<DaySnapshot>, today0: LocalDate): Pair<Double, Double>? {
         // Severity by "days ago" for this symptom (0 = today).
         val severityByAge = HashMap<Int, Double>()
         for (snap in snapshots) {
@@ -246,12 +278,12 @@ object FlareEngine {
             if (readings.size < minWindowReadings) continue
             weeklyMeans.add(readings.sum() / readings.size)
         }
-        if (weeklyMeans.size < minBaselineWindows) return false
+        if (weeklyMeans.size < minBaselineWindows) return null
         val mean = weeklyMeans.sum() / weeklyMeans.size
         val variance = weeklyMeans.sumOf { (it - mean) * (it - mean) } / weeklyMeans.size
         // A perfectly flat history has no spread; the trend band is then the smallest step that counts.
         val margin = maxOf(baselineDeviations * Math.sqrt(variance), TrendsEngine.directionBand)
-        return recentMean > mean + margin
+        return mean to margin
     }
 
     // MARK: - Signal B: currently-active aggravating triggers (reuse CorrelationEngine, never re-derive).
@@ -452,6 +484,10 @@ internal object FlareCopyText {
         else -> "Looking back over the past year, a harder stretch followed within a week on $held of the " +
             "$signals earlier occasions this pattern showed."
     }
+
+    /** Added when the card is shown although the pattern mostly was not followed by a harder stretch. */
+    const val largerThanMisses: String =
+        "This time the rise is larger than on each of the earlier occasions that no harder stretch followed."
 
     /** The insufficiency-notice title (reuses the sparse-title wording for parity). */
     const val insufficientTitle: String = "Not enough data yet."

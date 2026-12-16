@@ -149,10 +149,48 @@ class FlareTrackRecordTests {
         assertTrue(shown.toDouble() / seeds.size >= 0.8)
     }
 
+    /** Small rises that were not followed by a harder stretch (five days at +3 every 60 days), then a far
+     *  larger sustained rise. The small ones must not swallow the large one — and a further small one stays
+     *  withheld. */
+    @Test
+    fun aRiseLargerThanEveryEarlierMiss_isShownDespiteAPoorRecord() {
+        fun snaps(finalLift: Double, finalLength: Int): List<DaySnapshot> {
+            val rng = Generator(42uL)
+            return (0 until 400).map { index ->
+                val age = 399 - index
+                var level = 3.0
+                var start = 45
+                while (start - 5 < 400) {
+                    if (age <= start && age > start - 5) level = 6.0
+                    start += 60
+                }
+                if (age < finalLength) level = 3.0 + finalLift
+                snap(-age, severity(level, 0.5, rng))
+            }
+        }
+        val large = snaps(finalLift = 6.0, finalLength = 7)
+        val record = FlareEngine.trackRecord(large, today0 = day(0))
+        assertTrue(record.signals >= FlareEngine.minScoredSignals)
+        assertTrue(record.held.toDouble() / record.signals < FlareEngine.minHeldShare, "The record is poor: $record")
+        val largestMiss = record.largestMissedRise!!
+        val rising = FlareEngine.risingSeveritySignal(large, today0 = day(0))!!
+        println("TRACK larger-than-misses: record ${record.held}/${record.signals}, largest miss $largestMiss, now ${rising.rise}")
+        assertTrue(rising.rise > largestMiss + TrendsEngine.directionBand)
+
+        val insight = warning(large)
+        assertNotNull(insight, "A rise far above every earlier miss is shown.")
+        assertTrue(insight!!.detail.contains(FlareCopyText.largerThanMisses))
+        assertTrue(insight.detail.contains(FlareCopyText.trackRecord(record.signals, record.held)), "The poor record is still stated.")
+
+        val small = snaps(finalLift = 3.0, finalLength = 5)
+        assertTrue((-6..0).all { warning(small, it) == null }, "A rise no larger than the earlier misses stays withheld.")
+    }
+
     @Test
     fun copy_passesTheClaimsPolicy() {
         val sentences = listOf(FlareCopyText.definition(TrendsEngine.displayName(SymptomType.PELVIC_PAIN), 6)) +
-            listOf(0 to 0, 1 to 1, 1 to 0, 5 to 3).map { FlareCopyText.trackRecord(it.first, it.second) }
+            listOf(0 to 0, 1 to 1, 1 to 0, 5 to 3).map { FlareCopyText.trackRecord(it.first, it.second) } +
+            listOf(FlareCopyText.largerThanMisses)
         for (sentence in sentences) {
             assertNull(ForbiddenTerms.violation(sentence), "in: $sentence")
         }

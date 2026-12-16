@@ -80,9 +80,15 @@ enum FlareEngine {
         // followed by one. A pattern that mostly was NOT followed by one is withheld.
         let threshold = hardDayThreshold(type: rising.symptom, snapshots: snapshots, upTo: today0, calendar: calendar)
         let record = threshold == nil ? nil : trackRecord(snapshots, today0: today0, calendar: calendar)
+        // A poor record withholds the card, with one exception: a rise clearly larger than every earlier
+        // occasion that was NOT followed by a harder stretch. Those earlier occasions say little about a
+        // rise of this size, so a real first rise is not swallowed by a few small chance ones.
+        var largerThanMisses = false
         if let record, record.signals >= minScoredSignals,
            Double(record.held) / Double(record.signals) < minHeldShare {
-            return []
+            guard let largestMiss = record.largestMissedRise,
+                  rising.rise > largestMiss + TrendsEngine.directionBand else { return [] }
+            largerThanMisses = true
         }
 
         let activeTriggerCount = activeAggravatingTriggers(snapshots, today0: today0, calendar: calendar)
@@ -101,6 +107,7 @@ enum FlareEngine {
             extra.append(FlareCopyText.definition(symptom: TrendsEngine.displayName(rising.symptom), above: threshold))
         }
         if let record { extra.append(FlareCopyText.trackRecord(signals: record.signals, held: record.held)) }
+        if largerThanMisses { extra.append(FlareCopyText.largerThanMisses) }
         return [makeFlareInsight(confidence: confidence, evidence: evidence, contributing: note, extra: extra)]
     }
 
@@ -117,6 +124,8 @@ enum FlareEngine {
     struct RisingSignal {
         let symptom: SymptomType
         let loggedDays: Int
+        /// Severity points the recent week's mean lies above this person's usual weekly mean.
+        let rise: Double
     }
 
     static func risingSeveritySignal(
@@ -161,10 +170,11 @@ enum FlareEngine {
 
         // Issue #23: "higher than last week" happens all the time by chance. The recent week must also
         // stand clearly above this person's OWN usual week-to-week range.
-        guard exceedsPersonalRange(recentMean: recentMean, type: dominant, snapshots: snapshots,
-                                   today0: today0, calendar: calendar) else { return nil }
+        guard let range = personalRange(type: dominant, snapshots: snapshots, today0: today0, calendar: calendar),
+              recentMean > range.mean + range.margin else { return nil }
 
-        return RisingSignal(symptom: dominant, loggedDays: loggedSeverityDays(recent30, dominant))
+        return RisingSignal(symptom: dominant, loggedDays: loggedSeverityDays(recent30, dominant),
+                            rise: recentMean - range.mean)
     }
 
     // MARK: - Personal baseline (issue #23)
@@ -192,6 +202,20 @@ enum FlareEngine {
         today0: Date,
         calendar: Calendar
     ) -> Bool {
+        guard let range = personalRange(type: type, snapshots: snapshots, today0: today0, calendar: calendar) else {
+            return false
+        }
+        return recentMean > range.mean + range.margin
+    }
+
+    /// The user's usual weekly mean for `type` and the margin a week must exceed it by, or `nil` when
+    /// there is no baseline yet.
+    static func personalRange(
+        type: SymptomType,
+        snapshots: [DaySnapshot],
+        today0: Date,
+        calendar: Calendar
+    ) -> (mean: Double, margin: Double)? {
         // Severity by "days ago" for this symptom (0 = today).
         var severityByAge: [Int: Double] = [:]
         for snap in snapshots {
@@ -206,12 +230,12 @@ enum FlareEngine {
             guard readings.count >= minWindowReadings else { continue }
             weeklyMeans.append(readings.reduce(0, +) / Double(readings.count))
         }
-        guard weeklyMeans.count >= minBaselineWindows else { return false }
+        guard weeklyMeans.count >= minBaselineWindows else { return nil }
         let mean = weeklyMeans.reduce(0, +) / Double(weeklyMeans.count)
         let variance = weeklyMeans.reduce(0) { $0 + ($1 - mean) * ($1 - mean) } / Double(weeklyMeans.count)
         // A perfectly flat history has no spread; the trend band is then the smallest step that counts.
         let margin = max(baselineDeviations * variance.squareRoot(), TrendsEngine.directionBand)
-        return recentMean > mean + margin
+        return (mean, margin)
     }
 
     // MARK: - Signal B: currently-active aggravating triggers (reuse CorrelationEngine, never re-derive).
@@ -263,6 +287,9 @@ enum FlareEngine {
         let signals: Int
         /// How many of those were followed by a harder stretch.
         let held: Int
+        /// The largest rise (see `RisingSignal.rise`) among the occurrences that were NOT followed by
+        /// one, or `nil` when every occurrence was.
+        var largestMissedRise: Double? = nil
     }
 
     /// Replay the rising-pattern check on every day of the past year that has a full week after it, each
@@ -277,6 +304,8 @@ enum FlareEngine {
         }
         var signals = 0
         var held = 0
+        var largestMissedRise: Double?
+        var runHeld = true          // whether the occurrence the current run belongs to was followed by one
         var lastShownAge: Int?
         for age in stride(from: backtestDays, through: followUpDays, by: -1) {
             guard let day = calendar.date(byAdding: .day, value: -age, to: today0) else { continue }
@@ -288,15 +317,24 @@ enum FlareEngine {
             // week, belong to the occurrence that began the run.
             let continuesRun = lastShownAge.map { $0 - age <= followUpDays } ?? false
             lastShownAge = age
-            if continuesRun { continue }
+            if continuesRun {
+                // The rise can keep growing during a run; the occurrence counts with its largest.
+                if !runHeld { largestMissedRise = max(largestMissedRise ?? rising.rise, rising.rise) }
+                continue
+            }
             signals += 1
             let hardDays = byAge.filter { entry in
                 entry.age < age && entry.age >= age - followUpDays
                     && (entry.snap.symptoms.first { $0.type == rising.symptom }?.severity ?? Int.min) > threshold
             }.count
-            if hardDays >= hardDaysNeeded { held += 1 }
+            runHeld = hardDays >= hardDaysNeeded
+            if runHeld {
+                held += 1
+            } else {
+                largestMissedRise = max(largestMissedRise ?? rising.rise, rising.rise)
+            }
         }
-        return TrackRecord(signals: signals, held: held)
+        return TrackRecord(signals: signals, held: held, largestMissedRise: largestMissedRise)
     }
 
     private static func activeAggravatingTriggers(
@@ -547,6 +585,11 @@ enum FlareCopyText {
             return loc("Looking back over the past year, a harder stretch followed within a week on \(held) of the \(signals) earlier occasions this pattern showed.",
                        de: "Im Rückblick auf das letzte Jahr folgte in \(held) von \(signals) früheren Fällen, in denen dieses Muster zu sehen war, innerhalb einer Woche eine schwierigere Phase.")
         }
+    }
+    /// Added when the card is shown although the pattern mostly was not followed by a harder stretch.
+    static var largerThanMisses: String {
+        loc("This time the rise is larger than on each of the earlier occasions that no harder stretch followed.",
+            de: "Diesmal ist der Anstieg größer als in jedem der früheren Fälle, auf die keine schwierigere Phase folgte.")
     }
     static var insufficientTitle: String { loc("Not enough data yet.", de: "Noch nicht genug Daten.") }
 

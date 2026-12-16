@@ -158,6 +158,45 @@ struct FlareTrackRecordTests {
         #expect(share >= 0.8, "A sustained 3-point rise should still show for most people; got \(share).")
     }
 
+    /// A history with small rises that were not followed by a harder stretch (five days at +3 every 60
+    /// days), then a far larger sustained rise. The small ones must not swallow the large one — and a
+    /// further small one stays withheld.
+    @Test func aRiseLargerThanEveryEarlierMiss_isShownDespiteAPoorRecord() {
+        func snaps(finalLift: Double, finalLength: Int) -> [DaySnapshot] {
+            var rng = Generator(state: 42)
+            return (0..<400).map { index in
+                let age = 399 - index
+                var level = 3.0
+                var start = 45
+                while start - 5 < 400 {
+                    if age <= start && age > start - 5 { level = 6.0 }
+                    start += 60
+                }
+                if age < finalLength { level = 3.0 + finalLift }
+                let severity = min(10, max(0, Int((level + 0.5 * rng.normal()).rounded())))
+                return Fixtures.snapshot(offset: -age, symptoms: [SymptomPoint(type: .pelvicPain, severity: severity)])
+            }
+        }
+        let large = snaps(finalLift: 6, finalLength: 7)
+        let record = FlareEngine.trackRecord(large, today0: Fixtures.day(0), calendar: Fixtures.calendar)
+        #expect(record.signals >= FlareEngine.minScoredSignals)
+        #expect(Double(record.held) / Double(record.signals) < FlareEngine.minHeldShare, "The record is poor: \(record)")
+        let largestMiss = try! #require(record.largestMissedRise)
+        let rising = try! #require(FlareEngine.risingSeveritySignal(large, today0: Fixtures.day(0), calendar: Fixtures.calendar))
+        print("TRACK larger-than-misses: record \(record.held)/\(record.signals), largest miss \(largestMiss), now \(rising.rise)")
+        #expect(rising.rise > largestMiss + TrendsEngine.directionBand)
+
+        let insight = warning(large)
+        #expect(insight != nil, "A rise far above every earlier miss is shown.")
+        #expect(insight?.detail.contains(FlareCopyText.largerThanMisses) == true)
+        #expect(insight?.detail.contains(FlareCopyText.trackRecord(signals: record.signals, held: record.held)) == true,
+                "The poor record is still stated.")
+
+        // One more rise of the usual small size: still withheld.
+        let small = snaps(finalLift: 3, finalLength: 5)
+        #expect((-6...0).allSatisfy { warning(small, asOf: $0) == nil }, "A rise no larger than the earlier misses stays withheld.")
+    }
+
     // MARK: - Copy
 
     @Test(arguments: [InsightLanguage.en, .de])
@@ -165,6 +204,7 @@ struct FlareTrackRecordTests {
         InsightLanguage.$override.withValue(language) {
             let sentences = [FlareCopyText.definition(symptom: TrendsEngine.displayName(.pelvicPain), above: 6)]
                 + [(0, 0), (1, 1), (1, 0), (5, 3)].map { FlareCopyText.trackRecord(signals: $0.0, held: $0.1) }
+                + [FlareCopyText.largerThanMisses]
             for sentence in sentences {
                 let violation = language == .de ? GermanForbiddenTerms.violation(in: sentence) : ForbiddenTerms.violation(in: sentence)
                 #expect(violation == nil, "\(language): '\(violation ?? "")' in: \(sentence)")
