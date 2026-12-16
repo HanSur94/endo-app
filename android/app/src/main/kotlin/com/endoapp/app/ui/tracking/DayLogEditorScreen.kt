@@ -166,6 +166,13 @@ fun DayLogEditorScreen(
             MedicationCard(draft) { draft = it }
             StressCard(draft) { draft = it }
             MoodCard(draft) { draft = it }
+            DayLogSection(TrackingCopy.SECTION_EMOTIONS) {
+                EmotionRows(
+                    selected = draft.emotions,
+                    onChange = { draft = draft.copy(emotions = it) },
+                    testTagPrefix = "daylog.emotion",
+                )
+            }
             NoteCard(draft) { draft = it }
 
             // The guarded destructive delete — offered ONLY for a day that already has data.

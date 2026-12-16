@@ -103,4 +103,61 @@ class LogPersistenceTest {
     fun loadDay_returnsNull_forNeverLoggedDay() = runBlocking {
         assertNull(LogPersistence.loadDay(repo, day))
     }
+
+    /**
+     * Feelings (issue #31): a day restored from an iOS backup carries `emotion` rows. Editing that day in
+     * the Day Log editor replaces the whole day, so the feelings — and any row of a kind this app version
+     * does not know — must come back out of the draft, or saving would lose them.
+     */
+    @Test
+    fun replaceDay_keepsFeelings_andRowsThisVersionCannotShow() = runBlocking {
+        fun factor(id: String, kind: String, value: String?) = com.endoapp.app.data.entities.FactorReading(
+            id = id, epochDay = day, kindRaw = kind, valueRaw = value,
+        )
+        repo.upsertDayEntry(com.endoapp.app.data.entities.DayEntry(id = "ios-day", epochDay = day, note = null))
+        repo.upsertFactor(factor("ios-1", "emotion", "calm"))
+        repo.upsertFactor(factor("ios-2", "emotion", "selfConscious"))
+        repo.upsertFactor(factor("ios-3", "emotion", "a-feeling-from-a-newer-version"))
+        repo.upsertFactor(factor("ios-4", "a-kind-from-a-newer-version", "x"))
+
+        val loaded = LogPersistence.loadDay(repo, day)!!
+        assertEquals(
+            setOf(com.endoapp.app.insightsbridge.EmotionTag.CALM, com.endoapp.app.insightsbridge.EmotionTag.SELF_CONSCIOUS),
+            loaded.emotions,
+        )
+        assertEquals(listOf("ios-3", "ios-4"), loaded.carriedFactors.map { it.id }.sorted())
+
+        // The user adds a symptom and one more feeling, drops one, and saves (the editor's replace).
+        val edited = loaded.copy(
+            symptoms = mapOf(SymptomType.FATIGUE to 4),
+            emotions = loaded.emotions - com.endoapp.app.insightsbridge.EmotionTag.CALM +
+                com.endoapp.app.insightsbridge.EmotionTag.RELIEVED,
+        )
+        LogPersistence.replaceDay(repo, DayDraftMapper.toRows(day, edited, idFor))
+
+        val rows = repo.factorsForDay(day)
+        assertEquals(
+            listOf("a-feeling-from-a-newer-version", "relieved", "selfConscious"),
+            rows.filter { it.kindRaw == "emotion" }.mapNotNull { it.valueRaw }.sorted(),
+        )
+        assertEquals(listOf("x"), rows.filter { it.kindRaw == "a-kind-from-a-newer-version" }.map { it.valueRaw })
+        val again = LogPersistence.loadDay(repo, day)!!
+        assertEquals(edited.emotions, again.emotions)
+        assertEquals(2, again.carriedFactors.size)
+        assertEquals(mapOf(SymptomType.FATIGUE to 4), again.symptoms)
+    }
+
+    @Test
+    fun emotionTags_haveTheIosRaws_andEveryTagHasALabel() {
+        val raws = com.endoapp.app.insightsbridge.EmotionTag.entries.map { it.raw }
+        assertEquals(22, raws.toSet().size)
+        assertTrue(raws.containsAll(listOf("sad", "numb", "selfConscious", "connected", "relieved")))
+        com.endoapp.app.insightsbridge.EmotionTag.entries.forEach {
+            assertTrue(com.endoapp.app.content.TrackingCopy.emotionLabels.containsKey(it))
+        }
+        assertEquals(
+            com.endoapp.app.insightsbridge.FactorKind.EMOTION,
+            com.endoapp.app.insightsbridge.FactorKind.fromRaw("emotion"),
+        )
+    }
 }
