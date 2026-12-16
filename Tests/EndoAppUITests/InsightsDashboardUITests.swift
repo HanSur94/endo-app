@@ -272,13 +272,24 @@ final class InsightsDashboardUITests: XCTestCase {
         XCTAssertTrue(flareSection.waitForExistence(timeout: 15),
                       "A seeded rising-severity history must render the calm Flare early-warning section "
                       + "(insights.section.flare) — the INST-06 MVP happy path.")
-        XCTAssertTrue(trendsSection.waitForExistence(timeout: 10),
-                      "The Trends section must also render (the seed crosses the trend threshold too).")
-
-        // ORDER (D-07): the flare section renders BEFORE (above) the Trends section. Compare the vertical
-        // origins of the two realized (firstMatch) section elements — the flare section's top must be above Trends'.
-        XCTAssertLessThan(flareSection.frame.minY, trendsSection.frame.minY,
-                          "The Flare early-warning section must render FIRST — above the Trends section (D-07).")
+        // ORDER (D-07): the flare section renders BEFORE (above) the Trends section. When both are
+        // realized at once, compare their vertical origins. Since the strongest-patterns block (issue
+        // #45) sits between them, Trends is usually below the fold and not realized yet (a `List` builds
+        // rows lazily): then it must come into view by scrolling DOWN from the flare section, which is
+        // the same order.
+        if trendsSection.waitForExistence(timeout: 3) {
+            XCTAssertLessThan(flareSection.frame.minY, trendsSection.frame.minY,
+                              "The Flare early-warning section must render FIRST — above the Trends section (D-07).")
+        } else {
+            var swipes = 0
+            while !trendsSection.exists && swipes < 10 {
+                app.swipeUp()
+                swipes += 1
+            }
+            XCTAssertTrue(trendsSection.exists,
+                          "The Trends section must also render, below the flare section "
+                          + "(the seed crosses the trend threshold too).")
+        }
         saveScreenshot(app, named: "insights-07-flare-first")
     }
 

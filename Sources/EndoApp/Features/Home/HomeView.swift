@@ -380,6 +380,12 @@ struct HomeView: View {
         .onChange(of: editingDay) { _, day in if day == nil { rebuildSummaries() } }
         .onChange(of: presentingCheckIn) { _, presenting in if !presenting { rebuildSummaries() } }
         .onChange(of: scenePhase) { _, phase in if phase == .active { rebuildSummaries() } }
+        // Entries arriving from iCloud change the store without any of the triggers above. The delay
+        // lets a burst of changes settle (and the duplicate fold in `AppGate`, which waits 3 s, run first).
+        .onReceive(
+            NotificationCenter.default.publisher(for: .NSPersistentStoreRemoteChange)
+                .debounce(for: .seconds(4), scheduler: RunLoop.main)
+        ) { _ in rebuildSummaries() }
     }
 
     /// Read the visible days' summaries in one go (issue #39).
