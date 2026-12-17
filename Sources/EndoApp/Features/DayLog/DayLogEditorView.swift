@@ -36,6 +36,7 @@ struct DayLogEditorView: View {
     /// deterministic recompute seam (RESEARCH Open Question 3) — so newly-logged data debounces into one
     /// off-main recompute and the dashboard reflects it (D-01).
     @Environment(\.insightsCoordinator) private var insightsCoordinator
+    @Environment(\.notificationScheduler) private var notificationScheduler
 
     // Local editable draft state (committed to the store only on Save).
     @State private var severities: [SymptomType: Int] = [:]   // selected symptom -> severity
@@ -608,6 +609,12 @@ struct DayLogEditorView: View {
         // Newly-logged data changed the insight inputs: kick the EXPLICIT, debounced recompute seam
         // (RESEARCH OQ3) so the dashboard reflects this save without a manual refresh (D-01).
         insightsCoordinator.dataChanged()
+
+        // Today logged here counts like a check-in: today's reminder is no longer needed (issue #37).
+        if Calendar.current.isDateInToday(day) {
+            let scheduler = notificationScheduler
+            Task { await scheduler.cancelToday() }
+        }
 
         dismiss()
     }

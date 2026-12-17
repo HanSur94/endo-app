@@ -71,6 +71,7 @@ private struct ConsentedShell: View {
     @Environment(\.storeHealth) private var storeHealth
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.notificationScheduler) private var notificationScheduler
 
     // Apply the Bloom palette to the stock tab bar ONCE (petal-tinted appearance + plum selection) so
     // the chrome matches the reskin while the native tab items — and the `tab.insights` id on the
@@ -92,14 +93,31 @@ private struct ConsentedShell: View {
         .background(Color.canvas.ignoresSafeArea())
         // Issue #32: the same day logged on two devices arrives as two rows after sync. Fold them at
         // launch, on returning to the app, and shortly after the store reports a change from iCloud.
-        .task { collapseDuplicates() }
+        .task {
+            collapseDuplicates()
+            refillReminders()
+        }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { collapseDuplicates() }
+            if phase == .active {
+                collapseDuplicates()
+                refillReminders()
+            }
         }
         .onReceive(
             NotificationCenter.default.publisher(for: .NSPersistentStoreRemoteChange)
                 .debounce(for: .seconds(3), scheduler: RunLoop.main)
         ) { _ in collapseDuplicates() }
+    }
+
+    /// Reminders are single requests for the coming days (issue #37); each visit to the app fills the
+    /// days up again. Nothing happens while reminders are off.
+    private func refillReminders() {
+        let settings = ReminderSettings()
+        guard settings.enabled else { return }
+        let scheduler = notificationScheduler
+        let times = settings.timeComponents
+        let quiet = settings.quietHours
+        Task { await scheduler.reschedule(times: times, quietHours: quiet) }
     }
 
     private func collapseDuplicates() {

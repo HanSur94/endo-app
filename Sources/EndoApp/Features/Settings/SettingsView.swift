@@ -196,9 +196,9 @@ struct SettingsView: View {
                 } footer: {
                     Text("""
                         Withdrawing your consent returns the app to the welcome screen and stops \
-                        any further processing of your health data. Anything you have already \
-                        logged stays on your device until you choose to delete it; you can give \
-                        consent again at any time.
+                        any further processing of your health data. Reminders are turned off. \
+                        Anything you have already logged stays on your device, and in your iCloud \
+                        if sync is on, until you erase it; you can give consent again at any time.
                         """)
                 }
             }
@@ -262,13 +262,18 @@ struct SettingsView: View {
             ) {
                 Button("Withdraw consent", role: .destructive) {
                     // Re-gates the app (D-04): AppGate re-routes to onboarding on the state change.
-                    consent.withdraw()
+                    withdrawConsent(erasing: false)
                 }
+                Button("Withdraw and erase all data", role: .destructive) {
+                    withdrawConsent(erasing: true)
+                }
+                .accessibilityIdentifier("settings.withdrawAndErase")
                 Button("Keep consent", role: .cancel) {}
             } message: {
                 Text("""
-                    You'll return to the welcome screen and the app will stop processing your \
-                    health data. Your existing entries remain on your device until you delete them.
+                    You'll return to the welcome screen, reminders are turned off and the app will \
+                    stop processing your health data. Your existing entries stay on your device, \
+                    and in your iCloud if sync is on, until you erase them.
                     """)
             }
             // Add-medication entry (D-06). Free-text bounded at the Repository seam on commit.
@@ -363,12 +368,26 @@ struct SettingsView: View {
         pickedBackup = PickedBackup(data: data)
     }
 
-    private func eraseAllData() {
+    /// Withdraw consent (issue #34): reminders stop with it, and the entries can be erased in the same
+    /// step. If erasing fails the consent stays, so the user is not sent to the welcome screen with
+    /// data they asked to remove still there.
+    private func withdrawConsent(erasing: Bool) {
+        if erasing {
+            guard eraseAllData() else { return }
+        }
+        reminders.enabled = false
+        let scheduler = notificationScheduler
+        Task { await scheduler.cancelAll() }
+        consent.withdraw()
+    }
+
+    @discardableResult
+    private func eraseAllData() -> Bool {
         do {
             try SwiftDataRepository(context: modelContext).eraseAllData()
         } catch {
             eraseFailed = true
-            return
+            return false
         }
         // Forget the Health import position too, so turning the import on again starts from scratch.
         let anchors = HealthAnchorStore()
@@ -377,6 +396,7 @@ struct SettingsView: View {
         suppressed = false
         reloadMeds()
         insightsCoordinator.dataChanged()
+        return true
     }
 
     private var remindersSection: some View {
@@ -395,6 +415,14 @@ struct SettingsView: View {
                         displayedComponents: .hourAndMinute
                     )
                     .accessibilityIdentifier("settings.reminders.timeRow.\(time.id.uuidString)")
+                    // A time inside the quiet hours is never sent; say so instead of staying silent.
+                    if isInQuietHours(time.components, quietHours: reminders.quietHours) {
+                        Text("This time is inside your quiet hours, so no reminder is sent then.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("settings.reminders.quietNote.\(time.id.uuidString)")
+                    }
                 }
                 .onDelete { offsets in
                     reminders.times.remove(atOffsets: offsets)
