@@ -15,10 +15,10 @@ import EndoInsights
 struct InsightFingerprintTests {
 
     /// A deterministic, minimal `DaySnapshot` on `day` (only the `day` participates in the fingerprint).
-    private func snapshot(on day: Date) -> DaySnapshot {
+    private func snapshot(on day: Date, symptoms: [SymptomPoint] = []) -> DaySnapshot {
         DaySnapshot(
             day: day,
-            symptoms: [],
+            symptoms: symptoms,
             pain: [],
             flow: nil,
             clots: false,
@@ -113,5 +113,53 @@ struct InsightFingerprintTests {
         let b = InsightFingerprint.make(snapshots: [], dismissed: [])
         #expect(a == b, "Empty inputs must produce a stable, well-formed fingerprint (no crash).")
         #expect(!a.isEmpty, "The fingerprint string is never empty even for empty inputs.")
+    }
+
+    // MARK: - Issue #38: an edit to an existing day, and the date rolling over
+
+    @Test func editingASeverityOnAnExistingDay_flipsFingerprint() {
+        func snaps(severity: Int?) -> [DaySnapshot] {
+            [snapshot(on: day(0)),
+             snapshot(on: day(1), symptoms: [SymptomPoint(type: .pelvicPain, severity: severity)]),
+             snapshot(on: day(2))]
+        }
+        let before = InsightFingerprint.make(snapshots: snaps(severity: 4), dismissed: [])
+        #expect(before != InsightFingerprint.make(snapshots: snaps(severity: 5), dismissed: []),
+                "Same days, same latest day, one severity changed: the insights must recompute.")
+        #expect(before != InsightFingerprint.make(snapshots: snaps(severity: nil), dismissed: []),
+                "A severity removed is a change too.")
+        #expect(InsightFingerprint.make(snapshots: snaps(severity: 0), dismissed: [])
+                    != InsightFingerprint.make(snapshots: snaps(severity: nil), dismissed: []),
+                "A logged 0 and no value are different inputs.")
+        #expect(before == InsightFingerprint.make(snapshots: snaps(severity: 4), dismissed: []))
+    }
+
+    @Test func addingASymptomToAnExistingDay_flipsFingerprint() {
+        let pain = SymptomPoint(type: .pelvicPain, severity: 4)
+        let fatigue = SymptomPoint(type: .fatigue, severity: 2)
+        let one = [snapshot(on: day(0), symptoms: [pain])]
+        let two = [snapshot(on: day(0), symptoms: [pain, fatigue])]
+        #expect(InsightFingerprint.make(snapshots: one, dismissed: []) != InsightFingerprint.make(snapshots: two, dismissed: []))
+        // The same two readings in the other order are the same day.
+        #expect(InsightFingerprint.make(snapshots: two, dismissed: [])
+                    == InsightFingerprint.make(snapshots: [snapshot(on: day(0), symptoms: [fatigue, pain])], dismissed: []))
+    }
+
+    @Test func theAsOfDay_isPartOfTheFingerprint_butNotTheTimeOfDay() {
+        let snaps = [snapshot(on: day(0))]
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC")!
+        let morning = day(5).addingTimeInterval(8 * 3600)
+        let evening = day(5).addingTimeInterval(20 * 3600)
+        let nextDay = day(6).addingTimeInterval(8 * 3600)
+        let a = InsightFingerprint.make(snapshots: snaps, dismissed: [], asOf: morning, calendar: utc)
+        #expect(a == InsightFingerprint.make(snapshots: snaps, dismissed: [], asOf: evening, calendar: utc))
+        #expect(a != InsightFingerprint.make(snapshots: snaps, dismissed: [], asOf: nextDay, calendar: utc))
+    }
+
+    @Test func snapshotOrder_doesNotAffectFingerprint() {
+        let snaps = [snapshot(on: day(0)), snapshot(on: day(1)), snapshot(on: day(2))]
+        #expect(InsightFingerprint.make(snapshots: snaps, dismissed: [])
+                    == InsightFingerprint.make(snapshots: snaps.reversed(), dismissed: []))
     }
 }

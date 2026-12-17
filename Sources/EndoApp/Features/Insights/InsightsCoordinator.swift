@@ -147,12 +147,16 @@ final class InsightsCoordinator {
         guard let snapshots = try? await loadSnapshots(),
               let dismissed = try? loadDismissed() else { return }
 
-        let fingerprint = InsightFingerprint.make(snapshots: snapshots, dismissed: dismissed)
+        // The fingerprint digests every day's content and the as-of day (issue #38), so an edit to an
+        // existing day or the date rolling over is a miss. Digesting a long history is done off-main.
+        let asOf = now()
+        let fingerprint = await Task.detached(priority: .userInitiated) {
+            InsightFingerprint.make(snapshots: snapshots, dismissed: dismissed, asOf: asOf)
+        }.value
         // Cache HIT: the inputs are identical to the last recompute → skip the engine entirely (D-04).
         guard fingerprint != lastFingerprint else { return }
 
         isUpdating = true
-        let asOf = now()
         let engine = self.engine   // capture the Sendable seam (not self) for the detached task.
 
         // OFF-MAIN (SC2 / Pitfall 4): snapshots + dismissed are Sendable value types and cross into the
