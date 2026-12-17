@@ -42,11 +42,12 @@ protocol NotificationScheduler {
     func requestAuthorization() async -> Bool
     /// The current authorization status (drives the denied-state UI, D-20).
     func authorizationStatus() async -> UNAuthorizationStatus
-    /// Replace all pending daily reminders with one repeating request per non-quiet time (D-19a).
+    /// Replace all pending reminders with one request per reminder time for each of the coming days
+    /// (issue #37). Times inside quiet hours are left out; so are today's when today is already logged.
+    /// The app calls this again whenever it comes to the foreground, which keeps the days filled up.
     func reschedule(times: [DateComponents], quietHours: QuietHours?) async
-    /// Suppress TODAY's reminder once the day is logged (auto-suppress, D-19b). Records a date marker
-    /// the delegate consults at delivery — the REPEATING registration is left intact so it fires again
-    /// tomorrow (CR-01: never remove the repeating request, which would delete it permanently).
+    /// Today is logged: remove today's pending reminders and any already delivered (D-19b). Tomorrow's
+    /// are separate requests and stay.
     func cancelToday() async
     /// Cancel every pending reminder (e.g. the master toggle turned off).
     func cancelAll() async
@@ -112,14 +113,78 @@ private func minutesOfDay(_ components: DateComponents) -> Int {
     (components.hour ?? 0) * 60 + (components.minute ?? 0)
 }
 
-// MARK: - Today-suppression marker (D-19b — suppress today WITHOUT killing the repeating registration)
+// MARK: - The plan: one request per reminder time and day (issue #37)
 //
-// CR-01: removing a pending `UNCalendarNotificationTrigger(repeats: true)` deletes it FOREVER — there
-// is no per-occurrence cancellation in `UNUserNotificationCenter`. To "suppress today only" we instead
-// record today's date in a tiny UserDefaults marker and consult it at DELIVERY time (`willPresent`),
-// dropping today's banner via `shouldFireToday(...)`. The repeating trigger stays registered, so it
-// fires again tomorrow on its own. The marker is a non-sensitive local date stamp (NOT a health
-// record) and lives in UserDefaults alongside `ReminderSettings`, never in the synced store.
+// A repeating trigger cannot skip one occurrence, and the check "already logged today" used to live
+// in `willPresent`, which the system only calls while the app is in the foreground. So the reminder
+// fired anyway on a day that was already logged. Instead, each reminder is its own non-repeating
+// request with the day in its identifier; logging a day removes that day's requests.
+//
+// The requests cover the next `reminderHorizonDays` days and are renewed whenever the app comes to the
+// foreground. Somebody who does not open the app for that long gets no further reminders until they do.
+
+/// How many days ahead reminders are scheduled.
+let reminderHorizonDays = 14
+/// iOS keeps at most 64 pending local notifications per app; stay below it.
+let reminderRequestLimit = 60
+
+/// One reminder to schedule: a stable identifier that names its day, and the moment it fires.
+struct PlannedReminder: Equatable, Sendable {
+    let identifier: String
+    /// Year, month, day, hour and minute.
+    let fireDate: DateComponents
+}
+
+/// The identifier prefix of every reminder planned for `day`.
+func reminderIdentifierPrefix(for day: Date, calendar: Calendar = .current) -> String {
+    let c = calendar.dateComponents([.year, .month, .day], from: day)
+    return String(format: "%@%04d%02d%02d.", reminderIdentifierPrefix, c.year ?? 0, c.month ?? 0, c.day ?? 0)
+}
+
+/// Which reminders should be pending, as of `now`. Pure: no notification center.
+///
+/// - Times inside quiet hours are never planned.
+/// - Today's times that have already passed are not planned.
+/// - Today is left out entirely when it has been logged (`lastLoggedDay` is today).
+/// - Earliest first, capped at `limit` requests.
+func plannedReminders(
+    times: [DateComponents],
+    quietHours: QuietHours?,
+    now: Date,
+    lastLoggedDay: Date?,
+    calendar: Calendar = .current,
+    horizonDays: Int = reminderHorizonDays,
+    limit: Int = reminderRequestLimit
+) -> [PlannedReminder] {
+    let allowed = times
+        .filter { !isInQuietHours($0, quietHours: quietHours) }
+        .sorted { minutesOfDay($0) < minutesOfDay($1) }
+    guard !allowed.isEmpty else { return [] }
+    let today = calendar.startOfDay(for: now)
+    let loggedToday = lastLoggedDay.map { calendar.isDate($0, inSameDayAs: now) } ?? false
+
+    var planned: [PlannedReminder] = []
+    for offset in 0..<max(horizonDays, 0) {
+        if offset == 0 && loggedToday { continue }
+        guard let day = calendar.date(byAdding: .day, value: offset, to: today) else { continue }
+        let prefix = reminderIdentifierPrefix(for: day, calendar: calendar)
+        for (index, time) in allowed.enumerated() {
+            var parts = calendar.dateComponents([.year, .month, .day], from: day)
+            parts.hour = time.hour ?? 0
+            parts.minute = time.minute ?? 0
+            guard let fire = calendar.date(from: parts), fire > now else { continue }
+            planned.append(PlannedReminder(identifier: "\(prefix)\(index)", fireDate: parts))
+            if planned.count >= limit { return planned }
+        }
+    }
+    return planned
+}
+
+// MARK: - Today-logged marker
+//
+// The day of the last log, kept in UserDefaults next to `ReminderSettings` (a date stamp, not a health
+// record, never in the synced store). The plan above leaves today out when it says today; the delegate
+// also reads it so a reminder delivered while the app is open on a logged day shows no banner.
 
 /// A UserDefaults-backed marker of the last calendar day the user completed a check-in. Read at
 /// notification delivery to suppress today's reminder; never written to the synced/health store.
@@ -160,12 +225,12 @@ struct ReminderSuppressionStore {
 /// above keep this layer thin: it only translates decisions into UN requests.
 struct SystemNotificationScheduler: NotificationScheduler {
     private var center: UNUserNotificationCenter { .current() }
-    /// The today-suppression marker (CR-01). `cancelToday()` stamps it; the delegate reads it at
-    /// delivery to drop today's banner without deleting the repeating registration.
+    /// The today-logged marker. `cancelToday()` stamps it; `reschedule` leaves today out when it is set.
     private let suppressionStore = ReminderSuppressionStore()
 
     func requestAuthorization() async -> Bool {
-        (try? await center.requestAuthorization(options: [.alert, .sound, .badge])) ?? false
+        // No badge: the app never sets one (issue #37).
+        (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
     }
 
     func authorizationStatus() async -> UNAuthorizationStatus {
@@ -173,35 +238,33 @@ struct SystemNotificationScheduler: NotificationScheduler {
     }
 
     func reschedule(times: [DateComponents], quietHours: QuietHours?) async {
-        // Replace all pending daily reminders, then re-add one repeating request per non-quiet time.
+        // Replace everything pending (this also clears the repeating requests of earlier versions).
         center.removeAllPendingNotificationRequests()
         let content = UNMutableNotificationContent()
         content.title = ReminderCopy.title
         content.body = ReminderCopy.body
         content.userInfo = ["deepLink": "checkin"]   // D-16: tap deep-links into the check-in sheet
 
-        var index = 0
-        for time in times where !isInQuietHours(time, quietHours: quietHours) {
-            let trigger = UNCalendarNotificationTrigger(dateMatching: time, repeats: true)
-            let request = UNNotificationRequest(
-                identifier: "\(reminderIdentifierPrefix)\(index)",
-                content: content, trigger: trigger)
-            try? await center.add(request)
-            index += 1
+        let plan = plannedReminders(
+            times: times, quietHours: quietHours, now: Date(),
+            lastLoggedDay: suppressionStore.lastLoggedDay)
+        for reminder in plan {
+            let trigger = UNCalendarNotificationTrigger(dateMatching: reminder.fireDate, repeats: false)
+            try? await center.add(UNNotificationRequest(
+                identifier: reminder.identifier, content: content, trigger: trigger))
         }
     }
 
     func cancelToday() async {
-        // CR-01: do NOT removePendingNotificationRequests here — those are REPEATING
-        // `UNCalendarNotificationTrigger`s, and removing one deletes it forever (no per-occurrence
-        // cancel exists). Instead record today's date so the delegate's `willPresent` drops today's
-        // banner via `shouldFireToday(...)` while the repeating registration stays intact and fires
-        // again tomorrow on its own (D-19b). Also clear any reminder ALREADY delivered today so a
-        // banner sitting in Notification Center is dismissed once the day is logged.
+        // Each day has its own requests, so today's can be removed without touching tomorrow's.
         suppressionStore.lastLoggedDay = Date()
-        let delivered = await center.deliveredNotifications()
-        let ids = delivered.map(\.request.identifier).filter { $0.hasPrefix(reminderIdentifierPrefix) }
-        center.removeDeliveredNotifications(withIdentifiers: ids)
+        let todayPrefix = reminderIdentifierPrefix(for: Date())
+        let pending = await center.pendingNotificationRequests().map(\.identifier)
+        center.removePendingNotificationRequests(withIdentifiers: pending.filter { $0.hasPrefix(todayPrefix) })
+        // A reminder already sitting in Notification Center is dismissed once the day is logged.
+        let delivered = await center.deliveredNotifications().map(\.request.identifier)
+        center.removeDeliveredNotifications(
+            withIdentifiers: delivered.filter { $0.hasPrefix(reminderIdentifierPrefix) })
     }
 
     func cancelAll() async {

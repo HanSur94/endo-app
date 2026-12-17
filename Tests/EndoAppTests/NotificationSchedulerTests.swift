@@ -55,11 +55,7 @@ struct NotificationSchedulerTests {
         #expect(shouldFireToday(lastLoggedDay: nil, now: now))
     }
 
-    // CR-01: the today-suppression mechanism must SUPPRESS today WITHOUT deleting the repeating
-    // registration. We can't drive the real UNUserNotificationCenter in a unit test, so we assert the
-    // delivery-time decision the delegate makes: once `cancelToday()` stamps today's marker, a reminder
-    // delivered today is suppressed, but the repeating registration is untouched (the scheduler never
-    // calls `removePendingNotificationRequests`), so TOMORROW still presents.
+    // The marker of the last logged day: today's reminder is not shown, tomorrow's is.
     @Test func suppressionStore_suppressesToday_butFiresTomorrow() {
         let defaults = UserDefaults(suiteName: "test.reminders.\(UUID().uuidString)")!
         let store = ReminderSuppressionStore(defaults: defaults)
@@ -72,10 +68,9 @@ struct NotificationSchedulerTests {
         store.lastLoggedDay = now
         #expect(!store.shouldPresent(now: now), "A day already logged must suppress today's reminder (D-19b).")
 
-        // …but tomorrow's occurrence still presents — the repeating registration was never removed.
+        // …but tomorrow's still presents.
         let tomorrow = now.addingTimeInterval(86_400)
-        #expect(store.shouldPresent(now: tomorrow),
-                "Tomorrow's reminder must still fire — cancelToday() must NOT delete the repeating registration (CR-01).")
+        #expect(store.shouldPresent(now: tomorrow), "Tomorrow's reminder must still fire.")
     }
 
     // CR-01: the suppression marker round-trips through UserDefaults (it's a local date stamp, not a
@@ -91,6 +86,70 @@ struct NotificationSchedulerTests {
 
         store.lastLoggedDay = nil
         #expect(store.lastLoggedDay == nil)
+    }
+
+    // MARK: - Issue #37: one request per reminder time and day
+
+    private var utc: Calendar {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "UTC")!
+        return c
+    }
+
+    /// 2026-03-10 12:00 UTC.
+    private var noon: Date { utc.date(from: DateComponents(year: 2026, month: 3, day: 10, hour: 12))! }
+
+    @Test func plan_coversTheComingDays_andSkipsTimesAlreadyPast() {
+        let plan = plannedReminders(
+            times: [dc(9), dc(20)], quietHours: nil, now: noon, lastLoggedDay: nil, calendar: utc)
+        // Today 09:00 is over; today 20:00 and both times on the 13 following days remain.
+        #expect(plan.count == 1 + 13 * 2)
+        #expect(plan.first?.fireDate == DateComponents(year: 2026, month: 3, day: 10, hour: 20, minute: 0))
+        #expect(plan.first?.identifier == "endo.reminder.20260310.1")
+        #expect(plan.last?.fireDate == DateComponents(year: 2026, month: 3, day: 23, hour: 20, minute: 0))
+        #expect(Set(plan.map(\.identifier)).count == plan.count, "Every request has its own identifier.")
+    }
+
+    @Test func plan_leavesTodayOut_onceTodayIsLogged_butKeepsTomorrow() {
+        let plan = plannedReminders(
+            times: [dc(20)], quietHours: nil, now: noon, lastLoggedDay: noon.addingTimeInterval(-3600), calendar: utc)
+        #expect(!plan.contains { $0.identifier.hasPrefix(reminderIdentifierPrefix(for: noon, calendar: utc)) },
+                "A day that is already logged gets no reminder — also when the app is closed.")
+        #expect(plan.first?.fireDate == DateComponents(year: 2026, month: 3, day: 11, hour: 20, minute: 0))
+        #expect(plan.count == 13)
+    }
+
+    @Test func plan_aLogFromYesterday_doesNotSilenceToday() {
+        let plan = plannedReminders(
+            times: [dc(20)], quietHours: nil, now: noon, lastLoggedDay: noon.addingTimeInterval(-86_400), calendar: utc)
+        #expect(plan.first?.fireDate.day == 10)
+        #expect(plan.count == 14)
+    }
+
+    @Test func plan_neverContainsATimeInsideQuietHours() {
+        let quiet = QuietHours(start: dc(22), end: dc(7))
+        let plan = plannedReminders(
+            times: [dc(6, 30), dc(20), dc(23)], quietHours: quiet, now: noon, lastLoggedDay: nil, calendar: utc)
+        #expect(plan.allSatisfy { $0.fireDate.hour == 20 })
+        #expect(plannedReminders(times: [dc(23)], quietHours: quiet, now: noon, lastLoggedDay: nil, calendar: utc).isEmpty)
+    }
+
+    @Test func plan_staysBelowTheSystemLimit_earliestFirst() {
+        let times = (8...20).map { dc($0) }   // 13 times a day × 14 days = 182 wanted
+        let plan = plannedReminders(times: times, quietHours: nil, now: noon, lastLoggedDay: nil, calendar: utc)
+        #expect(plan.count == reminderRequestLimit)
+        #expect(reminderRequestLimit < 64, "iOS keeps at most 64 pending local notifications.")
+        let fires = plan.compactMap { utc.date(from: $0.fireDate) }
+        #expect(fires == fires.sorted(), "The cap keeps the earliest reminders.")
+        #expect(fires.allSatisfy { $0 > noon })
+    }
+
+    @Test func dayPrefix_differsPerDay_soOneDayCanBeRemovedAlone() {
+        let today = reminderIdentifierPrefix(for: noon, calendar: utc)
+        let tomorrow = reminderIdentifierPrefix(for: noon.addingTimeInterval(86_400), calendar: utc)
+        #expect(today == "endo.reminder.20260310.")
+        #expect(tomorrow == "endo.reminder.20260311.")
+        #expect(!"\(tomorrow)0".hasPrefix(today))
     }
 
     // MockNotificationScheduler records reschedule/cancel calls (no system calls).

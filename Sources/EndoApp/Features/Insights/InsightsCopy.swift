@@ -52,6 +52,21 @@ enum InsightsCopy {
     static let sectionCyclePhase = String(localized: "Cycle phase")
     static let sectionCorrelations = String(localized: "Possible associations")
 
+    // MARK: Screen order (issue #45)
+
+    static let highlightsTitle = String(localized: "Strongest patterns")
+    static let newBadge = String(localized: "New")
+    static let showFewer = String(localized: "Show fewer")
+    static func showAll(_ count: Int) -> String { String(localized: "Show all \(count)") }
+    static let disclaimerShort = String(localized: "Not medical advice")
+    static let disclaimerReadFull = String(localized: "Read the full note")
+    /// The one progress line that replaces a separate "not enough data yet" card per pattern.
+    static func pendingPatterns(_ count: Int) -> String {
+        count == 1
+            ? String(localized: "1 pattern needs more logged days.")
+            : String(localized: "\(count) patterns need more logged days.")
+    }
+
     // MARK: Empty / sparse honest states (D-07)
 
     // NB: the UI-SPEC wording is adjusted so it passes the ClaimsPolicy SUBSTRING audit, which cannot
@@ -133,6 +148,9 @@ enum InsightsCopy {
             dismissAction, dismissConfirmation,
             loadError, updating,
             scrubNotLogged,
+            highlightsTitle, newBadge, showFewer, showAll(12),
+            disclaimerShort, disclaimerReadFull,
+            pendingPatterns(1), pendingPatterns(4),
         ]
         strings += InsightConfidence.allCases.map(confidenceWord)
         strings += TrendWindow.allCases.map(windowLabel)

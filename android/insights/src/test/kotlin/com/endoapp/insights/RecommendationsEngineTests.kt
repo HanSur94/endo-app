@@ -172,6 +172,48 @@ class RecommendationsEngineTests {
 
         // The bleeding presence target interpolates the literal "bleeding" label (not a SymptomType).
         assertCleanCopy(RecommendationCopy.aggravatingHeadline(symptom = "bleeding", factor = allFactorLabels[0]))
+
+        // Issue #24: the "more/less often" headlines over the same domain.
+        for (target in allSymptomLabels + "bleeding") {
+            for (factor in allFactorLabels) {
+                assertCleanCopy(RecommendationCopy.moreOftenHeadline(target = target, factor = factor))
+                assertCleanCopy(RecommendationCopy.lessOftenHeadline(target = target, factor = factor))
+            }
+        }
+    }
+
+    // MARK: - Issue #24: a finding about how OFTEN something was logged is worded as "more/less often".
+
+    @Test
+    fun presenceFinding_saysMoreOften_notMoreIntense() {
+        val rec = recommendationInsights(Fixtures.twoFactorsSameBleedingTargetFixture())
+            .first { it.signalKey.endsWith(".bleeding") }
+        val headline = rec.headline.lowercase()
+        assertTrue(headline.contains("more often"), rec.headline)
+        assertTrue(!headline.contains("intense"), rec.headline)
+        assertTrue(!headline.contains("feel better"), rec.headline)
+        assertNoForbiddenTerms(rec)
+    }
+
+    @Test
+    fun presenceFinding_saysLessOften_notFeelBetter() {
+        val days = mutableListOf<DaySnapshot>()
+        for (i in 0 until 20) days.add(Fixtures.snapshot(offset = -i, foodTags = listOf(FoodTag.DAIRY)))
+        for (i in 20 until 40) {
+            days.add(Fixtures.snapshot(offset = -i, flow = FlowIntensity.MEDIUM, sleepQuality = SleepQuality.GOOD))
+        }
+        val rec = recommendationInsights(days).first { it.signalKey.contains("dairy") }
+        val headline = rec.headline.lowercase()
+        assertTrue(headline.contains("less often"), rec.headline)
+        assertTrue(!headline.contains("feel better"), rec.headline)
+        assertNoForbiddenTerms(rec)
+    }
+
+    @Test
+    fun severityFinding_keepsTheIntensityWording() {
+        val rec = recommendationInsights(Fixtures.strongAssociationFixture()).first()
+        assertTrue(rec.headline.lowercase().contains("more intense"), rec.headline)
+        assertTrue(!rec.headline.lowercase().contains("often"), rec.headline)
     }
 
     // MARK: - Per-target collapse: two factors → the SAME bleeding target collapse to ONE recommendation (WR-01).

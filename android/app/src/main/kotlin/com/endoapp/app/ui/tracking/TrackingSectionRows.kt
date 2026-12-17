@@ -32,6 +32,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -41,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import com.endoapp.app.content.TrackingCopy
 import com.endoapp.app.designsystem.LocalBloomColors
 import com.endoapp.app.designsystem.bloomBody
+import com.endoapp.app.insightsbridge.EmotionTag
 
 /** Row height / minimum touch target shared by every section row (UI-SPEC §5). */
 private val ROW_MIN = 48.dp
@@ -235,6 +237,37 @@ fun RevealOnOptInRow(
     } else {
         content()
     }
+}
+
+/**
+ * The feelings picker: the two groups, each a small heading and one multi-select row per feeling.
+ * Nothing picked = not logged. Shared by the check-in and the day editor ([testTagPrefix] tells them apart).
+ */
+@Composable
+fun EmotionRows(
+    selected: Set<EmotionTag>,
+    onChange: (Set<EmotionTag>) -> Unit,
+    testTagPrefix: String,
+) {
+    val colors = LocalBloomColors.current
+    EmotionTag.Group.entries.forEach { group ->
+        Text(
+            text = TrackingCopy.emotionGroupTitles.getValue(group),
+            style = bloomBody,
+            color = colors.inkSecondary,
+            modifier = Modifier.padding(top = 8.dp).semantics { heading() },
+        )
+        EmotionTag.tagsIn(group).forEach { tag ->
+            val isSelected = selected.contains(tag)
+            MultiSelectRow(
+                label = TrackingCopy.emotionLabels.getValue(tag),
+                selected = isSelected,
+                onToggle = { onChange(if (isSelected) selected - tag else selected + tag) },
+                testTag = "$testTagPrefix.${tag.raw}",
+            )
+        }
+    }
+    Text(text = TrackingCopy.EMOTIONS_FOOTER, style = bloomBody, color = colors.inkMuted)
 }
 
 /**

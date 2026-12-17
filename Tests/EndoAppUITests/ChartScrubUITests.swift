@@ -103,9 +103,19 @@ final class ChartScrubUITests: XCTestCase {
         let tip = severityTooltip(in: app)
         var revealed = tip.waitForExistence(timeout: 15)
         var scrollAttempts = 0
-        while !revealed && scrollAttempts < 4 {
-            app.swipeUp()
-            revealed = tip.waitForExistence(timeout: 3)
+        // A section shows its strongest few cards and folds the rest (issue #45); the severity chart
+        // card can be among the folded ones, so open each "Show all …" button as it comes into view.
+        // Found by its identifier or, where the List section's identifier masks the button's own, by
+        // its label in the language the simulator runs in (English or German).
+        let showAll = app.buttons.matching(NSPredicate(format:
+            "identifier ENDSWITH '.showAll' OR label BEGINSWITH 'Show all' OR label MATCHES 'Alle [0-9]+ anzeigen'")).firstMatch
+        while !revealed && scrollAttempts < 14 {
+            if showAll.exists, showAll.isHittable {
+                showAll.tap()   // the label becomes "Show fewer", so this button is not matched again
+            } else {
+                app.swipeUp()
+            }
+            revealed = tip.waitForExistence(timeout: 2)
             scrollAttempts += 1
         }
         return revealed

@@ -203,6 +203,8 @@ object SnapshotProjector {
                 }
                 FactorKind.STRESS -> stress = reading.level // nil stays nil (no reading ⇒ never set).
                 FactorKind.MOOD -> mood = reading.level
+                // Feelings are shown in the log; the insights engine does not read them.
+                FactorKind.EMOTION -> Unit
                 FactorKind.OTHER -> Unit
             }
         }

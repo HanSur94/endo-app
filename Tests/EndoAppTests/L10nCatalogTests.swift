@@ -101,8 +101,6 @@ struct L10nCatalogTests {
     private static let glossaryExceptions: [String: String] = [
         // "period" here is a span of time ("Zeitraum"), not menstruation ("Periode").
         "Mixed — both sources contributed to this period.": "period = Zeitraum",
-        // The glossary approves the plural "Einblicke"; this is the label of a tile that counts one.
-        "Insight": "singular of the approved form",
     ]
 
     @Test func german_followsTheGlossary() throws {

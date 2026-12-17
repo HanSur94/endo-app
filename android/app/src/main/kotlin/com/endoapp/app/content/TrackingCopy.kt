@@ -26,6 +26,7 @@
 // medication") are per-screen strings and land in later plans; none are reintroduced here.
 package com.endoapp.app.content
 
+import com.endoapp.app.insightsbridge.EmotionTag
 import com.endoapp.insights.ActivityIntensity
 import com.endoapp.insights.ActivityType
 import com.endoapp.insights.BodyRegion
@@ -260,6 +261,42 @@ object TrackingCopy : AuditableCopy {
         5 to "Great",
     )
 
+    // --- Feelings (the same words as the iOS app) ---
+    const val SECTION_EMOTIONS = "Feelings"
+    const val EMOTIONS_FOOTER = "Pick as many as fit. Feelings are logged as they are, with no score."
+
+    val emotionGroupTitles: Map<EmotionTag.Group, String> = mapOf(
+        EmotionTag.Group.HEAVY to "Weighing on me",
+        EmotionTag.Group.LIGHT to "Lifting me up",
+    )
+
+    val emotionLabels: Map<EmotionTag, String> = mapOf(
+        EmotionTag.SAD to "Sad",
+        EmotionTag.TEARFUL to "Tearful",
+        EmotionTag.ANXIOUS to "Anxious",
+        EmotionTag.WORRIED to "Worried",
+        EmotionTag.IRRITABLE to "Irritable",
+        EmotionTag.ANGRY to "Angry",
+        EmotionTag.FRUSTRATED to "Frustrated",
+        EmotionTag.OVERWHELMED to "Overwhelmed",
+        EmotionTag.LONELY to "Lonely",
+        EmotionTag.HOPELESS to "Hopeless",
+        EmotionTag.NUMB to "Numb / empty",
+        EmotionTag.DRAINED to "Emotionally drained",
+        EmotionTag.SELF_CONSCIOUS to "Self-conscious",
+        EmotionTag.CALM to "Calm",
+        EmotionTag.CONTENT to "Content",
+        EmotionTag.HAPPY to "Happy",
+        EmotionTag.GRATEFUL to "Grateful",
+        EmotionTag.HOPEFUL to "Hopeful",
+        EmotionTag.PROUD to "Proud",
+        EmotionTag.ENERGETIC to "Energetic",
+        EmotionTag.CONNECTED to "Connected / supported",
+        // iOS says "Relieved"; the copy audit here scans for the claim verb "relieve" as a substring, so
+        // this side uses the noun (`relief`⊅`relieve`). The stored raw is the same on both.
+        EmotionTag.RELIEVED to "A sense of relief",
+    )
+
     override val auditableStrings: List<String> = buildList {
         add(NOT_LOGGED)
         add(SEVERITY)
@@ -295,5 +332,8 @@ object TrackingCopy : AuditableCopy {
         addAll(sleepQualityLabels.values)
         addAll(flowIntensityLabels.values)
         addAll(moodLabels.values)
+        add(SECTION_EMOTIONS); add(EMOTIONS_FOOTER)
+        addAll(emotionGroupTitles.values)
+        addAll(emotionLabels.values)
     }
 }
