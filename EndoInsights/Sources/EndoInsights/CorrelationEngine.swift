@@ -426,6 +426,10 @@ enum CorrelationEngine {
         let pairedDays: Int
         let effectMagnitude: Double
         let direction: RecommendationDirection
+        /// `true` when the finding is about HOW OFTEN the target was logged (the presence arm), `false`
+        /// when it is about how strong it was (the severity arm). The recommendation wording follows it
+        /// (issue #24).
+        var isPresence: Bool = false
     }
 
     // MARK: - Candidate value types.
@@ -614,7 +618,8 @@ enum CorrelationEngine {
                 confidence: confidence,
                 pairedDays: candidate.pairedDays,
                 effectMagnitude: candidate.effectMagnitude,
-                direction: candidate.arm.direction
+                direction: candidate.arm.direction,
+                isPresence: { if case .presence = candidate.arm { return true } else { return false } }()
             )
         }
 

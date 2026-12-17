@@ -380,6 +380,9 @@ object CorrelationEngine {
         val pairedDays: Int,
         val effectMagnitude: Double,
         val direction: RecommendationDirection,
+        /** `true` when the finding is about HOW OFTEN the target was logged (the presence arm), `false`
+         *  when it is about how strong it was. The recommendation wording follows it (issue #24). */
+        val isPresence: Boolean = false,
     )
 
     // MARK: - Candidate value types.
@@ -524,6 +527,7 @@ object CorrelationEngine {
             pairedDays = candidate.pairedDays,
             effectMagnitude = candidate.effectMagnitude,
             direction = candidate.arm.direction,
+            isPresence = candidate.arm is Arm.Presence,
         )
 
         private fun formatLift(value: Double): String =

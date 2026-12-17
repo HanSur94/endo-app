@@ -4235,6 +4235,16 @@
         }
       }
     },
+    "This time is inside your quiet hours, so no reminder is sent then." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Uhrzeit liegt in deiner Ruhezeit, deshalb kommt dann keine Erinnerung."
+          }
+        }
+      }
+    },
     "To" : {
       "localizations" : {
         "de" : {
@@ -4477,6 +4487,16 @@
         }
       }
     },
+    "Withdraw and erase all data" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widerrufen und alle Daten löschen"
+          }
+        }
+      }
+    },
     "Withdraw consent" : {
       "localizations" : {
         "de" : {
@@ -4497,12 +4517,12 @@
         }
       }
     },
-    "Withdrawing your consent returns the app to the welcome screen and stops any further processing of your health data. Anything you have already logged stays on your device until you choose to delete it; you can give consent again at any time." : {
+    "Withdrawing your consent returns the app to the welcome screen and stops any further processing of your health data. Reminders are turned off. Anything you have already logged stays on your device, and in your iCloud if sync is on, until you erase it; you can give consent again at any time." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wenn du deine Einwilligung widerrufst, kehrt die App zum Willkommensbildschirm zurück und verarbeitet deine Gesundheitsdaten nicht weiter. Alles, was du bereits eingetragen hast, bleibt auf deinem Gerät, bis du es löschst; du kannst jederzeit wieder einwilligen."
+            "value" : "Wenn du deine Einwilligung widerrufst, kehrt die App zum Willkommensbildschirm zurück und verarbeitet deine Gesundheitsdaten nicht weiter. Erinnerungen werden ausgeschaltet. Alles, was du bereits eingetragen hast, bleibt auf deinem Gerät – und in deiner iCloud, wenn die Synchronisierung an ist –, bis du es löschst; du kannst jederzeit wieder einwilligen."
           }
         }
       }
@@ -4537,6 +4557,38 @@
         }
       }
     },
+    "You logged %@ less often on days with %@ — a pattern in your own data." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: an Tagen mit dem Eintrag „%2$@“ seltener eingetragen – ein Muster in deinen eigenen Daten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You logged %1$@ less often on days with %2$@ — a pattern in your own data."
+          }
+        }
+      }
+    },
+    "You logged %@ more often on days with %@ — something you might explore." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: an Tagen mit dem Eintrag „%2$@“ häufiger eingetragen – etwas, das du dir genauer ansehen könntest."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You logged %1$@ more often on days with %2$@ — something you might explore."
+          }
+        }
+      }
+    },
     "You tend to feel better on days with %@ — a pattern in your own data." : {
       "localizations" : {
         "de" : {
@@ -4547,12 +4599,12 @@
         }
       }
     },
-    "You'll return to the welcome screen and the app will stop processing your health data. Your existing entries remain on your device until you delete them." : {
+    "You'll return to the welcome screen, reminders are turned off and the app will stop processing your health data. Your existing entries stay on your device, and in your iCloud if sync is on, until you erase them." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du kehrst zum Willkommensbildschirm zurück, und die App verarbeitet deine Gesundheitsdaten nicht mehr. Deine bisherigen Einträge bleiben auf deinem Gerät, bis du sie löschst."
+            "value" : "Du kehrst zum Willkommensbildschirm zurück, Erinnerungen werden ausgeschaltet und die App verarbeitet deine Gesundheitsdaten nicht mehr. Deine bisherigen Einträge bleiben auf deinem Gerät – und in deiner iCloud, wenn die Synchronisierung an ist –, bis du sie löschst."
           }
         }
       }
