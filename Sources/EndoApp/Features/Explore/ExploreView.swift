@@ -60,6 +60,9 @@ struct ExploreView: View {
 
     /// The snapshots read ONCE on appear. The screen's single source of truth for the window's data.
     @State private var snapshots: [DaySnapshot] = []
+    /// `false` until the first read has come back, so "nothing logged" is never shown for data that
+    /// simply has not been read yet.
+    @State private var hasLoaded = false
 
     /// The prepared lane inputs, recomputed ONCE per selection/window/snapshots change (Pitfall 4) — never
     /// in `body`, never per scrub frame.
@@ -108,7 +111,12 @@ struct ExploreView: View {
                     .tint(Color.plum)   // Bloom: active segment reads plum
                     .accessibilityIdentifier("explore.mode")
 
-                    if mode == .lanes {
+                    if !hasLoaded {
+                        ProgressView()
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, 24)
+                            .accessibilityIdentifier("explore.loading")
+                    } else if mode == .lanes {
                         lanesContent
                     } else {
                         scatterContent
@@ -123,13 +131,17 @@ struct ExploreView: View {
             .accessibilityIdentifier("explore.screen")
         }
         .onAppear {
-            // Read the data source ONCE (mirror the dashboard's per-view repository seam) then prepare.
-            snapshots = loadSnapshots()
-            recompute()
-            recomputeScatter()
             // SCAT-04: a deep-link that lands the user on the Explore tab BEFORE this view observes the
             // router change still prefills — consume any pending payload already present on appear.
             consumePendingScatter()
+        }
+        // Read the whole history OFF the main thread each time the tab appears (issue #39), then prepare
+        // the lanes and the scatter from it. Until it arrives the previous read (or nothing) is shown.
+        .task {
+            snapshots = await loadSnapshots()
+            recompute()
+            recomputeScatter()
+            hasLoaded = true
         }
         // Recompute the prepared lanes ONCE per selection change (series add/remove or window switch) —
         // NOT per scrub frame. The scrub binding is deliberately NOT a trigger here.
@@ -232,10 +244,14 @@ struct ExploreView: View {
 
     // MARK: - Data read (mirror InsightsView's per-view repository seam)
 
-    /// Read the per-day snapshots ONCE via a per-view `SwiftDataRepository`. `(try? …) ?? []` so a read
-    /// failure degrades to "no data" (the honest empty state), never a crash in a health app.
-    private func loadSnapshots() -> [DaySnapshot] {
-        (try? SwiftDataRepository(context: modelContext).daySnapshots()) ?? []
+    /// Read the per-day snapshots on a context of its own, off the main thread; only `Sendable` values
+    /// (the container in, the snapshots out) cross over. A read failure degrades to "no data" (the
+    /// honest empty state), never a crash in a health app.
+    private func loadSnapshots() async -> [DaySnapshot] {
+        let container = modelContext.container
+        return await Task.detached(priority: .userInitiated) {
+            (try? SwiftDataRepository(context: ModelContext(container)).daySnapshots()) ?? []
+        }.value
     }
 
     // MARK: - Prepare lane inputs ONCE per selection/window change (Pitfall 4)

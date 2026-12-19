@@ -133,12 +133,18 @@ enum RecommendationsEngine {
     // MARK: - Re-framing one survivor → a `.recommendation` Insight (templated copy, stable signalKey).
 
     private static func makeRecommendation(from finding: CorrelationEngine.CorrelationFinding) -> Insight {
+        // The wording follows what was found (issue #24): "more/less often" for a finding about how
+        // often something was logged, "more intense / feel better" only for one about how strong it was.
         let headline: String
-        switch finding.direction {
-        case .beneficial:
+        switch (finding.direction, finding.isPresence) {
+        case (.beneficial, false):
             headline = RecommendationCopy.beneficialHeadline(factor: finding.factorLabel)
-        case .aggravating:
+        case (.aggravating, false):
             headline = RecommendationCopy.aggravatingHeadline(symptom: finding.targetLabel, factor: finding.factorLabel)
+        case (.beneficial, true):
+            headline = RecommendationCopy.lessOftenHeadline(target: finding.targetLabel, factor: finding.factorLabel)
+        case (.aggravating, true):
+            headline = RecommendationCopy.moreOftenHeadline(target: finding.targetLabel, factor: finding.factorLabel)
         }
 
         return Insight.derived(
@@ -190,6 +196,19 @@ enum RecommendationCopy {
             de: "\(symptom): an Tagen mit dem Eintrag \(quoted(factor)) tendenziell stärker \u{2013} etwas, das du dir genauer ansehen könntest.")
     }
 
+    /// A finding about how OFTEN the target was logged, more often with the factor. It says exactly
+    /// that — nothing about intensity, which this finding did not measure (issue #24).
+    static func moreOftenHeadline(target: String, factor: String) -> String {
+        loc("You logged \(target.lowercased()) more often on days with \(factor) — something you might explore.",
+            de: "\(target): an Tagen mit dem Eintrag \(quoted(factor)) häufiger eingetragen \u{2013} etwas, das du dir genauer ansehen könntest.")
+    }
+
+    /// A finding about how OFTEN the target was logged, less often with the factor.
+    static func lessOftenHeadline(target: String, factor: String) -> String {
+        loc("You logged \(target.lowercased()) less often on days with \(factor) — a pattern in your own data.",
+            de: "\(target): an Tagen mit dem Eintrag \(quoted(factor)) seltener eingetragen \u{2013} ein Muster in deinen eigenen Daten.")
+    }
+
     /// The shared detail line — the honest "your own data, not advice" framing (matches `ClaimsPolicy`).
     static var detail: String {
         loc("This is a pattern in your own data, not advice — something to discuss with your clinician.",
@@ -214,6 +233,16 @@ public enum RecommendationsDriftGuard {
     /// against the app's audited `RecommendationsCopy.beneficialHeadline` (WR-02).
     public static func packageBeneficialHeadline(factor: String) -> String {
         RecommendationCopy.beneficialHeadline(factor: factor)
+    }
+
+    /// The package-internal "logged more often" headline (issue #24), for the same comparison.
+    public static func packageMoreOftenHeadline(target: String, factor: String) -> String {
+        RecommendationCopy.moreOftenHeadline(target: target, factor: factor)
+    }
+
+    /// The package-internal "logged less often" headline (issue #24).
+    public static func packageLessOftenHeadline(target: String, factor: String) -> String {
+        RecommendationCopy.lessOftenHeadline(target: target, factor: factor)
     }
 
     /// The package-internal `RecommendationCopy.aggravatingHeadline` mirror (WR-02).

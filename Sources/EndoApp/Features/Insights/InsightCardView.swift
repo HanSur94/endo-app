@@ -177,8 +177,10 @@ struct InsightCardView: View {
     @ViewBuilder
     private var supportingData: some View {
         switch insight.kind {
-        case .trend:
-            // The Swift Charts trend chart (honest gaps, absolute-date axis).
+        case .trend where !insight.points.isEmpty:
+            // The Swift Charts trend chart (honest gaps, absolute-date axis). An overview card without a
+            // day series (weekdays, what changed — issue #25) gets the words-only evidence below instead
+            // of an empty chart.
             InsightTrendChart(
                 points: insight.points,
                 window: insight.window,
@@ -190,7 +192,7 @@ struct InsightCardView: View {
             )
             .accessibilityIdentifier("\(idRoot).chart")
 
-        case .cyclePhase, .correlation, .recommendation, .flare:
+        case .trend, .cyclePhase, .correlation, .recommendation, .flare:
             VStack(alignment: .leading, spacing: 4) {
                 // Words-only evidence — NEVER a coefficient/percentage/p-value. The `.evidence` id lives on
                 // THIS text-only block (NOT the outer VStack) so it never masks the scatter-link button's

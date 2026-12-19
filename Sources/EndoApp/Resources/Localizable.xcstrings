@@ -598,6 +598,16 @@
         }
       }
     },
+    "At least 8 characters." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mindestens 8 Zeichen."
+          }
+        }
+      }
+    },
     "Back" : {
       "localizations" : {
         "de" : {
@@ -778,26 +788,6 @@
         }
       }
     },
-    "Categories" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kategorien"
-          }
-        }
-      }
-    },
-    "Category" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kategorie"
-          }
-        }
-      }
-    },
     "Check in" : {
       "localizations" : {
         "de" : {
@@ -864,6 +854,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Für jede Achse lässt sich ein Faktor wählen. Jeder Punkt steht für einen Tag, an dem beides eingetragen wurde – Tage, an denen ein Faktor fehlt, bleiben außen vor und zählen nie als Null."
+          }
+        }
+      }
+    },
+    "Choose a passphrase" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passphrase wählen"
           }
         }
       }
@@ -1034,6 +1034,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eine PDF-Zusammenfassung eines Zeitraums, die du mit deinem Behandlungsteam teilen kannst. Sie entsteht auf deinem Gerät und verlässt es nur, wenn du sie teilst."
+          }
+        }
+      }
+    },
+    "Create backup" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sicherung erstellen"
+          }
+        }
+      }
+    },
+    "Create encrypted backup" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschlüsselte Sicherung erstellen"
           }
         }
       }
@@ -1314,6 +1334,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voller Energie"
+          }
+        }
+      }
+    },
+    "Entries already on this device are kept. Days that are in both are merged." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einträge, die schon auf diesem Gerät sind, bleiben erhalten. Tage, die es in beiden gibt, werden zusammengeführt."
           }
         }
       }
@@ -1971,16 +2001,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wenn du ändern möchtest, was Apple Health teilt, kannst du das jederzeit in der Einstellungen-App anpassen."
-          }
-        }
-      }
-    },
-    "Insight" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Einblick"
           }
         }
       }
@@ -2755,12 +2775,32 @@
         }
       }
     },
+    "Nothing is being saved right now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerade wird nichts gespeichert"
+          }
+        }
+      }
+    },
     "Nothing to report yet" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Noch nichts zu berichten"
+          }
+        }
+      }
+    },
+    "Nothing was changed. You can keep this screen open and save again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es wurde nichts geändert. Du kannst das Fenster offen lassen und noch einmal speichern."
           }
         }
       }
@@ -2791,6 +2831,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aus"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
           }
         }
       }
@@ -2835,6 +2885,16 @@
         }
       }
     },
+    "OpenEndo could not open your stored data, so it is running without saving. What you log now is gone when the app closes. Your stored data was not changed. Close the app completely and open it again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenEndo konnte deine gespeicherten Daten nicht öffnen und läuft deshalb ohne Speichern. Was du jetzt einträgst, ist weg, sobald die App geschlossen wird. Deine gespeicherten Daten wurden nicht verändert. Schließe die App vollständig und öffne sie erneut."
+          }
+        }
+      }
+    },
     "OpenEndo is an informational self-tracking tool. It is not medical advice and not a medical device. It does not diagnose, treat, cure, or prevent any condition. The patterns it surfaces come from your own data and are meant to help you understand your body and have better conversations with your clinician — not to replace professional care." : {
       "comment" : "l10n:legal-exempt: a disclaimer has to name what the app does NOT do (diagnose, treat). Legal text: have it reviewed before release.",
       "localizations" : {
@@ -2856,6 +2916,16 @@
         }
       }
     },
+    "OpenEndo started with an empty record so you can keep logging. The file it could not read was kept on this device, not deleted." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenEndo hat mit einem leeren Verlauf neu begonnen, damit du weiter eintragen kannst. Die nicht lesbare Datei wurde auf diesem Gerät aufbewahrt und nicht gelöscht."
+          }
+        }
+      }
+    },
     "OpenEndo syncs only to your own private iCloud — no third party, no account. When iCloud is off, everything stays on this device." : {
       "localizations" : {
         "de" : {
@@ -2872,6 +2942,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OpenEndo – Bericht zur Selbstbeobachtung"
+          }
+        }
+      }
+    },
+    "Opening your file…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datei wird geöffnet …"
           }
         }
       }
@@ -2968,6 +3048,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schmerzen bei Intimität"
+          }
+        }
+      }
+    },
+    "Passphrase of this backup" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passphrase dieser Sicherung"
           }
         }
       }
@@ -3098,6 +3188,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mögliche Zusammenhänge"
+          }
+        }
+      }
+    },
+    "Preparing your backup…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sicherung wird vorbereitet …"
           }
         }
       }
@@ -3364,6 +3464,16 @@
         }
       }
     },
+    "Repeat the passphrase" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passphrase wiederholen"
+          }
+        }
+      }
+    },
     "Rest days are part of it. A run simply picks up again on your next check-in." : {
       "localizations" : {
         "de" : {
@@ -3380,6 +3490,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ausruhen ist eine Art, gut zu meinem Körper zu sein."
+          }
+        }
+      }
+    },
+    "Restore" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederherstellen"
+          }
+        }
+      }
+    },
+    "Restore from a backup" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus einer Sicherung wiederherstellen"
+          }
+        }
+      }
+    },
+    "Restored entries for %lld days." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einträge für %lld Tage wiederhergestellt."
+          }
+        }
+      }
+    },
+    "Restored entries for 1 day." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einträge für 1 Tag wiederhergestellt."
           }
         }
       }
@@ -3745,6 +3895,16 @@
         }
       }
     },
+    "Show earlier days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frühere Tage anzeigen"
+          }
+        }
+      }
+    },
     "Shows one short, kind sentence on Home each day." : {
       "localizations" : {
         "de" : {
@@ -3905,12 +4065,102 @@
         }
       }
     },
+    "That passphrase didn't match, or the file is damaged." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Passphrase passt nicht, oder die Datei ist beschädigt."
+          }
+        }
+      }
+    },
+    "The backup could not be created. Nothing was saved." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Sicherung konnte nicht erstellt werden. Es wurde nichts gespeichert."
+          }
+        }
+      }
+    },
+    "The backup could not be restored. Nothing was changed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Sicherung konnte nicht wiederhergestellt werden. Es wurde nichts geändert."
+          }
+        }
+      }
+    },
+    "The backup file is encrypted with your passphrase and also opens in the Android app." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Sicherungsdatei ist mit deiner Passphrase verschlüsselt und lässt sich auch in der Android-App öffnen."
+          }
+        }
+      }
+    },
+    "The backup was restored." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Sicherung wurde wiederhergestellt."
+          }
+        }
+      }
+    },
+    "The file could not be read." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datei konnte nicht gelesen werden."
+          }
+        }
+      }
+    },
+    "The two passphrases don't match." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die beiden Passphrasen stimmen nicht überein."
+          }
+        }
+      }
+    },
     "These two factors were logged on too few of the same days to plot. Keep logging and this fills in over time." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese beiden Faktoren wurden an zu wenigen gleichen Tagen eingetragen, um sie darzustellen. Mit jedem weiteren Eintrag füllt sich das nach und nach."
+          }
+        }
+      }
+    },
+    "This backup was made by a newer version of the app." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Sicherung stammt von einer neueren Version der App."
+          }
+        }
+      }
+    },
+    "This doesn't look like an OpenEndo backup." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das sieht nicht nach einer OpenEndo-Sicherung aus."
           }
         }
       }
@@ -3981,6 +4231,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Es erscheint dann nicht mehr in deinem täglichen Check-in. Tage, an denen du es bereits als genommen eingetragen hast, bleiben unverändert."
+          }
+        }
+      }
+    },
+    "This time is inside your quiet hours, so no reminder is sent then." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Uhrzeit liegt in deiner Ruhezeit, deshalb kommt dann keine Erinnerung."
           }
         }
       }
@@ -4227,6 +4487,16 @@
         }
       }
     },
+    "Withdraw and erase all data" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widerrufen und alle Daten löschen"
+          }
+        }
+      }
+    },
     "Withdraw consent" : {
       "localizations" : {
         "de" : {
@@ -4247,12 +4517,12 @@
         }
       }
     },
-    "Withdrawing your consent returns the app to the welcome screen and stops any further processing of your health data. Anything you have already logged stays on your device until you choose to delete it; you can give consent again at any time." : {
+    "Withdrawing your consent returns the app to the welcome screen and stops any further processing of your health data. Reminders are turned off. Anything you have already logged stays on your device, and in your iCloud if sync is on, until you erase it; you can give consent again at any time." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wenn du deine Einwilligung widerrufst, kehrt die App zum Willkommensbildschirm zurück und verarbeitet deine Gesundheitsdaten nicht weiter. Alles, was du bereits eingetragen hast, bleibt auf deinem Gerät, bis du es löschst; du kannst jederzeit wieder einwilligen."
+            "value" : "Wenn du deine Einwilligung widerrufst, kehrt die App zum Willkommensbildschirm zurück und verarbeitet deine Gesundheitsdaten nicht weiter. Erinnerungen werden ausgeschaltet. Alles, was du bereits eingetragen hast, bleibt auf deinem Gerät – und in deiner iCloud, wenn die Synchronisierung an ist –, bis du es löschst; du kannst jederzeit wieder einwilligen."
           }
         }
       }
@@ -4287,6 +4557,38 @@
         }
       }
     },
+    "You logged %@ less often on days with %@ — a pattern in your own data." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: an Tagen mit dem Eintrag „%2$@“ seltener eingetragen – ein Muster in deinen eigenen Daten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You logged %1$@ less often on days with %2$@ — a pattern in your own data."
+          }
+        }
+      }
+    },
+    "You logged %@ more often on days with %@ — something you might explore." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: an Tagen mit dem Eintrag „%2$@“ häufiger eingetragen – etwas, das du dir genauer ansehen könntest."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You logged %1$@ more often on days with %2$@ — something you might explore."
+          }
+        }
+      }
+    },
     "You tend to feel better on days with %@ — a pattern in your own data." : {
       "localizations" : {
         "de" : {
@@ -4297,12 +4599,12 @@
         }
       }
     },
-    "You'll return to the welcome screen and the app will stop processing your health data. Your existing entries remain on your device until you delete them." : {
+    "You'll return to the welcome screen, reminders are turned off and the app will stop processing your health data. Your existing entries stay on your device, and in your iCloud if sync is on, until you erase them." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du kehrst zum Willkommensbildschirm zurück, und die App verarbeitet deine Gesundheitsdaten nicht mehr. Deine bisherigen Einträge bleiben auf deinem Gerät, bis du sie löschst."
+            "value" : "Du kehrst zum Willkommensbildschirm zurück, Erinnerungen werden ausgeschaltet und die App verarbeitet deine Gesundheitsdaten nicht mehr. Deine bisherigen Einträge bleiben auf deinem Gerät – und in deiner iCloud, wenn die Synchronisierung an ist –, bis du sie löschst."
           }
         }
       }
@@ -4319,6 +4621,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your %1$@ tends to be more intense on days with %2$@ — something you might explore."
+          }
+        }
+      }
+    },
+    "Your backup is saved." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Sicherung ist gespeichert."
           }
         }
       }
@@ -4349,6 +4661,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deine Daten bleiben auf deinem Gerät und in deiner privaten iCloud. Niemand sonst kann sie sehen."
+          }
+        }
+      }
+    },
+    "Your earlier entries could not be read" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine früheren Einträge konnten nicht gelesen werden"
+          }
+        }
+      }
+    },
+    "Your entry could not be saved." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Eintrag konnte nicht gespeichert werden."
+          }
+        }
+      }
+    },
+    "Your passphrase cannot be recovered. If it is lost, this file cannot be opened. The app does not store it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Passphrase lässt sich nicht wiederherstellen. Geht sie verloren, kann diese Datei nicht mehr geöffnet werden. Die App speichert sie nicht."
           }
         }
       }
@@ -4751,6 +5093,196 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Einhorn"
+          }
+        }
+      }
+    },
+    "Your data" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Daten"
+          }
+        }
+      }
+    },
+    "Export as CSV" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als CSV exportieren"
+          }
+        }
+      }
+    },
+    "Share CSV file" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV-Datei teilen"
+          }
+        }
+      }
+    },
+    "Erase all data" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Daten löschen"
+          }
+        }
+      }
+    },
+    "Erase all data?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Daten löschen?"
+          }
+        }
+      }
+    },
+    "Erase everything" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles löschen"
+          }
+        }
+      }
+    },
+    "Keep my data" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daten behalten"
+          }
+        }
+      }
+    },
+    "This deletes every entry, saved medication and imported Health record from this device. If iCloud sync is on, they are deleted from your iCloud and your other devices too. This cannot be undone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Damit werden alle Einträge, gespeicherten Medikamente und aus Apple Health importierten Daten von diesem Gerät gelöscht. Ist die iCloud-Synchronisierung eingeschaltet, werden sie auch aus deiner iCloud und von deinen anderen Geräten gelöscht. Das lässt sich nicht rückgängig machen."
+          }
+        }
+      }
+    },
+    "Your data could not be erased" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Daten konnten nicht gelöscht werden"
+          }
+        }
+      }
+    },
+    "The CSV file holds what you logged yourself, one row per day, and is not encrypted. Anyone who gets the file can read it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die CSV-Datei enthält deine eigenen Einträge, eine Zeile pro Tag, und ist nicht verschlüsselt. Wer die Datei erhält, kann sie lesen."
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließen"
+          }
+        }
+      }
+    },
+    "Nothing was deleted." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es wurde nichts gelöscht."
+          }
+        }
+      }
+    },
+    "Strongest patterns" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deutlichste Muster"
+          }
+        }
+      }
+    },
+    "New" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu"
+          }
+        }
+      }
+    },
+    "Show fewer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weniger anzeigen"
+          }
+        }
+      }
+    },
+    "Show all %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle %lld anzeigen"
+          }
+        }
+      }
+    },
+    "Read the full note" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganzen Hinweis lesen"
+          }
+        }
+      }
+    },
+    "1 pattern needs more logged days." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Muster braucht mehr eingetragene Tage."
+          }
+        }
+      }
+    },
+    "%lld patterns need more logged days." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Muster brauchen mehr eingetragene Tage."
           }
         }
       }

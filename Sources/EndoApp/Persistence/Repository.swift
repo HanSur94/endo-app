@@ -177,10 +177,37 @@ struct SwiftDataRepository: Repository {
         self.consentGuard = consentGuard
     }
 
+    // MARK: - One save per edit (issue #39)
+
+    /// Shared by copies of this value, so a setter called inside `saveTogether` sees the open group.
+    private final class SaveGroup { var depth = 0 }
+    private let saveGroup = SaveGroup()
+
+    /// Every write goes through here: saves at once, or waits for the end of an open `saveTogether`.
+    private func commit() throws {
+        if saveGroup.depth == 0 { try context.save() }
+    }
+
+    /// Run several writes and save ONCE at the end. If any of them throws, or the save fails, every
+    /// pending change in the context is discarded and the error is rethrown, so the store never keeps
+    /// half of an edit and the caller can tell the user.
+    func saveTogether(_ changes: () throws -> Void) throws {
+        saveGroup.depth += 1
+        do {
+            try changes()
+            saveGroup.depth -= 1
+            try commit()
+        } catch {
+            if saveGroup.depth > 0 { saveGroup.depth -= 1 }
+            if saveGroup.depth == 0 { context.rollback() }
+            throw error
+        }
+    }
+
     func add(_ entry: SchemaV1.DayEntry) throws {
         assertConsented()
         context.insert(entry)
-        try context.save()
+        try commit()
     }
 
     func allDayEntries() throws -> [SchemaV1.DayEntry] {
@@ -208,7 +235,7 @@ struct SwiftDataRepository: Repository {
                 typeRaw: type.rawValue,
                 severity: clamped))
         }
-        try context.save()
+        try commit()
     }
 
     func removeSymptom(type: SymptomType, on day: Date) throws {
@@ -216,7 +243,7 @@ struct SwiftDataRepository: Repository {
         for reading in try symptomReadings(on: day) where reading.typeRaw == type.rawValue {
             context.delete(reading)
         }
-        try context.save()
+        try commit()
     }
 
     func setPainPoint(region: BodyRegion, severity: Int, on day: Date) throws {
@@ -231,7 +258,7 @@ struct SwiftDataRepository: Repository {
                 regionRaw: region.rawValue,
                 severity: clamped))
         }
-        try context.save()
+        try commit()
     }
 
     func removePainPoint(region: BodyRegion, on day: Date) throws {
@@ -239,7 +266,7 @@ struct SwiftDataRepository: Repository {
         for point in try painPoints(on: day) where point.regionRaw == region.rawValue {
             context.delete(point)
         }
-        try context.save()
+        try commit()
     }
 
     func setBleeding(intensity: FlowIntensity?, clots: Bool, on day: Date) throws {
@@ -248,7 +275,7 @@ struct SwiftDataRepository: Repository {
         guard let intensity else {
             // Clear: remove every bleeding record for the day (no phantom record left behind).
             for event in existing { context.delete(event) }
-            try context.save()
+            try commit()
             return
         }
         if let first = existing.first {
@@ -262,7 +289,7 @@ struct SwiftDataRepository: Repository {
                 flowRaw: intensity.rawValue,
                 clots: clots))
         }
-        try context.save()
+        try commit()
     }
 
     func setNote(_ text: String?, on day: Date) throws {
@@ -279,7 +306,7 @@ struct SwiftDataRepository: Repository {
             return created
         }()
         entry.note = bounded
-        try context.save()
+        try commit()
     }
 
     func deleteDay(_ day: Date) throws {
@@ -294,7 +321,7 @@ struct SwiftDataRepository: Repository {
         // definitions, which are NOT day-scoped and must survive a day-delete.
         for reading in try factorReadings(on: day) { context.delete(reading) }
         for entry in try dayEntries(on: day) { context.delete(entry) }
-        try context.save()
+        try commit()
     }
 
     // MARK: - Phase 2 value-snapshot reads (D-12)
@@ -327,7 +354,7 @@ struct SwiftDataRepository: Repository {
         context.insert(SchemaV1.TreatmentState(
             startedAt: .now,
             modeRaw: suppressed ? "suppressed" : "naturallyCycling"))
-        try context.save()
+        try commit()
     }
 
     // MARK: - Phase 3 factor write seam (D-11)
@@ -347,7 +374,7 @@ struct SwiftDataRepository: Repository {
             context.insert(SchemaV1.FactorReading(
                 occurredOn: anchor, kindRaw: FactorKind.food.rawValue, note: bounded))
         }
-        try context.save()
+        try commit()
     }
 
     func setActivity(type: ActivityType?, minutes: Double?, intensity: ActivityIntensity?, on day: Date) throws {
@@ -356,7 +383,7 @@ struct SwiftDataRepository: Repository {
         guard let type else {
             // Clear: a nil type means "no activity logged" — remove the day's `.activity` reading(s).
             for reading in existing { context.delete(reading) }
-            try context.save()
+            try commit()
             return
         }
         let level = intensity.map { Self.intensityLevel($0) }
@@ -371,7 +398,7 @@ struct SwiftDataRepository: Repository {
                 kindRaw: FactorKind.activity.rawValue,
                 valueRaw: type.rawValue, amount: minutes, level: level))
         }
-        try context.save()
+        try commit()
     }
 
     func setSleep(hours: Double?, quality: SleepQuality?, on day: Date) throws {
@@ -380,7 +407,7 @@ struct SwiftDataRepository: Repository {
         guard hours != nil || quality != nil else {
             // Clear: both nil means "not logged" — remove the day's `.sleep` reading(s).
             for reading in existing { context.delete(reading) }
-            try context.save()
+            try commit()
             return
         }
         if let first = existing.first {
@@ -393,7 +420,7 @@ struct SwiftDataRepository: Repository {
                 kindRaw: FactorKind.sleep.rawValue,
                 valueRaw: quality?.rawValue, amount: hours))
         }
-        try context.save()
+        try commit()
     }
 
     func setMedicationTaken(medID: UUID, taken: Bool, on day: Date) throws {
@@ -429,7 +456,7 @@ struct SwiftDataRepository: Repository {
             context.insert(SchemaV1.FactorReading(
                 occurredOn: anchor, kindRaw: FactorKind.emotion.rawValue, valueRaw: tag.rawValue))
         }
-        try context.save()
+        try commit()
     }
 
     func checkInMarker(on day: Date) throws {
@@ -438,7 +465,7 @@ struct SwiftDataRepository: Repository {
         // anchor records "checked in today" — an adherence marker, not fabricated health data.
         if try dayEntry(on: day) == nil {
             context.insert(SchemaV1.DayEntry(date: Calendar.current.startOfDay(for: day)))
-            try context.save()
+            try commit()
         }
     }
 
@@ -450,7 +477,7 @@ struct SwiftDataRepository: Repository {
         let med = SchemaV1.Medication(
             name: Self.boundedNote(name), note: Self.boundedNote(note))
         context.insert(med)
-        try context.save()
+        try commit()
         return med.id
     }
 
@@ -460,7 +487,7 @@ struct SwiftDataRepository: Repository {
         // this id stay valid so history is unchanged (D-06 / A3).
         let meds = try context.fetch(FetchDescriptor<SchemaV1.Medication>())
         for med in meds where med.id == id { med.isArchived = true }
-        try context.save()
+        try commit()
     }
 
     func savedMedications() throws -> [SchemaV1.Medication] {
@@ -474,9 +501,9 @@ struct SwiftDataRepository: Repository {
 
     func factorReadings(on day: Date) throws -> [SchemaV1.FactorReading] {
         assertConsented()   // WR-05: reads health rows — assert the ONBD-01 precondition like its siblings.
-        let cal = Calendar.current
-        return try context.fetch(FetchDescriptor<SchemaV1.FactorReading>())
-            .filter { cal.isDate($0.occurredOn, inSameDayAs: day) }
+        let (start, end) = Self.dayBounds(day)
+        return try context.fetch(FetchDescriptor<SchemaV1.FactorReading>(
+            predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))
     }
 
     func factorDays() throws -> [FactorDay] {
@@ -489,6 +516,14 @@ struct SwiftDataRepository: Repository {
             byDay[cal.startOfDay(for: reading.occurredOn), default: []].append(reading)
         }
         return byDay.keys.sorted().map { Self.makeFactorDay(day: $0, readings: byDay[$0] ?? []) }
+    }
+
+    /// The factors of ONE day, read with a day predicate (issue #39). `nil` when nothing was logged.
+    func factorDay(on day: Date) throws -> FactorDay? {
+        assertConsented()
+        let readings = try factorReadings(on: day)
+        guard !readings.isEmpty else { return nil }
+        return Self.makeFactorDay(day: Calendar.current.startOfDay(for: day), readings: readings)
     }
 
     /// Project one day's raw `FactorReading` rows into the Sendable snapshot. Defensive decode (T-03-02)
@@ -622,20 +657,25 @@ struct SwiftDataRepository: Repository {
     /// A field with NEITHER a manual nor an imported value reports `nil` (no badge — SC3 honesty).
     func daySnapshotSources(on day: Date) throws -> DaySnapshotSource {
         assertConsented()
-        let manualFactors = try factorReadings(on: day)
-        let manualBleeding = try bleedingEvents(on: day)
-        let manualFood = manualFactors.contains {
-            FactorKind(raw: $0.kindRaw) == .food
-        }
-        let manualSleep = manualFactors.contains {
-            FactorKind(raw: $0.kindRaw) == .sleep
-        }
-        let manualActivity = manualFactors.contains {
-            FactorKind(raw: $0.kindRaw) == .activity
-        }
+        return Self.sources(
+            factors: try factorReadings(on: day),
+            bleeding: try bleedingEvents(on: day),
+            imported: try importedSamples(on: day))
+    }
+
+    /// The provenance decision for one day's rows — the one place it is made, for the single-day read
+    /// above and for the Home history's range read (`historySummaries`).
+    static func sources(
+        factors manualFactors: [SchemaV1.FactorReading],
+        bleeding manualBleeding: [SchemaV1.BleedingEvent],
+        imported rows: [SchemaV1.ImportedSample]
+    ) -> DaySnapshotSource {
+        let manualFood = manualFactors.contains { FactorKind(raw: $0.kindRaw) == .food }
+        let manualSleep = manualFactors.contains { FactorKind(raw: $0.kindRaw) == .sleep }
+        let manualActivity = manualFactors.contains { FactorKind(raw: $0.kindRaw) == .activity }
         let manualFlow = manualBleeding.contains { EndoInsights.FlowIntensity(raw: $0.flowRaw) != nil }
 
-        let imported = ImportedSignals(rows: try importedSamples(on: day))
+        let imported = ImportedSignals(rows: rows)
         // ACTIVITY PROVENANCE (WR-01): mirror the SINGLE merge gate (`useImportedActivity` in
         // makeDaySnapshot) exactly — imported activity wins ONLY when there is no manual activity AND an
         // imported activity TYPE is present. Imported MINUTES alone never win in the merge (they ride on
@@ -665,7 +705,7 @@ struct SwiftDataRepository: Repository {
         // Cross-device duplicates collapse harmlessly on read via `Set` (dismissedSignalKeys) — we NEVER
         // dedupe or delete on write.
         context.insert(SchemaV1.DismissedInsight(signalKey: signalKey))
-        try context.save()
+        try commit()
     }
 
     func dismissedSignalKeys() throws -> Set<String> {
@@ -702,16 +742,16 @@ struct SwiftDataRepository: Repository {
                 computedAt: computedAt,
                 fingerprint: fingerprint))
         }
-        try context.save()
+        try commit()
     }
 
     // MARK: - Phase 9 imported-sample CRUD (DATA-05, D-01/D-02)
 
     func importedSamples(on day: Date) throws -> [SchemaV1.ImportedSample] {
         assertConsented()   // ONBD-01 / V4 — first statement, like every sibling read.
-        let cal = Calendar.current
-        return try context.fetch(FetchDescriptor<SchemaV1.ImportedSample>())
-            .filter { cal.isDate($0.day, inSameDayAs: day) }
+        let (start, end) = Self.dayBounds(day)
+        return try context.fetch(FetchDescriptor<SchemaV1.ImportedSample>(
+            predicate: #Predicate { $0.day >= start && $0.day < end }))
     }
 
     func upsertImportedSample(_ value: ImportedSampleValue) throws {
@@ -720,7 +760,7 @@ struct SwiftDataRepository: Repository {
         // (`replaceOrInsertImported`) reuses `applyUpsert` WITHOUT saving so the whole pull is one
         // atomic transaction (CR-02).
         try applyUpsert(value)
-        try context.save()
+        try commit()
     }
 
     /// Stage one dedupe-by-uuid upsert against the context WITHOUT saving (CR-02). An existing row with
@@ -729,8 +769,8 @@ struct SwiftDataRepository: Repository {
     /// responsible for exactly one `context.save()` so a batch is all-or-nothing.
     private func applyUpsert(_ value: ImportedSampleValue) throws {
         let uuidString = value.hkUUID.uuidString
-        let existing = try context.fetch(FetchDescriptor<SchemaV1.ImportedSample>())
-            .filter { $0.hkSampleUUID == uuidString }
+        let existing = try context.fetch(FetchDescriptor<SchemaV1.ImportedSample>(
+            predicate: #Predicate { $0.hkSampleUUID == uuidString }))
         let row = existing.first ?? {
             let created = SchemaV1.ImportedSample(hkSampleUUID: uuidString)
             context.insert(created)
@@ -749,7 +789,7 @@ struct SwiftDataRepository: Repository {
         where row.hkSampleUUID.map(keys.contains) == true {
             context.delete(row)
         }
-        try context.save()
+        try commit()
     }
 
     func replaceOrInsertImported(values: [ImportedSampleValue], deletedUUIDs: [UUID]) throws {
@@ -775,7 +815,7 @@ struct SwiftDataRepository: Repository {
             for value in values {
                 try applyUpsert(value)   // stage only — no per-value save (CR-02 atomicity).
             }
-            try context.save()           // ONE save for the whole pull.
+            try commit()           // ONE save for the whole pull.
         } catch {
             // All-or-nothing: discard every staged delete/upsert so a mid-batch failure cannot leave the
             // store partially applied. `rollback()` reverts the context to its last-saved state.
@@ -845,7 +885,11 @@ struct SwiftDataRepository: Repository {
             // Workout accumulators (WR-04): sum minutes; the type comes from the longest session.
             var workoutMinutesTotal: Double?
             var longestWorkoutMinutes = -1.0
+            // The same Health sample imported on two devices arrives as two rows after sync (issue #32).
+            // Count each sample once, so sleep hours and workout minutes are not doubled.
+            var seenSamples = Set<String>()
             for row in rows {
+                if let uuid = row.hkSampleUUID, !seenSamples.insert(uuid).inserted { continue }
                 switch HealthDomain(rawValue: row.domainRaw ?? "") {
                 case .cycle:
                     // nil/unknown flow raw → nil (never fabricated), mirroring FlowIntensity(raw:).
@@ -1052,7 +1096,7 @@ struct SwiftDataRepository: Repository {
         } else {
             for reading in existing { context.delete(reading) }
         }
-        try context.save()
+        try commit()
     }
 
     /// Upsert (or clear, when `level == nil`) a day's single scale reading (`.stress` / `.mood`).
@@ -1061,7 +1105,7 @@ struct SwiftDataRepository: Repository {
         let existing = try factorReadings(on: day).filter { $0.kindRaw == kind.rawValue }
         guard let level else {
             for reading in existing { context.delete(reading) }
-            try context.save()
+            try commit()
             return
         }
         if let first = existing.first {
@@ -1072,7 +1116,7 @@ struct SwiftDataRepository: Repository {
                 occurredOn: Calendar.current.startOfDay(for: day),
                 kindRaw: kind.rawValue, level: level))
         }
-        try context.save()
+        try commit()
     }
 
     /// Bound a free-text string at the seam (T-03-01 DoS guard); whitespace-only -> nil. Trims
@@ -1115,30 +1159,39 @@ struct SwiftDataRepository: Repository {
 
     private static func clampSeverity(_ value: Int) -> Int { min(10, max(0, value)) }
 
+    /// The half-open range `[start of day, start of next day)` in the user's calendar. The per-day reads
+    /// below push this range into the store as a predicate, so they load one day's rows instead of the
+    /// whole table (issue #39). Same day semantics as `Calendar.isDate(_:inSameDayAs:)`.
+    static func dayBounds(_ day: Date, calendar: Calendar = .current) -> (start: Date, end: Date) {
+        let start = calendar.startOfDay(for: day)
+        let end = calendar.date(byAdding: .day, value: 1, to: start) ?? start.addingTimeInterval(86_400)
+        return (start, end)
+    }
+
     /// All symptom readings recorded on `day` (consumed by the editor preload + edit/delete tests).
     func symptomReadings(on day: Date) throws -> [SchemaV1.SymptomReading] {
-        let cal = Calendar.current
-        return try context.fetch(FetchDescriptor<SchemaV1.SymptomReading>())
-            .filter { cal.isDate($0.occurredOn, inSameDayAs: day) }
+        let (start, end) = Self.dayBounds(day)
+        return try context.fetch(FetchDescriptor<SchemaV1.SymptomReading>(
+            predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))
     }
 
     /// All pain points recorded on `day` (consumed by the body-map preload + SYMP-02 binding tests).
     func painPoints(on day: Date) throws -> [SchemaV1.PainPoint] {
-        let cal = Calendar.current
-        return try context.fetch(FetchDescriptor<SchemaV1.PainPoint>())
-            .filter { cal.isDate($0.occurredOn, inSameDayAs: day) }
+        let (start, end) = Self.dayBounds(day)
+        return try context.fetch(FetchDescriptor<SchemaV1.PainPoint>(
+            predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))
     }
 
     private func bleedingEvents(on day: Date) throws -> [SchemaV1.BleedingEvent] {
-        let cal = Calendar.current
-        return try context.fetch(FetchDescriptor<SchemaV1.BleedingEvent>())
-            .filter { cal.isDate($0.occurredAt, inSameDayAs: day) }
+        let (start, end) = Self.dayBounds(day)
+        return try context.fetch(FetchDescriptor<SchemaV1.BleedingEvent>(
+            predicate: #Predicate { $0.occurredAt >= start && $0.occurredAt < end }))
     }
 
     private func dayEntries(on day: Date) throws -> [SchemaV1.DayEntry] {
-        let cal = Calendar.current
-        return try context.fetch(FetchDescriptor<SchemaV1.DayEntry>())
-            .filter { cal.isDate($0.date, inSameDayAs: day) }
+        let (start, end) = Self.dayBounds(day)
+        return try context.fetch(FetchDescriptor<SchemaV1.DayEntry>(
+            predicate: #Predicate { $0.date >= start && $0.date < end }))
     }
 
     private func dayEntry(on day: Date) throws -> SchemaV1.DayEntry? {
@@ -1148,5 +1201,172 @@ struct SwiftDataRepository: Repository {
     /// Debug-only defence-in-depth: the repository must never be reached before consent (ONBD-01).
     private func assertConsented() {
         assert(consentGuard(), "Repository accessed before consent — health-data processing is gated by AppGate (ONBD-01).")
+    }
+}
+
+// MARK: - Erase all data (issue #31)
+
+extension SwiftDataRepository {
+
+    /// Delete every row of every table: entries, saved medications, treatment state, imported Health
+    /// records, dismissed and cached insights. Rows are deleted one by one (not with a batch delete) so
+    /// each deletion is recorded and, with iCloud sync on, carried to the user's iCloud and other devices.
+    /// Nothing is saved if any step throws.
+    func eraseAllData() throws {
+        do {
+            for row in try context.fetch(FetchDescriptor<SchemaV1.DayEntry>()) { context.delete(row) }
+            for row in try context.fetch(FetchDescriptor<SchemaV1.BleedingEvent>()) { context.delete(row) }
+            for row in try context.fetch(FetchDescriptor<SchemaV1.TreatmentState>()) { context.delete(row) }
+            for row in try context.fetch(FetchDescriptor<SchemaV1.SymptomReading>()) { context.delete(row) }
+            for row in try context.fetch(FetchDescriptor<SchemaV1.PainPoint>()) { context.delete(row) }
+            for row in try context.fetch(FetchDescriptor<SchemaV1.FactorReading>()) { context.delete(row) }
+            for row in try context.fetch(FetchDescriptor<SchemaV1.Medication>()) { context.delete(row) }
+            for row in try context.fetch(FetchDescriptor<SchemaV1.DismissedInsight>()) { context.delete(row) }
+            for row in try context.fetch(FetchDescriptor<SchemaV1.CachedInsight>()) { context.delete(row) }
+            for row in try context.fetch(FetchDescriptor<SchemaV1.ImportedSample>()) { context.delete(row) }
+            try commit()
+        } catch {
+            context.rollback()
+            throw error
+        }
+    }
+}
+
+// MARK: - Duplicate collapse (issue #32)
+
+extension SwiftDataRepository {
+
+    /// Remove rows that say the same thing twice, and return how many were removed.
+    ///
+    /// CloudKit allows no uniqueness constraint, so logging the same day on two devices (or importing
+    /// the same Health sample on both) leaves two rows after sync. Each group below is reduced to ONE
+    /// survivor chosen by a rule that depends only on the rows themselves — the row carrying the most
+    /// values, then the smallest `id` — so every device picks the same survivor and the stores converge
+    /// instead of deleting each other's choice.
+    ///
+    /// Groups: symptom per day and type · pain point per day and region · bleeding per day · day entry
+    /// per day · activity, sleep, stress and mood per day · other factor rows only when identical ·
+    /// imported samples per HealthKit UUID.
+    ///
+    /// There is no "last edited" time on the rows, so when two devices logged DIFFERENT values for the
+    /// same day the survivor is not necessarily the newer one.
+    @discardableResult
+    func collapseDuplicates(calendar: Calendar = .current) throws -> Int {
+        var removed = 0
+        func day(_ date: Date) -> TimeInterval { calendar.startOfDay(for: date).timeIntervalSince1970 }
+
+        /// Keep the best row of each group, delete the rest. `weight` counts the values a row carries.
+        func collapse<Row: PersistentModel>(
+            _ rows: [Row], key: (Row) -> String?, weight: (Row) -> Int, id: (Row) -> UUID,
+            merge: (_ survivor: Row, _ loser: Row) -> Void = { _, _ in }
+        ) {
+            var groups: [String: [Row]] = [:]
+            for row in rows {
+                if let k = key(row) { groups[k, default: []].append(row) }
+            }
+            for group in groups.values where group.count > 1 {
+                let ordered = group.sorted {
+                    let (a, b) = (weight($0), weight($1))
+                    return a != b ? a > b : id($0).uuidString < id($1).uuidString
+                }
+                for loser in ordered.dropFirst() {
+                    merge(ordered[0], loser)
+                    context.delete(loser)
+                    removed += 1
+                }
+            }
+        }
+
+        collapse(try context.fetch(FetchDescriptor<SchemaV1.SymptomReading>()),
+                 key: { r in r.typeRaw.map { "\(day(r.occurredOn))|\($0)" } },
+                 weight: { ($0.severity == nil ? 0 : 1) + ($0.note == nil ? 0 : 1) },
+                 id: \.id)
+        collapse(try context.fetch(FetchDescriptor<SchemaV1.PainPoint>()),
+                 key: { r in r.regionRaw.map { "\(day(r.occurredOn))|\($0)" } },
+                 weight: { $0.severity == nil ? 0 : 1 },
+                 id: \.id)
+        collapse(try context.fetch(FetchDescriptor<SchemaV1.BleedingEvent>()),
+                 key: { "\(day($0.occurredAt))" },
+                 weight: { ($0.flowRaw == nil ? 0 : 1) + ($0.clots == nil ? 0 : 1) + ($0.note == nil ? 0 : 1) },
+                 id: \.id)
+        collapse(try context.fetch(FetchDescriptor<SchemaV1.DayEntry>()),
+                 key: { "\(day($0.date))" },
+                 weight: { $0.note == nil ? 0 : 1 },
+                 id: \.id)
+
+        let singlePerDay: Set<String> = [
+            FactorKind.activity.rawValue, FactorKind.sleep.rawValue,
+            FactorKind.stress.rawValue, FactorKind.mood.rawValue,
+        ]
+        collapse(try context.fetch(FetchDescriptor<SchemaV1.FactorReading>()),
+                 key: { r in
+                     guard let kind = r.kindRaw else { return nil }
+                     if singlePerDay.contains(kind) { return "\(day(r.occurredOn))|\(kind)" }
+                     // Many-per-day kinds (food, feelings, medication): only an identical row is a duplicate.
+                     return "\(day(r.occurredOn))|\(kind)|\(r.valueRaw ?? "")|\(r.note ?? "")"
+                 },
+                 weight: { ($0.valueRaw == nil ? 0 : 1) + ($0.amount == nil ? 0 : 1) + ($0.level == nil ? 0 : 1) },
+                 id: \.id)
+        collapse(try context.fetch(FetchDescriptor<SchemaV1.ImportedSample>()),
+                 key: { $0.hkSampleUUID },
+                 weight: { _ in 0 },
+                 id: \.id)
+
+        if removed > 0 { try commit() }
+        return removed
+    }
+}
+
+// MARK: - Home history summaries (issue #39)
+
+/// What one row of the Home history shows about its day.
+struct HomeDaySummary: Equatable, Sendable {
+    var symptomCount = 0
+    var flow: FlowIntensity?
+    var feelingCount = 0
+    var fromAppleHealth = false
+}
+
+extension SwiftDataRepository {
+
+    /// How many history rows the Home screen shows at first, and how many each "show earlier days" adds.
+    static let historyPageSize = 30
+
+    /// One summary per day in `[start, end)`, keyed by start of day, from FOUR range reads in total —
+    /// not several reads per row. Built once per data change for the rows on screen.
+    func historySummaries(from start: Date, to end: Date, calendar: Calendar = .current) throws -> [Date: HomeDaySummary] {
+        assertConsented()
+        let readings = try context.fetch(FetchDescriptor<SchemaV1.SymptomReading>(
+            predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))
+        let events = try context.fetch(FetchDescriptor<SchemaV1.BleedingEvent>(
+            predicate: #Predicate { $0.occurredAt >= start && $0.occurredAt < end }))
+        let factors = try context.fetch(FetchDescriptor<SchemaV1.FactorReading>(
+            predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))
+        let imported = try context.fetch(FetchDescriptor<SchemaV1.ImportedSample>(
+            predicate: #Predicate { $0.day >= start && $0.day < end }))
+
+        let eventsByDay = Dictionary(grouping: events) { calendar.startOfDay(for: $0.occurredAt) }
+        let factorsByDay = Dictionary(grouping: factors) { calendar.startOfDay(for: $0.occurredOn) }
+        let importedByDay = Dictionary(grouping: imported) { calendar.startOfDay(for: $0.day) }
+
+        var result: [Date: HomeDaySummary] = [:]
+        for reading in readings {
+            result[calendar.startOfDay(for: reading.occurredOn), default: HomeDaySummary()].symptomCount += 1
+        }
+        for (day, dayEvents) in eventsByDay {
+            result[day, default: HomeDaySummary()].flow = dayEvents.first.flatMap { FlowIntensity(raw: $0.flowRaw) }
+        }
+        for (day, dayFactors) in factorsByDay {
+            result[day, default: HomeDaySummary()].feelingCount = Set(dayFactors
+                .filter { FactorKind(raw: $0.kindRaw) == .emotion }
+                .compactMap { EmotionTag(raw: $0.valueRaw) }).count
+        }
+        for day in Set(importedByDay.keys) {
+            let sources = Self.sources(
+                factors: factorsByDay[day] ?? [], bleeding: eventsByDay[day] ?? [], imported: importedByDay[day] ?? [])
+            result[day, default: HomeDaySummary()].fromAppleHealth =
+                [sources.flow, sources.sleep, sources.activity, sources.food].contains(.appleHealth)
+        }
+        return result
     }
 }

@@ -51,6 +51,17 @@ struct RecommendationsCopyDriftTests {
         }
     }
 
+    @Test func oftenHeadlines_areByteIdenticalAcrossBoundary() {
+        for target in sampleSymptoms {
+            for factor in sampleFactors {
+                #expect(RecommendationsCopy.moreOftenHeadline(target: target, factor: factor)
+                            == RecommendationsDriftGuard.packageMoreOftenHeadline(target: target, factor: factor))
+                #expect(RecommendationsCopy.lessOftenHeadline(target: target, factor: factor)
+                            == RecommendationsDriftGuard.packageLessOftenHeadline(target: target, factor: factor))
+            }
+        }
+    }
+
     @Test func detailLine_isByteIdenticalAcrossBoundary() {
         #expect(RecommendationsCopy.detail == RecommendationsDriftGuard.packageDetail,
                 "Recommendation detail line drifted between app and package: app=\"\(RecommendationsCopy.detail)\" package=\"\(RecommendationsDriftGuard.packageDetail)\".")

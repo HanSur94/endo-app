@@ -87,7 +87,9 @@ final class ScatterUITests: XCTestCase {
     @discardableResult
     private func launchAndOpenExplore(_ arguments: [String]) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = arguments
+        // This suite finds menu options by their ENGLISH label, so it runs the app in English whatever
+        // language the simulator is set to.
+        app.launchArguments = arguments + ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
 
         let grantButton = app.buttons["consent.grantButton"]
@@ -114,7 +116,9 @@ final class ScatterUITests: XCTestCase {
     @discardableResult
     private func launchAndOpenInsights(_ arguments: [String]) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = arguments
+        // This suite finds menu options by their ENGLISH label, so it runs the app in English whatever
+        // language the simulator is set to.
+        app.launchArguments = arguments + ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
 
         let grantButton = app.buttons["consent.grantButton"]
@@ -156,7 +160,7 @@ final class ScatterUITests: XCTestCase {
         case "stress":                       return "Stress"
         case "mood":                         return "Mood"
         case "sleep.hours":                  return "Sleep"
-        case "symptom.pelvicPain.severity":  return "pelvicPain severity"
+        case "symptom.pelvicPain.severity":  return "Pelvic pain severity"   // the catalog display name in English
         default:                             return seriesID
         }
     }

@@ -27,6 +27,16 @@ struct SettingsView: View {
     @Environment(\.healthImportService) private var healthImportService
 
     @State private var showingWithdrawConfirmation = false
+    // Your data (issue #31): CSV export and erase-all.
+    @State private var csvExport: CSVExportFile?
+    @State private var showingEraseConfirmation = false
+    @State private var eraseFailed = false
+    // Encrypted backup, same file format as the Android app (issue #31).
+    @State private var showingBackupExport = false
+    @State private var showingBackupFilePicker = false
+    @State private var pickedBackup: PickedBackup?
+    @State private var backupFileUnreadable = false
+    @Environment(\.insightsCoordinator) private var insightsCoordinator
 
     /// The Home affirmation card switch (quick 261212-dar). Device-local display preference.
     @AppStorage(AffirmationCopy.enabledKey) private var affirmationsEnabled = true
@@ -164,6 +174,8 @@ struct SettingsView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
+                yourDataSection
+
                 // (c) Privacy reachable from Settings (ONBD-04).
                 Section {
                     NavigationLink {
@@ -184,9 +196,9 @@ struct SettingsView: View {
                 } footer: {
                     Text("""
                         Withdrawing your consent returns the app to the welcome screen and stops \
-                        any further processing of your health data. Anything you have already \
-                        logged stays on your device until you choose to delete it; you can give \
-                        consent again at any time.
+                        any further processing of your health data. Reminders are turned off. \
+                        Anything you have already logged stays on your device, and in your iCloud \
+                        if sync is on, until you erase it; you can give consent again at any time.
                         """)
                 }
             }
@@ -206,19 +218,62 @@ struct SettingsView: View {
             .onChange(of: displayName) { _, newValue in commitFreeText(displayName: newValue, pronouns: pronouns) }
             .onChange(of: pronouns) { _, newValue in commitFreeText(displayName: displayName, pronouns: newValue) }
             .confirmationDialog(
+                "Erase all data?",
+                isPresented: $showingEraseConfirmation,
+                titleVisibility: .visible
+            ) {
+                Button("Erase everything", role: .destructive) { eraseAllData() }
+                Button("Keep my data", role: .cancel) {}
+            } message: {
+                Text("""
+                    This deletes every entry, saved medication and imported Health record from this \
+                    device. If iCloud sync is on, they are deleted from your iCloud and your other \
+                    devices too. This cannot be undone.
+                    """)
+            }
+            .sheet(isPresented: $showingBackupExport) {
+                NavigationStack { BackupExportSheet() }
+            }
+            .sheet(item: $pickedBackup) { picked in
+                NavigationStack {
+                    BackupImportSheet(fileData: picked.data) {
+                        suppressed = (try? SwiftDataRepository(context: modelContext).isSuppressed()) ?? false
+                        csvExport = nil
+                        reloadMeds()
+                        insightsCoordinator.dataChanged()
+                    }
+                }
+            }
+            .fileImporter(isPresented: $showingBackupFilePicker, allowedContentTypes: [.data]) { result in
+                readPickedBackup(result)
+            }
+            .alert(BackupCopy.unreadable, isPresented: $backupFileUnreadable) {
+                Button("Close", role: .cancel) {}
+            }
+            .alert("Your data could not be erased", isPresented: $eraseFailed) {
+                Button("Close", role: .cancel) {}
+            } message: {
+                Text("Nothing was deleted.")
+            }
+            .confirmationDialog(
                 "Withdraw consent?",
                 isPresented: $showingWithdrawConfirmation,
                 titleVisibility: .visible
             ) {
                 Button("Withdraw consent", role: .destructive) {
                     // Re-gates the app (D-04): AppGate re-routes to onboarding on the state change.
-                    consent.withdraw()
+                    withdrawConsent(erasing: false)
                 }
+                Button("Withdraw and erase all data", role: .destructive) {
+                    withdrawConsent(erasing: true)
+                }
+                .accessibilityIdentifier("settings.withdrawAndErase")
                 Button("Keep consent", role: .cancel) {}
             } message: {
                 Text("""
-                    You'll return to the welcome screen and the app will stop processing your \
-                    health data. Your existing entries remain on your device until you delete them.
+                    You'll return to the welcome screen, reminders are turned off and the app will \
+                    stop processing your health data. Your existing entries stay on your device, \
+                    and in your iCloud if sync is on, until you erase them.
                     """)
             }
             // Add-medication entry (D-06). Free-text bounded at the Repository seam on commit.
@@ -246,6 +301,104 @@ struct SettingsView: View {
     // MARK: - Reminders section (CHCK-02, D-17..21)
 
     @ViewBuilder
+    // MARK: - Your data (issue #31)
+
+    private var yourDataSection: some View {
+        Section {
+            Button {
+                showingBackupExport = true
+            } label: {
+                Label(BackupCopy.create, systemImage: "lock.doc")
+            }
+            .accessibilityIdentifier("settings.data.backup")
+            Button {
+                showingBackupFilePicker = true
+            } label: {
+                Label(BackupCopy.restore, systemImage: "arrow.down.doc")
+            }
+            .accessibilityIdentifier("settings.data.restore")
+            if let csvExport {
+                ShareLink(item: csvExport, preview: SharePreview(csvExport.fileName)) {
+                    Label("Share CSV file", systemImage: "square.and.arrow.up")
+                }
+                .accessibilityIdentifier("settings.data.shareCSV")
+            } else {
+                Button {
+                    prepareCSVExport()
+                } label: {
+                    Label("Export as CSV", systemImage: "tablecells")
+                }
+                .accessibilityIdentifier("settings.data.exportCSV")
+            }
+            Button(role: .destructive) {
+                showingEraseConfirmation = true
+            } label: {
+                Text("Erase all data")
+            }
+            .accessibilityIdentifier("settings.data.eraseAll")
+        } header: {
+            Text("Your data")
+        } footer: {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(BackupCopy.footer)
+                Text("The CSV file holds what you logged yourself, one row per day, and is not encrypted. Anyone who gets the file can read it.")
+            }
+            .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    /// Build the CSV in memory; the share link then replaces the button. Nothing leaves the app until
+    /// the user picks a destination in the system share sheet.
+    private func prepareCSVExport() {
+        guard let text = try? DataExportCSV.make(context: modelContext) else { return }
+        let stamp = Date.now.formatted(.iso8601.year().month().day())
+        csvExport = CSVExportFile(text: text, fileName: "openendo-\(stamp).csv")
+    }
+
+    /// Read the file the user picked (at most 64 MB) and open the passphrase sheet for it.
+    private func readPickedBackup(_ result: Result<URL, Error>) {
+        guard case .success(let url) = result else { return }
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        let size = (try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
+        guard size <= 64 * 1024 * 1024, let data = try? Data(contentsOf: url), !data.isEmpty else {
+            backupFileUnreadable = true
+            return
+        }
+        pickedBackup = PickedBackup(data: data)
+    }
+
+    /// Withdraw consent (issue #34): reminders stop with it, and the entries can be erased in the same
+    /// step. If erasing fails the consent stays, so the user is not sent to the welcome screen with
+    /// data they asked to remove still there.
+    private func withdrawConsent(erasing: Bool) {
+        if erasing {
+            guard eraseAllData() else { return }
+        }
+        reminders.enabled = false
+        let scheduler = notificationScheduler
+        Task { await scheduler.cancelAll() }
+        consent.withdraw()
+    }
+
+    @discardableResult
+    private func eraseAllData() -> Bool {
+        do {
+            try SwiftDataRepository(context: modelContext).eraseAllData()
+        } catch {
+            eraseFailed = true
+            return false
+        }
+        // Forget the Health import position too, so turning the import on again starts from scratch.
+        let anchors = HealthAnchorStore()
+        for domain in HealthDomain.allCases { anchors.setAnchor(nil, for: domain) }
+        csvExport = nil
+        suppressed = false
+        reloadMeds()
+        insightsCoordinator.dataChanged()
+        return true
+    }
+
     private var remindersSection: some View {
         Section {
             Toggle(isOn: reminderEnabledBinding) {
@@ -262,6 +415,14 @@ struct SettingsView: View {
                         displayedComponents: .hourAndMinute
                     )
                     .accessibilityIdentifier("settings.reminders.timeRow.\(time.id.uuidString)")
+                    // A time inside the quiet hours is never sent; say so instead of staying silent.
+                    if isInQuietHours(time.components, quietHours: reminders.quietHours) {
+                        Text("This time is inside your quiet hours, so no reminder is sent then.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("settings.reminders.quietNote.\(time.id.uuidString)")
+                    }
                 }
                 .onDelete { offsets in
                     reminders.times.remove(atOffsets: offsets)
@@ -608,4 +769,10 @@ struct SettingsView: View {
             }
         }
     }
+}
+
+/// The bytes of a picked backup file, identified so a sheet can be presented for it.
+private struct PickedBackup: Identifiable {
+    let id = UUID()
+    let data: Data
 }

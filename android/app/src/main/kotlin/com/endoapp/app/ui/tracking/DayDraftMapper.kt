@@ -18,6 +18,7 @@ import com.endoapp.app.data.entities.DayEntry
 import com.endoapp.app.data.entities.FactorReading
 import com.endoapp.app.data.entities.PainPoint
 import com.endoapp.app.data.entities.SymptomReading
+import com.endoapp.app.insightsbridge.EmotionTag
 import com.endoapp.app.insightsbridge.FactorKind
 import com.endoapp.insights.ActivityIntensity
 import com.endoapp.insights.ActivityType
@@ -175,6 +176,19 @@ object DayDraftMapper {
                     ),
                 )
             }
+            // Feelings — one row per feeling (valueRaw = tag.raw). None picked → nothing.
+            draft.emotions.forEach { tag ->
+                add(
+                    FactorReading(
+                        id = idFor("emotion:${tag.raw}"),
+                        epochDay = epochDay,
+                        kindRaw = FactorKind.EMOTION.raw,
+                        valueRaw = tag.raw,
+                    ),
+                )
+            }
+            // Rows this app version cannot show go back exactly as they were read.
+            draft.carriedFactors.forEach { add(it.copy(epochDay = epochDay)) }
         }
 
         return DayLogRows(
@@ -218,6 +232,8 @@ object DayDraftMapper {
         var tookPRN = false
         var stress: Int? = null
         var mood: Int? = null
+        val emotions = mutableSetOf<EmotionTag>()
+        val carried = mutableListOf<FactorReading>()
 
         for (reading in rows.factors) {
             when (FactorKind.fromRaw(reading.kindRaw)) {
@@ -242,7 +258,11 @@ object DayDraftMapper {
                 }
                 FactorKind.STRESS -> stress = reading.level
                 FactorKind.MOOD -> mood = reading.level
-                FactorKind.OTHER -> Unit
+                FactorKind.EMOTION -> {
+                    val tag = EmotionTag.fromRawOrNull(reading.valueRaw)
+                    if (tag != null) emotions.add(tag) else carried.add(reading)
+                }
+                FactorKind.OTHER -> carried.add(reading)
             }
         }
 
@@ -263,6 +283,8 @@ object DayDraftMapper {
             tookPRN = tookPRN,
             stress = stress,
             mood = mood,
+            emotions = emotions,
+            carriedFactors = carried,
             note = rows.dayEntry.note,
         )
     }

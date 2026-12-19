@@ -108,3 +108,44 @@ They are standing structural / cross-platform-drift guards.
 - Day identity is `java.time.LocalDate` throughout (the injected Swift `Calendar` is
   dropped per the locked decision); the DST/non-UTC fixture (17-08) proves no
   `Instant`/epoch math leaked in.
+
+## After Phase 17 — review regressions (December 2026, issues #18–#22)
+
+| Swift file | Swift @Test | Kotlin file | Kotlin count | Status |
+|------------|------------:|-------------|-------------:|--------|
+| `DirectionAndCycleRegressionTests.swift` | 22 | `DirectionAndCycleRegressionTests.kt` | 21 | ✅ done |
+| `FlareFalseAlarmTests.swift` | 3 | `FlareFalseAlarmTests.kt` | 3 | ✅ done |
+| `EarlyPatternsTests.swift` | 11 | `EarlyPatternsTests.kt` | 11 | ✅ done |
+| `FlareTrackRecordTests.swift` | 8 | `FlareTrackRecordTests.kt` | 8 | ✅ done |
+
+One Swift case has no Kotlin mirror on purpose: `beneficialSeverityFinding_german_saysNiedriger` (the Kotlin
+engine is English only). The behaviour covered on both sides: severity copy follows the sign of the
+difference, "never logged on those days" is not worded "more often", definitional and backwards pairs are
+never tested, phase windows exist for every recorded cycle, and period detection tolerates spotting, a
+skipped day, bleeding between periods and one odd old cycle.
+
+The 157-case table above is the Phase 17 snapshot and has not been recounted since; `GermanCopyTests.swift`
+(Swift only) and later Kotlin guard tests are not in it.
+
+`FlareFalseAlarmTests` (issue #23) runs the same seeded simulation on both sides and the two engines
+report the same rates to the last digit: a warning in 4–5% of weeks on steady data, a sustained 3-point
+rise noticed in 20 of 20 runs and a 2-point rise in 15 of 20. The Swift case is one parameterised test
+with four argument sets; the Kotlin case loops over the same four.
+
+`FlareTrackRecordTests` (issue #23) covers what a harder stretch is (two or more days in a week above
+the level the user stayed at or below on four of five logged days) and the look-back over the past
+year. The seeded histories give the same counts on both sides: six earlier occurrences with five
+followed by a harder stretch for ten-day stretches, six with one for five-day bursts (card withheld),
+and a real 3-point rise after a steady year shown for 20 of 20 simulated people. A poor record does not
+withhold a rise that is clearly larger than every earlier occasion no harder stretch followed (same
+seeded case on both sides: record 1 of 6, largest earlier miss 2.35 points, the shown rise 5.97); the
+card then says so in one more sentence. The Swift copy test
+runs once per language (EN, DE); the Kotlin one covers English.
+
+`EarlyPatternsTests` (issue #25) covers the overview cards (usual level, highest and lowest weekday, what
+changed) and the early patterns of the correlation engine. Both sides run the same seeded simulation and
+report the same shares: with nothing going with anything, an early pattern appears for 0–3.5% of 200
+simulated loggers (days 14, 21, 30, 45); with pelvic pain 3 points higher on caffeine days, the pair is
+shown (early or gated) for 16.5% at day 14, 64.5% at day 21 and 94.5% at day 30, against 0.5%, 42% and
+84.5% for the gated finding alone. The Swift copy test also checks German; the Kotlin engine is English
+only. The Swift simulation cases are parameterised; the Kotlin cases loop over the same arguments.

@@ -23,60 +23,102 @@ object CyclePhaseMapper {
 
     /** The single public entry point (mirrors `CycleMath.summarize` / `TrendsEngine.trends`). */
     fun insights(from: List<DaySnapshot>, asOf: LocalDate): List<Insight> {
-        // Re-derive bleeding + suppression self-contained (D-14) — mirrors TrendsEngine.bleedingTrend.
-        val bleedingDays = from.filter { it.flow != null }.map { it.day }
-        val anySuppressed = from.any { it.suppressed }
-
-        // 1. Suppressed short-circuit (SC1) — emit NOTHING (CycleMath: `if isSuppressed { return .suppressed }`).
-        if (anySuppressed) return emptyList()
-
-        // 2–4. runs → period starts → start-to-start gaps.
-        val runs = periodRuns(bleedingDays)
-        val starts = runs.mapNotNull { it.firstOrNull() }
-        val gaps = consecutiveGaps(starts)
-
-        // 3. < 2 cycles (i.e. < 2 start-to-start gaps) → no phantom phase.
-        val lastStart = starts.lastOrNull()
-        val lastRun = runs.lastOrNull()
-        if (gaps.size < 2 || lastStart == null || lastRun == null) return emptyList()
-
-        // 4. median cycle length, regularity spread.
-        val median = medianInt(gaps)
-        val spread = spread(gaps)
-
-        // 5. confidence gate — `null` for irregular (spread > 9) → no phases (D-03).
-        val confidence = phaseConfidence(cycleCount = gaps.size, spread = spread) ?: return emptyList()
-
-        // Build the four estimated phase windows for the CURRENT cycle (the one starting at lastStart).
-        val windows = phaseWindows(lastStart = lastStart, lastRun = lastRun, median = median, spread = spread)
+        // Suppressed / under-sampled / irregular → no model → emit NOTHING (SC1, D-03).
+        val model = cycleModel(from) ?: return emptyList()
 
         // Label every in-range snapshot day with its phase, then emit one descriptive insight per
         // (phase, symptom) with a logged co-occurrence.
-        return associations(from, windows = windows, confidence = confidence)
+        return associations(from, windows = model.windows, confidence = model.confidence)
     }
 
-    // MARK: - Ported VERBATIM from CycleMath (D-17 — identical math; do NOT alter).
+    // MARK: - The one cycle derivation shared by every engine (mirrors Swift `cycleModel`).
 
-    /** Group flow days into runs of consecutive calendar days. Consecutive days collapse into ONE run
-     *  (a period), not N starts. De-duplicates same-day entries. Returns runs ascending by start. */
-    fun periodRuns(days: List<LocalDate>): List<List<LocalDate>> {
-        val sorted = days.toSortedSet().toList()
-        if (sorted.isEmpty()) return emptyList()
+    /** Estimated phase windows for EVERY recorded cycle plus the confidence of the estimate. */
+    data class CycleModel(val windows: List<PhaseWindow>, val confidence: InsightConfidence)
 
-        val runs = mutableListOf<List<LocalDate>>()
-        var current = mutableListOf(sorted[0])
-        for (d in sorted.drop(1)) {
-            val prev = current.last()
-            val dayGap = ChronoUnit.DAYS.between(prev, d).toInt()
-            if (dayGap == 1) {
-                current.add(d) // consecutive → same run
+    /** Unlogged days INSIDE a period that do not split it into two periods (a forgotten day or two). */
+    const val bridgeableGapDays = 2
+
+    /** A bleeding run that starts fewer than this many days after the previous period start is bleeding
+     *  between periods, not a new cycle. Deliberately low so genuinely short cycles still count. */
+    const val minimumCycleLength = 15
+
+    /** Cycle length and regularity are judged on the most recent cycles only: one odd cycle long ago
+     *  must not switch the phases off for good. */
+    const val recentCycleCount = 6
+
+    /** A completed cycle whose length is further than this from the median is left unlabelled (most
+     *  often a period that was never logged). Same bound as the regularity gate in `phaseConfidence`. */
+    const val maxLengthDeviation = 9
+
+    /** Derive the phase windows from the snapshots, or `null` when no honest estimate exists: any
+     *  suppressed day, fewer than 2 complete cycles, recent cycles too irregular (spread > 9, D-03), or no
+     *  cycle long enough to split into four non-overlapping windows.
+     *
+     *  COMPLETED cycles use their ACTUAL length (ovulation is anchored 14 days before the next recorded
+     *  start); the CURRENT cycle uses the median length, as an estimate. */
+    fun cycleModel(snapshots: List<DaySnapshot>): CycleModel? {
+        if (snapshots.any { it.suppressed }) return null
+
+        val flowDays = snapshots.filter { it.flow != null && it.flow != FlowIntensity.SPOTTING }.map { it.day }
+        val spottingDays = snapshots.filter { it.flow == FlowIntensity.SPOTTING }.map { it.day }
+        val runs = periods(flowDays = flowDays, spottingDays = spottingDays)
+        val starts = runs.mapNotNull { it.firstOrNull() }
+        val allGaps = consecutiveGaps(starts)
+        val gaps = allGaps.takeLast(recentCycleCount)
+
+        val lastStart = starts.lastOrNull()
+        val lastRun = runs.lastOrNull()
+        if (gaps.size < 2 || lastStart == null || lastRun == null) return null
+        val median = medianInt(gaps)
+        val spread = spread(gaps)
+        val confidence = phaseConfidence(cycleCount = gaps.size, spread = spread) ?: return null
+
+        val windows = mutableListOf<PhaseWindow>()
+        for (index in allGaps.indices) {
+            if (kotlin.math.abs(allGaps[index] - median) > maxLengthDeviation) continue
+            windows += phaseWindows(start = starts[index], run = runs[index], nextStart = starts[index + 1], spread = spread)
+        }
+        windows += phaseWindows(lastStart = lastStart, lastRun = lastRun, median = median, spread = spread)
+
+        if (windows.isEmpty()) return null
+        return CycleModel(windows = windows, confidence = confidence)
+    }
+
+    // MARK: - Period detection.
+
+    /** Group bleeding days into periods, ascending by start.
+     *    - Days at most `bridgeableGapDays` unlogged days apart belong to the same period.
+     *    - Spotting can extend a period but never is one: a run of spotting only is dropped, and a period
+     *      starts on its first day of actual flow.
+     *    - A run starting fewer than `minimumCycleLength` days after the previous period start is dropped
+     *      (bleeding between periods). */
+    fun periods(flowDays: List<LocalDate>, spottingDays: List<LocalDate>): List<List<LocalDate>> {
+        val flow = flowDays.toSet()
+        val all = (flow + spottingDays).toSortedSet().toList()
+        if (all.isEmpty()) return emptyList()
+
+        val raw = mutableListOf<List<LocalDate>>()
+        var current = mutableListOf(all[0])
+        for (d in all.drop(1)) {
+            if (ChronoUnit.DAYS.between(current.last(), d).toInt() <= bridgeableGapDays + 1) {
+                current.add(d)
             } else {
-                runs.add(current) // a gap > 1 day → a new period run
+                raw.add(current)
                 current = mutableListOf(d)
             }
         }
-        runs.add(current)
-        return runs
+        raw.add(current)
+
+        val kept = mutableListOf<List<LocalDate>>()
+        for (run in raw) {
+            val trimmed = run.dropWhile { it !in flow } // start on actual flow
+            val start = trimmed.firstOrNull() ?: continue // spotting only → not a period
+            val previousStart = kept.lastOrNull()?.firstOrNull()
+            if (previousStart != null && ChronoUnit.DAYS.between(previousStart, start).toInt() < minimumCycleLength) continue
+            kept.add(trimmed)
+        }
+        return kept
     }
 
     /** Day gaps between consecutive period-start dates. `[]` for fewer than two starts. */
@@ -124,20 +166,25 @@ object CyclePhaseMapper {
         val upper: LocalDate,
     )
 
-    /** The four estimated phase windows for the current cycle, relative to the last period start `S`,
+    /** The four estimated phase windows for the CURRENT cycle, relative to the last period start `S`,
      *  median cycle length `M`, and an ovulation `band = max(2, spread / 2)` that WIDENS with irregularity
      *  (D-02 "wide uncertainty band"). Ovulation is anchored 14 days BEFORE the next predicted start
      *  `S + M` (the luteal phase is the biologically stable ~14-day anchor, A7). */
-    fun phaseWindows(lastStart: LocalDate, lastRun: List<LocalDate>, median: Int, spread: Int): List<PhaseWindow> {
-        val s0 = lastStart
+    fun phaseWindows(lastStart: LocalDate, lastRun: List<LocalDate>, median: Int, spread: Int): List<PhaseWindow> =
+        phaseWindows(start = lastStart, run = lastRun, nextStart = lastStart.plusDays(median.toLong()), spread = spread)
+
+    /** The four phase windows of ONE cycle that runs from `start` up to (not including) `nextStart`. For a
+     *  completed cycle `nextStart` is the next RECORDED period start; for the current cycle it is the
+     *  predicted one. Returns `[]` when the cycle is too short to split without overlap (WR-05). */
+    fun phaseWindows(start: LocalDate, run: List<LocalDate>, nextStart: LocalDate, spread: Int): List<PhaseWindow> {
+        val s0 = start
         val band = maxOf(2, spread / 2)
 
         fun add(days: Int, to: LocalDate): LocalDate = to.plusDays(days.toLong())
 
         // The menstrual window is the actual recorded run (honest — not a fixed count).
-        val bleedEnd = lastRun.maxOrNull() ?: s0
+        val bleedEnd = run.maxOrNull() ?: s0
 
-        val nextStart = add(median, s0) // S + M
         val ovCenter = add(-14, nextStart) // S + M - 14
         val ovLower = add(-band, ovCenter) // S + M - 14 - band
         val ovUpper = add(band, ovCenter) // S + M - 14 + band
@@ -179,8 +226,9 @@ object CyclePhaseMapper {
         return false
     }
 
-    /** The estimated phase a calendar day falls in, or `null` if it is outside the current cycle's windows.
-     *  Windows are guaranteed non-overlapping by `phaseWindows` (WR-05), so `first` is unambiguous here. */
+    /** The estimated phase a calendar day falls in, or `null` if it is outside every cycle's windows.
+     *  Windows never overlap: within a cycle by `phaseWindows` (WR-05), across cycles because a cycle's last
+     *  window ends the day before the next recorded start. So `first` is unambiguous here. */
     fun phase(day: LocalDate, windows: List<PhaseWindow>): CyclePhase? {
         return windows.firstOrNull { it.lower <= day && day <= it.upper }?.phase
     }

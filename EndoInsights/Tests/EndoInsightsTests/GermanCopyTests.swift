@@ -95,6 +95,10 @@ struct GermanCopyTests {
             #expect(TrendsEngine.windowPhrase(.last30) == "in den letzten 30 Tagen")
             #expect(RecommendationCopy.beneficialHeadline(factor: "Yoga / Dehnen")
                 == "An Tagen mit dem Eintrag „Yoga / Dehnen“ geht es dir tendenziell besser – ein Muster in deinen eigenen Daten.")
+            #expect(RecommendationCopy.moreOftenHeadline(target: "Blutung", factor: "Milchprodukte")
+                == "Blutung: an Tagen mit dem Eintrag „Milchprodukte“ häufiger eingetragen – etwas, das du dir genauer ansehen könntest.")
+            #expect(RecommendationCopy.lessOftenHeadline(target: "Blutung", factor: "Milchprodukte")
+                == "Blutung: an Tagen mit dem Eintrag „Milchprodukte“ seltener eingetragen – ein Muster in deinen eigenen Daten.")
             #expect(SeriesNormalization.readout(6.5, kind: .continuousHours, unit: "Std.") == "6,5 Std.")
         }
     }

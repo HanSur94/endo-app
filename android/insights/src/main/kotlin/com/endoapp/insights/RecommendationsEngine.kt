@@ -114,11 +114,16 @@ object RecommendationsEngine {
     // MARK: - Re-framing one survivor → a `.recommendation` Insight (templated copy, stable signalKey).
 
     private fun makeRecommendation(finding: CorrelationEngine.CorrelationFinding): Insight {
-        val headline: String = when (finding.direction) {
-            CorrelationEngine.RecommendationDirection.BENEFICIAL ->
-                RecommendationCopy.beneficialHeadline(factor = finding.factorLabel)
-            CorrelationEngine.RecommendationDirection.AGGRAVATING ->
-                RecommendationCopy.aggravatingHeadline(symptom = finding.targetLabel, factor = finding.factorLabel)
+        // The wording follows what was found (issue #24): "more/less often" for a finding about how often
+        // something was logged, "more intense / feel better" only for one about how strong it was.
+        val beneficial = finding.direction == CorrelationEngine.RecommendationDirection.BENEFICIAL
+        val headline: String = when {
+            finding.isPresence && beneficial ->
+                RecommendationCopy.lessOftenHeadline(target = finding.targetLabel, factor = finding.factorLabel)
+            finding.isPresence ->
+                RecommendationCopy.moreOftenHeadline(target = finding.targetLabel, factor = finding.factorLabel)
+            beneficial -> RecommendationCopy.beneficialHeadline(factor = finding.factorLabel)
+            else -> RecommendationCopy.aggravatingHeadline(symptom = finding.targetLabel, factor = finding.factorLabel)
         }
 
         return Insight.derived(
@@ -163,6 +168,15 @@ internal object RecommendationCopy {
      *  (NOT "higher"/"lower" → the "her" trap), "something you might explore" (NOT "avoid"/"cut"). */
     fun aggravatingHeadline(symptom: String, factor: String): String =
         "Your ${symptom.lowercase()} tends to be more intense on days with $factor — something you might explore."
+
+    /** A finding about how OFTEN the target was logged, more often with the factor. It says exactly that —
+     *  nothing about intensity, which this finding did not measure (issue #24). */
+    fun moreOftenHeadline(target: String, factor: String): String =
+        "You logged ${target.lowercase()} more often on days with $factor — something you might explore."
+
+    /** A finding about how OFTEN the target was logged, less often with the factor. */
+    fun lessOftenHeadline(target: String, factor: String): String =
+        "You logged ${target.lowercase()} less often on days with $factor — a pattern in your own data."
 
     /** The shared detail line — the honest "your own data, not advice" framing (matches `ClaimsPolicy`). */
     const val detail: String =
