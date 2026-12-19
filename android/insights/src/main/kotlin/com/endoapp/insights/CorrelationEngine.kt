@@ -51,8 +51,28 @@ object CorrelationEngine {
 
     /** The `.correlation` `List<Insight>` for these snapshots as of the injected [asOf] day (never read from
      *  the clock inside → deterministic). Maps the shared survivor pipeline to public insights. */
-    fun insights(from: List<DaySnapshot>, asOf: LocalDate): List<Insight> =
-        scoredSurvivors(from = from, asOf = asOf).map { it.makeInsight() }
+    fun insights(from: List<DaySnapshot>, asOf: LocalDate): List<Insight> {
+        val result = pipeline(from = from, asOf = asOf)
+        // Issue #25: after the gated findings, the few EARLY patterns — pairs that are not there yet but
+        // clear a looser, stated bar. Worded as early, at the lowest confidence, never re-framed as a
+        // recommendation ([scoredCandidates] returns the gated survivors only).
+        return result.survivors.map { it.makeInsight() } + result.emerging.map { it.makeEmergingInsight() }
+    }
+
+    // MARK: - Early patterns (GitHub issue #25)
+
+    /** False-discovery rate for an EARLY pattern: about one in four of them is expected to be chance.
+     *  The gated findings keep [fdrQ] (one in ten). */
+    const val emergingQ: Double = 0.25
+
+    /** At most this many early patterns are shown. */
+    const val emergingTopN: Int = 2
+
+    /** With this many observed days a pattern is no longer "early": it either cleared the gate or it did not. */
+    const val emergingMaxDays: Int = 60
+
+    /** The observed days the early card names as "a firmer picture". */
+    const val firmerPictureDays: Int = 30
 
     /** PACKAGE-INTERNAL typed accessor for `RecommendationsEngine` (Phase 11 / plan 07). Returns EXACTLY the
      *  same survivors [insights] emits, in the SAME deterministic order, but as typed [CorrelationFinding]s
@@ -64,7 +84,13 @@ object CorrelationEngine {
     /** The SINGLE shared survivor pipeline (steps 0–6) feeding BOTH [insights] and [scoredCandidates]. Returns
      *  the sorted, gate-filtered (`confidence >= LOW`), top-N survivors. The public `.correlation` behavior
      *  stays byte-identical whichever entry point calls it. */
-    private fun scoredSurvivors(from: List<DaySnapshot>, asOf: LocalDate): List<ScoredCandidate> {
+    private fun scoredSurvivors(from: List<DaySnapshot>, asOf: LocalDate): List<ScoredCandidate> =
+        pipeline(from = from, asOf = asOf).survivors
+
+    private class PipelineResult(val survivors: List<ScoredCandidate>, val emerging: List<Candidate>)
+
+    /** Steps 0–6 once, for both outputs: the gated `survivors` and the `emerging` early patterns. */
+    private fun pipeline(from: List<DaySnapshot>, asOf: LocalDate): PipelineResult {
         // (0) DEFEND THE PACKAGE BOUNDARY (CR-01/WR-04): a caller that supplies two snapshots with the same
         //     `day` (un-normalized dates, a repository mapping bug, a fixture) must NOT crash the pipeline.
         //     Collapse to ONE snapshot per `day` deterministically — keep the LAST by input order
@@ -91,14 +117,19 @@ object CorrelationEngine {
             }
 
             // Severity arm + presence arm, per symptom; bleeding presence arm (OQ3). Sorted for determinism.
+            // Excluded pairs are skipped BEFORE they become candidates, so they neither surface nor count
+            // toward the number of tests the FDR step corrects for.
             for (symptom in SymptomType.entries) {
+                if (isExcludedPair(factor, symptom)) continue
                 severityCandidate(factor, symptom, snapshots, stateByDay)?.let { candidates.add(it) }
                 presenceCandidate(factor, PresenceTarget.Symptom(symptom), snapshots, stateByDay)?.let { candidates.add(it) }
             }
-            presenceCandidate(factor, PresenceTarget.Bleeding, snapshots, stateByDay)?.let { candidates.add(it) }
+            if (!isExcludedPair(factor, null)) {
+                presenceCandidate(factor, PresenceTarget.Bleeding, snapshots, stateByDay)?.let { candidates.add(it) }
+            }
         }
 
-        if (candidates.isEmpty()) return emptyList()
+        if (candidates.isEmpty()) return PipelineResult(emptyList(), emptyList())
 
         // (3) Collect ALL K p-values and run BH-FDR ONCE over the full candidate set (NEVER per-pair).
         val pValues = candidates.map { it.pValue }
@@ -128,9 +159,31 @@ object CorrelationEngine {
         // (6) Emit ONLY the top-5 surviving candidates whose confidence >= LOW. Below-gate (`NONE`) pairs are
         //     NOT emitted at all — so "the engine surfaces zero false positives" is direct and the top-N cap
         //     is over gate-ELIGIBLE survivors only (a withheld `NONE` never occupies a slot).
-        return sorted
+        val survivors = sorted
             .filter { it.confidence >= InsightConfidence.LOW }
             .take(topN)
+
+        // (7) Early patterns (issue #25): pairs the gate withheld that still have a medium effect and clear
+        //     the looser `emergingQ` over the SAME family of tests, while the data is young. A pair already
+        //     shown as a finding (by either arm) is not repeated as an early pattern.
+        val emergingPasses = CorrelationStats.benjaminiHochbergPasses(pValues, q = emergingQ)
+        val namedPairs = survivors.map { it.candidate.pairName }.toMutableSet()
+        val emerging = mutableListOf<Candidate>()
+        val eligible = candidates
+            .filterIndexed { idx, c ->
+                emergingPasses.contains(idx) && !passingIndices.contains(idx) &&
+                    c.effectMagnitude >= c.mediumFloor && c.pairedDays < emergingMaxDays
+            }
+            .sortedWith(
+                compareBy<Candidate> { it.pValue }
+                    .thenByDescending { it.effectMagnitude }
+                    .thenBy { it.signalKey },
+            )
+        for (candidate in eligible) {
+            if (emerging.size >= emergingTopN) break
+            if (namedPairs.add(candidate.pairName)) emerging.add(candidate)
+        }
+        return PipelineResult(survivors, emerging)
     }
 
     // MARK: - (1) Cycle-phase labelling — reuse CyclePhaseMapper's windows VERBATIM (D-04/D-17).
@@ -143,26 +196,29 @@ object CorrelationEngine {
         val labels = HashMap<LocalDate, CyclePhase?>()
         for (snap in snapshots) labels[snap.day] = null // default: outside any window
 
-        val anySuppressed = snapshots.any { it.suppressed }
-        if (anySuppressed) return labels // suppressed → no windows (D-04)
-
-        val bleedingDays = snapshots.filter { it.flow != null }.map { it.day }
-        val runs = CyclePhaseMapper.periodRuns(bleedingDays)
-        val starts = runs.mapNotNull { it.firstOrNull() }
-        val gaps = CyclePhaseMapper.consecutiveGaps(starts)
-        val lastStart = starts.lastOrNull()
-        val lastRun = runs.lastOrNull()
-        if (gaps.size < 2 || lastStart == null || lastRun == null) return labels
-
-        val median = CyclePhaseMapper.medianInt(gaps)
-        val spread = CyclePhaseMapper.spread(gaps)
-        if (CyclePhaseMapper.phaseConfidence(cycleCount = gaps.size, spread = spread) == null) return labels
-
-        val windows = CyclePhaseMapper.phaseWindows(lastStart = lastStart, lastRun = lastRun, median = median, spread = spread)
+        // Suppressed / irregular / under-sampled → no model → every label stays null (D-04).
+        val windows = CyclePhaseMapper.cycleModel(snapshots)?.windows ?: return labels
         if (windows.isEmpty()) return labels
 
         for (snap in snapshots) labels[snap.day] = CyclePhaseMapper.phase(snap.day, windows)
         return labels
+    }
+
+    // MARK: - Pairs that are never tested (mirrors Swift `isExcludedPair`).
+
+    /** `true` for a (factor, target) pair whose association says nothing the user does not already know, or
+     *  that reads backwards. `symptom == null` is the bleeding target.
+     *    - medication / as-needed pain relief × anything: people take them BECAUSE of the symptom, so a
+     *      same-day co-occurrence would read as "pain is higher on days with pain relief".
+     *    - low mood (the factor) × low mood (the symptom): the same thing logged twice.
+     *    - any cycle phase × bleeding: the phases are derived from the bleeding days.
+     *    - menstrual phase × period pain: period pain is pain during the period by definition. */
+    internal fun isExcludedPair(factor: Factor, symptom: SymptomType?): Boolean = when (factor) {
+        Factor.MedicationTaken, Factor.PrnTaken -> true
+        Factor.MoodLow -> symptom == SymptomType.LOW_MOOD
+        is Factor.CyclePhaseFactor ->
+            symptom == null || (factor.phase == CyclePhase.MENSTRUAL && symptom == SymptomType.DYSMENORRHEA)
+        is Factor.Food, Factor.ActivityPresent, is Factor.Activity, Factor.SleepPoor, Factor.StressHigh -> false
     }
 
     // MARK: - (2) Factor enumeration — the bounded factor set (D-09), in a deterministic order.
@@ -324,6 +380,9 @@ object CorrelationEngine {
         val pairedDays: Int,
         val effectMagnitude: Double,
         val direction: RecommendationDirection,
+        /** `true` when the finding is about HOW OFTEN the target was logged (the presence arm), `false`
+         *  when it is about how strong it was. The recommendation wording follows it (issue #24). */
+        val isPresence: Boolean = false,
     )
 
     // MARK: - Candidate value types.
@@ -361,7 +420,39 @@ object CorrelationEngine {
         val pValue: Double,
         val mediumFloor: Double,
         val largeFloor: Double,
-    )
+    ) {
+        /** The factor and target, whichever arm tested them. */
+        val pairName: String get() = "$factorLabel\u001F$targetLabel"
+
+        /** The EARLY-pattern card (issue #25): says what was seen, on how many days, that it may fade, and
+         *  how many more days give a firmer picture. Lowest confidence; its own signal key, so dismissing
+         *  the early card does not hide a later gated finding. */
+        fun makeEmergingInsight(): Insight {
+            val target = targetLabel.lowercase()
+            val headline = when (val a = arm) {
+                is Arm.Severity ->
+                    if (a.meanDiff.isFinite() && a.meanDiff < 0) "Early pattern: lower $target severity on days you logged $factorLabel"
+                    else "Early pattern: higher $target severity on days you logged $factorLabel"
+                is Arm.Presence ->
+                    if (a.direction == RecommendationDirection.BENEFICIAL) "Early pattern: $target logged less often on days you logged $factorLabel"
+                    else "Early pattern: $target logged more often on days you logged $factorLabel"
+            }
+            val remaining = firmerPictureDays - pairedDays
+            var detail = "Based on $pairedDays observed days so far \u2014 too few to be sure, and it may fade as you log more."
+            if (remaining == 1) detail += " One more observed day gives a firmer picture."
+            else if (remaining > 1) detail += " About $remaining more observed days give a firmer picture."
+            return Insight.derived(
+                kind = InsightKind.CORRELATION,
+                window = TrendWindow.ALL_TIME,
+                signalKey = "emerging.$signalKey",
+                headline = headline,
+                detail = detail,
+                confidence = InsightConfidence.LOW,
+                points = emptyList(),
+                sampleSize = pairedDays,
+            )
+        }
+    }
 
     /** A candidate with its computed `InsightConfidence` (`NONE` ⇒ withheld, never emitted). */
     private data class ScoredCandidate(val candidate: Candidate, val confidence: InsightConfidence) {
@@ -377,24 +468,39 @@ object CorrelationEngine {
 
             when (val arm = candidate.arm) {
                 is Arm.Severity -> {
+                    // The sentence follows the SIGN of the difference: the gate passes on the size of the
+                    // effect, so a finding can just as well be "lower on those days".
+                    val lower = arm.meanDiff.isFinite() && arm.meanDiff < 0
+                    val word = if (lower) "lower" else "higher"
                     val points = abs(arm.meanDiff).roundedAwayFromZero()
-                    val pointWord = if (points == 1.0) "point" else "points"
-                    headline = "Higher ${targetLabel.lowercase()} severity possibly associated with logging $factorLabel"
+                    val amount = if (points >= 1) {
+                        val pointWord = if (points == 1.0) "point" else "points"
+                        "~${points.toInt()} $pointWord $word"
+                    } else {
+                        "slightly $word" // a consistent but small difference: never print "~0 points"
+                    }
+                    headline = "${if (lower) "Lower" else "Higher"} ${targetLabel.lowercase()} severity possibly associated with logging $factorLabel"
                     detail = "On the days you logged $factorLabel, ${targetLabel.lowercase()} severity averaged " +
-                        "~${points.toInt()} $pointWord higher than on other observed days — a descriptive co-occurrence only."
+                        "$amount than on other observed days — a descriptive co-occurrence only."
                 }
 
                 is Arm.Presence -> {
                     val rr = arm.riskRatio
-                    val liftPhrase: String = if (rr != null && rr.isFinite() && rr > 0) {
-                        val times = (rr * 10).roundedAwayFromZero() / 10
-                        "about ${formatLift(times)}× as often"
-                    } else {
-                        "more often"
-                    }
                     headline = "${targetLabel.capitalizedLikeSwift()} possibly associated with logging $factorLabel"
-                    detail = "You logged ${targetLabel.lowercase()} $liftPhrase on the days you logged " +
-                        "$factorLabel, across ${candidate.pairedDays} observed days — a descriptive co-occurrence only."
+                    if (rr != null && rr.isFinite() && rr == 0.0) {
+                        // Never logged on the factor days: say exactly that.
+                        detail = "You did not log ${targetLabel.lowercase()} on any of the days you logged " +
+                            "$factorLabel, across ${candidate.pairedDays} observed days — a descriptive co-occurrence only."
+                    } else {
+                        val liftPhrase: String = if (rr != null && rr.isFinite()) {
+                            val times = (rr * 10).roundedAwayFromZero() / 10
+                            if (times > 0) "about ${formatLift(times)}× as often" else "far less often"
+                        } else {
+                            "more often" // no finite ratio: not logged at all on the other observed days
+                        }
+                        detail = "You logged ${targetLabel.lowercase()} $liftPhrase on the days you logged " +
+                            "$factorLabel, across ${candidate.pairedDays} observed days — a descriptive co-occurrence only."
+                    }
                 }
             }
 
@@ -421,6 +527,7 @@ object CorrelationEngine {
             pairedDays = candidate.pairedDays,
             effectMagnitude = candidate.effectMagnitude,
             direction = candidate.arm.direction,
+            isPresence = candidate.arm is Arm.Presence,
         )
 
         private fun formatLift(value: Double): String =

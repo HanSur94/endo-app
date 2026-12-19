@@ -1,6 +1,10 @@
 # OpenEndo
 
 <p align="center">
+  <img src="docs/assets/video/openendo-ios.gif" width="720" alt="Short clip of OpenEndo on iPhone: daily check-in, patterns over time, privacy">
+</p>
+
+<p align="center">
   <img src="docs/screenshots/02-home.png" width="220" alt="OpenEndo home screen">
   <img src="docs/screenshots/05-insights.png" width="220" alt="OpenEndo insights screen">
   <img src="docs/screenshots/09-explore-lanes.png" width="220" alt="OpenEndo explore screen">

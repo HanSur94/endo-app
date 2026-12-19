@@ -30,6 +30,32 @@ import java.time.temporal.ChronoUnit
 object CycleMath {
 
     /**
+     * Group flow days into runs of consecutive calendar days; any gap starts a new run. De-duplicates
+     * same-day entries. Returns runs ascending by start.
+     *
+     * This is the Home cycle card's own period detection, the same as the iOS `CycleMath.periodRuns`.
+     * The insights engine (`CyclePhaseMapper.cycleModel`) detects periods differently since issue #22;
+     * the card keeps its behaviour until both platforms are aligned together.
+     */
+    internal fun periodRuns(days: List<LocalDate>): List<List<LocalDate>> {
+        val sorted = days.toSortedSet().toList()
+        if (sorted.isEmpty()) return emptyList()
+
+        val runs = mutableListOf<List<LocalDate>>()
+        var current = mutableListOf(sorted[0])
+        for (d in sorted.drop(1)) {
+            if (ChronoUnit.DAYS.between(current.last(), d).toInt() == 1) {
+                current.add(d)
+            } else {
+                runs.add(current)
+                current = mutableListOf(d)
+            }
+        }
+        runs.add(current)
+        return runs
+    }
+
+    /**
      * Summarize derived cycle state from the calendar days that had any flow.
      *
      * @param bleedingDays calendar days with any recorded flow (order-independent).
@@ -44,8 +70,8 @@ object CycleMath {
         // 1. D-09 hard short-circuit: suppressed → emit nothing derivable (the no-phantom-cycle proof).
         if (isSuppressed) return CycleSummary.suppressed
 
-        // 2–4. runs → period starts → start-to-start gaps (reuse the CyclePhaseMapper arithmetic).
-        val runs = CyclePhaseMapper.periodRuns(bleedingDays)
+        // 2–4. runs → period starts → start-to-start gaps.
+        val runs = periodRuns(bleedingDays)
         val starts = runs.mapNotNull { it.firstOrNull() }
         val gaps = CyclePhaseMapper.consecutiveGaps(starts)
 

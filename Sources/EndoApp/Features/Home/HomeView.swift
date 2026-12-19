@@ -33,6 +33,12 @@ struct HomeView: View {
     @Query(sort: \SchemaV1.DayEntry.date, order: .reverse) private var days: [SchemaV1.DayEntry]
 
     @State private var editingDay: Date?
+    /// The history shows this many days; "Show earlier days" adds a page (issue #39).
+    @State private var visibleDayCount = SwiftDataRepository.historyPageSize
+    /// One summary per visible day, built with four range reads whenever the data may have changed —
+    /// not several reads per row on every render (issue #39). `nil` after a failed read.
+    @State private var summaries: [Date: HomeDaySummary]? = [:]
+    @Environment(\.scenePhase) private var scenePhase
     /// Presents the fast `DailyCheckInView` sheet (CHCK-01). Driven by the prominent Home CTA AND, via
     /// the injected `@Observable CheckInRouter`, by the reminder notification deep-link (D-16).
     @State private var presentingCheckIn = false
@@ -332,25 +338,67 @@ struct HomeView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .bloomCard()
             } else {
-                ForEach(Array(days.enumerated()), id: \.element.id) { index, day in
+                VStack(alignment: .leading, spacing: 12) {   // not lazy: a page is 30 rows, and rows below the fold must exist for VoiceOver and the UI tests
+                    ForEach(Array(days.prefix(visibleDayCount).enumerated()), id: \.element.id) { index, day in
+                        Button {
+                            editingDay = Calendar.current.startOfDay(for: day.date)
+                        } label: {
+                            dayRow(day)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("home.dayRow.\(index)")
+                        .swipeActions(edge: .trailing) {
+                            Button(role: .destructive) {
+                                delete(day.date)
+                            } label: {
+                                Label("Delete", systemImage: "trash")
+                            }
+                            .accessibilityIdentifier("home.dayRow.\(index).delete")
+                        }
+                    }
+                }
+                if days.count > visibleDayCount {
                     Button {
-                        editingDay = Calendar.current.startOfDay(for: day.date)
+                        visibleDayCount += SwiftDataRepository.historyPageSize
                     } label: {
-                        dayRow(day)
+                        Text("Show earlier days")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 10)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityIdentifier("home.dayRow.\(index)")
-                    .swipeActions(edge: .trailing) {
-                        Button(role: .destructive) {
-                            delete(day.date)
-                        } label: {
-                            Label("Delete", systemImage: "trash")
-                        }
-                        .accessibilityIdentifier("home.dayRow.\(index).delete")
-                    }
+                    .foregroundStyle(Color.plum)
+                    .accessibilityIdentifier("home.history.showEarlier")
                 }
             }
         }
+        .onAppear(perform: rebuildSummaries)
+        .onChange(of: days.count) { _, _ in rebuildSummaries() }
+        .onChange(of: visibleDayCount) { _, _ in rebuildSummaries() }
+        // An edit can change a day's symptoms without touching its `DayEntry`, so the sheets closing
+        // and the app coming back to the foreground rebuild too.
+        .onChange(of: editingDay) { _, day in if day == nil { rebuildSummaries() } }
+        .onChange(of: presentingCheckIn) { _, presenting in if !presenting { rebuildSummaries() } }
+        .onChange(of: scenePhase) { _, phase in if phase == .active { rebuildSummaries() } }
+        // Entries arriving from iCloud change the store without any of the triggers above. The delay
+        // lets a burst of changes settle (and the duplicate fold in `AppGate`, which waits 3 s, run first).
+        .onReceive(
+            NotificationCenter.default.publisher(for: .NSPersistentStoreRemoteChange)
+                .debounce(for: .seconds(4), scheduler: RunLoop.main)
+        ) { _ in rebuildSummaries() }
+    }
+
+    /// Read the visible days' summaries in one go (issue #39).
+    private func rebuildSummaries() {
+        let visible = days.prefix(visibleDayCount)
+        guard let newest = visible.first?.date, let oldest = visible.last?.date else {
+            summaries = [:]
+            return
+        }
+        let calendar = Calendar.current
+        let start = calendar.startOfDay(for: min(oldest, newest))
+        let end = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: max(oldest, newest))) ?? newest
+        summaries = try? SwiftDataRepository(context: modelContext).historySummaries(from: start, to: end)
     }
 
     // MARK: - Actions
@@ -359,6 +407,7 @@ struct HomeView: View {
     /// cycle summary immediately — no manual refresh.
     private func delete(_ date: Date) {
         try? SwiftDataRepository(context: modelContext).deleteDay(date)
+        rebuildSummaries()
     }
 
     // MARK: - Row
@@ -375,7 +424,7 @@ struct HomeView: View {
             // "from Apple Health" badge so the user knows the value came from Apple Health, not their own
             // logging. Manual-wins means a day with only manual data shows NO badge; a denied/empty import
             // contributes no `.appleHealth` source, so no badge is fabricated (SC3 honesty for provenance).
-            if hasAppleHealthSource(for: day.date) {
+            if summary(for: day.date)?.fromAppleHealth == true {
                 HealthSourceBadge()
             }
         }
@@ -388,13 +437,10 @@ struct HomeView: View {
         )
     }
 
-    /// Whether any merged field for `date` was sourced from Apple Health (D-03). Reads the SEPARATE
-    /// app-side `daySnapshotSources(on:)` provenance (09-02) — NOT a HealthKit read-status probe. A store
-    /// error degrades to `false` (no badge) rather than crashing or fabricating provenance.
-    private func hasAppleHealthSource(for date: Date) -> Bool {
-        guard let sources = try? SwiftDataRepository(context: modelContext).daySnapshotSources(on: date)
-        else { return false }
-        return [sources.flow, sources.sleep, sources.activity, sources.food].contains(.appleHealth)
+    /// The summary built for `date` by `rebuildSummaries`, or `nil` when the read failed.
+    private func summary(for date: Date) -> HomeDaySummary? {
+        guard let summaries else { return nil }
+        return summaries[Calendar.current.startOfDay(for: date)] ?? HomeDaySummary()
     }
 
     /// A brief, neutral summary of the day's logged data (copy via `Terminology`).
@@ -403,23 +449,12 @@ struct HomeView: View {
     /// empty result would misreport a day that actually has logged symptoms/bleeding as "Note only",
     /// misrepresenting the user's own health data. On failure we say so explicitly instead.
     private func summaryLine(for date: Date) -> String {
-        let cal = Calendar.current
-        let readings: [SchemaV1.SymptomReading]
-        let events: [SchemaV1.BleedingEvent]
-        let factors: [SchemaV1.FactorReading]
-        do {
-            readings = try modelContext.fetch(FetchDescriptor<SchemaV1.SymptomReading>())
-            events = try modelContext.fetch(FetchDescriptor<SchemaV1.BleedingEvent>())
-            factors = try modelContext.fetch(FetchDescriptor<SchemaV1.FactorReading>())
-        } catch {
-            // Don't fabricate "Note only" from a failed read — make the failure visible so a transient
-            // store error never masquerades as "no data logged".
+        guard let summary = summary(for: date) else {
             return String(localized: "Couldn't load this day")
         }
-        let symptomCount = readings.filter { cal.isDate($0.occurredOn, inSameDayAs: date) }.count
-
-        let bleeding = events.first { cal.isDate($0.occurredAt, inSameDayAs: date) }
-            .flatMap { FlowIntensity(raw: $0.flowRaw) }
+        let symptomCount = summary.symptomCount
+        let bleeding = summary.flow
+        let feelingCount = summary.feelingCount
 
         var parts: [String] = []
         if symptomCount > 0 {
@@ -434,9 +469,6 @@ struct HomeView: View {
             parts.append("\(terminology.bleedingNoun): \(flowLabel)")
         }
         // Feelings logged that day (quick 261212-dar): a count only, like the symptoms.
-        let feelingCount = Set(factors
-            .filter { cal.isDate($0.occurredOn, inSameDayAs: date) && FactorKind(raw: $0.kindRaw) == .emotion }
-            .compactMap { EmotionTag(raw: $0.valueRaw) }).count
         if feelingCount > 0 {
             parts.append(feelingCount == 1
                 ? String(localized: "1 feeling")

@@ -49,6 +49,19 @@ enum RecommendationsCopy {
         return String(localized: "Your \(symptomLabel) tends to be more intense on days with \(factor) — something you might explore.")
     }
 
+    /// A finding about how OFTEN the target was logged (issue #24): it says "more often", nothing about
+    /// intensity, which that finding did not measure.
+    static func moreOftenHeadline(target: String, factor: String) -> String {
+        let targetLabel = AppLanguage.midSentence(target)
+        return String(localized: "You logged \(targetLabel) more often on days with \(factor) — something you might explore.")
+    }
+
+    /// The same for a target logged LESS often with the factor.
+    static func lessOftenHeadline(target: String, factor: String) -> String {
+        let targetLabel = AppLanguage.midSentence(target)
+        return String(localized: "You logged \(targetLabel) less often on days with \(factor) — a pattern in your own data.")
+    }
+
     /// The shared detail line — the honest "your own data, not advice" framing. "discuss" carries no
     /// "cut"/"use" substring; "a pattern in your own data" matches `ClaimsPolicy.allowedFraming`.
     static let detail = String(localized: "This is a pattern in your own data, not advice — something to discuss with your clinician.")
@@ -63,6 +76,8 @@ enum RecommendationsCopy {
             detail,
             beneficialHeadline(factor: "gentle movement"),
             aggravatingHeadline(symptom: "pelvic pain", factor: "poor sleep"),
+            moreOftenHeadline(target: "bleeding", factor: "poor sleep"),
+            lessOftenHeadline(target: "bleeding", factor: "gentle movement"),
         ]
     }
 }

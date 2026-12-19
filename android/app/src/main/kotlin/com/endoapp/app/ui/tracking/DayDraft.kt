@@ -13,6 +13,8 @@
 // draft holds domain values, never Room entities.
 package com.endoapp.app.ui.tracking
 
+import com.endoapp.app.data.entities.FactorReading
+import com.endoapp.app.insightsbridge.EmotionTag
 import com.endoapp.insights.ActivityIntensity
 import com.endoapp.insights.ActivityType
 import com.endoapp.insights.BodyRegion
@@ -38,6 +40,10 @@ import com.endoapp.insights.SymptomType
  * - [medsTaken] — the set of saved-med ids toggled taken; [tookPRN] the as-needed flag.
  * - [stress] — `null` = not opted in (not logged); `0` a real logged 0 (opted in, zero stress).
  * - [mood] — `null` = not logged; `1..5` a real value (no real 0).
+ * - [emotions] — the feelings picked for the day; an empty set = not logged.
+ * - [carriedFactors] — factor rows of the day this app version cannot show (a kind or a feeling from a
+ *   newer version, or from the iOS app). They are never edited here and are written back unchanged, so
+ *   saving the day does not lose them.
  * - [note] — `null` / empty = not logged.
  */
 data class DayDraft(
@@ -57,5 +63,7 @@ data class DayDraft(
     val tookPRN: Boolean = false,
     val stress: Int? = null,
     val mood: Int? = null,
+    val emotions: Set<EmotionTag> = emptySet(),
+    val carriedFactors: List<FactorReading> = emptyList(),
     val note: String? = null,
 )

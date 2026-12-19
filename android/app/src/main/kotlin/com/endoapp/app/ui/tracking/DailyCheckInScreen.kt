@@ -151,6 +151,13 @@ fun DailyCheckInScreen(
             MedicationSection(draft, { draft = it })
             StressSection(draft, { draft = it })
             MoodSection(draft, { draft = it })
+            CheckInSection(TrackingCopy.SECTION_EMOTIONS) {
+                EmotionRows(
+                    selected = draft.emotions,
+                    onChange = { draft = draft.copy(emotions = it) },
+                    testTagPrefix = "checkin.emotion",
+                )
+            }
             BleedingSection(draft, { draft = it })
 
             if (showConfirmNote) {

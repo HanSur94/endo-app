@@ -17,6 +17,8 @@
 // and presentation is therefore gated by this switch: a deep-link can never surface the check-in sheet
 // before opt-in. In the `.notConsented` branch the router flag is simply not observed (no health UI).
 import SwiftUI
+import SwiftData
+import CoreData
 
 struct AppGate: View {
     @Environment(\.consentStore) private var consent
@@ -65,6 +67,12 @@ private struct ConsentedShell: View {
     /// `TabView(selection:)` so the scatter deep-link affordance can programmatically switch to `.explore`.
     @State private var selectedTab: ConsentedTab = .log
 
+    /// What this launch is saving to. Anything but `.persistent` shows a banner above every tab (#33).
+    @Environment(\.storeHealth) private var storeHealth
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.notificationScheduler) private var notificationScheduler
+
     // Apply the Bloom palette to the stock tab bar ONCE (petal-tinted appearance + plum selection) so
     // the chrome matches the reskin while the native tab items — and the `tab.insights` id on the
     // Insights tab-item label — stay exactly as the XCUITest queries expect (quick task 260615-wld).
@@ -75,6 +83,49 @@ private struct ConsentedShell: View {
     }
 
     var body: some View {
+        // The banner sits ABOVE the tabs in a stack (not as a safe-area inset), so every tab's own
+        // header and toolbar are pushed down instead of being covered. It renders nothing normally.
+        VStack(spacing: 0) {
+            StoreHealthBanner(health: storeHealth)
+                .padding(.bottom, storeHealth == .persistent ? 0 : 8)
+            tabs
+        }
+        .background(Color.canvas.ignoresSafeArea())
+        // Issue #32: the same day logged on two devices arrives as two rows after sync. Fold them at
+        // launch, on returning to the app, and shortly after the store reports a change from iCloud.
+        .task {
+            collapseDuplicates()
+            refillReminders()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                collapseDuplicates()
+                refillReminders()
+            }
+        }
+        .onReceive(
+            NotificationCenter.default.publisher(for: .NSPersistentStoreRemoteChange)
+                .debounce(for: .seconds(3), scheduler: RunLoop.main)
+        ) { _ in collapseDuplicates() }
+    }
+
+    /// Reminders are single requests for the coming days (issue #37); each visit to the app fills the
+    /// days up again. Nothing happens while reminders are off.
+    private func refillReminders() {
+        let settings = ReminderSettings()
+        guard settings.enabled else { return }
+        let scheduler = notificationScheduler
+        let times = settings.timeComponents
+        let quiet = settings.quietHours
+        Task { await scheduler.reschedule(times: times, quietHours: quiet) }
+    }
+
+    private func collapseDuplicates() {
+        // Best-effort: a failure leaves the rows as they are and is retried at the next trigger.
+        _ = try? SwiftDataRepository(context: modelContext).collapseDuplicates()
+    }
+
+    private var tabs: some View {
         TabView(selection: $selectedTab) {
             HomeView()
                 .tabItem {

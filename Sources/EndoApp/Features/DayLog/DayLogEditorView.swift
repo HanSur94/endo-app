@@ -36,6 +36,7 @@ struct DayLogEditorView: View {
     /// deterministic recompute seam (RESEARCH Open Question 3) — so newly-logged data debounces into one
     /// off-main recompute and the dashboard reflects it (D-01).
     @Environment(\.insightsCoordinator) private var insightsCoordinator
+    @Environment(\.notificationScheduler) private var notificationScheduler
 
     // Local editable draft state (committed to the store only on Save).
     @State private var severities: [SymptomType: Int] = [:]   // selected symptom -> severity
@@ -44,6 +45,8 @@ struct DayLogEditorView: View {
     @State private var clots = false
     @State private var note = ""
     @State private var didLoad = false
+    /// A failed save keeps the sheet open and shows an alert (issue #39).
+    @State private var saveFailed = false
     @State private var showingDeleteConfirmation = false
     @State private var hasExistingLog = false
 
@@ -124,6 +127,11 @@ struct DayLogEditorView: View {
             Text("This removes the symptoms, pain areas, bleeding, and note logged for this day. It cannot be undone.")
         }
         .onAppear(perform: loadExistingState)
+        .alert(SaveFailureCopy.title, isPresented: $saveFailed) {
+            Button(SaveFailureCopy.ok, role: .cancel) {}
+        } message: {
+            Text(SaveFailureCopy.message)
+        }
     }
 
     // MARK: - Sections
@@ -472,8 +480,11 @@ struct DayLogEditorView: View {
         guard !didLoad else { return }
         didLoad = true
         let cal = Calendar.current
+        // One day's rows only (issue #39), not the whole table.
+        let (start, end) = SwiftDataRepository.dayBounds(day)
 
-        let readings = (try? modelContext.fetch(FetchDescriptor<SchemaV1.SymptomReading>())) ?? []
+        let readings = (try? modelContext.fetch(FetchDescriptor<SchemaV1.SymptomReading>(
+            predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))) ?? []
         let dayReadings = readings.filter { cal.isDate($0.occurredOn, inSameDayAs: day) }
         for reading in dayReadings {
             if let raw = reading.typeRaw, let value = SymptomType(rawValue: raw) {
@@ -481,7 +492,8 @@ struct DayLogEditorView: View {
             }
         }
 
-        let points = (try? modelContext.fetch(FetchDescriptor<SchemaV1.PainPoint>())) ?? []
+        let points = (try? modelContext.fetch(FetchDescriptor<SchemaV1.PainPoint>(
+            predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))) ?? []
         let dayPoints = points.filter { cal.isDate($0.occurredOn, inSameDayAs: day) }
         for point in dayPoints {
             if let region = BodyRegion(raw: point.regionRaw) {
@@ -489,14 +501,16 @@ struct DayLogEditorView: View {
             }
         }
 
-        let events = (try? modelContext.fetch(FetchDescriptor<SchemaV1.BleedingEvent>())) ?? []
+        let events = (try? modelContext.fetch(FetchDescriptor<SchemaV1.BleedingEvent>(
+            predicate: #Predicate { $0.occurredAt >= start && $0.occurredAt < end }))) ?? []
         let dayEvent = events.first { cal.isDate($0.occurredAt, inSameDayAs: day) }
         if let dayEvent {
             flow = FlowIntensity(raw: dayEvent.flowRaw)
             clots = dayEvent.clots ?? false
         }
 
-        let entries = (try? modelContext.fetch(FetchDescriptor<SchemaV1.DayEntry>())) ?? []
+        let entries = (try? modelContext.fetch(FetchDescriptor<SchemaV1.DayEntry>(
+            predicate: #Predicate { $0.date >= start && $0.date < end }))) ?? []
         let dayEntry = entries.first { cal.isDate($0.date, inSameDayAs: day) }
         if let dayEntry {
             note = dayEntry.note ?? ""
@@ -505,7 +519,7 @@ struct DayLogEditorView: View {
         // Lifestyle factors (Plan 03-02): load the saved-med list + this day's FactorDay snapshot.
         let repo = repository
         savedMeds = (try? repo.savedMedications()) ?? []
-        let factorDay = (try? repo.factorDays())?.first { cal.isDate($0.day, inSameDayAs: day) }
+        let factorDay = try? repo.factorDay(on: day)
         if let factorDay {
             foodTags = Set(factorDay.foodTags)
             foodNote = factorDay.foodNote ?? ""
@@ -534,56 +548,73 @@ struct DayLogEditorView: View {
     }
 
     /// Commit the draft through the Repository (Task 1) and dismiss.
+    ///
+    /// All writes are saved together, once (issue #39). If anything fails, nothing of this edit is kept,
+    /// the sheet stays open and the user is told — a save that did not happen must not look like one.
     private func save() {
         let repo = repository
+        do {
+            try repo.saveTogether {
         // Symptoms: upsert selected, remove deselected.
         for type in SymptomType.allCases {
             if let severity = severities[type] {
-                try? repo.upsertSymptom(type: type, severity: severity, on: day)
+                try repo.upsertSymptom(type: type, severity: severity, on: day)
             } else {
-                try? repo.removeSymptom(type: type, on: day)
+                try repo.removeSymptom(type: type, on: day)
             }
         }
         // Pain points: a marked region writes a PainPoint; an unmarked region (nil) is removed.
         for region in BodyRegion.allCases {
             if let severity = painSeverities[region] {
-                try? repo.setPainPoint(region: region, severity: severity, on: day)
+                try repo.setPainPoint(region: region, severity: severity, on: day)
             } else {
-                try? repo.removePainPoint(region: region, on: day)
+                try repo.removePainPoint(region: region, on: day)
             }
         }
         // Bleeding (+ clots): nil flow clears the day's bleeding.
-        try? repo.setBleeding(intensity: flow, clots: flow == nil ? false : clots, on: day)
+        try repo.setBleeding(intensity: flow, clots: flow == nil ? false : clots, on: day)
         // Lifestyle factors (Plan 03-02). Each setter is calendar-bucketed + consent-gated + bounded
         // at the Repository seam; nil-able drafts clear the day's reading so absence stays honest.
-        try? repo.setFood(
+        try repo.setFood(
             tags: Array(foodTags),
             freeText: foodNote.isEmpty ? nil : foodNote,
             on: day)
-        try? repo.setActivity(
+        try repo.setActivity(
             type: activityType,
             minutes: activityType == nil ? nil : activityMinutes,
             intensity: activityType == nil ? nil : activityIntensity,
             on: day)
-        try? repo.setSleep(
+        try repo.setSleep(
             hours: sleepHoursSet ? sleepHours : nil,
             quality: sleepQuality,
             on: day)
         for med in savedMeds {
-            try? repo.setMedicationTaken(medID: med.id, taken: medsTaken.contains(med.id), on: day)
+            try repo.setMedicationTaken(medID: med.id, taken: medsTaken.contains(med.id), on: day)
         }
-        try? repo.setPRN(tookPRN, on: day)
-        try? repo.setStress(loggingStress ? stress : nil, on: day)   // nil clears (D-07)
-        try? repo.setMood(mood, on: day)                              // nil clears (D-08)
-        try? repo.setEmotions(Array(emotions), on: day)               // empty clears (261212-dar)
+        try repo.setPRN(tookPRN, on: day)
+        try repo.setStress(loggingStress ? stress : nil, on: day)   // nil clears (D-07)
+        try repo.setMood(mood, on: day)                              // nil clears (D-08)
+        try repo.setEmotions(Array(emotions), on: day)               // empty clears (261212-dar)
 
         // Note (bounded + empty -> nil at the seam). Always called so the day gets a `DayEntry`
         // anchor — even a symptom/bleeding-only day appears in the home `@Query(DayEntry)` history.
-        try? repo.setNote(note, on: day)
+        try repo.setNote(note, on: day)
+
+            }
+        } catch {
+            saveFailed = true
+            return
+        }
 
         // Newly-logged data changed the insight inputs: kick the EXPLICIT, debounced recompute seam
         // (RESEARCH OQ3) so the dashboard reflects this save without a manual refresh (D-01).
         insightsCoordinator.dataChanged()
+
+        // Today logged here counts like a check-in: today's reminder is no longer needed (issue #37).
+        if Calendar.current.isDateInToday(day) {
+            let scheduler = notificationScheduler
+            Task { await scheduler.cancelToday() }
+        }
 
         dismiss()
     }
@@ -591,7 +622,13 @@ struct DayLogEditorView: View {
     /// Delete the whole day (SYMP-04): cascades symptoms / pain points / bleeding / DayEntry, then
     /// dismisses. SwiftData observation refreshes the home history + cycle summary immediately (D-06).
     private func deleteDay() {
-        try? repository.deleteDay(day)
+        do {
+            try repository.deleteDay(day)
+        } catch {
+            saveFailed = true
+            return
+        }
+        insightsCoordinator.dataChanged()
         dismiss()
     }
 }

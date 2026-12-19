@@ -33,7 +33,10 @@ public enum InsightsEngine {
         calendar: Calendar = .current
     ) -> [Insight] {
         let candidates =
-            TrendsEngine.trends(from: snapshots, asOf: today, calendar: calendar)
+            // Issue #25: the descriptive overview cards (what changed, usual level, weekdays). They need
+            // no test and appear in the first weeks; first among the trends.
+            EarlyPatternsEngine.insights(from: snapshots, asOf: today, calendar: calendar)
+            + TrendsEngine.trends(from: snapshots, asOf: today, calendar: calendar)
             + CyclePhaseMapper.insights(from: snapshots, asOf: today, calendar: calendar)
             + CorrelationEngine.insights(from: snapshots, asOf: today, calendar: calendar)
             // Phase 11 (INST-05, D-08): re-framed associations. Concatenated AFTER the correlations they

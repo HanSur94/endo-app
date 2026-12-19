@@ -36,7 +36,10 @@ object InsightsEngine {
         dismissed: Set<String> = emptySet(),
     ): List<Insight> {
         val candidates =
-            TrendsEngine.trends(from = from, asOf = asOf) +
+            // Issue #25: the descriptive overview cards (what changed, usual level, weekdays). They need no
+            // test and appear in the first weeks; first among the trends.
+            EarlyPatternsEngine.insights(from = from, asOf = asOf) +
+                TrendsEngine.trends(from = from, asOf = asOf) +
                 CyclePhaseMapper.insights(from = from, asOf = asOf) +
                 CorrelationEngine.insights(from = from, asOf = asOf) +
                 // Phase 11 (INST-05, D-08): re-framed associations. Concatenated AFTER the correlations they

@@ -46,6 +46,7 @@ struct EndoAppApp: App {
                 .environment(\.insightsCoordinator, dependencies.insightsCoordinator)
                 .environment(\.healthImportService, dependencies.healthImportService)
                 .environment(\.uiTestScrubDay, dependencies.uiTestScrubDay)
+                .environment(\.storeHealth, dependencies.storeHealth)
                 .modelContainer(dependencies.modelContainer)
         }
     }

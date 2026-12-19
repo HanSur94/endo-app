@@ -200,6 +200,56 @@ struct RecommendationsEngineTests {
         assertNoForbiddenTerms(rec)
     }
 
+    // MARK: - Issue #24: a finding about how OFTEN something was logged is worded as "more/less often".
+
+    @Test func presenceFinding_saysMoreOften_notMoreIntense() async throws {
+        // Bleeding was logged on every dairy / poor-sleep day and on no other day: a presence finding.
+        let rec = try #require(recommendationInsights(Fixtures.twoFactorsSameBleedingTargetFixture())
+            .first { $0.signalKey.hasSuffix(".bleeding") })
+        let headline = rec.headline.lowercased()
+        #expect(headline.contains("more often"), "A presence finding says how often: \"\(rec.headline)\".")
+        #expect(!headline.contains("intense"), "Nothing about intensity was measured: \"\(rec.headline)\".")
+        #expect(!headline.contains("feel better"))
+        assertNoForbiddenTerms(rec)
+    }
+
+    @Test func presenceFinding_saysLessOften_notFeelBetter() async throws {
+        // Bleeding on no dairy day and on every other logged day; no second factor, so one finding.
+        var days: [DaySnapshot] = []
+        for i in 0..<20 { days.append(Fixtures.snapshot(offset: -i, foodTags: [.dairy])) }
+        for i in 20..<40 { days.append(Fixtures.snapshot(offset: -i, flow: .medium, sleepQuality: .good)) }
+        let recs = recommendationInsights(days).filter { $0.signalKey.contains("dairy") }
+        let rec = try #require(recs.first, "The dairy / bleeding finding must surface for this test to mean anything.")
+        let headline = rec.headline.lowercased()
+        #expect(headline.contains("less often"), "A presence finding says how often: \"\(rec.headline)\".")
+        #expect(!headline.contains("feel better"), "Less bleeding logged is not 'feeling better': \"\(rec.headline)\".")
+        assertNoForbiddenTerms(rec)
+    }
+
+    @Test func severityFinding_keepsTheIntensityWording() async throws {
+        let rec = try #require(recommendationInsights(Fixtures.strongAssociationFixture()).first)
+        #expect(rec.headline.lowercased().contains("more intense"))
+        #expect(!rec.headline.lowercased().contains("often"))
+    }
+
+    @Test func everyProductionLabel_rendersCleanOftenCopy_inBothLanguages() {
+        for language in [InsightLanguage.en, .de] {
+            InsightLanguage.$override.withValue(language) {
+                for target in allSymptomLabels + ["bleeding"] {
+                    for factor in allFactorLabels {
+                        for headline in [RecommendationCopy.moreOftenHeadline(target: target, factor: factor),
+                                         RecommendationCopy.lessOftenHeadline(target: target, factor: factor)] {
+                            #expect(ForbiddenTerms.violation(in: headline) == nil, "\"\(headline)\"")
+                            if language == .de {
+                                #expect(GermanForbiddenTerms.violation(in: headline) == nil, "\"\(headline)\"")
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     // MARK: - Determinism: the same fixture twice yields exactly equal `[Insight]`.
 
     @Test func output_isDeterministic() async throws {

@@ -3,7 +3,7 @@
 // Kotlin port of `Sources/EndoApp/Domain/FactorKind.swift`. This enum lives in :app, NOT in
 // :insights — the Phase-17 golden-JSON header cross-checks these 7 raws. The raw values equal the
 // Swift case names VERBATIM (`enum FactorKind: String` with no explicit `= "..."`, so raw == case
-// name): food / activity / sleep / medication / stress / mood / other.
+// name): food / activity / sleep / medication / stress / mood / emotion / other.
 //
 // Backing convention: persisted as the optional `kindRaw: String?` on `FactorReading` — decoded here
 // at the SnapshotProjector bridge, never fabricated.
@@ -23,6 +23,9 @@ enum class FactorKind(val raw: String) {
     MEDICATION("medication"),
     STRESS("stress"),
     MOOD("mood"),
+
+    /** A feeling picked for the day: one row per feeling, `valueRaw` = an [EmotionTag] raw. */
+    EMOTION("emotion"),
     OTHER("other");
 
     companion object {
