@@ -172,16 +172,30 @@ struct ReportRenderTests {
         #expect(doc.string?.contains(ReportCopy.pdfTitle) == true)
     }
 
-    @Test(arguments: ReportPageSize.allCases)
-    func chartIsUprightAndClearOfTheSymptomTable(size: ReportPageSize) throws {
-        let model = try populatedModel()
-        let (data, layout) = ReportPDFRenderer.renderWithLayout(model: model, pageSize: size)
+    // The chart checks are one test per fact. CI prints only the names of failing tests, so a name has
+    // to say which fact is wrong: where the box was reserved, or where the chart's text was really drawn.
+
+    /// PDFKit reports a line's bounds from the font's line box, which reaches a few points past the
+    /// glyphs (and so past the edge of the view the text sits at the top of).
+    private static let textSlack: CGFloat = 6
+
+    /// The rendered report for `size`, with the page the chart is on and the frames (top-left
+    /// coordinates) where the chart's caption ("…, last 30 days — …", the first line inside the chart
+    /// box) is found in that page's text layer.
+    private func renderedChart(_ size: ReportPageSize) throws
+        -> (layout: ReportPDFRenderer.Layout, chart: ReportPDFRenderer.PlacedFrame, captions: [CGRect], doc: PDFDocument) {
+        let (data, layout) = ReportPDFRenderer.renderWithLayout(model: try populatedModel(), pageSize: size)
         let doc = try #require(PDFDocument(data: data))
         let chart = try #require(layout.chart, "The populated fixture draws a chart.")
-        #expect(!layout.symptomTable.isEmpty, "The populated fixture draws the symptom table.")
+        let pdfPage = try #require(doc.page(at: chart.page - 1))
+        let captions = drawnFrames(of: InsightsCopy.windowLabel(.last30), in: doc, page: pdfPage)
+        return (layout, chart, captions, doc)
+    }
 
-        // 1. The boxes the renderer reserved: the chart is on the page, inside the margins, and shares
-        //    no point with the table.
+    @Test(arguments: ReportPageSize.allCases)
+    func chartBoxIsInsideTheMarginsAndSharesNoPointWithTheTable(size: ReportPageSize) throws {
+        let (layout, chart, _, _) = try renderedChart(size)
+        #expect(!layout.symptomTable.isEmpty, "The populated fixture draws the symptom table.")
         let page = CGRect(origin: .zero, size: size.size).insetBy(dx: 55.9, dy: 55.9)
         #expect(page.contains(chart.rect), "The chart box \(chart.rect) lies inside the margins.")
         for table in layout.symptomTable {
@@ -191,62 +205,103 @@ struct ReportRenderTests {
                         "Chart \(chart.rect) and table \(table.rect) overlap on page \(table.page).")
             }
         }
+    }
 
-        // 2. What was really DRAWN, read back from the PDF's text layer. The chart's caption ("…, last 30
-        //    days — …") is the first line inside the chart box: it has to be found inside the box, in its
-        //    upper half (an upside-down chart has it at the bottom, or outside the box altogether), and
-        //    clear of the table.
-        let pdfPage = try #require(doc.page(at: chart.page - 1))
-        let captions = drawnFrames(of: InsightsCopy.windowLabel(.last30), in: doc, page: pdfPage)
-        #expect(captions.count == 1, "The chart's caption is selectable text, drawn once (found \(captions.count)).")
-        for caption in captions {
-            #expect(chart.rect.insetBy(dx: -1, dy: -1).contains(caption),
-                    "The chart caption at \(caption) is outside the chart box \(chart.rect).")
-            #expect(caption.midY < chart.rect.midY, "The caption is at the TOP of the chart: it is upright.")
-            for table in layout.symptomTable where table.page == chart.page {
-                #expect(!table.rect.intersects(caption), "The chart is drawn over the symptom table.")
-            }
+    @Test(arguments: ReportPageSize.allCases)
+    func chartCaptionIsSelectableTextDrawnOnce(size: ReportPageSize) throws {
+        let captions = try renderedChart(size).captions
+        #expect(captions.count == 1, "Found \(captions.count) times.")
+    }
+
+    @Test(arguments: ReportPageSize.allCases)
+    func chartCaptionIsDrawnInsideTheChartBox(size: ReportPageSize) throws {
+        let (_, chart, captions, _) = try renderedChart(size)
+        let caption = try #require(captions.first)
+        let box = chart.rect.insetBy(dx: -Self.textSlack, dy: -Self.textSlack)
+        #expect(box.contains(caption), "The chart caption at \(caption) is outside the chart box \(chart.rect).")
+    }
+
+    /// An upside-down chart has its caption at the bottom.
+    @Test(arguments: ReportPageSize.allCases)
+    func chartCaptionIsInTheUpperHalfOfTheChartBox(size: ReportPageSize) throws {
+        let (_, chart, captions, _) = try renderedChart(size)
+        let caption = try #require(captions.first)
+        #expect(caption.midY < chart.rect.midY, "Caption at \(caption), chart box \(chart.rect).")
+        #expect(caption.midY > chart.rect.minY - Self.textSlack)
+    }
+
+    @Test(arguments: ReportPageSize.allCases)
+    func chartCaptionIsClearOfTheSymptomTable(size: ReportPageSize) throws {
+        let (layout, chart, captions, _) = try renderedChart(size)
+        let caption = try #require(captions.first)
+        for table in layout.symptomTable where table.page == chart.page {
+            #expect(!table.rect.intersects(caption), "The chart is drawn over the symptom table.")
         }
-        // The table's own text is where the table was placed (the two coordinate systems agree).
+    }
+
+    /// The table's own text is where the table was placed: the layout's coordinates and the PDF's agree.
+    @Test(arguments: ReportPageSize.allCases)
+    func symptomTableHeaderIsWhereTheTableWasPlaced(size: ReportPageSize) throws {
+        let (layout, _, _, doc) = try renderedChart(size)
         let firstTable = try #require(layout.symptomTable.first)
         let tablePage = try #require(doc.page(at: firstTable.page - 1))
         let header = drawnFrames(of: ReportCopy.symptomsColRange, in: doc, page: tablePage)
-        #expect(header.contains { firstTable.rect.insetBy(dx: -1, dy: -1).contains($0) })
+        let box = firstTable.rect.insetBy(dx: -Self.textSlack, dy: -Self.textSlack)
+        #expect(header.contains { box.contains($0) })
     }
 
-    /// The defect of issue #48, reproduced: inside the UIKit PDF context the closure `ImageRenderer.render`
-    /// hands out mirrors y, so a plain translate puts the chart upside down ABOVE its origin.
-    /// `drawFlipped` puts it in its box. If a future OS changes the convention, this test says so before
-    /// a user sees it.
-    @Test func translateOnlyDrawsTheChartAboveItsBox_theFlipDoesNot() throws {
+    // The same facts for the transform alone: one chart, one known box, nothing else on the page.
+
+    private static let probeBox = CGRect(x: 56, y: 400, width: 480, height: 180)
+
+    /// Where the caption lands when a chart is drawn into `probeBox` of an A4 page through `place`.
+    /// Empty when the text is not found (mirrored text is not readable text).
+    private func probeCaptions(_ place: @escaping (CGContext, (CGContext) -> Void) -> Void) throws -> [CGRect] {
         let cal = Calendar.current
         let points = [-20, -10, 0].map { InsightPoint(date: cal.date(byAdding: .day, value: $0, to: day0)!, value: 4) }
         let chart = InsightTrendChart(points: points, window: .last30, directionWord: InsightsCopy.directionSteady,
                                       headline: "Demo", asOf: day0, inkColor: .black)
-        let pageSize = ReportPageSize.a4.size
-        let box = CGRect(x: 56, y: 400, width: 480, height: 180)
-
-        func captionFrame(_ place: @escaping (CGContext, (CGContext) -> Void) -> Void) throws -> CGRect {
-            let data = UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: pageSize)).pdfData { ctx in
-                ctx.beginPage()
-                ImageRenderer(content: chart.frame(width: box.width, height: box.height)).render { _, draw in
-                    place(ctx.cgContext, draw)
-                }
+        let box = Self.probeBox
+        let data = UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: ReportPageSize.a4.size)).pdfData { ctx in
+            ctx.beginPage()
+            ImageRenderer(content: chart.frame(width: box.width, height: box.height)).render { _, draw in
+                place(ctx.cgContext, draw)
             }
-            let doc = try #require(PDFDocument(data: data))
-            let page = try #require(doc.page(at: 0))
-            return try #require(drawnFrames(of: InsightsCopy.windowLabel(.last30), in: doc, page: page).first)
         }
+        let doc = try #require(PDFDocument(data: data))
+        let page = try #require(doc.page(at: 0))
+        return drawnFrames(of: InsightsCopy.windowLabel(.last30), in: doc, page: page)
+    }
 
-        let translateOnly = try captionFrame { cg, draw in
+    private func flippedProbeCaption() throws -> CGRect {
+        try #require(try probeCaptions { cg, draw in
+            ReportPDFRenderer.drawFlipped(in: Self.probeBox, context: cg, draw)
+        }.first, "The caption is readable text in the PDF.")
+    }
+
+    @Test func drawFlippedPutsTheCaptionInsideTheBox() throws {
+        let caption = try flippedProbeCaption()
+        let box = Self.probeBox.insetBy(dx: -Self.textSlack, dy: -Self.textSlack)
+        #expect(box.contains(caption), "Caption at \(caption), box \(Self.probeBox).")
+    }
+
+    @Test func drawFlippedPutsTheCaptionInTheUpperHalf() throws {
+        let caption = try flippedProbeCaption()
+        #expect(caption.midY < Self.probeBox.midY, "Caption at \(caption), box \(Self.probeBox).")
+        #expect(caption.midY > Self.probeBox.minY - Self.textSlack)
+    }
+
+    /// The defect of issue #48: with a plain translate the chart is not drawn upright in its box. If a
+    /// future OS changes the convention so that this starts to hold, `drawFlipped` is the one to recheck.
+    @Test func plainTranslateDoesNotPutAReadableCaptionInTheUpperHalfOfTheBox() throws {
+        let box = Self.probeBox
+        let captions = try probeCaptions { cg, draw in
             cg.saveGState(); cg.translateBy(x: box.minX, y: box.minY); draw(cg); cg.restoreGState()
         }
-        #expect(!box.contains(translateOnly), "The old transform: the chart leaves its box…")
-        #expect(translateOnly.maxY <= box.minY + 1, "…upwards, onto whatever is above it (the table).")
-
-        let flipped = try captionFrame { cg, draw in ReportPDFRenderer.drawFlipped(in: box, context: cg, draw) }
-        #expect(box.contains(flipped))
-        #expect(flipped.midY < box.midY)
+        for caption in captions {
+            #expect(!(box.insetBy(dx: -Self.textSlack, dy: -Self.textSlack).contains(caption) && caption.midY < box.midY),
+                    "Caption at \(caption), box \(box).")
+        }
     }
 
     // MARK: - Issue #42: the PDF on disk
