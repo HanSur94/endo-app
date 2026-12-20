@@ -111,7 +111,7 @@ class HonestyGateTests {
     @Test
     fun underSampledCyclePhaseAssociation_isWithheldByGate() {
         // A single-day (n=1) cyclePhase co-occurrence at sufficient confidence — sampleSize 1 <
-        // minSample(CYCLE_PHASE) == 2. The gate MUST withhold it (the #1 under-sampled bypass, CR-01).
+        // minSample(CYCLE_PHASE) == 3. The gate MUST withhold it (the #1 under-sampled bypass, CR-01).
         val n1 = candidate(
             kind = InsightKind.CYCLE_PHASE, signalKey = "cyclePhase.luteal.symptom.pelvicPain",
             confidence = InsightConfidence.MEDIUM, sampleSize = 1,
@@ -124,15 +124,19 @@ class HonestyGateTests {
 
     @Test
     fun wellSampledCyclePhaseAssociation_survivesGate() {
-        // The same association logged on >= 2 in-phase days at sufficient confidence survives.
-        val n2 = candidate(
+        // The same association logged on >= 3 in-phase days (issue #27 raised the floor from 2) survives.
+        fun association(loggedDays: Int) = candidate(
             kind = InsightKind.CYCLE_PHASE, signalKey = "cyclePhase.luteal.symptom.pelvicPain",
-            confidence = InsightConfidence.MEDIUM, sampleSize = 2,
+            confidence = InsightConfidence.MEDIUM, sampleSize = loggedDays,
             headline = "Pelvic pain tended to co-occur with your luteal phase",
-            detail = "Pelvic pain was logged on 2 of 4 of your estimated luteal-phase days — a descriptive co-occurrence only.",
+            detail = "Pelvic pain was logged on $loggedDays of 6 of your estimated luteal-phase days, compared with 1 of 12 other estimated cycle days — a descriptive co-occurrence only.",
         )
-        val gated = HonestyGate.apply(listOf(n2), dismissed = emptySet())
-        assertEquals(1, gated.size, "A cyclePhase association at sampleSize >= minSample(CYCLE_PHASE) must survive.")
+        assertEquals(CyclePhaseMapper.minLoggedInPhase, HonestyGate.minSample(InsightKind.CYCLE_PHASE))
+        assertEquals(
+            1, HonestyGate.apply(listOf(association(3)), dismissed = emptySet()).size,
+            "A cyclePhase association at sampleSize >= minSample(CYCLE_PHASE) must survive.",
+        )
+        assertTrue(HonestyGate.apply(listOf(association(2)), dismissed = emptySet()).isEmpty(), "Two in-phase days are below the floor.")
     }
 
     @Test

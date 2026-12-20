@@ -1,0 +1,375 @@
+{
+  "insights": [
+    {
+      "confidence": "high",
+      "detail": "Pelvic pain severity averaged 5.1, up from 4.0.",
+      "headline": "What changed in the last 30 days",
+      "id": "ac8bc35e-6554-5579-ae19-2f2b7ff9c508",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "summary.changes",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Across 160 logged days, half of your readings were between 3 and 5; the lowest was 3 and the highest 9.",
+      "headline": "Pelvic pain: your usual severity is around 4",
+      "id": "a9ddf8dd-d831-5d6e-837a-c60bbfa515d7",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 160,
+        "first": "2025-01-01",
+        "last": "2025-06-09",
+        "sum": "665.000000"
+      },
+      "sampleSize": 160,
+      "signalKey": "symptom.pelvicPain.baseline",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "You logged pelvic pain on 7 of the 7 days you tracked anything in the last 7 days.",
+      "headline": "Pelvic pain logged on 7 of 7 days you tracked anything",
+      "id": "856d60f6-ae79-5e86-9358-b2cfb7810a69",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-06-03",
+        "last": "2025-06-09",
+        "sum": "7.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Average logged pelvic pain severity was 7.7, higher than the prior period.",
+      "headline": "Pelvic pain severity averaged 7.7 in the last 7 days",
+      "id": "e6ae926e-97cb-5dd9-ac37-a599e4fb209d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-06-03",
+        "last": "2025-06-09",
+        "sum": "54.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Average logged stress was 4.1, about the same as the prior period.",
+      "headline": "Stress averaged 4.1 in the last 7 days",
+      "id": "012ad92c-f635-5e5e-bd8f-fc0fe7dcc231",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-06-09",
+        "last": "2025-06-09",
+        "sum": "4.142857"
+      },
+      "sampleSize": 7,
+      "signalKey": "factor.stress.mean",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "You rated sleep poor on 5 of the 7 days you logged sleep in the last 7 days.",
+      "headline": "Poor sleep on 5 of 7 logged sleep days",
+      "id": "a15972a3-dbc3-5781-851a-3f922b21549a",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-06-03",
+        "last": "2025-06-09",
+        "sum": "5.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "factor.sleep.poor.frequency",
+      "window": "last7"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged pelvic pain on 30 of the 30 days you tracked anything in the last 30 days.",
+      "headline": "Pelvic pain logged on 30 of 30 days you tracked anything",
+      "id": "fb327c02-1c5e-5121-89cf-af3e9c36a7c6",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-05-11",
+        "last": "2025-06-09",
+        "sum": "30.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged pelvic pain severity was 5.1, higher than the prior period.",
+      "headline": "Pelvic pain severity averaged 5.1 in the last 30 days",
+      "id": "9422cc53-ddfa-54cb-9e8d-0eeebb138b5d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-05-11",
+        "last": "2025-06-09",
+        "sum": "152.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged stress was 4.6, about the same as the prior period.",
+      "headline": "Stress averaged 4.6 in the last 30 days",
+      "id": "9f44f239-6fa9-59fa-83ee-7f57172c0e98",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-06-09",
+        "last": "2025-06-09",
+        "sum": "4.600000"
+      },
+      "sampleSize": 30,
+      "signalKey": "factor.stress.mean",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "You rated sleep poor on 10 of the 30 days you logged sleep in the last 30 days.",
+      "headline": "Poor sleep on 10 of 30 logged sleep days",
+      "id": "cb391f33-c073-5022-b770-a8e60239be5a",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-05-11",
+        "last": "2025-06-09",
+        "sum": "10.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "factor.sleep.poor.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "low",
+      "detail": "You logged bleeding on 4 of the 30 days you tracked in the last 30 days.",
+      "headline": "Bleeding logged on 4 of 30 days",
+      "id": "61f533ed-ca4f-5e98-8511-144d11004581",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-05-11",
+        "last": "2025-06-09",
+        "sum": "4.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "bleeding.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged pelvic pain on 90 of the 90 days you tracked anything in the last 90 days.",
+      "headline": "Pelvic pain logged on 90 of 90 days you tracked anything",
+      "id": "09afa025-8f24-513f-ab41-9cfffc5fdbff",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-03-12",
+        "last": "2025-06-09",
+        "sum": "90.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged pelvic pain severity was 4.3, about the same as the prior period.",
+      "headline": "Pelvic pain severity averaged 4.3 in the last 90 days",
+      "id": "8aeb2442-d100-55db-b4cf-1d2b5f9ee826",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-03-12",
+        "last": "2025-06-09",
+        "sum": "387.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged stress was 4.5, about the same as the prior period.",
+      "headline": "Stress averaged 4.5 in the last 90 days",
+      "id": "8dd92115-653c-519a-95b1-0d5dd599f6d0",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-06-09",
+        "last": "2025-06-09",
+        "sum": "4.522222"
+      },
+      "sampleSize": 90,
+      "signalKey": "factor.stress.mean",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "You rated sleep poor on 23 of the 90 days you logged sleep in the last 90 days.",
+      "headline": "Poor sleep on 23 of 90 logged sleep days",
+      "id": "152580f4-fcb5-5063-8db1-b723a6c31b24",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-03-12",
+        "last": "2025-06-09",
+        "sum": "23.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "factor.sleep.poor.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "medium",
+      "detail": "You logged bleeding on 12 of the 90 days you tracked in the last 90 days.",
+      "headline": "Bleeding logged on 12 of 90 days",
+      "id": "9367c9b4-a55f-59a1-97d4-a152cf6d2dba",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-03-12",
+        "last": "2025-06-09",
+        "sum": "12.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "bleeding.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged pelvic pain on 160 of the 160 days you tracked anything across all your logs.",
+      "headline": "Pelvic pain logged on 160 of 160 days you tracked anything",
+      "id": "d0c9fe9d-c05e-5acc-88f3-40cbe0dd521b",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 160,
+        "first": "2025-01-01",
+        "last": "2025-06-09",
+        "sum": "160.000000"
+      },
+      "sampleSize": 160,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged pelvic pain severity was 4.2.",
+      "headline": "Pelvic pain severity averaged 4.2 across all your logs",
+      "id": "69d98d51-f9f6-5dbf-a3e5-22dc4c78be50",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 160,
+        "first": "2025-01-01",
+        "last": "2025-06-09",
+        "sum": "665.000000"
+      },
+      "sampleSize": 160,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged stress was 4.3.",
+      "headline": "Stress averaged 4.3 across all your logs",
+      "id": "f852468d-0572-5230-8a84-4262cad95867",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-06-09",
+        "last": "2025-06-09",
+        "sum": "4.337500"
+      },
+      "sampleSize": 160,
+      "signalKey": "factor.stress.mean",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "You rated sleep poor on 36 of the 160 days you logged sleep across all your logs.",
+      "headline": "Poor sleep on 36 of 160 logged sleep days",
+      "id": "2a9962dd-b526-5160-bcc7-bcd4939df14d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 160,
+        "first": "2025-01-01",
+        "last": "2025-06-09",
+        "sum": "36.000000"
+      },
+      "sampleSize": 160,
+      "signalKey": "factor.sleep.poor.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged bleeding on 24 of the 160 days you tracked across all your logs.",
+      "headline": "Bleeding logged on 24 of 160 days",
+      "id": "ba14d494-9d08-5b52-8ca7-d657c4ad8f50",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 160,
+        "first": "2025-01-01",
+        "last": "2025-06-09",
+        "sum": "24.000000"
+      },
+      "sampleSize": 160,
+      "signalKey": "bleeding.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "low",
+      "detail": "This is a pattern in your own data — something to keep an eye on and discuss with your clinician. Pelvic pain: a harder stretch here means two or more days within a week above 5, a level you stayed at or below on at least four of five logged days. This pattern has not shown in your earlier entries, so there is no record yet of how often a harder stretch followed.",
+      "headline": "Your recent pattern looks similar to times before more difficult days.",
+      "id": "9bb43de7-509b-5473-a933-d704574ab2af",
+      "isInsufficiencyNotice": false,
+      "kind": "flare",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "flare.warning",
+      "window": "allTime"
+    }
+  ],
+  "name": "rising-week"
+}

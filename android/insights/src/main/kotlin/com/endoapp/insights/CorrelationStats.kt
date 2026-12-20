@@ -11,7 +11,7 @@
 // against Swift/libm within a documented tolerance (~1e-9 relative) — so Fisher/Mann-Whitney parity is
 // TOLERANCE-based, not bit-exact. See `SpecialFunctionsGoldenTests` + `stats-goldens.json`.
 //
-// kotlin.math-only: no java.*, no platform runtime (BoundaryLintTests guards the boundary).
+// kotlin.math and `Math.rint` only: no platform runtime (BoundaryLintTests guards the boundary).
 package com.endoapp.insights
 
 import kotlin.math.abs
@@ -27,17 +27,53 @@ object CorrelationStats {
     // MARK: - Cliff's delta — (#{w>o} − #{w<o}) / (m·n), range [-1,+1], ties contribute 0 (D-01).
 
     /** Cliff's delta over factor-present severities [W] and factor-absent severities [O].
-     *  O(m·n) brute-force pair scan. `null` on either empty group (never coerce to 0). */
-    fun cliffsDelta(present: List<Double>, absent: List<Double>): Double? {
-        if (present.isEmpty() || absent.isEmpty()) return null
-        var greater = 0
-        var less = 0
-        for (w in present) {
-            for (o in absent) {
-                if (w > o) greater += 1 else if (w < o) less += 1
+     *  `null` on either empty group (never coerce to 0). One rank pass ([rankSummary], issue #29). */
+    fun cliffsDelta(present: List<Double>, absent: List<Double>): Double? =
+        rankSummary(present, absent)?.cliffsDelta
+
+    // MARK: - One rank pass for both rank statistics (GitHub issue #29).
+
+    /** What ONE sort of the pooled values yields: U of the present group (ties count half) and the tie
+     *  term of its variance. Mirrors Swift `CorrelationStats.RankSummary`. */
+    class RankSummary(val m: Int, val n: Int, val u: Double, val tieSum: Double) {
+        /** (#{w>o} − #{w<o}) / (m·n) = (2U − m·n) / (m·n). */
+        val cliffsDelta: Double get() = (2 * u - (m * n).toDouble()) / (m * n).toDouble()
+        val meanU: Double get() = (m * n).toDouble() / 2.0
+
+        /** σ_U² = (m·n/12)·((m+n+1) − Σ(t³−t)/((m+n)(m+n−1))). */
+        val varianceU: Double
+            get() {
+                val total = (m + n).toDouble()
+                val tieTerm = if (total > 1) tieSum / (total * (total - 1)) else 0.0
+                return ((m * n).toDouble() / 12.0) * ((total + 1) - tieTerm)
             }
+    }
+
+    /** `null` on either empty group. U = (rank sum of the present group) − m(m+1)/2 with mid-ranks,
+     *  which equals #{w>o} + 0.5·#{w==o} exactly (every term is a multiple of 0.5). */
+    fun rankSummary(present: List<Double>, absent: List<Double>): RankSummary? {
+        val m = present.size
+        val n = absent.size
+        if (m <= 0 || n <= 0) return null
+        // (value, isPresent), ascending by value.
+        val pooled = (present.map { it to true } + absent.map { it to false }).sortedBy { it.first }
+        var rankSum = 0.0
+        var tieSum = 0.0
+        var i = 0
+        while (i < pooled.size) {
+            var j = i + 1
+            while (j < pooled.size && pooled[j].first == pooled[i].first) j += 1
+            val t = (j - i).toDouble()
+            tieSum += t * t * t - t
+            // Mid-rank of the tie group at 1-based ranks i+1 … j.
+            val midRank = ((i + 1) + j).toDouble() / 2.0
+            var presentInGroup = 0
+            for (k in i until j) if (pooled[k].second) presentInGroup += 1
+            rankSum += midRank * presentInGroup.toDouble()
+            i = j
         }
-        return (greater - less).toDouble() / (present.size * absent.size).toDouble()
+        val u = rankSum - (m.toDouble() * (m + 1).toDouble()) / 2.0
+        return RankSummary(m = m, n = n, u = u, tieSum = tieSum)
     }
 
     // MARK: - Mean difference — mean(W) − mean(O); null on either empty (D-07 headline).
@@ -121,43 +157,244 @@ object CorrelationStats {
      *  `scipy.stats.mannwhitneyu(method='asymptotic', use_continuity=False)`. The no-continuity form gives a
      *  slightly SMALLER p (slightly more permissive); the downstream three-AND gate is the real backstop. */
     fun mannWhitneyP(present: List<Double>, absent: List<Double>): Double {
+        val summary = rankSummary(present, absent) ?: return 1.0
+        return mannWhitneyP(summary)
+    }
+
+    fun mannWhitneyP(summary: RankSummary): Double {
+        val varianceU = summary.varianceU
+        if (varianceU <= 0.0) return 1.0
+        val z = (summary.u - summary.meanU) / sqrt(varianceU)
+        return 2 * (1 - normalCDF(abs(z)))
+    }
+
+    // MARK: - Within-stratum comparison and exact tests (GitHub issue #27).
+    //
+    // Mirrors the Swift section of the same name line by line. The comparison is made WITHIN the estimated
+    // cycle phase: every day is in one stratum, only days of the same stratum are compared, and the strata
+    // are combined. With one stratum every function gives exactly the unstratified result. For small
+    // samples the p-value is the exact permutation probability, not the normal approximation.
+
+    /** Small-sample bound of the exact rank test: at most this many compared days … */
+    const val exactRankTestMaxDays: Int = 60
+
+    /** … and at most this many days in the smaller group. */
+    const val exactRankTestMaxSmallGroup: Int = 9
+
+    /** One stratum of the severity arm. */
+    class RankStratum(val present: List<Double>, val absent: List<Double>)
+
+    /** The combined rank comparison over strata. */
+    class StratifiedRanks(val summaries: List<RankSummary>) {
+        val u: Double get() = summaries.fold(0.0) { acc, s -> acc + s.u }
+        val pairs: Int get() = summaries.fold(0) { acc, s -> acc + s.m * s.n }
+        val delta: Double get() = (2 * u - pairs.toDouble()) / pairs.toDouble()
+    }
+
+    fun stratifiedRanks(strata: List<RankStratum>): StratifiedRanks? {
+        val summaries = strata.mapNotNull { rankSummary(it.present, it.absent) }
+        return if (summaries.isEmpty()) null else StratifiedRanks(summaries)
+    }
+
+    /** The mean difference within strata, combined with the weights m·n/(m+n). One stratum: the plain
+     *  [meanDifference]. */
+    fun stratifiedMeanDifference(strata: List<RankStratum>): Double? {
+        val informative = strata.filter { it.present.isNotEmpty() && it.absent.isNotEmpty() }
+        if (informative.isEmpty()) return null
+        if (informative.size == 1) return meanDifference(informative[0].present, informative[0].absent)
+        var weighted = 0.0
+        var weights = 0.0
+        for (stratum in informative) {
+            val diff = meanDifference(stratum.present, stratum.absent) ?: continue
+            val m = stratum.present.size.toDouble()
+            val n = stratum.absent.size.toDouble()
+            val w = m * n / (m + n)
+            weighted += w * diff
+            weights += w
+        }
+        return if (weights > 0) weighted / weights else null
+    }
+
+    /** Two-sided p of the stratified rank comparison: exact for a small sample, else the normal
+     *  approximation on the summed statistic. */
+    fun stratifiedRankP(strata: List<RankStratum>): Double {
+        val informative = strata.filter { it.present.isNotEmpty() && it.absent.isNotEmpty() }
+        val ranks = stratifiedRanks(informative) ?: return 1.0
+        val present = informative.sumOf { it.present.size }
+        val absent = informative.sumOf { it.absent.size }
+        if (present + absent <= exactRankTestMaxDays && minOf(present, absent) <= exactRankTestMaxSmallGroup) {
+            return exactRankP(informative)
+        }
+        val variance = ranks.summaries.fold(0.0) { acc, s -> acc + s.varianceU }
+        if (variance <= 0.0) return 1.0
+        val mean = ranks.summaries.fold(0.0) { acc, s -> acc + s.meanU }
+        val z = (ranks.u - mean) / sqrt(variance)
+        return 2 * (1 - normalCDF(abs(z)))
+    }
+
+    /** The exact permutation p of Σ U_k. All counting is in whole numbers of 2·U. */
+    fun exactRankP(strata: List<RankStratum>): Double {
+        var combined = doubleArrayOf(1.0)
+        var observedDoubled = 0
+        var totalPairs = 0
+        for (stratum in strata) {
+            val m = stratum.present.size
+            val n = stratum.absent.size
+            if (m <= 0 || n <= 0) continue
+            val summary = rankSummary(stratum.present, stratum.absent) ?: continue
+            val distribution = doubledUDistribution(stratum.present, stratum.absent)
+            observedDoubled += Math.rint(2 * summary.u).toInt()
+            totalPairs += m * n
+            val next = DoubleArray(combined.size + distribution.size - 1)
+            for (i in combined.indices) {
+                val p = combined[i]
+                if (p <= 0) continue
+                for (j in distribution.indices) {
+                    val q = distribution[j]
+                    if (q > 0) next[i + j] += p * q
+                }
+            }
+            combined = next
+        }
+        if (totalPairs <= 0) return 1.0
+        val observedDistance = abs(observedDoubled - totalPairs)
+        var p = 0.0
+        for (value in combined.indices) {
+            if (abs(value - totalPairs) >= observedDistance) p += combined[value]
+        }
+        return minOf(p, 1.0)
+    }
+
+    /** The exact distribution of 2·U of the PRESENT group in one stratum when the labels are
+     *  exchangeable: `result[v]` is the probability that 2·U equals `v` (0 … 2·m·n). */
+    fun doubledUDistribution(present: List<Double>, absent: List<Double>): DoubleArray {
         val m = present.size
         val n = absent.size
-        if (m <= 0 || n <= 0) return 1.0
-
-        var greater = 0
-        var ties = 0
-        for (w in present) {
-            for (o in absent) {
-                if (w > o) greater += 1 else if (w == o) ties += 1
-            }
-        }
-        val u = greater.toDouble() + 0.5 * ties.toDouble()
-        val muU = (m * n).toDouble() / 2.0
-
-        // Tie correction Σ(t³ − t) over tied-rank groups across the POOLED values. `List<Double>.sorted()`
-        // is a stable natural-order sort (NOT DoubleArray.sort(), which is unstable and total-orders NaN
-        // differently) — deterministic, order-independent tie grouping identical to Swift's `.sorted()`.
         val pooled = (present + absent).sorted()
-        var tieSum = 0.0
+        val doubledRanks = IntArray(pooled.size)
         var i = 0
         while (i < pooled.size) {
             var j = i + 1
             while (j < pooled.size && pooled[j] == pooled[i]) j += 1
-            val t = (j - i).toDouble()
-            tieSum += t * t * t - t
+            for (k in i until j) doubledRanks[k] = i + 1 + j
             i = j
         }
+        val countPresent = m <= n
+        val size = if (countPresent) m else n
+        var maxSum = 0
+        for (k in (doubledRanks.size - size) until doubledRanks.size) maxSum += doubledRanks[k]
+        val ways = Array(size + 1) { DoubleArray(maxSum + 1) }
+        ways[0][0] = 1.0
+        var seen = 0
+        var reachable = 0
+        for (rank in doubledRanks) {
+            seen += 1
+            reachable = minOf(maxSum, reachable + rank)
+            val upper = minOf(seen, size)
+            for (c in upper downTo 1) {
+                if (rank > reachable) continue
+                for (sum in reachable downTo rank) {
+                    val add = ways[c - 1][sum - rank]
+                    if (add != 0.0) ways[c][sum] += add
+                }
+            }
+        }
+        var total = 0.0
+        for (v in ways[size]) total += v
+        val result = DoubleArray(2 * m * n + 1)
+        val base = size * (size + 1)
+        for (sum in 0..maxSum) {
+            val count = ways[size][sum]
+            if (count <= 0) continue
+            val doubledU = sum - base
+            val presentValue = if (countPresent) doubledU else 2 * m * n - doubledU
+            if (presentValue >= 0 && presentValue < result.size) result[presentValue] += count / total
+        }
+        return result
+    }
 
-        val total = (m + n).toDouble()
-        // σ_U² = (m·n/12)·((m+n+1) − Σ(t³−t)/((m+n)(m+n−1)))
-        val tieTerm = if (total > 1) tieSum / (total * (total - 1)) else 0.0
-        val varianceU = ((m * n).toDouble() / 12.0) * ((total + 1) - tieTerm)
-        if (varianceU <= 0.0) return 1.0
+    /** One stratum of the presence arm: a 2×2 table. */
+    data class TableStratum(val a: Int, val b: Int, val c: Int, val d: Int) {
+        val factorDays: Int get() = a + b
+        val otherDays: Int get() = c + d
+        val total: Int get() = a + b + c + d
+    }
 
-        val sigmaU = sqrt(varianceU)
-        val z = (u - muU) / sigmaU
-        return 2 * (1 - normalCDF(abs(z)))
+    /** The Mantel–Haenszel risk difference (weights n1·n0/N). One stratum: the plain [riskDifference]. */
+    fun stratifiedRiskDifference(strata: List<TableStratum>): Double? {
+        val informative = strata.filter { it.factorDays > 0 && it.otherDays > 0 }
+        if (informative.isEmpty()) return null
+        if (informative.size == 1) {
+            val t = informative[0]
+            return riskDifference(t.a, t.b, t.c, t.d)
+        }
+        var weighted = 0.0
+        var weights = 0.0
+        for (t in informative) {
+            val diff = riskDifference(t.a, t.b, t.c, t.d) ?: continue
+            val w = t.factorDays.toDouble() * t.otherDays.toDouble() / t.total.toDouble()
+            weighted += w * diff
+            weights += w
+        }
+        return if (weights > 0) weighted / weights else null
+    }
+
+    /** The Mantel–Haenszel risk ratio. One stratum: the plain [riskRatio]. */
+    fun stratifiedRiskRatio(strata: List<TableStratum>): Double? {
+        val informative = strata.filter { it.factorDays > 0 && it.otherDays > 0 }
+        if (informative.isEmpty()) return null
+        if (informative.size == 1) {
+            val t = informative[0]
+            return riskRatio(t.a, t.b, t.c, t.d)
+        }
+        var numerator = 0.0
+        var denominator = 0.0
+        for (t in informative) {
+            numerator += t.a.toDouble() * t.otherDays.toDouble() / t.total.toDouble()
+            denominator += t.c.toDouble() * t.factorDays.toDouble() / t.total.toDouble()
+        }
+        return if (denominator > 0) numerator / denominator else null
+    }
+
+    /** The exact two-sided p of the stratified tables (the exact form of the Cochran–Mantel–Haenszel
+     *  test). One stratum: exactly [fisherExactTwoTailed]. */
+    fun stratifiedExactTableP(strata: List<TableStratum>): Double {
+        val informative = strata.filter { it.factorDays > 0 && it.otherDays > 0 }
+        if (informative.isEmpty()) return 1.0
+        if (informative.size == 1) {
+            val t = informative[0]
+            return fisherExactTwoTailed(t.a, t.b, t.c, t.d)
+        }
+        var combined = doubleArrayOf(1.0)
+        var observed = 0
+        for (t in informative) {
+            val r1 = t.factorDays
+            val r2 = t.otherDays
+            val c1 = t.a + t.c
+            val aMin = maxOf(0, c1 - r2)
+            val aMax = minOf(r1, c1)
+            if (aMin > aMax) continue
+            val distribution = DoubleArray(aMax - aMin + 1) { offset ->
+                val ai = aMin + offset
+                hypergeometricProbability(a = ai, b = r1 - ai, c = c1 - ai, d = r2 - (c1 - ai))
+            }
+            observed += t.a - aMin
+            val next = DoubleArray(combined.size + distribution.size - 1)
+            for (i in combined.indices) {
+                val p = combined[i]
+                if (p <= 0) continue
+                for (j in distribution.indices) {
+                    val q = distribution[j]
+                    if (q > 0) next[i + j] += p * q
+                }
+            }
+            combined = next
+        }
+        if (observed >= combined.size) return 1.0
+        val observedProbability = combined[observed]
+        var total = 0.0
+        for (probability in combined) if (probability <= observedProbability * (1 + 1e-7)) total += probability
+        return minOf(total, 1.0)
     }
 
     // MARK: - Benjamini–Hochberg step-up at q — the FDR pass set over the FULL p-value set (D-06).

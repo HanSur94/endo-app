@@ -221,7 +221,11 @@ class EarlyPatternsTests {
 
     @Test
     fun aRealDifference_showsSoonerAsAnEarlyPattern() {
-        for ((days, atLeast) in listOf(14 to 0.10, 21 to 0.50, 30 to 0.85)) {
+        // The bars were 0.10 / 0.50 / 0.85 before December 2026. Since then every factor is also tested
+        // the day before and two days before, in the SAME false-discovery family (issue #26), a day without
+        // any food tag no longer counts as "no caffeine" (issue #27), and small samples get the exact
+        // test. Fewer chance findings, at the price of a later first sighting: measured 0.02 / 0.285 / 0.645.
+        for ((days, atLeast) in listOf(14 to 0.01, 21 to 0.20, 30 to 0.55)) {
             val result = shares(days = days, effect = 3.0)
             println("EARLY-REAL days=$days pairShown=${result.pairShown} pairFirm=${result.pairFirm}")
             assertTrue(result.pairShown >= atLeast)

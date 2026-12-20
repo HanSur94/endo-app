@@ -1,0 +1,1794 @@
+{
+  "days": [
+    {
+      "day": "2025-01-01",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-02",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-03",
+      "flow": "medium",
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-04",
+      "flow": "medium",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-05",
+      "flow": "medium",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-06",
+      "flow": "medium",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-07",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-08",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-09",
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-10",
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-11",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-12",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-13",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-14",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-15",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-16",
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-17",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-18",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-19",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-20",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-21",
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-22",
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-23",
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-24",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-25",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-26",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-27",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-28",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-29",
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-30",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-31",
+      "flow": "medium",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-01",
+      "flow": "medium",
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-02",
+      "flow": "medium",
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-03",
+      "flow": "medium",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-04",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-05",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-06",
+      "sleepQuality": "poor",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-07",
+      "sleepQuality": "poor",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-08",
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-09",
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-10",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-11",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-12",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-13",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-14",
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-15",
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-16",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-17",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-18",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-19",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-20",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-21",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-22",
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-23",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-24",
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-25",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-26",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-27",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-28",
+      "flow": "medium",
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-01",
+      "flow": "medium",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-02",
+      "flow": "medium",
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-03",
+      "flow": "medium",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-04",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-05",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-06",
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-07",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-08",
+      "sleepQuality": "poor",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-09",
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-10",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-11",
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-12",
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-13",
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-14",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-15",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-16",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-17",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-18",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-19",
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-20",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-21",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-22",
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-23",
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-24",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-25",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-26",
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-27",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-28",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-29",
+      "flow": "medium",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-30",
+      "flow": "medium",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-31",
+      "flow": "medium",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-01",
+      "flow": "medium",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-02",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-03",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-04",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-05",
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-06",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-07",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-08",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-09",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-10",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-11",
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-12",
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-13",
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-14",
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-15",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-16",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-17",
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-18",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-19",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-20",
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-21",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-22",
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-23",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-24",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-25",
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-26",
+      "flow": "medium",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-27",
+      "flow": "medium",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-28",
+      "flow": "medium",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-29",
+      "flow": "medium",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-30",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-01",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-02",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-03",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-04",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-05",
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-06",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-07",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-08",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-09",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-10",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-11",
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-12",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-13",
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-14",
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-15",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-16",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-17",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-18",
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-19",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-20",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-21",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-22",
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-23",
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-24",
+      "flow": "medium",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-25",
+      "flow": "medium",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-26",
+      "flow": "medium",
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-27",
+      "flow": "medium",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-28",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-29",
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-30",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-31",
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-01",
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-02",
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-03",
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-04",
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-05",
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-06",
+      "sleepQuality": "poor",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-07",
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 9,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-08",
+      "sleepQuality": "poor",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 9,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-09",
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        }
+      ]
+    }
+  ],
+  "description": "160 days of steady pelvic pain around 4, regular cycles, and a last week around 8.",
+  "dismissed": [
+
+  ],
+  "name": "rising-week",
+  "today": "2025-06-09"
+}

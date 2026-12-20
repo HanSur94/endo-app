@@ -98,11 +98,21 @@ struct RecommendationsEngineTests {
 
     // MARK: - Withheld: suppressed / sparse / multiple-comparison-flood → ZERO recommendations (SC3, Pitfall 5).
 
-    @Test func suppressedUser_yieldsZeroRecommendations() async throws {
-        // A suppressed user with a real non-cyclic co-occurrence: the engine must NEVER fabricate a
-        // recommendation outside of real surviving correlation candidates.
-        #expect(recommendationInsights(Fixtures.suppressedUserCorrelationFixture()).isEmpty,
-                "A suppressed user yields ZERO recommendations (never fabricated).")
+    @Test func suppressedUser_keepsSymptomRecommendations_butNoneAboutCycleOrBleeding() async throws {
+        // Issue #28: suppression gates cycle and bleeding outputs only. A suppressed user with a real
+        // non-cyclic co-occurrence (dairy and pelvic pain) keeps the recommendation built on it.
+        let recs = recommendationInsights(Fixtures.suppressedUserCorrelationFixture())
+        #expect(recs.contains { $0.signalKey.hasSuffix("symptom.pelvicPain") },
+                "A suppressed user keeps a symptom recommendation: \(recs.map(\.signalKey)).")
+        #expect(!recs.contains { $0.signalKey.contains("cyclePhase") || $0.signalKey.hasSuffix(".bleeding") },
+                "No recommendation about the cycle or bleeding while suppressed: \(recs.map(\.signalKey)).")
+        // The findings are exactly the ones the correlation engine shows: nothing is made up.
+        let correlationKeys = Set(CorrelationEngine.insights(
+            from: Fixtures.suppressedUserCorrelationFixture(), asOf: Fixtures.day(0), calendar: Fixtures.calendar).map(\.signalKey))
+        for rec in recs {
+            let stem = String(rec.signalKey.dropFirst("recommendation.".count))
+            #expect(correlationKeys.contains("correlation.\(stem)"), "\(rec.signalKey) has no finding behind it.")
+        }
         // A multiple-comparison flood of pure noise: BH-FDR crushes all candidates → ZERO recommendations.
         #expect(recommendationInsights(Fixtures.multipleComparisonFloodFixture()).isEmpty,
                 "A multiple-comparison flood yields ZERO recommendations (never fabricated).")
@@ -217,7 +227,12 @@ struct RecommendationsEngineTests {
         // Bleeding on no dairy day and on every other logged day; no second factor, so one finding.
         var days: [DaySnapshot] = []
         for i in 0..<20 { days.append(Fixtures.snapshot(offset: -i, foodTags: [.dairy])) }
-        for i in 20..<40 { days.append(Fixtures.snapshot(offset: -i, flow: .medium, sleepQuality: .good)) }
+        // The other days carry another food tag: without one, dairy would be unobserved there (issue #27).
+        // The other tags take turns, so none of them is logged often enough to be a finding of its own.
+        let others = FoodTag.allCases.filter { $0 != .dairy }
+        for i in 20..<40 {
+            days.append(Fixtures.snapshot(offset: -i, flow: .medium, foodTags: [others[i % others.count]], sleepQuality: .good))
+        }
         let recs = recommendationInsights(days).filter { $0.signalKey.contains("dairy") }
         let rec = try #require(recs.first, "The dairy / bleeding finding must surface for this test to mean anything.")
         let headline = rec.headline.lowercased()

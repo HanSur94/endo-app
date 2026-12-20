@@ -95,9 +95,12 @@ struct InsightsEngineTests {
     // MARK: (b'') Withholding — suppressed + flood users yield ZERO recommendations through the public engine (SC3).
 
     @Test func gate_withholdsRecommendation_forSuppressedAndFlood() async throws {
+        // Issue #28: a suppressed user keeps symptom recommendations; none is about the cycle or bleeding.
         let suppressed = engine(Fixtures.suppressedUserCorrelationFixture())
-        #expect(!suppressed.contains { $0.kind == .recommendation },
-                "A suppressed user must yield ZERO recommendations through the public engine (SC3).")
+        #expect(suppressed.contains { $0.kind == .recommendation })
+        #expect(!suppressed.contains {
+            $0.kind == .recommendation && ($0.signalKey.contains("cyclePhase") || $0.signalKey.hasSuffix(".bleeding"))
+        }, "A suppressed user must yield no cycle or bleeding recommendation through the public engine.")
         let flood = engine(Fixtures.multipleComparisonFloodFixture())
         #expect(!flood.contains { $0.kind == .recommendation },
                 "A multiple-comparison flood of pure noise must surface ZERO recommendations (SC3).")

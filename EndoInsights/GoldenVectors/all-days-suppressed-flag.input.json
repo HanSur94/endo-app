@@ -1,0 +1,2113 @@
+{
+  "days": [
+    {
+      "day": "2025-01-01",
+      "flow": "light",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 2,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-02",
+      "flow": "light",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 4,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-03",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 5,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-04",
+      "stress": 7,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-05",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 3,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-06",
+      "stress": 3,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-07",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 8,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-08",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 1,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-09",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-10",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 3,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-11",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 7,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-12",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 1,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-13",
+      "stress": 8,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-14",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 8,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-15",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 8,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-16",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 1,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-17",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-18",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-19",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 1,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-20",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-21",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 1,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-22",
+      "stress": 5,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-23",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-24",
+      "flow": "light",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 8,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-25",
+      "flow": "light",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 4,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-26",
+      "stress": 7,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-27",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 7,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-28",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 2,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-29",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 5,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-30",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 6,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-31",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 6,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-01",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-02",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 5,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-03",
+      "stress": 6,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-04",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 8,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-05",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 1,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-06",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 4,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-07",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 8,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-08",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-09",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-10",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 8,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-11",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-12",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 2,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-13",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 8,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-14",
+      "stress": 3,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-15",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 5,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-16",
+      "flow": "light",
+      "stress": 2,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-17",
+      "flow": "light",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 4,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-18",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 5,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-19",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 1,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-20",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 4,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-21",
+      "stress": 5,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-22",
+      "stress": 3,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-23",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 5,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-24",
+      "stress": 1,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-25",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 2,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-26",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-27",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 7,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-28",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-01",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 6,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-02",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 7,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-03",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 6,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-04",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 8,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-05",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 7,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-06",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 7,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-07",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 3,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-08",
+      "stress": 7,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-09",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-10",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 5,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-11",
+      "flow": "light",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 1,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-12",
+      "flow": "light",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-13",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 3,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-14",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-15",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-16",
+      "stress": 3,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-17",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 4,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-18",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 2,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-19",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-20",
+      "stress": 3,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-21",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 1,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-22",
+      "stress": 8,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-23",
+      "stress": 8,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-24",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 1,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-25",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 3,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-26",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 3,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-27",
+      "stress": 4,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-28",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-29",
+      "stress": 5,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-30",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-31",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 1,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-01",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 7,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-02",
+      "stress": 4,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-03",
+      "flow": "light",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 5,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-04",
+      "flow": "light",
+      "stress": 6,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-05",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 8,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-06",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 8,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-07",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-08",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 5,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-09",
+      "stress": 7,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-10",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 7,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-11",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-12",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-13",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 6,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-14",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 4,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-15",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-16",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-17",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 5,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-18",
+      "stress": 1,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-19",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-20",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 6,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-21",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-22",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-23",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 2,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-24",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 7,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-25",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 3,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-26",
+      "flow": "light",
+      "stress": 7,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-27",
+      "flow": "light",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-28",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 8,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-29",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 1,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-30",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 5,
+      "suppressed": true,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    }
+  ],
+  "description": "120 days, every day carries the suppressed flag (the single global flag the apps stamp today), some breakthrough bleeding, headache clearly higher on caffeine days.",
+  "dismissed": [
+
+  ],
+  "name": "all-days-suppressed-flag",
+  "today": "2025-04-30"
+}

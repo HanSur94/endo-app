@@ -49,12 +49,20 @@ object FlareEngine {
     /** Compose the three already-gated signals into AT MOST one bounded (<= MEDIUM), uncertainty-first
      *  `.flare` Insight — or, on the A3 cusp, one honest "not enough data yet" notice — biased toward
      *  WITHHOLDING. NO re-derived statistics (D-01); the rising-severity spine is REQUIRED. */
-    fun flareWarning(from: List<DaySnapshot>, asOf: LocalDate): List<Insight> {
-        // 1. SUPPRESSED SHORT-CIRCUIT FIRST (D-08/SC3): a user who has turned insight derivation OFF gets ZERO
-        //    flare warning — the most caution-sensitive surface is the MOST conservative. Never a phantom warning.
-        if (from.any { it.suppressed }) return emptyList()
+    fun flareWarning(from: List<DaySnapshot>, asOf: LocalDate): List<Insight> = flareWarning(from, asOf, null, null)
 
+    internal fun flareWarning(
+        from: List<DaySnapshot>,
+        asOf: LocalDate,
+        precomputed: List<CorrelationEngine.CorrelationFinding>?,
+        explicit: Suppression?,
+    ): List<Insight> {
+        // 1. SUPPRESSION (issue #28) no longer removes the card. The rising-severity spine and the active
+        //    factors are symptom signals and stay. Only the cycle signal is gated: a suppressed day lies in
+        //    no phase window, so while the user is suppressed there is no "near a higher-symptom phase"
+        //    notch (`cyclePhaseProximity` → false).
         val today0 = asOf // LocalDate is already day-identity — startOfDay is a no-op.
+        val suppression = Suppression.resolve(explicit, from)
 
         // 2. SIGNAL A — the rising-severity spine (REQUIRED). Compose TrendsEngine helpers (never re-derive).
         //    No rising symptom → return [] (silence is honest, NOT an insufficiency notice).
@@ -67,10 +75,10 @@ object FlareEngine {
         if (evidence < flareMinSample) return listOf(insufficiencyNotice(evidence = evidence))
 
         // 3. SIGNAL B — currently-active aggravating triggers (count only). Reuse CorrelationEngine.scoredCandidates.
-        val activeTriggerCount = activeAggravatingTriggers(from, today0 = today0)
+        val activeTriggerCount = activeAggravatingTriggers(from, today0 = today0, precomputed = precomputed, suppression = suppression)
 
         // 4. SIGNAL C — cycle-phase proximity (boolean). Reuse CyclePhaseMapper.phaseWindows.
-        val nearHigherPhase = cyclePhaseProximity(rising = rising, snapshots = from, today0 = today0)
+        val nearHigherPhase = cyclePhaseProximity(rising = rising, snapshots = from, today0 = today0, suppression = suppression)
 
         // 6. BOUNDED COMBINE (D-03): start at LOW (the rising spine exists), +1 notch per secondary signal, CAP
         //    at MEDIUM (NEVER HIGH), floor LOW (bias to withhold). Emit EXACTLY one .flare Insight.
@@ -290,8 +298,17 @@ object FlareEngine {
 
     /** The number of AGGRAVATING correlation survivors whose factor the user logged on at least one recent
      *  (`.last30`) day. Reuses `CorrelationEngine.scoredCandidates` — runs NO correlation stats of its own. */
-    private fun activeAggravatingTriggers(snapshots: List<DaySnapshot>, today0: LocalDate): Int {
-        val findings = CorrelationEngine.scoredCandidates(from = snapshots, asOf = today0)
+    private fun activeAggravatingTriggers(
+        snapshots: List<DaySnapshot>,
+        today0: LocalDate,
+        precomputed: List<CorrelationEngine.CorrelationFinding>?,
+        suppression: Suppression?,
+    ): Int {
+        // Issue #29: the findings of the ONE correlation run when `InsightsEngine` supplies them.
+        // Issue #26: "a factor you have logged recently" is about the same day, so only same-day findings
+        // count here.
+        val findings = (precomputed ?: CorrelationEngine.scoredCandidates(from = snapshots, asOf = today0, suppression = suppression))
+            .filter { it.lagDays == 0 }
         if (findings.isEmpty()) return 0
 
         val recent30 = TrendsEngine.bucket(snapshots, window = TrendWindow.LAST30, endingAt = today0)
@@ -346,8 +363,13 @@ object FlareEngine {
     /** `true` iff `today` falls in an estimated phase window AND that phase is the one with the MOST logged
      *  dominant-symptom days historically (a "historically higher-symptom phase"). Reuses
      *  `CyclePhaseMapper.phaseWindows` — inherits []-on-suppressed/irregular/<2-cycle (no windows → false). */
-    private fun cyclePhaseProximity(rising: RisingSignal, snapshots: List<DaySnapshot>, today0: LocalDate): Boolean {
-        val windows = estimatedPhaseWindows(snapshots, today0 = today0)
+    private fun cyclePhaseProximity(
+        rising: RisingSignal,
+        snapshots: List<DaySnapshot>,
+        today0: LocalDate,
+        suppression: Suppression?,
+    ): Boolean {
+        val windows = estimatedPhaseWindows(snapshots, today0 = today0, suppression = suppression)
         if (windows.isEmpty()) return false
 
         // Which phase is today in? (null → not near any phase window.)
@@ -376,8 +398,12 @@ object FlareEngine {
 
     /** Re-derive the current cycle's estimated phase windows the SAME way `CyclePhaseMapper.insights` does,
      *  reused verbatim (D-04/D-17). Suppressed/irregular/<2-cycle → `[]` (no proximity). */
-    private fun estimatedPhaseWindows(snapshots: List<DaySnapshot>, today0: LocalDate): List<CyclePhaseMapper.PhaseWindow> {
-        return CyclePhaseMapper.cycleModel(snapshots)?.windows ?: emptyList()
+    private fun estimatedPhaseWindows(
+        snapshots: List<DaySnapshot>,
+        today0: LocalDate,
+        suppression: Suppression?,
+    ): List<CyclePhaseMapper.PhaseWindow> {
+        return CyclePhaseMapper.cycleModel(snapshots, suppression)?.windows ?: emptyList()
     }
 
     // MARK: - Bounded combine (D-03 — start LOW, +1 notch each, CAP MEDIUM, NEVER HIGH).

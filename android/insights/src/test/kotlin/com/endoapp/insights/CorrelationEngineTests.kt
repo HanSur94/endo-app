@@ -84,13 +84,16 @@ class CorrelationEngineTests {
     }
 
     @Test
-    fun foodBinarization_emptyOnLoggedDayIsAbsent_trulyEmptyIsUnobserved() {
+    fun foodBinarization_absentNeedsAnotherFoodTag_elseUnobserved() {
         // dairy present.
         val dairy = Fixtures.snapshot(offset = 0, foodTags = listOf(FoodTag.DAIRY))
         assertEquals(FactorState.PRESENT, Factor.stateOf(Factor.Food(FoodTag.DAIRY), dairy))
-        // a day with SOME log (a symptom) but no dairy → absent (A7), not unobserved.
-        val loggedNoDairy = Fixtures.snapshot(offset = -1, symptoms = listOf(SymptomPoint(SymptomType.PELVIC_PAIN, 4)))
-        assertEquals(FactorState.ABSENT, Factor.stateOf(Factor.Food(FoodTag.DAIRY), loggedNoDairy))
+        // Issue #27: a day with only a symptom says nothing about food → unobserved, not "no dairy".
+        val symptomOnly = Fixtures.snapshot(offset = -1, symptoms = listOf(SymptomPoint(SymptomType.PELVIC_PAIN, 4)))
+        assertEquals(FactorState.UNOBSERVED, Factor.stateOf(Factor.Food(FoodTag.DAIRY), symptomOnly))
+        // The food list was filled in and holds no dairy → absent.
+        val otherFood = Fixtures.snapshot(offset = -1, foodTags = listOf(FoodTag.CAFFEINE))
+        assertEquals(FactorState.ABSENT, Factor.stateOf(Factor.Food(FoodTag.DAIRY), otherFood))
         // a truly empty day → unobserved.
         val empty = Fixtures.snapshot(offset = -2)
         assertEquals(FactorState.UNOBSERVED, Factor.stateOf(Factor.Food(FoodTag.DAIRY), empty))

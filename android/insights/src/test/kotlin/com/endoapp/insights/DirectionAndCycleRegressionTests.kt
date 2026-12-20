@@ -295,8 +295,21 @@ class DirectionAndCycleRegressionTests {
     }
 
     @Test
-    fun suppressedStream_stillHasNoModel() {
-        val days = periods(regularStarts) + Fixtures.snapshot(offset = 5, suppressed = true)
+    fun aStreamSuppressedThroughout_stillHasNoModel() {
+        val days = regularStarts.flatMap { start ->
+            (0 until 3).map { Fixtures.snapshot(offset = start + it, flow = FlowIntensity.MEDIUM, suppressed = true) }
+        }
         assertNull(CyclePhaseMapper.cycleModel(days))
+    }
+
+    /** Issue #28: suppression that begins after natural cycles ends the cycle estimate from then on, and
+     *  leaves the phases of the natural cycles before it in place. */
+    @Test
+    fun suppressionBeginningLater_keepsEarlierPhases_andStopsTheCurrentEstimate() {
+        val days = periods(regularStarts) + Fixtures.snapshot(offset = 5, suppressed = true)
+        val model = CyclePhaseMapper.cycleModel(days)
+        assertNotNull(model)
+        assertNotNull(CyclePhaseMapper.phase(Fixtures.day(-40), model!!.windows))
+        for (offset in 0..30) assertNull(CyclePhaseMapper.phase(Fixtures.day(offset), model.windows), "day $offset")
     }
 }

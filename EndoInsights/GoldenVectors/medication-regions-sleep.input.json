@@ -1,0 +1,3275 @@
+{
+  "context": {
+    "medicationNames": {
+      "0a0a0a0a-0000-4000-8000-00000000000a": "Demo medication A"
+    }
+  },
+  "days": [
+    {
+      "day": "2025-01-01",
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 2
+        }
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "walking",
+      "day": "2025-01-02",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-03",
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-04",
+      "pain": [
+        {
+          "region": "head"
+        }
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-05",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "walking",
+      "day": "2025-01-06",
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-07",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 4
+        },
+        {
+          "region": "lowerBack",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 100,
+      "activityType": "walking",
+      "day": "2025-01-08",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-09",
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-10",
+      "sleepHours": 4.5,
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 100,
+      "activityType": "walking",
+      "day": "2025-01-11",
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 50,
+      "activityType": "walking",
+      "day": "2025-01-12",
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 60,
+      "activityType": "walking",
+      "day": "2025-01-13",
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-14",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 70,
+      "activityType": "walking",
+      "day": "2025-01-15",
+      "sleepHours": 4.5,
+      "sleepQuality": "poor",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "walking",
+      "day": "2025-01-16",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 6.5,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 60,
+      "activityType": "walking",
+      "day": "2025-01-17",
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 10,
+      "activityType": "walking",
+      "day": "2025-01-18",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-19",
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 4.5,
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 100,
+      "activityType": "walking",
+      "day": "2025-01-20",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 3
+        },
+        {
+          "region": "lowerBack",
+          "severity": 2
+        }
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "walking",
+      "day": "2025-01-21",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-22",
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-23",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 70,
+      "activityType": "walking",
+      "day": "2025-01-24",
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 4.5,
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 10,
+      "activityType": "walking",
+      "day": "2025-01-25",
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 100,
+      "activityType": "walking",
+      "day": "2025-01-26",
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 2
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-27",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 6.5,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 60,
+      "activityType": "walking",
+      "day": "2025-01-28",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 7
+        },
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 10,
+      "activityType": "walking",
+      "day": "2025-01-29",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-30",
+      "sleepHours": 6,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-31",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-01",
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 40,
+      "activityType": "walking",
+      "day": "2025-02-02",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 50,
+      "activityType": "walking",
+      "day": "2025-02-03",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 90,
+      "activityType": "walking",
+      "day": "2025-02-04",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "walking",
+      "day": "2025-02-05",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-06",
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-07",
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-08",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 80,
+      "activityType": "walking",
+      "day": "2025-02-09",
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 10,
+      "activityType": "walking",
+      "day": "2025-02-10",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 4
+        },
+        {
+          "region": "lowerBack",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "walking",
+      "day": "2025-02-11",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 7
+        },
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-12",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-13",
+      "sleepHours": 9.5,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-14",
+      "sleepHours": 9.5,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "walking",
+      "day": "2025-02-15",
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "walking",
+      "day": "2025-02-16",
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-17",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-18",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 40,
+      "activityType": "walking",
+      "day": "2025-02-19",
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "walking",
+      "day": "2025-02-20",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 4.5,
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 90,
+      "activityType": "walking",
+      "day": "2025-02-21",
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-22",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 6.5,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-23",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-24",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 9.5,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-25",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 40,
+      "activityType": "walking",
+      "day": "2025-02-26",
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 90,
+      "activityType": "walking",
+      "day": "2025-02-27",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-28",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-01",
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 7
+        },
+        {
+          "region": "lowerBack",
+          "severity": 2
+        }
+      ],
+      "sleepHours": 4.5,
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 50,
+      "activityType": "walking",
+      "day": "2025-03-02",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 6.5,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-03",
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 9.5,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "walking",
+      "day": "2025-03-04",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 100,
+      "activityType": "walking",
+      "day": "2025-03-05",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 4
+        },
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-06",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 9.5,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 10,
+      "activityType": "walking",
+      "day": "2025-03-07",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "head"
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-08",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "sleepHours": 6.5,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-09",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-10",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "sleepHours": 9.5,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-11",
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-12",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 4.5,
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "walking",
+      "day": "2025-03-13",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 90,
+      "activityType": "walking",
+      "day": "2025-03-14",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 80,
+      "activityType": "walking",
+      "day": "2025-03-15",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-16",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 5
+        },
+        {
+          "region": "head"
+        }
+      ],
+      "sleepHours": 4.5,
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-17",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 90,
+      "activityType": "walking",
+      "day": "2025-03-18",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 4.5,
+      "sleepQuality": "poor",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 80,
+      "activityType": "walking",
+      "day": "2025-03-19",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "sleepHours": 9.5,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-20",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-21",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 10,
+      "activityType": "walking",
+      "day": "2025-03-22",
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 10,
+      "activityType": "walking",
+      "day": "2025-03-23",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 60,
+      "activityType": "walking",
+      "day": "2025-03-24",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 6
+        },
+        {
+          "region": "lowerBack",
+          "severity": 2
+        }
+      ],
+      "sleepHours": 9.5,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 60,
+      "activityType": "walking",
+      "day": "2025-03-25",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 90,
+      "activityType": "walking",
+      "day": "2025-03-26",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-27",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 7
+        },
+        {
+          "region": "head"
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 90,
+      "activityType": "walking",
+      "day": "2025-03-28",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 40,
+      "activityType": "walking",
+      "day": "2025-03-29",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "sleepHours": 6.5,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 100,
+      "activityType": "walking",
+      "day": "2025-03-30",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "sleepHours": 6.5,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-31",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 4
+        },
+        {
+          "region": "lowerBack",
+          "severity": 2
+        }
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-01",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 40,
+      "activityType": "walking",
+      "day": "2025-04-02",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-03",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 90,
+      "activityType": "walking",
+      "day": "2025-04-04",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 2
+        }
+      ],
+      "sleepHours": 9.5,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 80,
+      "activityType": "walking",
+      "day": "2025-04-05",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 80,
+      "activityType": "walking",
+      "day": "2025-04-06",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "walking",
+      "day": "2025-04-07",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-08",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-09",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 6.5,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-10",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 2
+        }
+      ],
+      "sleepHours": 6.5,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-11",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 90,
+      "activityType": "walking",
+      "day": "2025-04-12",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-13",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 4.5,
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-14",
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 60,
+      "activityType": "walking",
+      "day": "2025-04-15",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-16",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-17",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "walking",
+      "day": "2025-04-18",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 4
+        },
+        {
+          "region": "head"
+        }
+      ],
+      "sleepHours": 6.5,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-19",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-20",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 80,
+      "activityType": "walking",
+      "day": "2025-04-21",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 40,
+      "activityType": "walking",
+      "day": "2025-04-22",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 4
+        },
+        {
+          "region": "head"
+        }
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-23",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-24",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 4
+        },
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "walking",
+      "day": "2025-04-25",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 6
+        },
+        {
+          "region": "head"
+        }
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "walking",
+      "day": "2025-04-26",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-27",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-28",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 3
+        },
+        {
+          "region": "lowerBack",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 80,
+      "activityType": "walking",
+      "day": "2025-04-29",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-30",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 4.5,
+      "sleepQuality": "poor",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 90,
+      "activityType": "walking",
+      "day": "2025-05-01",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 3
+        },
+        {
+          "region": "lowerBack",
+          "severity": 2
+        },
+        {
+          "region": "head"
+        }
+      ],
+      "sleepHours": 9.5,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-02",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 80,
+      "activityType": "walking",
+      "day": "2025-05-03",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 3
+        },
+        {
+          "region": "lowerBack",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-04",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 2
+        }
+      ],
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 40,
+      "activityType": "walking",
+      "day": "2025-05-05",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 90,
+      "activityType": "walking",
+      "day": "2025-05-06",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a",
+        "0b0b0b0b-0000-4000-8000-00000000000b"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 5
+        },
+        {
+          "region": "lowerBack",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 6.5,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "walking",
+      "day": "2025-05-07",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a",
+        "0b0b0b0b-0000-4000-8000-00000000000b"
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 90,
+      "activityType": "walking",
+      "day": "2025-05-08",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a",
+        "0b0b0b0b-0000-4000-8000-00000000000b"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 70,
+      "activityType": "walking",
+      "day": "2025-05-09",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a",
+        "0b0b0b0b-0000-4000-8000-00000000000b"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 6
+        },
+        {
+          "region": "lowerBack",
+          "severity": 2
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-10",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a",
+        "0b0b0b0b-0000-4000-8000-00000000000b"
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 60,
+      "activityType": "walking",
+      "day": "2025-05-11",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a",
+        "0b0b0b0b-0000-4000-8000-00000000000b"
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-12",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a",
+        "0b0b0b0b-0000-4000-8000-00000000000b"
+      ],
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-13",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a",
+        "0b0b0b0b-0000-4000-8000-00000000000b"
+      ],
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-14",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a",
+        "0b0b0b0b-0000-4000-8000-00000000000b"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 10,
+      "activityType": "walking",
+      "day": "2025-05-15",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a",
+        "0b0b0b0b-0000-4000-8000-00000000000b"
+      ],
+      "pain": [
+        {
+          "region": "head"
+        }
+      ],
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 40,
+      "activityType": "walking",
+      "day": "2025-05-16",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a",
+        "0b0b0b0b-0000-4000-8000-00000000000b"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 4.5,
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "walking",
+      "day": "2025-05-17",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a",
+        "0b0b0b0b-0000-4000-8000-00000000000b"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 60,
+      "activityType": "walking",
+      "day": "2025-05-18",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a",
+        "0b0b0b0b-0000-4000-8000-00000000000b"
+      ],
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 70,
+      "activityType": "walking",
+      "day": "2025-05-19",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a",
+        "0b0b0b0b-0000-4000-8000-00000000000b"
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 90,
+      "activityType": "walking",
+      "day": "2025-05-20",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a",
+        "0b0b0b0b-0000-4000-8000-00000000000b"
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    }
+  ],
+  "description": "140 days: medication A first logged on day 60 (pelvic pain around 6 before, 4 after), medication B first logged 15 days ago, left-side pain on almost half of the days, fatigue higher after short nights.",
+  "dismissed": [
+
+  ],
+  "name": "medication-regions-sleep",
+  "today": "2025-05-20"
+}
