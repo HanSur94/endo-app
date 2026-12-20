@@ -11,6 +11,7 @@
 // Out of scope this phase (UI-SPEC §1): NO Health Connect / iCloud / export sections.
 package com.endoapp.app.ui.settings
 
+import com.endoapp.app.content.AffirmationCopy
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -113,6 +114,8 @@ fun SettingsScreen(
     onArchiveMedication: suspend (Medication) -> Unit = {},
     loadSuppressed: suspend () -> Boolean = { false },
     onSetSuppressed: suspend (Boolean) -> Unit = {},
+    affirmationsEnabled: Boolean? = null,
+    onSetAffirmationsEnabled: suspend (Boolean) -> Unit = {},
 ) {
     val colors = LocalBloomColors.current
     val scope = rememberCoroutineScope()
@@ -174,6 +177,15 @@ fun SettingsScreen(
                     }
                 },
             )
+
+            // (3a) Daily affirmation — the switch for the Home card. Omitted until the preference has
+            // loaded (and when the preference store is not wired), so the switch never shows a wrong state.
+            if (affirmationsEnabled != null) {
+                AffirmationCard(
+                    on = affirmationsEnabled,
+                    onToggle = { next -> scope.launch { onSetAffirmationsEnabled(next) } },
+                )
+            }
 
             // (3b) Connect Health data — the availability-gated Health Connect entry (Plan 04). Omitted
             // entirely when no controller is threaded (isolation / not yet wired), so Settings stays
@@ -267,6 +279,37 @@ private fun CycleOffCard(on: Boolean, onToggle: (Boolean) -> Unit) {
             )
         }
         Text(text = SettingsCopy.CYCLE_OFF_FOOTER, style = bloomBody, color = colors.inkSecondary)
+    }
+}
+
+/** The daily-affirmation card — a `Role.Switch` for the Home card + what it does. */
+@Composable
+private fun AffirmationCard(on: Boolean, onToggle: (Boolean) -> Unit) {
+    val colors = LocalBloomColors.current
+    Column(
+        modifier = Modifier.fillMaxWidth().bloomCard(),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(text = AffirmationCopy.SETTINGS_TOGGLE, style = bloomBody, color = colors.ink, modifier = Modifier.weight(1f))
+            Switch(
+                checked = on,
+                onCheckedChange = onToggle,
+                modifier = Modifier
+                    .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                    .testTag("settings.affirmations")
+                    .semantics { role = Role.Switch; contentDescription = AffirmationCopy.SETTINGS_TOGGLE },
+                colors = SwitchDefaults.colors(
+                    checkedThumbColor = colors.onFill,
+                    checkedTrackColor = colors.plumFill,
+                ),
+            )
+        }
+        Text(text = AffirmationCopy.SETTINGS_FOOTER, style = bloomBody, color = colors.inkSecondary)
     }
 }
 

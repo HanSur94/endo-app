@@ -4,6 +4,21 @@
 // days arrive as a Flow off the consent-gated repository (the host never touches a DAO directly).
 package com.endoapp.app.ui.tracking
 
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.remember
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.stateDescription
+import com.endoapp.app.content.AvatarCopy
+import com.endoapp.app.content.ProgressCopy
+import com.endoapp.app.domain.Avatar
+import com.endoapp.app.domain.LoggingProgress
+import com.endoapp.app.ui.progress.AffirmationCard
+import com.endoapp.app.ui.progress.AvatarBadge
+import com.endoapp.app.ui.progress.WeekCard
 import com.endoapp.app.content.SettingsCopy
 import com.endoapp.app.content.DateFormats
 import androidx.compose.foundation.background
@@ -59,8 +74,16 @@ fun LogHomeScreen(
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
     cycleSummary: CycleSummary? = null,
+    today: LocalDate = LocalDate.now(),
+    avatar: Avatar? = null,
+    hasNewCompanion: Boolean = false,
+    showAffirmation: Boolean = false,
+    onOpenProgress: () -> Unit = {},
+    onOpenCompanions: () -> Unit = {},
 ) {
     val colors = LocalBloomColors.current
+    // Logged days and runs: derived from the same day anchors the list below shows; nothing is stored.
+    val progress = remember(recentDays, today) { LoggingProgress.of(recentDays.map { it.epochDay }, today) }
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -74,9 +97,45 @@ fun LogHomeScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.Top,
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                EyebrowLabel(ShellCopy.TAB_LOG) // "Log" — reused (ShellCopy owns it; not re-declared).
-                Text(text = TrackingCopy.GREETING, style = bloomDisplay, color = colors.ink)
+            Row(
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                // The chosen companion; opens the picker. A rose dot marks a companion that joined
+                // since the picker was last opened.
+                if (avatar != null) {
+                    val companionLabel = "${ProgressCopy.AVATAR_TITLE}: ${AvatarCopy.name(avatar)}"
+                    Box(
+                        modifier = Modifier
+                            .sizeIn(minWidth = 52.dp, minHeight = 52.dp)
+                            .clickable(onClick = onOpenCompanions)
+                            .testTag("home.avatarButton")
+                            .clearAndSetSemantics {
+                                role = Role.Button
+                                contentDescription = companionLabel
+                                if (hasNewCompanion) stateDescription = ProgressCopy.NEW_AVATAR
+                                onClick(label = ProgressCopy.CHOOSE_AVATAR) { onOpenCompanions(); true }
+                            },
+                    ) {
+                        AvatarBadge(avatar = avatar, size = 52.dp)
+                        if (hasNewCompanion) {
+                            Box(
+                                modifier = Modifier
+                                    .align(Alignment.TopEnd)
+                                    .size(12.dp)
+                                    .clip(CircleShape)
+                                    .background(colors.rose)
+                                    .border(2.dp, colors.canvas, CircleShape)
+                                    .testTag("home.avatarButton.new"),
+                            )
+                        }
+                    }
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    EyebrowLabel(ShellCopy.TAB_LOG) // "Log" — reused (ShellCopy owns it; not re-declared).
+                    Text(text = TrackingCopy.GREETING, style = bloomDisplay, color = colors.ink)
+                }
             }
             Text(
                 text = "⚙",
@@ -99,6 +158,17 @@ fun LogHomeScreen(
             onClick = onCheckIn,
             modifier = Modifier.testTag("log.checkInCta"),
         )
+
+        // "Your week": the last seven days, the current run, and the way into the progress screen.
+        WeekCard(
+            progress = progress,
+            today = today,
+            onSelectDay = { day -> onEditDay(day.toEpochDay()) },
+            onOpenProgress = onOpenProgress,
+        )
+
+        // The daily affirmation (can be turned off in Settings).
+        if (showAffirmation) AffirmationCard(date = today)
 
         // The always-visible "Log today" entry — the full Day Log editor for today (pain map + all
         // factors) stays reachable even before anything is logged.

@@ -25,6 +25,12 @@ object DateFormats {
     /** "Dec 5, 2026" / "5. Dez. 2026" */
     val monthDayYear: DateTimeFormatter get() = of(R.string.date_pattern_month_day_year)
 
+    /** "December 2026" / "Dezember 2026" (the calendar's month title). */
+    val monthYear: DateTimeFormatter get() = of(R.string.date_pattern_month_year)
+
+    /** "Saturday, December 5" / "Samstag, 5. Dezember" (the spoken label of a calendar day). */
+    val weekdayMonthDayFull: DateTimeFormatter get() = of(R.string.date_pattern_weekday_month_day_full)
+
     /** The platform's medium date for the app language. */
     val medium: DateTimeFormatter
         get() = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(AppStrings.locale)

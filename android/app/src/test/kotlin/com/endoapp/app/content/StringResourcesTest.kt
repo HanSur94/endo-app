@@ -78,6 +78,9 @@ class StringResourcesTest {
             "tracking_severity_readout", "tracking_activity_type_cardio", "tracking_activity_type_pilates",
             "tracking_mood_3", "tracking_sleep_quality_okay", "settings_med_name",
             "checkin_section_stress", "daylog_section_stress", "report_lifestyle_stress", "report_symptoms_col_symptom",
+            // Animal names that are the same word in German, and a date pattern without words.
+            "companion_name_hamster", "companion_name_otter", "companion_name_capybara", "companion_name_koala",
+            "date_pattern_month_year",
         )
         assertEquals("German values identical to English (translate them or allow them here)", emptySet<String>(), same - allowed)
     }
@@ -104,9 +107,21 @@ class StringResourcesTest {
         }
     }
 
+    /** "Sheep" contains the letters of a gendered pronoun. It is an animal's name; the scan is a plain
+     *  substring scan, so this one key is let through, and only for that one token (pinned below). */
+    private val animalNameKeys = setOf("companion_name_sheep")
+
+    @Test
+    fun theOneScanExceptionIsAnAnimalName() {
+        val en = english.associate { it.name to it.value }
+        assertEquals("Sheep", en.getValue("companion_name_sheep"))
+        assertEquals("she", firstForbiddenEnglishToken("Sheep"))
+        assertNull(firstForbiddenEnglishToken("eep"))
+    }
+
     @Test
     fun everyEnglishStringPassesTheEnglishClaimsScan() {
-        for (entry in english.filterNot { it.name in legalKeys }) {
+        for (entry in english.filterNot { it.name in legalKeys || it.name in animalNameKeys }) {
             val hit = firstForbiddenEnglishToken(AndroidStringResources.withoutFormatSpecifiers(entry.value))
             assertNull("${entry.name} \"${entry.value}\" contains the forbidden token \"$hit\"", hit)
         }

@@ -10,6 +10,15 @@
 // editor REPLACES the whole day via [persistDayLog]) so the host imports no DAO.
 package com.endoapp.app.ui.tracking
 
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import com.endoapp.app.domain.Avatar
+import com.endoapp.app.domain.LoggingProgress
+import com.endoapp.app.ui.progress.AvatarPickerScreen
+import com.endoapp.app.ui.progress.LoggingProgressScreen
+import com.endoapp.app.wellbeing.WellbeingSettings
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.launch
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -72,9 +81,20 @@ fun LogTabHost(
     exportImport: ExportImportViewModel? = null,
     report: ReportBuilderViewModel? = null,
     today: Long = LocalDate.now().toEpochDay(),
+    wellbeing: WellbeingSettings? = null,
 ) {
     val stack = rememberTrackingBackStack()
     val days by recentDays.collectAsState(initial = emptyList())
+    val scope = rememberCoroutineScope()
+
+    // The Home extras (companion, affirmation). Their preferences are display preferences in their own
+    // store; until they have loaded (or when the store is not wired) nothing of them is shown, so the
+    // card never flashes on for a person who turned it off.
+    val wellbeingPrefs by (wellbeing?.prefs ?: flowOf(null)).collectAsState(initial = null)
+    val todayDate = LocalDate.ofEpochDay(today)
+    val progress = remember(days, today) { LoggingProgress.of(days.map { it.epochDay }, todayDate) }
+    val avatar = wellbeingPrefs?.let { Avatar.resolved(it.selectedAvatarRaw, progress) }
+    val hasNewCompanion = wellbeingPrefs?.let { Avatar.unlocked(progress).size > it.seenUnlockedCount } ?: false
 
     // Observe the deep-link flag ONLY inside this consented subtree: on set, push CheckIn + reset.
     LaunchedEffect(router.pendingCheckIn) {
@@ -97,6 +117,27 @@ fun LogTabHost(
                 onLogToday = { stack.push(TrackingRoute.DayLog(today)) },
                 onEditDay = { epochDay -> stack.push(TrackingRoute.DayLog(epochDay)) },
                 onOpenSettings = { stack.push(TrackingRoute.Settings) },
+                today = todayDate,
+                avatar = avatar,
+                hasNewCompanion = hasNewCompanion,
+                showAffirmation = wellbeingPrefs?.affirmationsEnabled == true,
+                onOpenProgress = { stack.push(TrackingRoute.Progress) },
+                onOpenCompanions = { stack.push(TrackingRoute.Companions) },
+            )
+            TrackingRoute.Progress -> LoggingProgressScreen(
+                progress = progress,
+                today = todayDate,
+                avatar = avatar ?: Avatar.starter,
+                onOpenDay = { day -> stack.push(TrackingRoute.DayLog(day.toEpochDay())) },
+                onOpenCompanions = { stack.push(TrackingRoute.Companions) },
+                onBack = { stack.pop() },
+            )
+            TrackingRoute.Companions -> AvatarPickerScreen(
+                progress = progress,
+                current = avatar ?: Avatar.starter,
+                onSelect = { chosen -> scope.launch { wellbeing?.selectAvatar(chosen.raw) } },
+                onSeen = { count -> scope.launch { wellbeing?.markSeen(count) } },
+                onBack = { stack.pop() },
             )
             TrackingRoute.CheckIn -> DailyCheckInScreen(
                 today = today,
@@ -129,6 +170,8 @@ fun LogTabHost(
                 onArchiveMedication = archiveMedication,
                 loadSuppressed = loadSuppressed,
                 onSetSuppressed = setSuppressed,
+                affirmationsEnabled = wellbeingPrefs?.affirmationsEnabled,
+                onSetAffirmationsEnabled = { on -> wellbeing?.setAffirmationsEnabled(on) },
             )
             // The Health Connect connect/import screen — reachable ONLY via the Settings connect entry,
             // which is itself rendered only when a controller is threaded (Consented arm). Guarded on a

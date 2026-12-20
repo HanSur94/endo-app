@@ -439,6 +439,106 @@
     <string name="report_header_meta">Generated %1$s · Covers %2$s – %3$s</string>
     <string name="report_page_number">Page %1$d of %2$d</string>
 
+    <!-- Logged days, runs and the month calendar (iOS ProgressCopy) -->
+    <string name="progress_week_title">Your week</string>
+    <string name="progress_screen_title">Your progress</string>
+    <string name="progress_open">See all days</string>
+    <string name="progress_current_streak">Days in a row</string>
+    <string name="progress_longest_streak">Longest run</string>
+    <string name="progress_total_days">Days logged</string>
+    <string name="progress_calendar_title">Logged days</string>
+    <string name="progress_logged">logged</string>
+    <string name="progress_not_logged">not logged</string>
+    <string name="progress_today">today</string>
+    <string name="progress_today_open">Today is still open.</string>
+    <string name="progress_today_done">Today is logged.</string>
+    <string name="progress_gentle_note">Rest days are part of it. A run simply picks up again on your next check-in.</string>
+    <string name="progress_avatar_title">Your companion</string>
+    <string name="progress_choose_avatar">Choose a companion</string>
+    <string name="progress_new_avatar">New companion</string>
+    <string name="progress_streak_line_one">1 day in a row</string>
+    <string name="progress_streak_line_many">%1$d days in a row</string>
+    <string name="progress_total_line_one">1 day logged</string>
+    <string name="progress_total_line_many">%1$d days logged</string>
+    <string name="progress_previous_month">Previous month</string>
+    <string name="progress_next_month">Next month</string>
+
+    <!-- Daily affirmation (iOS AffirmationCopy) -->
+    <string name="affirmation_eyebrow">A thought for today</string>
+    <string name="affirmation_show_another">Show a different one</string>
+    <string name="affirmation_settings_toggle">Daily affirmation</string>
+    <string name="affirmation_settings_footer">Shows one short, kind sentence on Home each day.</string>
+
+    <!-- The affirmations, in the iOS order (iOS Affirmations.all) -->
+    <string name="affirmation_01">My pain is real, and so am I.</string>
+    <string name="affirmation_02">Resting is a way of caring for my body.</string>
+    <string name="affirmation_03">I am allowed to go slowly today.</string>
+    <string name="affirmation_04">My worth is not measured by what I get done.</string>
+    <string name="affirmation_05">I know my body better than anyone.</string>
+    <string name="affirmation_06">My small steps still count.</string>
+    <string name="affirmation_07">It is okay for me to ask for help.</string>
+    <string name="affirmation_08">I can be gentle with myself today.</string>
+    <string name="affirmation_09">This moment is hard, and it is not all of me.</string>
+    <string name="affirmation_10">I am more than my symptoms.</string>
+    <string name="affirmation_11">My feelings make sense.</string>
+    <string name="affirmation_12">I am doing what I can with the energy I have.</string>
+    <string name="affirmation_13">Saying no is one way I care for myself.</string>
+    <string name="affirmation_14">I am patient with my body as it finds its rhythm.</string>
+    <string name="affirmation_15">A slow day is still a day I lived.</string>
+    <string name="affirmation_16">I deserve comfort and kindness.</string>
+    <string name="affirmation_17">My body and I are on the same side.</string>
+    <string name="affirmation_18">I am learning what helps me, one day at a time.</string>
+    <string name="affirmation_19">My today can look different from my yesterday.</string>
+    <string name="affirmation_20">I am not alone in this.</string>
+    <string name="affirmation_21">My needs matter.</string>
+    <string name="affirmation_22">I notice the good moments, however small.</string>
+    <string name="affirmation_23">I trust myself to know when to rest.</string>
+    <string name="affirmation_24">Being kind to myself is never wasted.</string>
+    <string name="affirmation_25">I am proud of how I carry on.</string>
+    <string name="affirmation_26">Today I am listening to my body.</string>
+    <string name="affirmation_27">I can hold both the hard and the hopeful.</string>
+    <string name="affirmation_28">Every check-in is a small act of care for myself.</string>
+    <string name="affirmation_29">I am enough, exactly as I am today.</string>
+    <string name="affirmation_30">Breathing in, breathing out: that is plenty for me now.</string>
+    <string name="affirmation_31">Good days and hard days both belong to me.</string>
+    <string name="affirmation_32">I give myself permission to feel what I feel.</string>
+
+    <!-- Companions (iOS AvatarCopy) -->
+    <string name="companion_picker_title">Companions</string>
+    <string name="companion_starter">With you from day one</string>
+    <string name="companion_selected">selected</string>
+    <string name="companion_locked">locked</string>
+    <string name="companion_intro">Pick a companion for your home screen. More join as your logged days add up — and one that has joined stays.</string>
+    <string name="companion_progress">%1$d of %2$d</string>
+    <string name="companion_requirement_total">%1$d logged days</string>
+    <string name="companion_requirement_streak">%1$d days in a row</string>
+
+    <!-- Companion names -->
+    <string name="companion_name_sheep">Sheep</string>
+    <string name="companion_name_goat">Goat</string>
+    <string name="companion_name_chick">Chick</string>
+    <string name="companion_name_cow">Cow</string>
+    <string name="companion_name_chicken">Chicken</string>
+    <string name="companion_name_hamster">Hamster</string>
+    <string name="companion_name_duck">Duck</string>
+    <string name="companion_name_squirrel">Squirrel</string>
+    <string name="companion_name_rabbit">Rabbit</string>
+    <string name="companion_name_pig">Pig</string>
+    <string name="companion_name_cat">Cat</string>
+    <string name="companion_name_dog">Dog</string>
+    <string name="companion_name_deer">Fawn</string>
+    <string name="companion_name_horse">Horse</string>
+    <string name="companion_name_red_panda">Red panda</string>
+    <string name="companion_name_donkey">Donkey</string>
+    <string name="companion_name_otter">Otter</string>
+    <string name="companion_name_alpaca">Alpaca</string>
+    <string name="companion_name_hedgehog">Hedgehog</string>
+    <string name="companion_name_capybara">Capybara</string>
+    <string name="companion_name_fox">Fox</string>
+    <string name="companion_name_owl">Owl</string>
+    <string name="companion_name_koala">Koala</string>
+    <string name="companion_name_unicorn">Unicorn</string>
+
     <!-- Legal and disclaimer texts (exempt from the claims scan, pinned by tests) -->
     <string name="legal_withdraw_body" translatable="false">You\'ll return to the welcome screen and the app will stop processing your health data. Your existing entries stay on this device until you delete them.</string>
     <string name="legal_report_footer">Self-tracked, not diagnostic · Endo-App</string>
@@ -450,6 +550,10 @@
     <string name="date_pattern_weekday_month_day">EEE, MMM d</string>
     <string name="date_pattern_weekday_month_day_year">EEE, MMM d, yyyy</string>
     <string name="date_pattern_month_day_year">MMM d, yyyy</string>
+
+    <!-- Date patterns for the calendar -->
+    <string name="date_pattern_month_year">MMMM yyyy</string>
+    <string name="date_pattern_weekday_month_day_full">EEEE, MMMM d</string>
 
     <!-- Not shown anywhere: the language this file is in (AppStrings.languageTag) -->
     <string name="app_language_tag">en</string>

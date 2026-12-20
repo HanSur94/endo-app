@@ -36,6 +36,12 @@ sealed interface TrackingRoute {
 
     /** The PDF report builder, reached from the Settings "Export report" entry (Phase 24). */
     data object Report : TrackingRoute
+
+    /** "Your progress": the logged-days calendar and runs, reached from the Home week card. */
+    data object Progress : TrackingRoute
+
+    /** The companion picker, reached from the Home companion badge and the progress screen. */
+    data object Companions : TrackingRoute
 }
 
 /**
@@ -75,6 +81,8 @@ class TrackingBackStack(initial: List<TrackingRoute>) {
             TrackingRoute.HealthImport -> "HC"
             TrackingRoute.ExportImport -> "EX"
             TrackingRoute.Report -> "RP"
+            TrackingRoute.Progress -> "PG"
+            TrackingRoute.Companions -> "CP"
         }
 
         private fun decode(token: String): TrackingRoute = when {
@@ -84,6 +92,8 @@ class TrackingBackStack(initial: List<TrackingRoute>) {
             token == "HC" -> TrackingRoute.HealthImport
             token == "EX" -> TrackingRoute.ExportImport
             token == "RP" -> TrackingRoute.Report
+            token == "PG" -> TrackingRoute.Progress
+            token == "CP" -> TrackingRoute.Companions
             token.startsWith("D:") -> TrackingRoute.DayLog(token.removePrefix("D:").toLong())
             else -> TrackingRoute.LogHome
         }

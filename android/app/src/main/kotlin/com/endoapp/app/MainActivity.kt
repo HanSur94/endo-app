@@ -47,6 +47,7 @@ class MainActivity : ComponentActivity() {
                     insightsCoordinator = dependencies.insightsCoordinator,
                     exploreScatterRouter = dependencies.exploreScatterRouter,
                     writeScope = dependencies.applicationScope,
+                    wellbeing = dependencies.wellbeingSettings,
                 )
             }
         }
