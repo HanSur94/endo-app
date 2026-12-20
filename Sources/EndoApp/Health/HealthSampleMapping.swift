@@ -84,6 +84,11 @@ enum HealthSampleMapping {
     /// Sums ONLY the asleep segments and returns total hours (seconds / 3600). `inBed`/`awake`/unknown
     /// segments are excluded; an empty input is 0. Total + defensive (T-09-02) — an unknown stage value
     /// is simply not counted, never a crash.
+    /// Whether a sleep-analysis category value is one of the ASLEEP stages (not in-bed, not awake).
+    static func isAsleep(sleepAnalysisValue value: Int) -> Bool {
+        asleepRawValues.contains(value)
+    }
+
     static func nightlyAsleepHours(_ segments: [SleepSegmentValue]) -> Double {
         segments
             .filter { asleepRawValues.contains($0.value) }

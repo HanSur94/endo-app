@@ -38,6 +38,8 @@ final class InsightsCoordinator {
 
     /// Read the per-day snapshots. Async: the app reads them on a background context (issue #39).
     private let loadSnapshots: () async throws -> [DaySnapshot]
+    /// The engine's extra inputs: the no-cycle periods and the medication names (issues #28, #30).
+    private let loadContext: () async throws -> InsightsContext
     /// Read the dismissed signalKeys on the MAIN actor (repo.dismissedSignalKeys()).
     private let loadDismissed: () throws -> Set<String>
     /// Persist a dismissal on the MAIN actor THROUGH THE COORDINATOR'S OWN context (repo.dismissInsight),
@@ -53,7 +55,7 @@ final class InsightsCoordinator {
     private let now: () -> Date
     /// The PURE engine seam (snapshots, asOf, dismissed) → [Insight]. Defaults to the real
     /// `InsightsEngine`. Captured by the `Task.detached` closure (all inputs are `Sendable` value types).
-    private let engine: @Sendable ([DaySnapshot], Date, Set<String>) -> [Insight]
+    private let engine: @Sendable ([DaySnapshot], Date, Set<String>, InsightsContext) -> [Insight]
     /// The debounce sleep seam (defaults to a real ~400ms `Task.sleep`). Injected so tests drive it.
     private let sleep: @Sendable () async -> Void
 
@@ -69,18 +71,20 @@ final class InsightsCoordinator {
     init(
         loadSnapshots: @escaping () async throws -> [DaySnapshot],
         loadDismissed: @escaping () throws -> Set<String>,
+        loadContext: @escaping () async throws -> InsightsContext = { InsightsContext() },
         persist: @escaping ([Insight], Date, String) -> Void,
         loadCache: @escaping () -> [Insight],
         now: @escaping () -> Date,
         persistDismissal: @escaping (String) throws -> Void = { _ in },
-        engine: @escaping @Sendable ([DaySnapshot], Date, Set<String>) -> [Insight] = { snaps, asOf, dismissed in
-            InsightsEngine.insights(from: snaps, asOf: asOf, dismissed: dismissed)
+        engine: @escaping @Sendable ([DaySnapshot], Date, Set<String>, InsightsContext) -> [Insight] = { snaps, asOf, dismissed, context in
+            InsightsEngine.insights(from: snaps, asOf: asOf, dismissed: dismissed, context: context)
         },
         sleep: @escaping @Sendable () async -> Void = {
             try? await Task.sleep(for: .milliseconds(400))
         }
     ) {
         self.loadSnapshots = loadSnapshots
+        self.loadContext = loadContext
         self.loadDismissed = loadDismissed
         self.persist = persist
         self.loadCache = loadCache
@@ -145,13 +149,14 @@ final class InsightsCoordinator {
         // background context, so a long history no longer blocks the main thread after every edit. The
         // small dismissed set is still read on the main actor.
         guard let snapshots = try? await loadSnapshots(),
+              let context = try? await loadContext(),
               let dismissed = try? loadDismissed() else { return }
 
         // The fingerprint digests every day's content and the as-of day (issue #38), so an edit to an
         // existing day or the date rolling over is a miss. Digesting a long history is done off-main.
         let asOf = now()
         let fingerprint = await Task.detached(priority: .userInitiated) {
-            InsightFingerprint.make(snapshots: snapshots, dismissed: dismissed, asOf: asOf)
+            InsightFingerprint.make(snapshots: snapshots, dismissed: dismissed, asOf: asOf, context: context)
         }.value
         // Cache HIT: the inputs are identical to the last recompute → skip the engine entirely (D-04).
         guard fingerprint != lastFingerprint else { return }
@@ -162,7 +167,7 @@ final class InsightsCoordinator {
         // OFF-MAIN (SC2 / Pitfall 4): snapshots + dismissed are Sendable value types and cross into the
         // detached task with no friction; the engine is pure. This is the ONLY work off the main actor.
         let fresh = await Task.detached(priority: .userInitiated) {
-            engine(snapshots, asOf, dismissed)
+            engine(snapshots, asOf, dismissed, context)
         }.value
 
         // Back on the @MainActor: publish + stamp the fingerprint + persist + clear the flag (D-13).

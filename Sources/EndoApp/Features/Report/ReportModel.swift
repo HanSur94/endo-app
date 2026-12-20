@@ -220,9 +220,12 @@ struct ReportModel: Equatable, Sendable {
         // the PURE CycleMath (never re-derive), then map the CycleSummary onto the three-state enum
         // EXACTLY as CycleSummaryView does (suppressed / !hasEnoughData → notEnoughData / else derived).
         let suppressed = try repository.isSuppressed()
+        // Bleeding logged during an earlier no-cycle period does not feed the estimate (issue #28).
+        let lastNoCycleEnd = try repository.noCyclePeriods().compactMap(\.end).max()
         let bleedingInRange = try repository.bleedingDays()
             .filter { $0.hadFlow && Self.dayInRange($0.day, range: range, calendar: cal) }
             .map(\.day)
+            .filter { day in lastNoCycleEnd.map { day > $0 } ?? true }
         let cycleSummary = CycleMath.summarize(
             bleedingDays: bleedingInRange, isSuppressed: suppressed, today: range.end, calendar: cal)
         let cycle = cycleSection(from: cycleSummary)

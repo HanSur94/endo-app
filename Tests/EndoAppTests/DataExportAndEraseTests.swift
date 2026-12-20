@@ -74,23 +74,35 @@ struct DataExportAndEraseTests {
         try repo.addMedication(name: "Ibuprofen", note: nil)
         try repo.setSuppressed(true)
         try repo.dismissInsight(signalKey: "k")
-        context.insert(SchemaV1.ImportedSample(hkSampleUUID: UUID().uuidString, day: day))
-        context.insert(SchemaV1.CachedInsight())
+        context.insert(CurrentSchema.ImportedSample(hkSampleUUID: UUID().uuidString, day: day))
+        context.insert(CurrentSchema.CachedInsight())
         try context.save()
+        // The local store: an imported Health day and the insight cache.
+        let key = DayKey.key(for: day)
+        try repo.replaceImportedDays(domain: .sleep, in: key...key,
+                                     with: [ImportedDayValue(dayKey: key, domain: .sleep, payload: .sleep(hours: 7))])
+        try repo.replaceCachedInsights([], computedAt: .now, fingerprint: "fp")
+        let local = ModelContext(LocalStore.container(for: context.container))
+        local.insert(LocalSchema.InsightCacheEntry(signalKey: "k", kindRaw: "trend", windowRaw: "last30",
+                                                   payload: Data(), computedAt: .now, fingerprint: "fp"))
+        try local.save()
 
         try repo.eraseAllData()
 
         var left = 0
-        left += try context.fetchCount(FetchDescriptor<SchemaV1.DayEntry>())
-        left += try context.fetchCount(FetchDescriptor<SchemaV1.BleedingEvent>())
-        left += try context.fetchCount(FetchDescriptor<SchemaV1.TreatmentState>())
-        left += try context.fetchCount(FetchDescriptor<SchemaV1.SymptomReading>())
-        left += try context.fetchCount(FetchDescriptor<SchemaV1.PainPoint>())
-        left += try context.fetchCount(FetchDescriptor<SchemaV1.FactorReading>())
-        left += try context.fetchCount(FetchDescriptor<SchemaV1.Medication>())
-        left += try context.fetchCount(FetchDescriptor<SchemaV1.DismissedInsight>())
-        left += try context.fetchCount(FetchDescriptor<SchemaV1.CachedInsight>())
-        left += try context.fetchCount(FetchDescriptor<SchemaV1.ImportedSample>())
+        left += try context.fetchCount(FetchDescriptor<CurrentSchema.DayEntry>())
+        left += try context.fetchCount(FetchDescriptor<CurrentSchema.BleedingEvent>())
+        left += try context.fetchCount(FetchDescriptor<CurrentSchema.TreatmentState>())
+        left += try context.fetchCount(FetchDescriptor<CurrentSchema.SymptomReading>())
+        left += try context.fetchCount(FetchDescriptor<CurrentSchema.PainPoint>())
+        left += try context.fetchCount(FetchDescriptor<CurrentSchema.FactorReading>())
+        left += try context.fetchCount(FetchDescriptor<CurrentSchema.Medication>())
+        left += try context.fetchCount(FetchDescriptor<CurrentSchema.DismissedInsight>())
+        left += try context.fetchCount(FetchDescriptor<CurrentSchema.CachedInsight>())
+        left += try context.fetchCount(FetchDescriptor<CurrentSchema.ImportedSample>())
+        let localAfter = ModelContext(LocalStore.container(for: context.container))
+        left += try localAfter.fetchCount(FetchDescriptor<LocalSchema.HealthDayRecord>())
+        left += try localAfter.fetchCount(FetchDescriptor<LocalSchema.InsightCacheEntry>())
         #expect(left == 0)
         #expect(try repo.isSuppressed() == false)
         #expect(try DataExportCSV.make(context: context) == DataExportCSV.header.joined(separator: ",") + "\r\n")
@@ -98,6 +110,6 @@ struct DataExportAndEraseTests {
 
     // The erase must cover every model the store holds; a model added later has to be added there too.
     @Test func eraseAll_coversEveryModelOfTheCurrentSchema() {
-        #expect(SchemaV6.models.count == 10)
+        #expect(CurrentSchema.models.count == 10)
     }
 }

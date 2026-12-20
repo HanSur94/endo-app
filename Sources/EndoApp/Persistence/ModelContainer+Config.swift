@@ -25,6 +25,14 @@ enum SyncMode {
     static func resolve(_ availability: AccountAvailability) -> SyncMode {
         availability.isICloudAvailable ? .cloudKit : .localOnly
     }
+
+    /// Account- AND consent-aware resolution (issue #34): the entries are mirrored to iCloud only
+    /// while the user has given consent. `eraseUploadPending` keeps sync on for the short time a
+    /// "withdraw and erase" needs to upload its deletions (see `SyncConsent`).
+    static func resolve(_ availability: AccountAvailability, consented: Bool, eraseUploadPending: Bool = false) -> SyncMode {
+        guard consented || eraseUploadPending else { return .localOnly }
+        return resolve(availability)
+    }
 }
 
 /// The CloudKit container identifier for the private database (D-02/D-21). MUST match the
@@ -32,10 +40,10 @@ enum SyncMode {
 /// the caller resolved `syncMode == .cloudKit`.
 private let cloudKitContainerIdentifier = "iCloud.app.openendo.ios"
 
-/// Builds the app's `ModelContainer` for the CURRENT schema (`SchemaV6`) behind the `SyncMode` flag,
-/// wiring the additive `EndoMigrationPlan` (V1→V2→V3→V4→V5→V6, D-11/D-10/D-14/D-01) so an existing
-/// V1/V2/V3/V4/V5 store migrates forward. SchemaV6 adds the CloudKit-safe `ImportedSample` model
-/// (DATA-05/D-01) for imported Apple Health samples.
+/// Builds the app's `ModelContainer` for the CURRENT schema (`CurrentSchema`) behind the `SyncMode`
+/// flag, wiring the additive `EndoMigrationPlan` so a store written by any earlier version migrates
+/// forward. This is the SYNCED store (the user's entries); derived and device-local data lives in the
+/// separate local store (`LocalStore`).
 ///
 /// - Parameters:
 ///   - inMemory: when `true`, the store is in-memory only (the test seam used by the round-trip
@@ -48,8 +56,7 @@ func makeModelContainer(
     inMemory: Bool = false,
     url: URL? = nil
 ) throws -> ModelContainer {
-    // Bump to SchemaV6 (additive). The migration plan upgrades any existing V1/V2/V3/V4/V5 store.
-    let schema = Schema(versionedSchema: SchemaV6.self)
+    let schema = Schema(versionedSchema: CurrentSchema.self)
 
     // The D-10/D-21 switch: `.private(_:)` ONLY when the CALLER resolved `.cloudKit` (an iCloud account
     // is signed in AND a Team ID is set); `.none` (local-first, no entitlement needed) otherwise. The

@@ -71,7 +71,7 @@ struct DaySnapshotMappingTests {
         let (repo, ctx) = try makeRepo()
         let anchor = Calendar.current.startOfDay(for: day0)
         // Inject a reading with a nil severity directly (the upsert setter always clamps to a value).
-        ctx.insert(SchemaV1.SymptomReading(occurredOn: anchor, typeRaw: EndoApp.SymptomType.fatigue.rawValue, severity: nil))
+        ctx.insert(CurrentSchema.SymptomReading(occurredOn: anchor, typeRaw: EndoApp.SymptomType.fatigue.rawValue, severity: nil))
         try ctx.save()
 
         let snap = try #require(try repo.daySnapshots().first)
@@ -95,8 +95,8 @@ struct DaySnapshotMappingTests {
     @Test func pain_unknownRegion_isDropped_noCrash() throws {
         let (repo, ctx) = try makeRepo()
         let anchor = Calendar.current.startOfDay(for: day0)
-        ctx.insert(SchemaV1.PainPoint(occurredOn: anchor, regionRaw: "not-a-real-region", severity: 4))
-        ctx.insert(SchemaV1.PainPoint(occurredOn: anchor, regionRaw: EndoApp.BodyRegion.hips.rawValue, severity: 2))
+        ctx.insert(CurrentSchema.PainPoint(occurredOn: anchor, regionRaw: "not-a-real-region", severity: 4))
+        ctx.insert(CurrentSchema.PainPoint(occurredOn: anchor, regionRaw: EndoApp.BodyRegion.hips.rawValue, severity: 2))
         try ctx.save()
 
         let snap = try #require(try repo.daySnapshots().first)
@@ -119,7 +119,7 @@ struct DaySnapshotMappingTests {
     @Test func bleeding_nilClots_coalescesToFalse() throws {
         let (repo, ctx) = try makeRepo()
         let anchor = Calendar.current.startOfDay(for: day0)
-        ctx.insert(SchemaV1.BleedingEvent(occurredAt: anchor, flowRaw: EndoApp.FlowIntensity.light.rawValue, clots: nil))
+        ctx.insert(CurrentSchema.BleedingEvent(occurredAt: anchor, flowRaw: EndoApp.FlowIntensity.light.rawValue, clots: nil))
         try ctx.save()
 
         let snap = try #require(try repo.daySnapshots().first)
@@ -185,20 +185,23 @@ struct DaySnapshotMappingTests {
 
     // MARK: - Suppressed propagation
 
-    @Test func suppressed_propagatesOntoEverySnapshot() throws {
+    // Issue #28: a day is suppressed when it lies in a no-cycle period, not because the mode is on now.
+    @Test func suppressed_isSetPerDayFromTheNoCyclePeriods() throws {
         let (repo, _) = try makeRepo()
-        try repo.setStress(2, on: day0)
-        try repo.setStress(5, on: day0.addingTimeInterval(24 * 60 * 60))
+        let today = Calendar.current.startOfDay(for: .now)
+        let earlier = Calendar.current.date(byAdding: .day, value: -30, to: today)!
+        try repo.setStress(2, on: earlier)
+        try repo.setStress(5, on: today)
 
+        // The mode is switched on today: today is in the period, a month ago is not.
         try repo.setSuppressed(true)
-        for snap in try repo.daySnapshots() {
-            #expect(snap.suppressed == true, "After setSuppressed(true), every snapshot is suppressed.")
-        }
+        var snaps = try repo.daySnapshots()
+        #expect(snaps.map(\.suppressed) == [false, true])
 
+        // Switched off again the same day: the period covers no day at all.
         try repo.setSuppressed(false)
-        for snap in try repo.daySnapshots() {
-            #expect(snap.suppressed == false, "After setSuppressed(false), every snapshot is not suppressed.")
-        }
+        snaps = try repo.daySnapshots()
+        #expect(snaps.map(\.suppressed) == [false, false])
     }
 
     // MARK: - Defensive decode
@@ -210,7 +213,7 @@ struct DaySnapshotMappingTests {
         // an unknown SYMPTOM type is DROPPED (see unknownSymptomType_isDropped_notFabricatedAsOther).
         // Log a known symptom alongside so a snapshot exists for the day.
         try repo.upsertSymptom(type: .fatigue, severity: 3, on: anchor)
-        ctx.insert(SchemaV1.FactorReading(occurredOn: anchor, kindRaw: FactorKind.food.rawValue, valueRaw: "not-a-real-tag"))
+        ctx.insert(CurrentSchema.FactorReading(occurredOn: anchor, kindRaw: FactorKind.food.rawValue, valueRaw: "not-a-real-tag"))
         try ctx.save()
 
         let snap = try #require(try repo.daySnapshots().first)
@@ -223,8 +226,8 @@ struct DaySnapshotMappingTests {
         let (repo, ctx) = try makeRepo()
         let anchor = Calendar.current.startOfDay(for: day0)
         // One undecodable-type row + one valid symptom on the same day.
-        ctx.insert(SchemaV1.SymptomReading(occurredOn: anchor, typeRaw: "not-a-real-symptom", severity: 2))
-        ctx.insert(SchemaV1.SymptomReading(occurredOn: anchor, typeRaw: EndoApp.SymptomType.fatigue.rawValue, severity: 4))
+        ctx.insert(CurrentSchema.SymptomReading(occurredOn: anchor, typeRaw: "not-a-real-symptom", severity: 2))
+        ctx.insert(CurrentSchema.SymptomReading(occurredOn: anchor, typeRaw: EndoApp.SymptomType.fatigue.rawValue, severity: 4))
         try ctx.save()
 
         let snap = try #require(try repo.daySnapshots().first)
@@ -239,7 +242,7 @@ struct DaySnapshotMappingTests {
     @Test func nilSymptomType_isDropped_notFabricatedAsOther() throws {
         let (repo, ctx) = try makeRepo()
         let anchor = Calendar.current.startOfDay(for: day0)
-        ctx.insert(SchemaV1.SymptomReading(occurredOn: anchor, typeRaw: nil, severity: 2))
+        ctx.insert(CurrentSchema.SymptomReading(occurredOn: anchor, typeRaw: nil, severity: 2))
         // Keep the day alive with an unrelated signal.
         try repo.setStress(3, on: anchor)
         try ctx.save()

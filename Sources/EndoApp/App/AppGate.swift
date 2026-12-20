@@ -71,6 +71,7 @@ private struct ConsentedShell: View {
     @Environment(\.storeHealth) private var storeHealth
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.healthImportService) private var healthImportService
     @Environment(\.notificationScheduler) private var notificationScheduler
 
     // Apply the Bloom palette to the stock tab bar ONCE (petal-tinted appearance + plum selection) so
@@ -94,19 +95,21 @@ private struct ConsentedShell: View {
         // Issue #32: the same day logged on two devices arrives as two rows after sync. Fold them at
         // launch, on returning to the app, and shortly after the store reports a change from iCloud.
         .task {
-            collapseDuplicates()
+            tidyStore()
             refillReminders()
+            refreshHealth()
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
-                collapseDuplicates()
+                tidyStore()
                 refillReminders()
+                refreshHealth()
             }
         }
         .onReceive(
             NotificationCenter.default.publisher(for: .NSPersistentStoreRemoteChange)
                 .debounce(for: .seconds(3), scheduler: RunLoop.main)
-        ) { _ in collapseDuplicates() }
+        ) { _ in tidyStore() }
     }
 
     /// Reminders are single requests for the coming days (issue #37); each visit to the app fills the
@@ -120,9 +123,20 @@ private struct ConsentedShell: View {
         Task { await scheduler.reschedule(times: times, quietHours: quiet) }
     }
 
-    private func collapseDuplicates() {
-        // Best-effort: a failure leaves the rows as they are and is retried at the next trigger.
-        _ = try? SwiftDataRepository(context: modelContext).collapseDuplicates()
+    /// Day keys for rows from 1.1.0 (#36), duplicate rows from a sync (#32), derived rows 1.1.0 left
+    /// in the synced store (#41). Best-effort: a failure leaves the rows as they are and is retried at
+    /// the next trigger.
+    private func tidyStore() {
+        SwiftDataRepository(context: modelContext).runMaintenance()
+    }
+
+    /// Import what is new in Apple Health when the app comes to the front (issue #40), at most every
+    /// 15 minutes, and only after the user has been through the Health connect step. Reading asks for
+    /// nothing: the permission sheet only ever appears from that step.
+    private func refreshHealth() {
+        guard UserDefaults.standard.bool(forKey: "health.connect.decided") else { return }
+        let service = healthImportService
+        Task { await service.refreshAll(automatic: true) }
     }
 
     private var tabs: some View {

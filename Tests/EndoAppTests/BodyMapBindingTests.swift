@@ -74,10 +74,10 @@ struct BodyMapBindingTests {
     @Test func unknownRegionRaw_decodesNilSafely_noCrash() async throws {
         let container = try makeModelContainer(inMemory: true)
         let ctx = ModelContext(container)
-        ctx.insert(SchemaV1.PainPoint(regionRaw: "not_a_real_region_😈", severity: 3))
+        ctx.insert(CurrentSchema.PainPoint(regionRaw: "not_a_real_region_😈", severity: 3))
         try ctx.save()
 
-        let fetched = try ctx.fetch(FetchDescriptor<SchemaV1.PainPoint>())
+        let fetched = try ctx.fetch(FetchDescriptor<CurrentSchema.PainPoint>())
         #expect(fetched.count == 1)
         // Defensive decode returns nil for an unknown raw — the binding treats nil as "not marked".
         #expect(BodyRegion(raw: fetched.first?.regionRaw) == nil)

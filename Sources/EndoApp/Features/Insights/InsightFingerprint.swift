@@ -29,11 +29,13 @@ enum InsightFingerprint {
     ///   - a SHA-256 digest of every snapshot's full content, in day order, so ANY edit flips it,
     ///   - the day the insights are computed for (the windows "last 7 days" move with it),
     ///   - the dismissed signalKeys, sorted, so set order never matters,
+    ///   - a digest of the no-cycle periods and medication names, when a context is passed,
     ///   - a language other than English (English adds nothing, as before).
     static func make(
         snapshots: [DaySnapshot],
         dismissed: Set<String>,
         asOf: Date? = nil,
+        context: InsightsContext? = nil,
         calendar: Calendar = .current,
         language: InsightLanguage = .current
     ) -> String {
@@ -45,8 +47,29 @@ enum InsightFingerprint {
         let digest = hasher.finalize().map { String(format: "%02x", $0) }.joined()
         let asOfDay = asOf.map { String(Int(calendar.startOfDay(for: $0).timeIntervalSince1970)) } ?? "-"
         let dismissedCanonical = dismissed.sorted().joined(separator: ",")
-        let base = "\(snapshots.count)|\(digest)|\(asOfDay)|\(dismissedCanonical)"
+        var base = "\(snapshots.count)|\(digest)|\(asOfDay)|\(dismissedCanonical)"
+        if let context { base += "|" + contextDigest(context) }
         return language == .en ? base : "\(base)|\(language.rawValue)"
+    }
+
+    /// A digest of the engine's extra inputs (issues #28, #30): moving, ending or removing a no-cycle
+    /// period, or renaming a medication, has to recompute even when no day changed. Only a hash is
+    /// kept, so no medication name ends up in the stored fingerprint.
+    static func contextDigest(_ context: InsightsContext) -> String {
+        var hasher = SHA256()
+        if let periods = context.suppression {
+            hasher.update(data: Data("periods:".utf8))
+            for period in periods.sorted(by: { $0.start < $1.start }) {
+                let end = period.end.map { String(Int($0.timeIntervalSince1970)) } ?? "open"
+                hasher.update(data: Data("\(Int(period.start.timeIntervalSince1970))-\(end);".utf8))
+            }
+        } else {
+            hasher.update(data: Data("periods:flags;".utf8))
+        }
+        for (id, name) in context.medicationNames.sorted(by: { $0.key.uuidString < $1.key.uuidString }) {
+            hasher.update(data: Data("\(id.uuidString)=\(name)\u{1e}".utf8))
+        }
+        return hasher.finalize().prefix(8).map { String(format: "%02x", $0) }.joined()
     }
 
     /// Every stored field of the snapshot with its value, by name (a `nil` stays distinct from a 0), so

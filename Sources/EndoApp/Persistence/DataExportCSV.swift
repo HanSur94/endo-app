@@ -31,33 +31,34 @@ enum DataExportCSV {
 
     /// Build the CSV from everything logged by hand. `calendar` decides which day a row belongs to.
     static func make(context: ModelContext, calendar: Calendar = .current) throws -> String {
-        var days: [Date: Day] = [:]
-        func slot(_ date: Date, _ change: (inout Day) -> Void) {
-            change(&days[calendar.startOfDay(for: date), default: Day()])
+        // Keyed by day key (issue #36); a row without one counts for the day of its stored instant.
+        var days: [String: Day] = [:]
+        func slot(_ key: String?, _ date: Date, _ change: (inout Day) -> Void) {
+            change(&days[DayKey.resolve(key, fallback: date, calendar: calendar), default: Day()])
         }
 
-        for r in try context.fetch(FetchDescriptor<SchemaV1.SymptomReading>()) {
+        for r in try context.fetch(FetchDescriptor<CurrentSchema.SymptomReading>()) {
             guard let raw = r.typeRaw, let severity = r.severity else { continue }
-            slot(r.occurredOn) { $0.symptoms[raw] = max($0.symptoms[raw] ?? 0, severity) }
+            slot(r.dayKey, r.occurredOn) { $0.symptoms[raw] = max($0.symptoms[raw] ?? 0, severity) }
         }
-        for p in try context.fetch(FetchDescriptor<SchemaV1.PainPoint>()) {
+        for p in try context.fetch(FetchDescriptor<CurrentSchema.PainPoint>()) {
             guard let region = p.regionRaw else { continue }
-            slot(p.occurredOn) { $0.pain[region] = max($0.pain[region] ?? 0, p.severity ?? 0) }
+            slot(p.dayKey, p.occurredOn) { $0.pain[region] = max($0.pain[region] ?? 0, p.severity ?? 0) }
         }
-        for e in try context.fetch(FetchDescriptor<SchemaV1.BleedingEvent>()) {
-            slot(e.occurredAt) {
+        for e in try context.fetch(FetchDescriptor<CurrentSchema.BleedingEvent>()) {
+            slot(e.dayKey, e.occurredAt) {
                 if let flow = e.flowRaw { $0.flow = flow }
                 if let clots = e.clots { $0.clots = clots }
             }
         }
-        for entry in try context.fetch(FetchDescriptor<SchemaV1.DayEntry>()) {
-            slot(entry.date) { if let note = entry.note { $0.note = note } }
+        for entry in try context.fetch(FetchDescriptor<CurrentSchema.DayEntry>()) {
+            slot(entry.dayKey, entry.date) { if let note = entry.note { $0.note = note } }
         }
         let medNames = Dictionary(
-            try context.fetch(FetchDescriptor<SchemaV1.Medication>()).map { ($0.id.uuidString, $0.name ?? "") },
+            try context.fetch(FetchDescriptor<CurrentSchema.Medication>()).map { ($0.id.uuidString, $0.name ?? "") },
             uniquingKeysWith: { first, _ in first })
-        for f in try context.fetch(FetchDescriptor<SchemaV1.FactorReading>()) {
-            slot(f.occurredOn) { day in
+        for f in try context.fetch(FetchDescriptor<CurrentSchema.FactorReading>()) {
+            slot(f.dayKey, f.occurredOn) { day in
                 switch FactorKind(raw: f.kindRaw) {
                 case .food:
                     if let tag = f.valueRaw { day.food.insert(tag) }
@@ -88,11 +89,10 @@ enum DataExportCSV {
             }
         }
 
-        let dayFormat = Date.ISO8601FormatStyle(timeZone: calendar.timeZone).year().month().day()
         var lines = [header.map(escape).joined(separator: ",")]
         for date in days.keys.sorted() {
             guard let day = days[date] else { continue }
-            var cells: [String] = [date.formatted(dayFormat), day.flow ?? "", day.clots.map { $0 ? "yes" : "no" } ?? ""]
+            var cells: [String] = [date, day.flow ?? "", day.clots.map { $0 ? "yes" : "no" } ?? ""]
             cells += SymptomType.allCases.map { day.symptoms[$0.rawValue].map(String.init) ?? "" }
             cells += [
                 day.pain.keys.sorted().map { "\($0):\(day.pain[$0] ?? 0)" }.joined(separator: "; "),

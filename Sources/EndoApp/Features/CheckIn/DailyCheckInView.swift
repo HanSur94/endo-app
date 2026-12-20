@@ -78,7 +78,7 @@ struct DailyCheckInView: View {
     @State private var sleepHours: Double = 0
     @State private var sleepHoursSet = false
     @State private var sleepQuality: SleepQuality?
-    @State private var savedMeds: [SchemaV1.Medication] = []
+    @State private var savedMeds: [CurrentSchema.Medication] = []
     @State private var medsTaken: Set<UUID> = []
     @State private var tookPRN = false
     @State private var loggingStress = false
@@ -529,59 +529,45 @@ struct DailyCheckInView: View {
     }
 
     /// Pre-load today's existing state + the saved-med list so a re-opened check-in shows current
-    /// values (mirrors `DayLogEditorView.loadExistingState`).
+    /// values (the same read as the day editor: `SwiftDataRepository.dayForm`).
     private func loadExistingState() {
         guard !didLoad else { return }
         didLoad = true
-        let cal = Calendar.current
-        // One day's rows only (issue #39), not the whole table.
-        let (start, end) = SwiftDataRepository.dayBounds(today)
         let repo = repository
-
-        let readings = (try? modelContext.fetch(FetchDescriptor<SchemaV1.SymptomReading>(
-            predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))) ?? []
-        for reading in readings where cal.isDate(reading.occurredOn, inSameDayAs: today) {
-            if let raw = reading.typeRaw, let value = SymptomType(rawValue: raw) {
-                severities[value] = reading.severity ?? 6
-            }
-        }
-
-        let points = (try? modelContext.fetch(FetchDescriptor<SchemaV1.PainPoint>(
-            predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))) ?? []
-        for point in points where cal.isDate(point.occurredOn, inSameDayAs: today) {
-            if let region = BodyRegion(raw: point.regionRaw) {
-                painSeverities[region] = point.severity ?? 6
-            }
-        }
-
-        let events = (try? modelContext.fetch(FetchDescriptor<SchemaV1.BleedingEvent>(
-            predicate: #Predicate { $0.occurredAt >= start && $0.occurredAt < end }))) ?? []
-        if let dayEvent = events.first(where: { cal.isDate($0.occurredAt, inSameDayAs: today) }) {
-            flow = FlowIntensity(raw: dayEvent.flowRaw)
-            clots = dayEvent.clots ?? false
-        }
-
         savedMeds = (try? repo.savedMedications()) ?? []
-        if let factorDay = try? repo.factorDay(on: today) {
-            foodTags = Set(factorDay.foodTags)
-            foodNote = factorDay.foodNote ?? ""
-            activityType = factorDay.activityType
-            if let minutes = factorDay.activityMinutes { activityMinutes = minutes }
-            activityIntensity = factorDay.activityIntensity
-            if let hours = factorDay.sleepHours {
-                sleepHours = hours
-                sleepHoursSet = true
-            }
-            sleepQuality = factorDay.sleepQuality
-            medsTaken = Set(factorDay.medicationsTaken)
-            tookPRN = factorDay.tookPRN
-            if let loggedStress = factorDay.stress {
-                stress = loggedStress
-                loggingStress = true
-            }
-            mood = factorDay.mood
-            emotions = Set(factorDay.emotions)
-        }
+        if let form = try? repo.dayForm(on: today) { show(form) }
+    }
+
+    /// The screen's state as the shared day form (issue #50).
+    private var draft: DayForm {
+        DayForm(severities: severities, painSeverities: painSeverities, flow: flow, clots: clots, note: "",
+                foodTags: foodTags, foodNote: foodNote, activityType: activityType,
+                activityMinutes: activityMinutes, activityIntensity: activityIntensity,
+                sleepHours: sleepHours, sleepHoursSet: sleepHoursSet, sleepQuality: sleepQuality,
+                medsTaken: medsTaken, tookPRN: tookPRN, loggingStress: loggingStress,
+                stress: stress, mood: mood, emotions: emotions)
+    }
+
+    /// Show a stored day form on the screen.
+    private func show(_ form: DayForm) {
+        severities = form.severities
+        painSeverities = form.painSeverities
+        flow = form.flow
+        clots = form.clots
+        foodTags = form.foodTags
+        foodNote = form.foodNote
+        activityType = form.activityType
+        activityMinutes = form.activityMinutes
+        activityIntensity = form.activityIntensity
+        sleepHours = form.sleepHours
+        sleepHoursSet = form.sleepHoursSet
+        sleepQuality = form.sleepQuality
+        medsTaken = form.medsTaken
+        tookPRN = form.tookPRN
+        loggingStress = form.loggingStress
+        stress = form.stress
+        mood = form.mood
+        emotions = form.emotions
     }
 
     /// Whether the user touched ANYTHING worth committing as data (drives the empty-confirm path, D-15).
@@ -610,46 +596,8 @@ struct DailyCheckInView: View {
         do {
             try repo.saveTogether {
         if hadInput {
-            // Symptoms (events): upsert selected, remove deselected.
-            for type in SymptomType.allCases {
-                if let severity = severities[type] {
-                    try repo.upsertSymptom(type: type, severity: severity, on: today)
-                } else {
-                    try repo.removeSymptom(type: type, on: today)
-                }
-            }
-            // Pain areas: a marked region writes a PainPoint; an unmarked region is removed
-            // (mirrors DayLogEditorView — the loaded draft keeps existing marks intact).
-            for region in BodyRegion.allCases {
-                if let severity = painSeverities[region] {
-                    try repo.setPainPoint(region: region, severity: severity, on: today)
-                } else {
-                    try repo.removePainPoint(region: region, on: today)
-                }
-            }
-            // Bleeding (event): nil flow clears the day's bleeding.
-            try repo.setBleeding(intensity: flow, clots: flow == nil ? false : clots, on: today)
-            // Lifestyle factors — same setters as the detailed editor; nil-able drafts clear honestly.
-            try repo.setFood(
-                tags: Array(foodTags),
-                freeText: foodNote.isEmpty ? nil : foodNote,
-                on: today)
-            try repo.setActivity(
-                type: activityType,
-                minutes: activityType == nil ? nil : activityMinutes,
-                intensity: activityType == nil ? nil : activityIntensity,
-                on: today)
-            try repo.setSleep(
-                hours: sleepHoursSet ? sleepHours : nil,
-                quality: sleepQuality,
-                on: today)
-            for med in savedMeds {
-                try repo.setMedicationTaken(medID: med.id, taken: medsTaken.contains(med.id), on: today)
-            }
-            try repo.setPRN(tookPRN, on: today)
-            try repo.setStress(loggingStress ? stress : nil, on: today)
-            try repo.setMood(mood, on: today)
-            try repo.setEmotions(Array(emotions), on: today)
+            // The same write as the detailed editor; unset fields clear honestly.
+            try repo.write(draft, medications: savedMeds.map(\.id), on: today)
             // Always anchor a DayEntry so the day appears in the Home @Query(DayEntry) history.
             try repo.checkInMarker(on: today)
         } else {

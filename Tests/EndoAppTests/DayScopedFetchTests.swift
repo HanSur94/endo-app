@@ -38,17 +38,17 @@ struct DayScopedFetchTests {
             (nextDay, 4),
         ]
         for (stamp, severity) in stamps {
-            let reading = SchemaV1.SymptomReading()
+            let reading = CurrentSchema.SymptomReading()
             reading.occurredOn = stamp
             reading.typeRaw = SymptomType.fatigue.rawValue
             reading.severity = severity
             context.insert(reading)
 
-            let factor = SchemaV1.FactorReading()
+            let factor = CurrentSchema.FactorReading()
             factor.occurredOn = stamp
             context.insert(factor)
 
-            let point = SchemaV1.PainPoint()
+            let point = CurrentSchema.PainPoint()
             point.occurredOn = stamp
             point.severity = severity
             context.insert(point)

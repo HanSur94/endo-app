@@ -36,7 +36,7 @@ enum CloudKitSchemaInitializer {
             }
         }
 
-        guard let model = NSManagedObjectModel.makeManagedObjectModel(for: SchemaV6.models) else {
+        guard let model = NSManagedObjectModel.makeManagedObjectModel(for: CurrentSchema.models) else {
             throw InitError.modelUnavailable
         }
 

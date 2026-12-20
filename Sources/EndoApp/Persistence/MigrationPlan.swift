@@ -15,14 +15,14 @@
 import Foundation
 import SwiftData
 
-/// The app's schema migration plan: V1 → V2 → V3 → V4 → V5 → V6, all lightweight (additive only). No custom hooks.
+/// The app's schema migration plan: V1 → … → V7, all lightweight (additive only). No custom hooks.
 enum EndoMigrationPlan: SchemaMigrationPlan {
     static var schemas: [any VersionedSchema.Type] {
-        [SchemaV1.self, SchemaV2.self, SchemaV3.self, SchemaV4.self, SchemaV5.self, SchemaV6.self]
+        [SchemaV1.self, SchemaV2.self, SchemaV3.self, SchemaV4.self, SchemaV5.self, SchemaV6.self, SchemaV7.self]
     }
 
     static var stages: [MigrationStage] {
-        [v1toV2, v2toV3, v3toV4, v4toV5, v5toV6]
+        [v1toV2, v2toV3, v3toV4, v4toV5, v5toV6, v6toV7]
     }
 
     /// Purely additive → lightweight. NEVER `.custom` (its hooks don't fire under CloudKit, Phase 4).
@@ -59,5 +59,15 @@ enum EndoMigrationPlan: SchemaMigrationPlan {
     static let v5toV6 = MigrationStage.lightweight(
         fromVersion: SchemaV5.self,
         toVersion: SchemaV6.self
+    )
+
+    /// V6 → V7 (issues #35/#36): the first step onto model classes of their own (`SchemaV7.*`). The delta
+    /// is six new optional `dayKey` columns, so lightweight is correct AND sufficient. Existing rows get
+    /// their key at RUNTIME (`SwiftDataRepository.backfillDayKeys`), never in a custom stage: custom
+    /// stage hooks do not run reliably on a CloudKit-mirrored store, and rows that arrive later from a
+    /// device still on 1.1.0 need the same backfill anyway.
+    static let v6toV7 = MigrationStage.lightweight(
+        fromVersion: SchemaV6.self,
+        toVersion: SchemaV7.self
     )
 }

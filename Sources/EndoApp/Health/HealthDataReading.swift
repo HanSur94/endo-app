@@ -5,10 +5,14 @@
 //
 // SWIFT 6 SEAM CONTRACT (RESEARCH Pitfall 2 / threat T-09-04): the protocol is `Sendable`, and the only
 // `HK*` type it references is `HKQueryAnchor` — an OPAQUE, resumable cursor (NSSecureCoding) treated as
-// a black box by callers. Every ESCAPING position is a value type: `[ImportedSampleValue]` (Sendable
-// value structs), `[UUID]` (deletions), and the opaque anchor. No `HKSample`/`HKHealthStore` ever
+// a black box by callers. Every ESCAPING position is a value type: `[HealthSample]` (Sendable
+// value structs) and the opaque anchor. No `HKSample`/`HKHealthStore` ever
 // crosses this boundary — the real conformer maps samples to values INSIDE its isolation domain before
 // returning.
+//
+// TWO STEPS (issue #40): `changes` asks HealthKit what is new since the stored anchor; `samples` then
+// reads the affected days in full, so each day can be aggregated from ALL of its samples (merged sleep
+// intervals need the whole night, not just the newly added segment).
 //
 // READ-STATUS HONESTY CONTRACT (RESEARCH Pitfall 1, the SC3 anchor): a successful return from
 // `requestAuthorization(for:)` does NOT mean "granted" for READ types — Apple deliberately hides read
@@ -40,14 +44,25 @@ protocol HealthDataReading: Sendable {
     /// (Pitfall 1). Callers then loop `importNew(for:)` per domain.
     func requestAuthorization() async throws
 
-    /// Pulls new/changed samples for `domain` since `anchor` (D-09 incremental; `anchor == nil` ⇒ the
-    /// D-13 first-grant 365-day backfill, decided inside the conformer). Returns the Sendable triple:
-    ///   - `values`:    mapped `ImportedSampleValue` structs (NO `HKSample` escapes — Pitfall 2)
-    ///   - `deleted`:   the `HKSample.uuid`s of samples HealthKit reports as deleted (Pitfall 5)
-    ///   - `newAnchor`: the resumable cursor to persist for the next incremental pull (D-09)
-    /// An empty `values` means "contribute nothing" — it is NOT a signal of "no symptoms" (Pitfall 1).
-    func pull(
-        _ domain: HealthDomain,
-        since anchor: HKQueryAnchor?
-    ) async throws -> (values: [ImportedSampleValue], deleted: [UUID], newAnchor: HKQueryAnchor?)
+    /// What changed in `domain` since `anchor` (D-09; `anchor == nil` ⇒ everything in the backfill
+    /// window counts as new). Cheap: it reports WHEN the new samples are and WHETHER anything was
+    /// deleted, not the samples themselves. The caller then reads the affected days with `samples`.
+    func changes(_ domain: HealthDomain, since anchor: HKQueryAnchor?) async throws -> HealthChanges
+
+    /// Every sample of `domain` that overlaps `interval`, mapped to `Sendable` values (NO `HKSample`
+    /// escapes — Pitfall 2). An empty result means "contribute nothing" — it is NOT a signal of
+    /// "no symptoms" (Pitfall 1).
+    func samples(_ domain: HealthDomain, in interval: DateInterval) async throws -> [HealthSample]
+}
+
+/// The answer of an anchored "what changed" query (issue #40).
+struct HealthChanges: Sendable {
+    /// The time span covered by the samples added since the anchor; `nil` when none were added.
+    var addedSpan: DateInterval?
+    /// HealthKit reported deleted samples. Their dates are not known, so the whole window is re-read.
+    var hasDeletions: Bool
+    /// The resumable cursor to keep once the affected days are stored (D-09).
+    var newAnchor: HKQueryAnchor?
+
+    var isEmpty: Bool { addedSpan == nil && !hasDeletions }
 }

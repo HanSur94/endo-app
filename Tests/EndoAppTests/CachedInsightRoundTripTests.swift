@@ -91,18 +91,32 @@ struct CachedInsightRoundTripTests {
         // One good insight (via the CRUD path) + one row with a deliberately non-decodable blob.
         try repo.replaceCachedInsights([insight(signalKey: "symptom.pelvicPain.severity")],
                                        computedAt: .now, fingerprint: "fp-1")
-        context.insert(SchemaV1.CachedInsight(
+        let local = ModelContext(LocalStore.container(for: container))
+        local.insert(LocalSchema.InsightCacheEntry(
             signalKey: "corrupt.row",
             kindRaw: "trend",
             windowRaw: "last30",
             payload: Data([0x00, 0x01, 0x02, 0xFF]),   // not valid JSON for an Insight
             computedAt: .now,
             fingerprint: "fp-1"))
-        try context.save()
+        try local.save()
 
         // The corrupt row is compactMap-skipped (T-08-04) — load returns only the good insight, no crash.
         let loaded = try repo.loadCachedInsights()
         #expect(loaded.count == 1)
         #expect(loaded.first?.signalKey == "symptom.pelvicPain.severity")
+    }
+
+    // Issue #41: the cache is kept in the local store, never in the synced one.
+    @Test func cacheRowsAreNotInTheSyncedStore() throws {
+        let container = try makeModelContainer(inMemory: true)
+        let repo = SwiftDataRepository(context: ModelContext(container))
+        try repo.replaceCachedInsights([insight(signalKey: "a"), insight(signalKey: "b")], computedAt: .now, fingerprint: "fp")
+
+        #expect(try ModelContext(container).fetchCount(FetchDescriptor<CurrentSchema.CachedInsight>()) == 0)
+        let local = ModelContext(LocalStore.container(for: container))
+        #expect(try local.fetchCount(FetchDescriptor<LocalSchema.InsightCacheEntry>()) == 2)
+        // Another repository on the same store (a view, a later launch) reads the same cache.
+        #expect(try SwiftDataRepository(context: ModelContext(container)).loadCachedInsights().count == 2)
     }
 }

@@ -1,8 +1,7 @@
-// Requirement: DATA-05 (Phase 9) — the Sendable value contracts that cross the `HealthDataReading`
-// seam. NOTHING here references an `HK*` type: this file imports ONLY Foundation (RESEARCH Pitfall 2 /
-// threat T-09-04). A non-`Sendable` `HKSample`/`HKHealthStore` must NEVER escape the isolation domain —
-// the reader maps samples to THESE structs BEFORE resuming its continuation, so only value types,
-// UUIDs, and the opaque anchor leave the boundary.
+// Requirement: DATA-05 (Phase 9) — the Sendable value contracts of the Health import. NOTHING here
+// references an `HK*` type: this file imports ONLY Foundation (RESEARCH Pitfall 2 / threat T-09-04).
+// A non-`Sendable` `HKSample`/`HKHealthStore` must NEVER escape the isolation domain — the reader maps
+// samples to `HealthSample` values BEFORE resuming its continuation.
 //
 // PROVENANCE (D-03): `ValueSource` is the per-field "where did this come from" flag the merge in 09-02
 // stamps onto each `DaySnapshot` field so the UI can render the "from Apple Health" badge.
@@ -28,32 +27,53 @@ struct DaySnapshotSource: Sendable, Equatable {
     var food: ValueSource?
 }
 
-/// The value-typed payload for one imported sample, one case per `HealthDomain`. Every associated value
-/// is a plain `Sendable` value (no `HK*`). `Equatable` so the mapping tests can assert exact outputs.
+/// One raw Health sample as it crosses the `HealthDataReading` seam: a pure `Sendable` value, no `HK*`
+/// type. Deliberately small: when it happened and the one thing this app reads from it.
+struct HealthSample: Sendable, Equatable {
+    /// The stable `HKSample.uuid`.
+    let uuid: UUID
+    let start: Date
+    let end: Date
+    let kind: Kind
+
+    enum Kind: Sendable, Equatable {
+        /// Cycle (D-14): a menstrual-flow sample that maps to a flow intensity ("no flow" is dropped
+        /// by the reader, never fabricated).
+        case flow(FlowIntensity)
+        /// Sleep (D-15): one sleep-analysis segment in an ASLEEP stage (in-bed and awake segments are
+        /// dropped by the reader).
+        case asleep
+        /// Workouts (D-15): the mapped activity type; the duration is `end - start`.
+        case workout(ActivityType)
+        /// Nutrition (D-16): a dietary-energy sample. Only its existence is used ("ate that day").
+        case dietaryEnergy
+    }
+
+    init(uuid: UUID = UUID(), start: Date, end: Date, kind: Kind) {
+        self.uuid = uuid
+        self.start = start
+        self.end = end
+        self.kind = kind
+    }
+}
+
+/// The value of ONE calendar day in ONE domain, aggregated from that day's samples (issue #40). This
+/// is what the local store keeps: one row per day and domain instead of one per sample.
 enum ImportedPayload: Sendable, Equatable {
-    /// Cycle (D-14): the `FlowIntensity` raw string (e.g. "light"/"medium"). Stored raw so an
-    /// unrecognized HK flow value can be dropped upstream (mapping returns nil) rather than fabricated.
+    /// Cycle: the day's flow (the heaviest reported that day), as the `FlowIntensity` raw string.
     case cycle(flowRaw: String)
-    /// Sleep (D-15): nightly asleep hours + the coarse mapped quality.
-    case sleep(hours: Double, quality: SleepQuality)
-    /// Workouts (D-15): the mapped `ActivityType` + workout minutes.
+    /// Sleep: the night's asleep hours, overlapping sources merged, counted for the wake-up day.
+    case sleep(hours: Double)
+    /// Workouts: the day's total minutes (overlaps merged) and the type of the longest session.
     case workout(type: ActivityType, minutes: Double)
-    /// Nutrition (D-16): presence-only — `true` means dietary-energy samples existed that day
-    /// ("ate that day"). NEVER a fabricated FoodTag or a micronutrient breakdown.
+    /// Nutrition: presence only. NEVER a fabricated FoodTag or a micronutrient breakdown.
     case nutrition(ateThatDay: Bool)
 }
 
-/// One imported sample as it crosses the seam — a pure `Sendable` value (RESEARCH Pitfall 2). The
-/// reader produces these; the persistence layer (09-02) upserts them into `ImportedSample` rows keyed
-/// by `hkUUID` (the stable `HKSample.uuid` dedupe key — RESEARCH Pitfall 5).
-struct ImportedSampleValue: Sendable, Equatable {
-    /// The stable `HKSample.uuid` — the dedupe key so re-pulls / cross-device mirroring collapse
-    /// harmlessly (RESEARCH Pitfall 5). The only thing tying this value back to a HealthKit sample.
-    let hkUUID: UUID
-    /// The start-of-day bucket (`Calendar.startOfDay`) the sample belongs to — the merge key.
-    let day: Date
-    /// Which domain produced this sample.
+/// One aggregated day as the import service hands it to the store.
+struct ImportedDayValue: Sendable, Equatable {
+    /// The calendar day, `yyyy-MM-dd`. For sleep: the wake-up day.
+    let dayKey: String
     let domain: HealthDomain
-    /// The value-typed payload (one case per domain).
     let payload: ImportedPayload
 }

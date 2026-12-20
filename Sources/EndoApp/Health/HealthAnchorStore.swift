@@ -73,4 +73,26 @@ struct HealthAnchorStore {
             kv.set(data, forKey: key(for: domain))
         }
     }
+
+    // MARK: - Import format (issue #40/#41)
+
+    /// 1.1.0 kept one synced row per Health sample. From format 2 on the import keeps one LOCAL row per
+    /// day and domain, in a store that starts empty. The anchors saved by 1.1.0 would make the first
+    /// import skip everything already seen, so they are discarded once and the first import reads the
+    /// whole window again.
+    static let currentFormat = 2
+    private static let formatKey = "health.import.format"
+
+    /// Discard anchors written for an older import format. Safe to call on every launch.
+    func resetAnchorsIfFormatChanged() {
+        let stored = kv.data(forKey: Self.formatKey).flatMap { String(data: $0, encoding: .utf8) }.flatMap(Int.init)
+        guard stored != Self.currentFormat else { return }
+        clearAll()
+        kv.set(Data(String(Self.currentFormat).utf8), forKey: Self.formatKey)
+    }
+
+    /// Forget every domain's anchor, so the next import starts from scratch.
+    func clearAll() {
+        for domain in HealthDomain.allCases { setAnchor(nil, for: domain) }
+    }
 }

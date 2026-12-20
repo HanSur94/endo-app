@@ -201,8 +201,9 @@ struct BackupTests {
         try repo.setEmotions([.sad], on: day(0))
         try repo.setSuppressed(true)
         try repo.dismissInsight(signalKey: "correlation.food.caffeine.pelvicPain")
-        context.insert(SchemaV1.ImportedSample(hkSampleUUID: "HK-1", day: day(-2), domainRaw: "sleep", sleepHours: 7.25))
-        try context.save()
+        let key = DayKey.key(for: day(-2))
+        try repo.replaceImportedDays(domain: .sleep, in: key...key,
+                                     with: [ImportedDayValue(dayKey: key, domain: .sleep, payload: .sleep(hours: 7.25))])
         return context
     }
 
@@ -290,7 +291,7 @@ struct BackupTests {
         let target = ModelContext(try makeModelContainer(inMemory: true))
         let summary = try BackupService.restore(envelope, into: target)
         #expect(summary.skipped == 1)
-        let rows = try target.fetch(FetchDescriptor<SchemaV1.SymptomReading>())
+        let rows = try target.fetch(FetchDescriptor<CurrentSchema.SymptomReading>())
         #expect(rows.count == 3)
         #expect(rows.allSatisfy { ($0.severity ?? 0) <= 10 })
         #expect(rows.allSatisfy { ($0.note ?? "").count <= SwiftDataRepository.maxNoteLength })

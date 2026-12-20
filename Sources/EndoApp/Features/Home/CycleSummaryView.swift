@@ -52,23 +52,23 @@ struct CycleSummaryView: View {
     /// recomputes automatically after any log / edit / delete OR a suppressed-mode flip (D-06). The
     /// derivation below reads these `@Query` results (not a fresh Repository) so the dependency is
     /// actually registered during `body` evaluation.
-    @Query private var bleedingEvents: [SchemaV1.BleedingEvent]
-    @Query private var treatmentStates: [SchemaV1.TreatmentState]
+    @Query private var bleedingEvents: [CurrentSchema.BleedingEvent]
+    @Query private var treatmentStates: [CurrentSchema.TreatmentState]
 
     private var summary: CycleSummary {
-        let cal = Calendar.current
-        // Distinct calendar days that carry a flow-bearing bleeding event.
-        let days = Set(
+        // Distinct calendar days (by day key, issue #36) that carry a flow-bearing bleeding event.
+        let keys = Set(
             bleedingEvents
                 .filter { FlowIntensity(raw: $0.flowRaw) != nil }
-                .map { cal.startOfDay(for: $0.occurredAt) }
+                .map(\.resolvedDayKey)
         )
-        // Latest treatment state decides suppressed / no-cycle mode (CYCL-03).
-        let suppressed = treatmentStates
-            .max(by: { $0.startedAt < $1.startedAt })?
-            .modeRaw == "suppressed"
+        // The latest treatment state decides whether there is a cycle to show NOW (CYCL-03). Bleeding
+        // logged during an earlier no-cycle period does not feed the estimate (issue #28).
+        let periods = NoCyclePeriod.periods(from: treatmentStates)
+        let days = NoCyclePeriod.daysForCycleEstimate(Array(keys), periods: periods)
+            .compactMap { DayKey.date(for: $0) }
         return CycleMath.summarize(
-            bleedingDays: Array(days), isSuppressed: suppressed, today: .now)
+            bleedingDays: days, isSuppressed: NoCyclePeriod.isActive(treatmentStates), today: .now)
     }
 
     var body: some View {

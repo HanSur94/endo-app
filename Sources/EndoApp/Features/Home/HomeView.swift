@@ -30,7 +30,7 @@ struct HomeView: View {
     @Environment(\.terminologyStore) private var terminologyStore
 
     // Reverse-chronological day history (D-13). DayEntry is the per-day anchor the editor writes.
-    @Query(sort: \SchemaV1.DayEntry.date, order: .reverse) private var days: [SchemaV1.DayEntry]
+    @Query(sort: \CurrentSchema.DayEntry.date, order: .reverse) private var days: [CurrentSchema.DayEntry]
 
     @State private var editingDay: Date?
     /// The history shows this many days; "Show earlier days" adds a page (issue #39).
@@ -341,7 +341,7 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 12) {   // not lazy: a page is 30 rows, and rows below the fold must exist for VoiceOver and the UI tests
                     ForEach(Array(days.prefix(visibleDayCount).enumerated()), id: \.element.id) { index, day in
                         Button {
-                            editingDay = Calendar.current.startOfDay(for: day.date)
+                            editingDay = day.localDay
                         } label: {
                             dayRow(day)
                         }
@@ -349,7 +349,7 @@ struct HomeView: View {
                         .accessibilityIdentifier("home.dayRow.\(index)")
                         .swipeActions(edge: .trailing) {
                             Button(role: .destructive) {
-                                delete(day.date)
+                                delete(day.localDay)
                             } label: {
                                 Label("Delete", systemImage: "trash")
                             }
@@ -391,7 +391,8 @@ struct HomeView: View {
     /// Read the visible days' summaries in one go (issue #39).
     private func rebuildSummaries() {
         let visible = days.prefix(visibleDayCount)
-        guard let newest = visible.first?.date, let oldest = visible.last?.date else {
+        let visibleDays = visible.map(\.localDay)
+        guard let newest = visibleDays.max(), let oldest = visibleDays.min() else {
             summaries = [:]
             return
         }
@@ -412,19 +413,19 @@ struct HomeView: View {
 
     // MARK: - Row
 
-    private func dayRow(_ day: SchemaV1.DayEntry) -> some View {
+    private func dayRow(_ day: CurrentSchema.DayEntry) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(day.date, style: .date)
+            Text(day.localDay, style: .date)
                 .font(.headline)
                 .foregroundStyle(Color.ink)
-            Text(summaryLine(for: day.date))
+            Text(summaryLine(for: day.localDay))
                 .font(.subheadline)
                 .foregroundStyle(Color.inkSecondary)
             // Provenance (D-03): when ANY field for this day was filled from an imported sample, show the
             // "from Apple Health" badge so the user knows the value came from Apple Health, not their own
             // logging. Manual-wins means a day with only manual data shows NO badge; a denied/empty import
             // contributes no `.appleHealth` source, so no badge is fabricated (SC3 honesty for provenance).
-            if summary(for: day.date)?.fromAppleHealth == true {
+            if summary(for: day.localDay)?.fromAppleHealth == true {
                 HealthSourceBadge()
             }
         }

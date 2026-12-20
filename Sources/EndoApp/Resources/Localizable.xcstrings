@@ -1318,6 +1318,16 @@
         }
       }
     },
+    "Earlier time without a cycle" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frühere Zeit ohne Zyklus"
+          }
+        }
+      }
+    },
     "Emotionally drained" : {
       "localizations" : {
         "de" : {
@@ -2651,6 +2661,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nächster Monat"
+          }
+        }
+      }
+    },
+    "No cycle since" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Zyklus seit"
           }
         }
       }
@@ -4316,12 +4336,12 @@
         }
       }
     },
-    "Turn this on if you don't have a cycle right now — for example on continuous treatment. OpenEndo stops showing any cycle estimate, and you can still log symptoms and bleeding as usual." : {
+    "Turn this on if you don't have a cycle right now — for example on continuous treatment. OpenEndo stops showing any cycle estimate, and you can still log symptoms and bleeding as usual. Days in such a time are left out of cycle estimates; days before and after it are not." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das kannst du einschalten, wenn du gerade keinen Zyklus hast – zum Beispiel, wenn du durchgehend Medikamente nimmst. OpenEndo zeigt dann keine Zyklusschätzung mehr an, und du kannst Symptome und Blutung weiter wie gewohnt eintragen."
+            "value" : "Das kannst du einschalten, wenn du gerade keinen Zyklus hast – zum Beispiel, wenn du durchgehend Medikamente nimmst. OpenEndo zeigt dann keine Zyklusschätzung mehr an, und du kannst Symptome und Blutung weiter wie gewohnt eintragen. Tage in einer solchen Zeit fließen nicht in Zyklusschätzungen ein; Tage davor und danach schon."
           }
         }
       }
@@ -4517,12 +4537,12 @@
         }
       }
     },
-    "Withdrawing your consent returns the app to the welcome screen and stops any further processing of your health data. Reminders are turned off. Anything you have already logged stays on your device, and in your iCloud if sync is on, until you erase it; you can give consent again at any time." : {
+    "Withdrawing your consent returns the app to the welcome screen and stops any further processing of your health data. Reminders are turned off and this device stops syncing with iCloud. Anything you have already logged stays on this device, and what was already synced stays in your iCloud, until you erase it; you can give consent again at any time." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wenn du deine Einwilligung widerrufst, kehrt die App zum Willkommensbildschirm zurück und verarbeitet deine Gesundheitsdaten nicht weiter. Erinnerungen werden ausgeschaltet. Alles, was du bereits eingetragen hast, bleibt auf deinem Gerät – und in deiner iCloud, wenn die Synchronisierung an ist –, bis du es löschst; du kannst jederzeit wieder einwilligen."
+            "value" : "Wenn du deine Einwilligung widerrufst, kehrt die App zum Willkommensbildschirm zurück und verarbeitet deine Gesundheitsdaten nicht weiter. Erinnerungen werden ausgeschaltet, und dieses Gerät synchronisiert nicht mehr mit iCloud. Alles, was du bereits eingetragen hast, bleibt auf diesem Gerät – und was schon synchronisiert wurde, bleibt in deiner iCloud –, bis du es löschst; du kannst jederzeit wieder einwilligen."
           }
         }
       }
@@ -4599,12 +4619,12 @@
         }
       }
     },
-    "You'll return to the welcome screen, reminders are turned off and the app will stop processing your health data. Your existing entries stay on your device, and in your iCloud if sync is on, until you erase them." : {
+    "You'll return to the welcome screen, reminders are turned off, this device stops syncing with iCloud and the app will stop processing your health data. Your existing entries stay on this device, and in your iCloud if they were synced, until you erase them. If you erase them now, they are also deleted from your iCloud and your other devices." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du kehrst zum Willkommensbildschirm zurück, Erinnerungen werden ausgeschaltet und die App verarbeitet deine Gesundheitsdaten nicht mehr. Deine bisherigen Einträge bleiben auf deinem Gerät – und in deiner iCloud, wenn die Synchronisierung an ist –, bis du sie löschst."
+            "value" : "Du kehrst zum Willkommensbildschirm zurück, Erinnerungen werden ausgeschaltet, dieses Gerät synchronisiert nicht mehr mit iCloud und die App verarbeitet deine Gesundheitsdaten nicht mehr. Deine bisherigen Einträge bleiben auf diesem Gerät – und in deiner iCloud, wenn sie synchronisiert wurden –, bis du sie löschst. Wenn du sie jetzt löschst, werden sie auch aus deiner iCloud und von deinen anderen Geräten gelöscht."
           }
         }
       }

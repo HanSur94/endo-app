@@ -30,9 +30,9 @@ struct ReportBuilderView: View {
     /// TEST-ONLY: `-uitest-report-invalid-range` seeds the builder into an INVERTED custom range
     /// (To before From) so `ReportFlowUITests` can assert the invalid-range guard deterministically
     /// without driving the compact `DatePicker` calendar (brittle/locale-dependent in XCUITest).
-    /// Inert in production — only consulted in the @State defaults below.
+    /// Read through `LaunchOptions`, which ignores every launch argument in a Release build (#50).
     private static var uitestInvalidRange: Bool {
-        ProcessInfo.processInfo.arguments.contains("-uitest-report-invalid-range")
+        LaunchOptions.current().reportInvalidRange
     }
 
     /// The chosen range preset (default: the 30-day preset — the most common clinician window).
@@ -187,7 +187,9 @@ struct ReportBuilderView: View {
                             InsightsEngine.insights(
                                 from: snapshots,
                                 asOf: asOf,
-                                dismissed: (try? repo.repo.dismissedSignalKeys()) ?? [])
+                                dismissed: (try? repo.repo.dismissedSignalKeys()) ?? [],
+                                // No-cycle periods and medication names, as on the dashboard (#28, #30).
+                                context: (try? repo.repo.insightsContext()) ?? InsightsContext())
                         },
                         asOf: range.end)
                 }.value

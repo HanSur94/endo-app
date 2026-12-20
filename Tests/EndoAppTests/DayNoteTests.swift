@@ -65,7 +65,7 @@ struct DayNoteTests {
         try repo.upsertSymptom(type: .fatigue, severity: 6, on: day)
         try repo.upsertSymptom(type: .fatigue, severity: 8, on: day)
 
-        let readings = try ctx.fetch(FetchDescriptor<SchemaV1.SymptomReading>())
+        let readings = try ctx.fetch(FetchDescriptor<CurrentSchema.SymptomReading>())
         let fatigue = readings.filter { $0.typeRaw == SymptomType.fatigue.rawValue }
         #expect(fatigue.count == 1, "One SymptomReading per (day, type).")
         #expect(fatigue.first?.severity == 8, "Re-upsert updates severity in place.")
@@ -78,7 +78,7 @@ struct DayNoteTests {
         try repo.upsertSymptom(type: .fatigue, severity: 99, on: day)
         try repo.upsertSymptom(type: .lowMood, severity: -4, on: day)
 
-        let readings = try ctx.fetch(FetchDescriptor<SchemaV1.SymptomReading>())
+        let readings = try ctx.fetch(FetchDescriptor<CurrentSchema.SymptomReading>())
         let fatigue = readings.first { $0.typeRaw == SymptomType.fatigue.rawValue }
         let lowMood = readings.first { $0.typeRaw == SymptomType.lowMood.rawValue }
         #expect(fatigue?.severity == 10, "Severity above 10 clamps to 10 (V5 input validation).")
@@ -92,7 +92,7 @@ struct DayNoteTests {
         try repo.upsertSymptom(type: .fatigue, severity: 6, on: day)
         try repo.removeSymptom(type: .fatigue, on: day)
 
-        let readings = try ctx.fetch(FetchDescriptor<SchemaV1.SymptomReading>())
+        let readings = try ctx.fetch(FetchDescriptor<CurrentSchema.SymptomReading>())
         #expect(readings.filter { $0.typeRaw == SymptomType.fatigue.rawValue }.isEmpty)
     }
 
@@ -102,20 +102,20 @@ struct DayNoteTests {
         let day = Date(timeIntervalSince1970: 1_700_000_000)
         try repo.setBleeding(intensity: .medium, clots: true, on: day)
 
-        var events = try ctx.fetch(FetchDescriptor<SchemaV1.BleedingEvent>())
+        var events = try ctx.fetch(FetchDescriptor<CurrentSchema.BleedingEvent>())
         #expect(events.count == 1)
         #expect(events.first?.flowRaw == FlowIntensity.medium.rawValue)
         #expect(events.first?.clots == true)
 
         // Re-setting updates in place (no duplicate).
         try repo.setBleeding(intensity: .heavy, clots: false, on: day)
-        events = try ctx.fetch(FetchDescriptor<SchemaV1.BleedingEvent>())
+        events = try ctx.fetch(FetchDescriptor<CurrentSchema.BleedingEvent>())
         #expect(events.count == 1, "Re-setting the day's bleeding updates in place.")
         #expect(events.first?.flowRaw == FlowIntensity.heavy.rawValue)
 
         // nil intensity removes the record.
         try repo.setBleeding(intensity: nil, clots: false, on: day)
-        events = try ctx.fetch(FetchDescriptor<SchemaV1.BleedingEvent>())
+        events = try ctx.fetch(FetchDescriptor<CurrentSchema.BleedingEvent>())
         #expect(events.isEmpty, "Clearing bleeding removes the day's record (no phantom).")
     }
 
@@ -138,7 +138,7 @@ struct DayNoteTests {
         let (repo, ctx) = try makeRepo()
         #expect(try repo.isSuppressed() == false, "No treatment state => not suppressed.")
 
-        ctx.insert(SchemaV1.TreatmentState(
+        ctx.insert(CurrentSchema.TreatmentState(
             startedAt: Date(timeIntervalSince1970: 1_700_000_000), modeRaw: "suppressed"))
         try ctx.save()
         #expect(try repo.isSuppressed() == true)

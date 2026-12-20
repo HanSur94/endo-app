@@ -124,7 +124,7 @@ struct InsightsCoordinatorTests {
                     self.dismissedWrites.append(key)
                     self.dismissed.insert(key)
                 },
-                engine: { snaps, _, dismissed in
+                engine: { snaps, _, dismissed, _ in
                     self.engineCallCount += 1
                     self.lastDismissedSeen = dismissed
                     if Thread.isMainThread { self.engineRanOffMain = false }
