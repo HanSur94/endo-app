@@ -7,7 +7,10 @@
 //      wearing the Bloom palette. Task 4 chooses the appearance path so the accessibility id placement
 //      on the system tab item is untouched.
 //
-// NOT wired into AppGate here — Task 1 is additive only.
+// NOT wired into AppGate: the app shows the STOCK tab bar (sidebar on iPad). That bar is drawn by the
+// system; it keeps its size at large text sizes and offers the Large Content Viewer instead (touch
+// and hold a tab), which is how every system tab bar behaves. The custom bar below scales with
+// Dynamic Type should it ever be wired in (issue #43).
 import SwiftUI
 import UIKit
 
@@ -38,9 +41,9 @@ struct BloomTabBar: View {
                 } label: {
                     HStack(spacing: 6) {
                         Image(systemName: item.systemImage)
-                            .font(.system(size: 15, weight: .semibold))
+                            .font(.subheadline.weight(.semibold))      // 15pt at the default size
                         Text(item.title)
-                            .font(.system(size: 14, weight: .semibold))
+                            .bloomFont(size: 14, weight: .semibold, relativeTo: .footnote)
                     }
                     .foregroundStyle(isActive ? Color.plum : Color.inkMuted)
                     .padding(.horizontal, 16)
@@ -52,6 +55,8 @@ struct BloomTabBar: View {
                     }
                 }
                 .buttonStyle(.plain)
+                .selectionOutline(isActive, in: Capsule())
+                .accessibilityAddTraits(isActive ? .isSelected : [])
                 .modifier(OptionalA11yID(id: item.accessibilityID))
             }
         }

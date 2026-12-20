@@ -42,10 +42,11 @@ struct BloomChip: View {
         HStack(spacing: 5) {
             if let systemImage {
                 Image(systemName: systemImage)
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(.caption2.weight(.semibold))     // 11pt at the default size
             }
             Text(text)
-                .font(.system(size: 12, weight: .semibold))
+                .font(.caption.weight(.semibold))          // 12pt at the default size
+                .fixedSize(horizontal: false, vertical: true)
         }
         .foregroundStyle(foreground)
         .padding(.horizontal, 10)
@@ -60,17 +61,19 @@ typealias BloomPill = BloomChip
 
 // MARK: - Primary button
 
-/// The plum primary CTA: full-width capsule, white label, ~52pt tall, dim-on-press.
+/// The plum primary CTA: full-width capsule, white label, at least 52pt tall (taller when a large
+/// text size wraps the label onto two lines — issue #43), dim-on-press.
 struct BloomPrimaryButtonStyle: ButtonStyle {
     var fullWidth: Bool = true
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(size: 17, weight: .semibold))
+            .font(.body.weight(.semibold))                 // 17pt at the default size
+            .multilineTextAlignment(.center)
             .foregroundStyle(.white)
-            .frame(maxWidth: fullWidth ? .infinity : nil)
-            .frame(height: 52)
-            .padding(.horizontal, fullWidth ? 0 : 24)
-            .background(Color.plumFill, in: Capsule())
+            .padding(.vertical, 8)
+            .padding(.horizontal, fullWidth ? 16 : 24)
+            .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: 52)
+            .background(Color.plumFill, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
             .opacity(configuration.isPressed ? 0.82 : 1.0)
             .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
     }
@@ -80,6 +83,40 @@ extension View {
     /// Apply the Bloom plum primary button style.
     func bloomPrimaryButton(fullWidth: Bool = true) -> some View {
         buttonStyle(BloomPrimaryButtonStyle(fullWidth: fullWidth))
+    }
+}
+
+// MARK: - Selection cue (Differentiate Without Colour)
+
+/// Whether a selected control needs a cue besides its colour (issue #43).
+enum SelectionCue {
+    /// True for a SELECTED control when the system setting "Differentiate Without Colour" is on.
+    static func needsOutline(isSelected: Bool, differentiateWithoutColor: Bool) -> Bool {
+        isSelected && differentiateWithoutColor
+    }
+}
+
+/// Draws an outline round a selected control when "Differentiate Without Colour" is on. For controls
+/// whose selected state is otherwise only a change of colour (mood faces, severity presets).
+struct SelectionOutlineModifier<S: InsettableShape>: ViewModifier {
+    let isSelected: Bool
+    let shape: S
+    @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
+
+    func body(content: Content) -> some View {
+        content.overlay {
+            if SelectionCue.needsOutline(isSelected: isSelected,
+                                         differentiateWithoutColor: differentiateWithoutColor) {
+                shape.strokeBorder(Color.ink, lineWidth: 2)
+            }
+        }
+    }
+}
+
+extension View {
+    /// An outline round the control while it is selected and "Differentiate Without Colour" is on.
+    func selectionOutline<S: InsettableShape>(_ isSelected: Bool, in shape: S) -> some View {
+        modifier(SelectionOutlineModifier(isSelected: isSelected, shape: shape))
     }
 }
 

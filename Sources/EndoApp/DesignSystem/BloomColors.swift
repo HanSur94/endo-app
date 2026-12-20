@@ -22,13 +22,25 @@ extension UIColor {
     }
 
     /// An appearance-adaptive Bloom color: `light` in light mode, `dark` in dark mode.
+    ///
+    /// INCREASE CONTRAST (issue #43): `lightHC` / `darkHC` are used instead when the system setting
+    /// "Increase Contrast" is on (`accessibilityContrast == .high`). Only the tokens that are too soft
+    /// for it carry such a pair: secondary and muted text, the hairline strokes and rose as a tint.
+    /// `BloomContrastTests` checks their contrast against every surface.
     fileprivate static func bloom(
         light: (CGFloat, CGFloat, CGFloat),
-        dark: (CGFloat, CGFloat, CGFloat)
+        dark: (CGFloat, CGFloat, CGFloat),
+        lightHC: (CGFloat, CGFloat, CGFloat)? = nil,
+        darkHC: (CGFloat, CGFloat, CGFloat)? = nil
     ) -> UIColor {
         let l = bloomRGB(light.0, light.1, light.2)
         let d = bloomRGB(dark.0, dark.1, dark.2)
-        return UIColor { $0.userInterfaceStyle == .dark ? d : l }
+        let lHC = lightHC.map { bloomRGB($0.0, $0.1, $0.2) } ?? l
+        let dHC = darkHC.map { bloomRGB($0.0, $0.1, $0.2) } ?? d
+        return UIColor { traits in
+            let high = traits.accessibilityContrast == .high
+            return traits.userInterfaceStyle == .dark ? (high ? dHC : d) : (high ? lHC : l)
+        }
     }
 
     // MARK: Surfaces
@@ -39,11 +51,14 @@ extension UIColor {
 
     // MARK: Ink
     static let bloomInk           = bloom(light: (42, 16, 32),    dark: (246, 236, 242))  // #2A1020 / #F6ECF2
-    static let bloomInkSecondary  = bloom(light: (122, 94, 112),  dark: (201, 180, 193))  // #7A5E70 / #C9B4C1
-    static let bloomInkMuted      = bloom(light: (169, 151, 164), dark: (157, 137, 150))  // #A997A4 / #9D8996
+    static let bloomInkSecondary  = bloom(light: (122, 94, 112),  dark: (201, 180, 193),  // #7A5E70 / #C9B4C1
+                                          lightHC: (84, 58, 75),  darkHC: (230, 216, 224))
+    static let bloomInkMuted      = bloom(light: (169, 151, 164), dark: (157, 137, 150),  // #A997A4 / #9D8996
+                                          lightHC: (104, 78, 95), darkHC: (205, 188, 198))
 
     // MARK: Brand
-    static let bloomRose          = bloom(light: (239, 110, 142), dark: (242, 128, 157))  // #EF6E8E / #F2809D
+    static let bloomRose          = bloom(light: (239, 110, 142), dark: (242, 128, 157),  // #EF6E8E / #F2809D
+                                          lightHC: (190, 50, 90), darkHC: (250, 160, 182))
     static let bloomRoseDeep      = bloom(light: (220, 79, 115),  dark: (232, 105, 138))  // #DC4F73 / #E8698A
     /// Plum as TEXT / ICON / TINT — lightened to an orchid in dark mode so it stays legible on dark cards.
     static let bloomPlum          = bloom(light: (110, 33, 83),   dark: (224, 139, 192))  // #6E2153 / #E08BC0
@@ -52,10 +67,12 @@ extension UIColor {
     static let bloomPlumDeep      = bloom(light: (74, 19, 56),    dark: (74, 19, 56))     // #4A1338
     static let bloomGold          = bloom(light: (247, 181, 68),  dark: (247, 181, 68))   // #F7B544
     static let bloomPetal         = bloom(light: (247, 227, 234), dark: (60, 34, 51))     // #F7E3EA / #3C2233
-    static let bloomPetalLine     = bloom(light: (237, 217, 228), dark: (82, 48, 70))     // #EDD9E4 / #523046
+    static let bloomPetalLine     = bloom(light: (237, 217, 228), dark: (82, 48, 70),     // #EDD9E4 / #523046
+                                          lightHC: (150, 112, 134), darkHC: (160, 118, 144))
 
     // MARK: Strokes & supporting
-    static let bloomStrokeSubtle  = bloom(light: (232, 220, 229), dark: (60, 46, 55))     // #E8DCE5 / #3C2E37
+    static let bloomStrokeSubtle  = bloom(light: (232, 220, 229), dark: (60, 46, 55),     // #E8DCE5 / #3C2E37
+                                          lightHC: (140, 118, 133), darkHC: (140, 120, 132))
     static let bloomTeal          = bloom(light: (61, 165, 160),  dark: (84, 190, 184))   // #3DA5A0 / #54BEB8
     static let bloomIndigo        = bloom(light: (91, 108, 176),  dark: (130, 146, 214))  // #5B6CB0 / #8292D6
 

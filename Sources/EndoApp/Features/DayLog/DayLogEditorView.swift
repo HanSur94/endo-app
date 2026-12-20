@@ -99,14 +99,13 @@ struct DayLogEditorView: View {
         .toolbar {
             ToolbarItem(placement: .principal) {
                 Text(day.formatted(date: .abbreviated, time: .omitted))
-                    .font(.system(size: 17, weight: .semibold))
-                    .fontDesign(.serif)
+                    .font(.system(.body, design: .serif, weight: .semibold))
                     .foregroundStyle(Color.ink)
             }
             ToolbarItem(placement: .confirmationAction) {
                 // Plum capsule Save pill (mock parity).
                 Button("Save", action: save)
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.white)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 7)
@@ -379,22 +378,18 @@ struct DayLogEditorView: View {
     /// the Phase-2 "Low mood" acute symptom. `mood` stays nil until a value is tapped.
     private var moodSection: some View {
         Section {
-            HStack(spacing: 8) {
+            // Side by side; one under the other at the accessibility text sizes (issue #43).
+            AdaptiveChoiceStack {
                 ForEach(Self.moodScale, id: \.value) { option in
                     let isSelected = mood == option.value
                     Button {
                         mood = isSelected ? nil : option.value
                     } label: {
-                        VStack(spacing: 4) {
-                            Image(systemName: option.symbol)
-                                .imageScale(.large)
-                            Text(option.label)
-                                .font(.caption)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .multilineTextAlignment(.center)
-                        }
-                        .frame(maxWidth: .infinity, minHeight: 44)
+                        AdaptiveChoiceLabel(symbol: option.symbol, title: option.label)
                         .foregroundStyle(isSelected ? Color.plum : Color.secondary)
+                        // Selected is otherwise only a colour: outline it when the user asks for
+                        // cues that do not depend on colour (issue #43).
+                        .selectionOutline(isSelected, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("daylog.factor.mood.\(option.value)")

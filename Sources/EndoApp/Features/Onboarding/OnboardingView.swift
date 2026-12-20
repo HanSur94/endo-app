@@ -24,7 +24,7 @@ struct OnboardingView: View {
                 VStack(spacing: 24) {
                     VStack(spacing: 10) {
                         Image(systemName: "heart.text.square")
-                            .font(.system(size: 44))
+                            .bloomFont(size: 44, relativeTo: .largeTitle)
                             .foregroundStyle(Color.rose)
                             .accessibilityHidden(true)
                         Text("Welcome to OpenEndo")

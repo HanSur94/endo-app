@@ -31,7 +31,7 @@ struct ActivityTypePicker: View {
             HStack(spacing: 5) {
                 if isSelected {
                     Image(systemName: "checkmark")
-                        .font(.system(size: 11, weight: .bold))
+                        .font(.caption2.weight(.bold))
                 }
                 Text(type.plainLabel)
                     .font(.subheadline.weight(.medium))

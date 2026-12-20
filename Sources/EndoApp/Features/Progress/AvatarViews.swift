@@ -85,11 +85,11 @@ struct AvatarPickerView: View {
                     .overlay(alignment: .bottomTrailing) {
                         if isSelected {
                             Image(systemName: "checkmark.circle.fill")
-                                .font(.system(size: 20))
+                                .font(.title3)
                                 .foregroundStyle(Color.white, Color.plumFill)
                         } else if !unlocked {
                             Image(systemName: "lock.fill")
-                                .font(.system(size: 11, weight: .semibold))
+                                .font(.caption2.weight(.semibold))
                                 .foregroundStyle(Color.inkSecondary)
                                 .padding(5)
                                 .background(Color.surface, in: Circle())
