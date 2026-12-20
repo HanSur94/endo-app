@@ -89,6 +89,7 @@ struct DailyCheckInView: View {
 
     /// After a successful check-in the insights are recomputed (debounced), as after a day edit.
     @Environment(\.insightsCoordinator) private var insightsCoordinator
+    @Environment(\.checkInRouter) private var checkInRouter
     @State private var didLoad = false
     /// A failed save keeps the sheet open and shows an alert (issue #39).
     @State private var saveFailed = false
@@ -607,6 +608,7 @@ struct DailyCheckInView: View {
             return
         }
         if !hadInput { checkedInConfirmation = true }
+        checkInRouter.lastCheckInSaved = .now
         insightsCoordinator.dataChanged()
         autoSuppressAndDismiss()
     }

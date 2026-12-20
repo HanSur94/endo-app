@@ -25,6 +25,7 @@
 // Copy posture (D-14): the bleeding noun resolves through `Terminology`; no hard-coded gendered copy.
 import SwiftUI
 import SwiftData
+import StoreKit
 
 struct HomeView: View {
     @Environment(\.modelContext) private var modelContext
@@ -54,6 +55,8 @@ struct HomeView: View {
     /// mirrors it into local `.sheet` state so the check-in sheet is presented INSIDE the consented
     /// branch only (AppGate builds HomeView solely in `.consented`).
     @Environment(\.checkInRouter) private var router
+    /// The system's "rate this app" prompt (issue #47). `ReviewPromptPolicy` decides when.
+    @Environment(\.requestReview) private var requestReview
 
     // Display preferences (quick 261212-dar) — device-local, not health data.
     @AppStorage(AvatarPreference.selectedKey) private var selectedAvatarRaw = Avatar.starter.rawValue
@@ -147,6 +150,9 @@ struct HomeView: View {
                 Text(day, format: .dateTime.weekday(.wide).month(.wide).day())
                     + Text(verbatim: "\n")
                     + Text("This removes the symptoms, pain areas, bleeding, and note logged for this day. It cannot be undone.")
+            }
+            .onChange(of: router.lastCheckInSaved) { _, saved in
+                if saved != nil { askForRatingIfDue() }
             }
             .onAppear {
                 now = clock()
@@ -416,6 +422,24 @@ struct HomeView: View {
     }
 
     // MARK: - Actions
+
+    /// After a saved check-in: ask for an App Store rating if this is a good moment and this version
+    /// has not asked yet (issue #47, `ReviewPromptPolicy`). Never in a UI-test run.
+    private func askForRatingIfDue() {
+        guard !LaunchOptions.current().uiTestReset else { return }
+        let today = Calendar.current.startOfDay(for: .now)
+        let form = try? SwiftDataRepository(context: modelContext).dayForm(on: today)
+        let severities = (form?.severities.values.map { $0 } ?? []) + (form?.painSeverities.values.map { $0 } ?? [])
+        let moment = ReviewPromptPolicy.Moment(
+            justCheckedIn: true, currentStreak: progress.currentStreak, worstSeverityToday: severities.max())
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
+        guard ReviewPromptPolicy.askIfDue(moment, appVersion: version) else { return }
+        Task {
+            // Let the check-in sheet finish closing first.
+            try? await Task.sleep(for: .seconds(1.5))
+            requestReview()
+        }
+    }
 
     /// Delete a whole day's log (SYMP-04 / D-06). The `@Query` re-renders the list AND any derived
     /// cycle summary immediately — no manual refresh.

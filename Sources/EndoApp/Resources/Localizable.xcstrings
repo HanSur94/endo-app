@@ -1028,6 +1028,16 @@
         }
       }
     },
+    "Copy address" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse kopieren"
+          }
+        }
+      }
+    },
     "Couldn't load this day" : {
       "localizations" : {
         "de" : {
@@ -1454,6 +1464,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rehkitz"
+          }
+        }
+      }
+    },
+    "Feedback" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feedback"
           }
         }
       }
@@ -2071,6 +2091,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wenn du ändern möchtest, was Apple Health teilt, kannst du das jederzeit in der Einstellungen-App anpassen."
+          }
+        }
+      }
+    },
+    "Include app and iOS version" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App- und iOS-Version mitsenden"
           }
         }
       }
@@ -2755,6 +2785,16 @@
         }
       }
     },
+    "No e-mail app is set up on this device. You can write to this address from any e-mail account:" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem Gerät ist keine E-Mail-App eingerichtet. Du kannst von jedem E-Mail-Konto an diese Adresse schreiben:"
+          }
+        }
+      }
+    },
     "No medications saved yet." : {
       "localizations" : {
         "de" : {
@@ -2875,6 +2915,16 @@
         }
       }
     },
+    "Nothing from your log is sent with your feedback." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit deinem Feedback wird nichts aus deinen Einträgen gesendet."
+          }
+        }
+      }
+    },
     "Nothing is being saved right now" : {
       "localizations" : {
         "de" : {
@@ -2985,6 +3035,16 @@
         }
       }
     },
+    "Open the project page" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projektseite öffnen"
+          }
+        }
+      }
+    },
     "OpenEndo can read your cycle, sleep, workout, and meal-day records from Apple Health so you do not have to log them twice. It stays on your device and in your private iCloud, and it is entirely optional." : {
       "localizations" : {
         "de" : {
@@ -3001,6 +3061,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OpenEndo konnte deine gespeicherten Daten nicht öffnen und läuft deshalb ohne Speichern. Was du jetzt einträgst, ist weg, sobald die App geschlossen wird. Deine gespeicherten Daten wurden nicht verändert. Schließe die App vollständig und öffne sie erneut."
+          }
+        }
+      }
+    },
+    "OpenEndo feedback" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feedback zu OpenEndo"
           }
         }
       }
@@ -3925,6 +3995,16 @@
         }
       }
     },
+    "Send feedback" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feedback senden"
+          }
+        }
+      }
+    },
     "Series" : {
       "localizations" : {
         "de" : {
@@ -4205,12 +4285,32 @@
         }
       }
     },
+    "Tell us what works, what does not and what is missing. Your message goes to the project by e-mail. Nothing from your log is attached." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreib uns, was gut funktioniert, was nicht und was fehlt. Deine Nachricht geht per E-Mail an das Projekt. Aus deinen Einträgen wird nichts angehängt."
+          }
+        }
+      }
+    },
     "Thanks — we won't show that again." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Danke – das zeigen wir nicht mehr an."
+          }
+        }
+      }
+    },
+    "That page is public and needs a GitHub account. Please do not post anything about your health on it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Seite ist öffentlich und braucht ein GitHub-Konto. Bitte schreib dort nichts über deine Gesundheit."
           }
         }
       }
@@ -4275,6 +4375,16 @@
         }
       }
     },
+    "The project does not have its own mailbox yet. Until it does, feedback goes through the project's public page on GitHub." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Projekt hat noch kein eigenes Postfach. Bis dahin läuft Feedback über die öffentliche Projektseite auf GitHub."
+          }
+        }
+      }
+    },
     "The two passphrases don't match." : {
       "localizations" : {
         "de" : {
@@ -4291,6 +4401,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese beiden Faktoren wurden an zu wenigen gleichen Tagen eingetragen, um sie darzustellen. Mit jedem weiteren Eintrag füllt sich das nach und nach."
+          }
+        }
+      }
+    },
+    "These two lines are added to the e-mail. You can read and change everything before you send it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese zwei Zeilen werden in die E-Mail eingefügt. Du kannst alles lesen und ändern, bevor du sie abschickst."
           }
         }
       }
@@ -4743,6 +4863,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Besorgt"
+          }
+        }
+      }
+    },
+    "Write e-mail" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-Mail schreiben"
           }
         }
       }
