@@ -337,7 +337,7 @@ private fun SelectionDot(selected: Boolean) {
         modifier = Modifier
             .size(22.dp)
             .clip(CircleShape)
-            .background(if (selected) colors.plum else colors.card)
-            .border(1.dp, if (selected) colors.plum else colors.inkMuted, CircleShape),
+            .background(if (selected) colors.plumFill else colors.card)
+            .border(1.dp, if (selected) colors.plumFill else colors.inkMuted, CircleShape),
     )
 }

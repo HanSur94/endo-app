@@ -24,7 +24,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -162,18 +161,18 @@ private fun dayRowLabel(date: LocalDate): String =
 @Composable
 private fun CycleCard(summary: CycleSummary) {
     val colors = LocalBloomColors.current
-    val soft = Color.White.copy(alpha = 0.82f)
+    val soft = colors.onFill.copy(alpha = 0.82f)
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
-            .background(Brush.linearGradient(listOf(colors.rose, colors.plum)))
+            .background(Brush.linearGradient(listOf(colors.heroStart, colors.heroEnd)))
             .padding(20.dp)
             .testTag("log.cycleSummary")
             .semantics(mergeDescendants = true) {},
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        EyebrowLabel(TrackingCopy.CYCLE_EYEBROW, color = Color.White.copy(alpha = 0.85f))
+        EyebrowLabel(TrackingCopy.CYCLE_EYEBROW, color = colors.onFill.copy(alpha = 0.85f))
         when {
             summary.isSuppressed ->
                 Text(ReportCopy.CYCLE_SUPPRESSED, style = bloomBody, color = soft, modifier = Modifier.testTag("log.cycleSummary.suppressed"))
@@ -181,7 +180,7 @@ private fun CycleCard(summary: CycleSummary) {
                 Text(TrackingCopy.CYCLE_NOT_ENOUGH_DATA, style = bloomBody, color = soft, modifier = Modifier.testTag("log.cycleSummary.notEnoughData"))
             else -> {
                 summary.cycleDay?.let {
-                    Text(ReportCopy.cycleDayValue(it), style = bloomH2, color = Color.White, modifier = Modifier.testTag("log.cycleSummary.cycleDay"))
+                    Text(ReportCopy.cycleDayValue(it), style = bloomH2, color = colors.onFill, modifier = Modifier.testTag("log.cycleSummary.cycleDay"))
                 }
                 summary.nextPeriod?.let { range ->
                     val window = "${DateFormats.monthDay.format(range.start)} – ${DateFormats.monthDay.format(range.endInclusive)}"

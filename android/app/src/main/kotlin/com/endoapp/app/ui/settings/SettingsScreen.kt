@@ -261,8 +261,8 @@ private fun CycleOffCard(on: Boolean, onToggle: (Boolean) -> Unit) {
                     .testTag("settings.cycleOff")
                     .semantics { role = Role.Switch; contentDescription = SettingsCopy.CYCLE_OFF },
                 colors = SwitchDefaults.colors(
-                    checkedThumbColor = colors.card,
-                    checkedTrackColor = colors.plum,
+                    checkedThumbColor = colors.onFill,
+                    checkedTrackColor = colors.plumFill,
                 ),
             )
         }

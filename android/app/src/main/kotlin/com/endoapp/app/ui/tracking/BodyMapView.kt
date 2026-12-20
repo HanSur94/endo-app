@@ -247,13 +247,13 @@ private fun Hotspot(
             modifier = Modifier
                 .size(DOT_SIZE)
                 .clip(CircleShape)
-                .background(if (marked) colors.plum else colors.card)
+                .background(if (marked) colors.plumFill else colors.card)
                 .background(colors.rose.copy(alpha = haloAlpha), CircleShape)
                 .border(1.5.dp, colors.rose, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
             if (marked && severity != null) {
-                Text(text = "$severity", style = bloomChipLabel, color = colors.card)
+                Text(text = "$severity", style = bloomChipLabel, color = colors.onFill)
             }
         }
     }

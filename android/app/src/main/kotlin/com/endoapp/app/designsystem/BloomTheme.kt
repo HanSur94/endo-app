@@ -1,7 +1,9 @@
 package com.endoapp.app.designsystem
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -47,20 +49,56 @@ private val bloomLightColorScheme: ColorScheme = lightColorScheme(
 )
 
 /**
+ * The dark Material 3 scheme, derived from [bloomDarkColors]. `primary` is the orchid text plum with a
+ * deep-plum `onPrimary`, the usual dark-scheme shape, so a stock component that draws `primary` as text
+ * on a dark surface stays legible. Bloom's own filled controls use `plumFill` + `onFill` directly.
+ */
+private val bloomDarkColorScheme: ColorScheme = darkColorScheme(
+    primary = Color(0xFFE08BC0),              // plum (orchid)
+    onPrimary = Color(0xFF4A1338),            // plumDeep
+    primaryContainer = Color(0xFF3C2233),     // petal
+    onPrimaryContainer = Color(0xFFE08BC0),   // plum
+    secondary = Color(0xFFF2809D),            // rose
+    onSecondary = Color(0xFF140E12),          // canvas
+    secondaryContainer = Color(0xFF3C2233),   // petal
+    onSecondaryContainer = Color(0xFFF6ECF2), // ink
+    tertiary = Color(0xFFF7B544),             // gold
+    onTertiary = Color(0xFF140E12),           // canvas
+    background = Color(0xFF140E12),           // canvas
+    onBackground = Color(0xFFF6ECF2),         // ink
+    surface = Color(0xFF2A2027),              // surface
+    onSurface = Color(0xFFF6ECF2),            // ink
+    surfaceVariant = Color(0xFF1E161B),       // surfaceSunken
+    onSurfaceVariant = Color(0xFFC9B4C1),     // inkSecondary
+    surfaceContainerLowest = Color(0xFF241B21), // card
+    surfaceContainer = Color(0xFF2A2027),     // surface
+    outline = Color(0xFF3C2E37),              // strokeSubtle
+    outlineVariant = Color(0xFF523046),       // petalLine
+    error = Color(0xFFE8698A),                // roseDeep
+    onError = Color(0xFF140E12),              // canvas
+    errorContainer = Color(0xFF3C2233),       // petal
+    onErrorContainer = Color(0xFFF6ECF2),     // ink
+    scrim = Color(0xFF000000),
+    surfaceTint = Color.Transparent,          // disable tonal-elevation tinting (flat Bloom surfaces)
+)
+
+/**
  * The Bloom theme wrapper. Every screen composes inside `BloomTheme { … }`:
- * - provides [LocalBloomColors] (the 17 brand tokens) down the composition, and
- * - wraps content in a `MaterialTheme` carrying the derived [bloomLightColorScheme],
+ * - provides [LocalBloomColors] (the brand tokens) down the composition, and
+ * - wraps content in a `MaterialTheme` carrying the derived light or dark scheme,
  *   [BloomTypography], and [BloomShapes].
  *
- * Light theme only this phase. NEVER call `dynamicLightColorScheme()`/`dynamicDarkColorScheme()` —
- * Bloom tokens are brand- and chart-semantic; wallpaper recoloring is a locked anti-feature
- * (guarded by `NoDynamicColorScanTest`).
+ * Follows the system light / dark setting (there is no in-app switch, as on iOS). NEVER call
+ * `dynamicLightColorScheme()`/`dynamicDarkColorScheme()` — Bloom tokens are brand- and chart-semantic;
+ * wallpaper recoloring is a locked anti-feature (guarded by `NoDynamicColorScanTest`).
+ *
+ * @param darkTheme defaults to the system setting; tests and previews pass it explicitly.
  */
 @Composable
-fun BloomTheme(content: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalBloomColors provides bloomLightColors) {
+fun BloomTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalBloomColors provides if (darkTheme) bloomDarkColors else bloomLightColors) {
         MaterialTheme(
-            colorScheme = bloomLightColorScheme,
+            colorScheme = if (darkTheme) bloomDarkColorScheme else bloomLightColorScheme,
             typography = BloomTypography,
             shapes = BloomShapes,
             content = content,

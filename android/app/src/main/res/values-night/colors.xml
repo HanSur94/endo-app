@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The dark Bloom `canvas` token (#140E12): the launch-window background in dark mode. -->
+<resources>
+    <color name="canvas">#FF140E12</color>
+</resources>
