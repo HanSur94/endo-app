@@ -46,15 +46,37 @@ enum CorrelationEngine {
         calendar: Calendar = .current
     ) -> [Insight] {
         // Phase 11 (D-01 "compose, never re-derive"): `insights(...)` and `scoredCandidates(...)` share
-        // ONE private survivor pipeline (`scoredSurvivors`). This entry maps the survivors to the public
+        // ONE private survivor pipeline (`pipeline`, via `analyze`). This entry maps the survivors to the public
         // `.correlation` `[Insight]` via `makeInsight()`; `scoredCandidates(...)` maps the SAME survivors
         // to typed `[CorrelationFinding]`. A finding exists iff the correlation insight exists, with
         // identical signalKey/confidence/pairedDays — the math runs once.
+        analyze(from: rawSnapshots, asOf: today, calendar: calendar).insights
+    }
+
+    /// ONE run of the correlation pipeline, in both shapes its consumers need (GitHub issue #29).
+    /// `InsightsEngine` calls this once per recompute and hands `findings` to `RecommendationsEngine`
+    /// and `FlareEngine`, so the pair statistics are no longer computed three times.
+    struct Analysis: Equatable {
+        /// The `.correlation` insights: the gated findings, then the early patterns (issue #25).
+        let insights: [Insight]
+        /// The gated findings as typed values, same order. Early patterns are NOT in here: they are
+        /// never re-framed as a recommendation and never count as an active factor for the flare card.
+        let findings: [CorrelationFinding]
+
+        static let empty = Analysis(insights: [], findings: [])
+    }
+
+    static func analyze(
+        from rawSnapshots: [DaySnapshot],
+        asOf today: Date,
+        calendar: Calendar = .current
+    ) -> Analysis {
         let result = pipeline(from: rawSnapshots, asOf: today, calendar: calendar)
         // Issue #25: after the gated findings, the few EARLY patterns — pairs that are not there yet but
-        // clear a looser, stated bar. Worded as early, at the lowest confidence, never re-framed as a
-        // recommendation (`scoredCandidates` returns the gated survivors only).
-        return result.survivors.map { $0.makeInsight() } + result.emerging.map { $0.makeEmergingInsight() }
+        // clear a looser, stated bar. Worded as early, at the lowest confidence.
+        return Analysis(
+            insights: result.survivors.map { $0.makeInsight() } + result.emerging.map { $0.makeEmergingInsight() },
+            findings: result.survivors.map { $0.makeFinding() })
     }
 
     // MARK: - Early patterns (GitHub issue #25)
@@ -80,19 +102,7 @@ enum CorrelationEngine {
         asOf today: Date,
         calendar: Calendar = .current
     ) -> [CorrelationFinding] {
-        scoredSurvivors(from: rawSnapshots, asOf: today, calendar: calendar).map { $0.makeFinding() }
-    }
-
-    /// The SINGLE shared survivor pipeline (steps 0–6) feeding BOTH `insights(...)` and
-    /// `scoredCandidates(...)`. Returns the sorted, gate-filtered (`confidence >= .low`), top-N
-    /// `ScoredCandidate` list. Extracted from the former `insights(...)` body VERBATIM so the public
-    /// `.correlation` behavior stays byte-identical (CorrelationEngineTests/InsightsEngineTests stay GREEN).
-    private static func scoredSurvivors(
-        from rawSnapshots: [DaySnapshot],
-        asOf today: Date,
-        calendar: Calendar
-    ) -> [ScoredCandidate] {
-        pipeline(from: rawSnapshots, asOf: today, calendar: calendar).survivors
+        analyze(from: rawSnapshots, asOf: today, calendar: calendar).findings
     }
 
     /// Steps 0–6 once, for both outputs: the gated `survivors` and the `emerging` early patterns.
@@ -122,6 +132,10 @@ enum CorrelationEngine {
         //     clears the sample floor + per-group minimum. Defer FDR + confidence (need ALL p-values first).
         let factors = enumerateFactors(snapshots, phaseByDay: phaseByDay, calendar: calendar)
         var candidates: [Candidate] = []
+        // Issue #29: the per-day target values are read from the snapshots ONCE, into arrays that run
+        // parallel to `snapshots`; every pair then reads plain arrays instead of filtering each day's
+        // symptom list again.
+        let table = DayTable(snapshots)
 
         for factor in factors {
             // The per-day observed state for this factor (nil = unobserved → excluded from both groups).
@@ -129,26 +143,23 @@ enum CorrelationEngine {
             // occur here; use `uniquingKeysWith:` (last-wins) rather than `uniqueKeysWithValues:` so the
             // construction is duplicate-TOLERANT by idiom — both engine maps now agree (WR-04), and the
             // duplicate-day trap can never reappear if a future edit touches only one path.
-            let stateByDay: [Date: FactorState] = Dictionary(
-                snapshots.map { snap in
-                    (snap.day, Factor.state(of: factor, on: snap, phase: phaseByDay[snap.day] ?? nil))
-                },
-                uniquingKeysWith: { _, last in last }
-            )
+            let states: [FactorState] = snapshots.map { snap in
+                Factor.state(of: factor, on: snap, phase: phaseByDay[snap.day] ?? nil)
+            }
 
             // Severity arm + presence arm, per symptom; bleeding presence arm (OQ3). Sorted for determinism.
             // Excluded pairs are skipped BEFORE they become candidates, so they neither surface nor
             // count toward the number of tests the FDR step corrects for.
             for symptom in SymptomType.allCases where !isExcludedPair(factor, symptom: symptom) {
-                if let c = severityCandidate(factor: factor, symptom: symptom, snapshots: snapshots, stateByDay: stateByDay) {
+                if let c = severityCandidate(factor: factor, symptom: symptom, table: table, states: states) {
                     candidates.append(c)
                 }
-                if let c = presenceCandidate(factor: factor, target: .symptom(symptom), snapshots: snapshots, stateByDay: stateByDay) {
+                if let c = presenceCandidate(factor: factor, target: .symptom(symptom), table: table, states: states) {
                     candidates.append(c)
                 }
             }
             if !isExcludedPair(factor, symptom: nil),
-               let c = presenceCandidate(factor: factor, target: .bleeding, snapshots: snapshots, stateByDay: stateByDay) {
+               let c = presenceCandidate(factor: factor, target: .bleeding, table: table, states: states) {
                 candidates.append(c)
             }
         }
@@ -309,28 +320,29 @@ enum CorrelationEngine {
     private static func severityCandidate(
         factor: Factor,
         symptom: SymptomType,
-        snapshots: [DaySnapshot],
-        stateByDay: [Date: FactorState]
+        table: DayTable,
+        states: [FactorState]
     ) -> Candidate? {
+        guard let severities = table.severity[symptom] else { return nil }   // never logged with a severity
         var present: [Double] = []
         var absent: [Double] = []
-        for snap in snapshots {
-            guard let state = stateByDay[snap.day], state != .unobserved else { continue }
-            // The severities for THIS symptom on this day (nil severities excluded — absence ≠ 0).
-            // ONE OBSERVATION PER DAY (WR-02): a single day may carry more than one SymptomPoint of the
-            // same type ([SymptomPoint] is not contract-unique-per-type), and appending each one would
-            // make a single day contribute 2+ data points — inflating `n`/`sampleSize` past the observed
-            // day count, weakening the n ≥ minSample floor, and violating Mann–Whitney's independence
-            // assumption. Reduce the day to ONE value (the max recorded severity) so `n` counts DAYS.
-            let daySeverities = snap.symptoms.filter { $0.type == symptom }.compactMap { $0.severity }
-            guard let s = daySeverities.max() else { continue }
-            if state == .present { present.append(Double(s)) } else { absent.append(Double(s)) }
+        for index in states.indices {
+            // ONE OBSERVATION PER DAY (WR-02): `DayTable` already reduced a day to its max recorded
+            // severity for this symptom; nil severities are EXCLUDED (absence ≠ 0).
+            guard let s = severities[index] else { continue }
+            switch states[index] {
+            case .present:    present.append(s)
+            case .absent:     absent.append(s)
+            case .unobserved: break
+            }
         }
         let pairedDays = present.count + absent.count
         guard passesSampleFloor(pairedDays: pairedDays, present: present.count, absent: absent.count) else { return nil }
-        guard let delta = CorrelationStats.cliffsDelta(present: present, absent: absent),
+        // Issue #29: ONE rank-based pass gives both Cliff's δ and the Mann–Whitney p.
+        guard let ranks = CorrelationStats.rankSummary(present: present, absent: absent),
               let meanDiff = CorrelationStats.meanDifference(present: present, absent: absent) else { return nil }
-        let p = CorrelationStats.mannWhitneyP(present: present, absent: absent)
+        let delta = ranks.cliffsDelta
+        let p = CorrelationStats.mannWhitneyP(ranks)
 
         return Candidate(
             signalKey: "correlation.\(factor.key).symptom.\(symptom.rawValue)",
@@ -349,18 +361,21 @@ enum CorrelationEngine {
     private static func presenceCandidate(
         factor: Factor,
         target: PresenceTarget,
-        snapshots: [DaySnapshot],
-        stateByDay: [Date: FactorState]
+        table: DayTable,
+        states: [FactorState]
     ) -> Candidate? {
+        let logged: [Bool]
+        switch target {
+        case .symptom(let t):
+            // A symptom that was never logged is still a tested pair (all-false column), exactly as
+            // before: it stays in the family of tests the false-discovery step corrects for.
+            logged = table.logged[t] ?? table.neverLogged
+        case .bleeding:
+            logged = table.bleeding
+        }
         var a = 0, b = 0, c = 0, d = 0   // a: factor+ & target+, b: factor+ & target-, c: factor- & target+, d: factor- & target-
-        for snap in snapshots {
-            guard let state = stateByDay[snap.day], state != .unobserved else { continue }
-            let targetPresent: Bool
-            switch target {
-            case .symptom(let t): targetPresent = snap.symptoms.contains { $0.type == t }
-            case .bleeding:       targetPresent = snap.flow != nil
-            }
-            switch (state, targetPresent) {
+        for index in states.indices {
+            switch (states[index], logged[index]) {
             case (.present, true):  a += 1
             case (.present, false): b += 1
             case (.absent, true):   c += 1
@@ -417,7 +432,7 @@ enum CorrelationEngine {
     /// PACKAGE-INTERNAL typed survivor the recommendation engine consumes (RESEARCH Pattern 2 Option A).
     /// Carries the same identity/evidence fields the emitted `.correlation` Insight does, PLUS the typed
     /// `direction`. A `CorrelationFinding` exists iff the matching `.correlation` Insight exists (same
-    /// shared `scoredSurvivors` pipeline), with identical `signalKey`/`confidence`/`pairedDays`.
+    /// shared pipeline), with identical `signalKey`/`confidence`/`pairedDays`.
     struct CorrelationFinding: Equatable {
         let signalKey: String
         let factorLabel: String
@@ -430,6 +445,41 @@ enum CorrelationEngine {
         /// when it is about how strong it was (the severity arm). The recommendation wording follows it
         /// (issue #24).
         var isPresence: Bool = false
+    }
+
+    // MARK: - Per-day target arrays (GitHub issue #29).
+
+    /// The target side of every pair, read from the snapshots once. All arrays run parallel to the
+    /// de-duplicated, day-sorted snapshot list.
+    struct DayTable {
+        /// The day's severity for a symptom (the max, when the day carries the symptom more than once),
+        /// `nil` when it was not logged with a severity. Only symptoms with at least one severity have a column.
+        let severity: [SymptomType: [Double?]]
+        /// Whether the symptom was logged that day. Only symptoms logged at least once have a column.
+        let logged: [SymptomType: [Bool]]
+        /// Whether bleeding was logged that day.
+        let bleeding: [Bool]
+        /// An all-`false` column, for a symptom that was never logged.
+        let neverLogged: [Bool]
+
+        init(_ snapshots: [DaySnapshot]) {
+            var severity: [SymptomType: [Double?]] = [:]
+            var logged: [SymptomType: [Bool]] = [:]
+            for (index, snap) in snapshots.enumerated() {
+                for point in snap.symptoms {
+                    if logged[point.type] == nil { logged[point.type] = Array(repeating: false, count: snapshots.count) }
+                    logged[point.type]![index] = true
+                    guard let s = point.severity else { continue }
+                    if severity[point.type] == nil { severity[point.type] = Array(repeating: nil, count: snapshots.count) }
+                    let value = Double(s)
+                    severity[point.type]![index] = max(severity[point.type]![index] ?? value, value)
+                }
+            }
+            self.severity = severity
+            self.logged = logged
+            self.bleeding = snapshots.map { $0.flow != nil }
+            self.neverLogged = Array(repeating: false, count: snapshots.count)
+        }
     }
 
     // MARK: - Candidate value types.

@@ -22,19 +22,74 @@ enum CorrelationStats {
     // function-typed stored static; the bind is the load-bearing part, not the storage.
     private static var lgammaScalar: (Double) -> Double { (lgamma as (Double) -> Double) }
 
+    // MARK: - One rank-based pass per pair (GitHub issue #29).
+
+    /// Everything the severity arm needs from two groups, from ONE sort of the pooled values instead of
+    /// two separate O(m·n) pair scans: the Mann–Whitney `U` of the present group, the tie term
+    /// Σ(t³ − t), and from them Cliff's δ and the tie-corrected normal p.
+    ///
+    /// The numbers are the same as the pair scans gave, to the last bit: with mid-ranks,
+    /// `U = R_W − m(m+1)/2 = #{w>o} + ½·#{w==o}` (every term is a multiple of ½, exact in a `Double`), and
+    /// `#{w>o} − #{w<o} = 2U − m·n`. `CorrelationStatsTests` compares both against the pair scans.
+    struct RankSummary: Equatable {
+        let m: Int
+        let n: Int
+        /// `#{w>o} + ½·#{w==o}` over all (present, absent) pairs.
+        let u: Double
+        /// Σ(t³ − t) over the groups of equal pooled values.
+        let tieSum: Double
+
+        /// Cliff's δ = (#{w>o} − #{w<o}) / (m·n).
+        var cliffsDelta: Double { (2 * u - Double(m * n)) / Double(m * n) }
+        /// Mean of `U` when the group labels are exchangeable.
+        var meanU: Double { Double(m * n) / 2.0 }
+        /// Tie-corrected variance of `U`: (m·n/12)·((N+1) − Σ(t³−t)/(N(N−1))).
+        var varianceU: Double {
+            let total = Double(m + n)
+            let tieTerm = total > 1 ? tieSum / (total * (total - 1)) : 0.0
+            return (Double(m * n) / 12.0) * ((total + 1) - tieTerm)
+        }
+    }
+
+    /// `nil` when either group is empty (never coerced to 0).
+    static func rankSummary(present W: [Double], absent O: [Double]) -> RankSummary? {
+        let m = W.count, n = O.count
+        guard m > 0, n > 0 else { return nil }
+        // Pooled values with their group, sorted by value. Group order inside a tie does not matter:
+        // every member of a tie gets the same mid-rank.
+        var pooled: [(value: Double, isPresent: Bool)] = []
+        pooled.reserveCapacity(m + n)
+        for w in W { pooled.append((w, true)) }
+        for o in O { pooled.append((o, false)) }
+        pooled.sort { $0.value < $1.value }
+
+        var rankSumPresent = 0.0
+        var tieSum = 0.0
+        var i = 0
+        while i < pooled.count {
+            var j = i + 1
+            var presentInTie = pooled[i].isPresent ? 1 : 0
+            while j < pooled.count, pooled[j].value == pooled[i].value {
+                if pooled[j].isPresent { presentInTie += 1 }
+                j += 1
+            }
+            let t = Double(j - i)
+            // Ranks i+1 ... j share the mid-rank (i + 1 + j) / 2.
+            let midRank = Double(i + 1 + j) / 2.0
+            rankSumPresent += midRank * Double(presentInTie)
+            tieSum += t * t * t - t
+            i = j
+        }
+        let u = rankSumPresent - Double(m) * Double(m + 1) / 2.0
+        return RankSummary(m: m, n: n, u: u, tieSum: tieSum)
+    }
+
     // MARK: - Cliff's delta — (#{w>o} − #{w<o}) / (m·n), range [-1,+1], ties contribute 0 (D-01).
 
     /// Cliff's delta over factor-present severities `W` and factor-absent severities `O`.
-    /// O(m·n) brute-force pair scan (fine at this scale). nil on either empty group (never coerce to 0).
+    /// nil on either empty group (never coerce to 0).
     static func cliffsDelta(present W: [Double], absent O: [Double]) -> Double? {
-        guard !W.isEmpty, !O.isEmpty else { return nil }
-        var greater = 0, less = 0
-        for w in W {
-            for o in O {
-                if w > o { greater += 1 } else if w < o { less += 1 }
-            }
-        }
-        return Double(greater - less) / Double(W.count * O.count)
+        rankSummary(present: W, absent: O)?.cliffsDelta
     }
 
     // MARK: - Mean difference — mean(W) − mean(O); nil on either empty (D-07 headline).
@@ -109,7 +164,7 @@ enum CorrelationStats {
         0.5 * (1 + erf(x / 2.0.squareRoot()))
     }
 
-    // MARK: - Mann–Whitney U normal-approx p (tie-corrected σ_U, NO continuity correction). Reuses the Cliff's-delta pair scan.
+    // MARK: - Mann–Whitney U normal-approx p (tie-corrected σ_U, NO continuity correction). Uses the rank pass.
 
     /// U = #{w>o} + 0.5·#{w==o}; z = (U − μ_U)/σ_U with tie-corrected σ_U; p = 2·(1 − Φ(|z|)).
     /// Degenerate σ_U (e.g. all-tied pooled values) → defined sentinel p = 1.0.
@@ -121,39 +176,15 @@ enum CorrelationStats {
     /// assume a more conservative p than is actually produced. The downstream three-AND gate (effect floor
     /// AND n ≥ minSample AND BH-FDR) is the real suppression backstop, not a 0.5 continuity nudge here.
     static func mannWhitneyP(present W: [Double], absent O: [Double]) -> Double {
-        let m = W.count, n = O.count
-        guard m > 0, n > 0 else { return 1.0 }
+        guard let summary = rankSummary(present: W, absent: O) else { return 1.0 }
+        return mannWhitneyP(summary)
+    }
 
-        var greater = 0, ties = 0
-        for w in W {
-            for o in O {
-                if w > o { greater += 1 } else if w == o { ties += 1 }
-            }
-        }
-        let U = Double(greater) + 0.5 * Double(ties)
-        let muU = Double(m * n) / 2.0
-
-        // Tie correction Σ(t³ − t) over tied-rank groups across the POOLED values (sorted, so the
-        // grouping is deterministic and order-independent).
-        let pooled = (W + O).sorted()
-        var tieSum = 0.0
-        var i = 0
-        while i < pooled.count {
-            var j = i + 1
-            while j < pooled.count, pooled[j] == pooled[i] { j += 1 }
-            let t = Double(j - i)
-            tieSum += t * t * t - t
-            i = j
-        }
-
-        let total = Double(m + n)
-        // σ_U² = (m·n/12)·((m+n+1) − Σ(t³−t)/((m+n)(m+n−1)))
-        let tieTerm = total > 1 ? tieSum / (total * (total - 1)) : 0.0
-        let varianceU = (Double(m * n) / 12.0) * ((total + 1) - tieTerm)
+    /// The same p from an already computed rank pass (issue #29: one pass per pair).
+    static func mannWhitneyP(_ summary: RankSummary) -> Double {
+        let varianceU = summary.varianceU
         guard varianceU > 0 else { return 1.0 }
-
-        let sigmaU = varianceU.squareRoot()
-        let z = (U - muU) / sigmaU
+        let z = (summary.u - summary.meanU) / varianceU.squareRoot()
         return 2 * (1 - normalCDF(abs(z)))
     }
 

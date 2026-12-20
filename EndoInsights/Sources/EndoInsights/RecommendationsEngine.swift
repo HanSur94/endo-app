@@ -50,7 +50,8 @@ enum RecommendationsEngine {
     static func recommendations(
         from snapshots: [DaySnapshot],
         asOf today: Date,
-        calendar: Calendar = .current
+        calendar: Calendar = .current,
+        findings precomputed: [CorrelationEngine.CorrelationFinding]? = nil
     ) -> [Insight] {
         // HONEST ABSENCE FOR A SUPPRESSED USER (D-08/SC3, Pitfall 5): a user who has turned cycle/insight
         // derivation OFF (any `suppressed` snapshot) gets ZERO recommendations — recommendations are the
@@ -60,7 +61,10 @@ enum RecommendationsEngine {
 
         // The typed survivors — ALREADY gate-filtered, deterministically sorted, top-N-by-correlation
         // (Plan 01). The recommendation engine runs NO statistics; it only re-frames these (D-01).
-        let findings = CorrelationEngine.scoredCandidates(from: snapshots, asOf: today, calendar: calendar)
+        // Issue #29: `InsightsEngine` passes the findings of its ONE correlation run. Without them
+        // (a direct call, as the tests make) the pipeline runs here; the result is the same.
+        let findings = precomputed
+            ?? CorrelationEngine.scoredCandidates(from: snapshots, asOf: today, calendar: calendar)
 
         // Honest absence by omission (Pitfall 5): an Insight is ONLY ever produced by mapping a REAL
         // surviving finding — never appended outside this. Sparse/flood → no findings → [].

@@ -50,7 +50,8 @@ enum FlareEngine {
     static func flareWarning(
         from snapshots: [DaySnapshot],
         asOf today: Date,
-        calendar: Calendar = .current
+        calendar: Calendar = .current,
+        findings precomputed: [CorrelationEngine.CorrelationFinding]? = nil
     ) -> [Insight] {
         // 1. SUPPRESSED SHORT-CIRCUIT FIRST (D-08/SC3, Pitfall 2): a user who has turned insight derivation
         //    OFF gets ZERO flare warning — the most caution-sensitive surface is the MOST conservative.
@@ -91,7 +92,8 @@ enum FlareEngine {
             largerThanMisses = true
         }
 
-        let activeTriggerCount = activeAggravatingTriggers(snapshots, today0: today0, calendar: calendar)
+        let activeTriggerCount = activeAggravatingTriggers(
+            snapshots, today0: today0, calendar: calendar, findings: precomputed)
 
         // 4. SIGNAL C — cycle-phase proximity (boolean). Reuse CyclePhaseMapper.phaseWindows.
         let nearHigherPhase = cyclePhaseProximity(rising: rising, snapshots: snapshots, today0: today0, calendar: calendar)
@@ -340,9 +342,12 @@ enum FlareEngine {
     private static func activeAggravatingTriggers(
         _ snapshots: [DaySnapshot],
         today0: Date,
-        calendar: Calendar
+        calendar: Calendar,
+        findings precomputed: [CorrelationEngine.CorrelationFinding]? = nil
     ) -> Int {
-        let findings = CorrelationEngine.scoredCandidates(from: snapshots, asOf: today0, calendar: calendar)
+        // Issue #29: the findings of the ONE correlation run when `InsightsEngine` supplies them.
+        let findings = precomputed
+            ?? CorrelationEngine.scoredCandidates(from: snapshots, asOf: today0, calendar: calendar)
         guard !findings.isEmpty else { return 0 }
 
         let recent30 = TrendsEngine.bucket(snapshots, window: .last30, endingAt: today0, calendar: calendar)

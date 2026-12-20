@@ -32,24 +32,26 @@ public enum InsightsEngine {
         dismissed: Set<String>,
         calendar: Calendar = .current
     ) -> [Insight] {
+        // Issue #29: the correlation pipeline runs ONCE per recompute. Its typed findings are handed to
+        // the two engines that build on them, instead of each of them running the pipeline again.
+        let correlations = CorrelationEngine.analyze(from: snapshots, asOf: today, calendar: calendar)
         let candidates =
             // Issue #25: the descriptive overview cards (what changed, usual level, weekdays). They need
             // no test and appear in the first weeks; first among the trends.
             EarlyPatternsEngine.insights(from: snapshots, asOf: today, calendar: calendar)
             + TrendsEngine.trends(from: snapshots, asOf: today, calendar: calendar)
             + CyclePhaseMapper.insights(from: snapshots, asOf: today, calendar: calendar)
-            + CorrelationEngine.insights(from: snapshots, asOf: today, calendar: calendar)
+            + correlations.insights
             // Phase 11 (INST-05, D-08): re-framed associations. Concatenated AFTER the correlations they
             // derive from (matches the dashboard section order, D-06) and routed through the SAME single
             // HonestyGate below — no separate gating path. The public signature stays LOCKED (D-16).
-            + RecommendationsEngine.recommendations(from: snapshots, asOf: today, calendar: calendar)
+            + RecommendationsEngine.recommendations(
+                from: snapshots, asOf: today, calendar: calendar, findings: correlations.findings)
             // Phase 12 (INST-06): the composed flare warning, routed through the SAME single HonestyGate —
-            // no separate gating path; the public signature stays LOCKED. Concatenated LAST (additive — the
-            // candidate order does not affect gating; the dashboard places the .flare section FIRST as a
-            // pure UI concern, D-06/D-07). The gate's minSample(.flare)==21 + the confidence floor + the
-            // typed isInsufficiencyNotice carve-out + the fail-closed forbidden-term scan (now incl.
-            // alarmist) already handle the flare candidate — NO new withholding logic here (D-08).
-            + FlareEngine.flareWarning(from: snapshots, asOf: today, calendar: calendar)
+            // no separate gating path. Concatenated LAST (the dashboard places the .flare section FIRST as
+            // a pure UI concern, D-06/D-07).
+            + FlareEngine.flareWarning(
+                from: snapshots, asOf: today, calendar: calendar, findings: correlations.findings)
         return HonestyGate.apply(candidates, dismissed: dismissed)
     }
 }
