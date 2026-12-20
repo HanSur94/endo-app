@@ -2,6 +2,9 @@ package com.endoapp.app.content
 
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 /**
  * AREL-03 (Phase 25, T-25-02) — the store-listing guards that back the `CopyAudit` substring gate:
@@ -18,6 +21,9 @@ import org.junit.Test
  * is correct and self-consistent (the `DisclaimerTest` precedent) — there is no negative-grep
  * self-invalidation. Pure string assertions: no Robolectric, JUnit4 (as `CopyAuditTest`).
  */
+// Runs under Robolectric because the copy is read from the string resources (issue #52).
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class StoreListingCopyTest {
 
     @Test

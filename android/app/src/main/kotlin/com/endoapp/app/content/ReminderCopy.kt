@@ -14,6 +14,8 @@
 // generic — no symptom / flare / streak wording (a lock screen is semi-public, threat T-20-02c).
 package com.endoapp.app.content
 
+import com.endoapp.app.R
+
 /**
  * The fixed reminder strings rendered by the Settings reminders section, the notification, and the one
  * notification channel. Exposed as named constants so each site references a single source, and
@@ -24,66 +26,65 @@ object ReminderCopy : AuditableCopy {
     // --- Settings reminders section ---
 
     /** Reminders section header. */
-    const val REMINDERS = "Reminders"
+    val REMINDERS: String get() = str(R.string.reminder_reminders)
 
     /** Master toggle label. */
-    const val DAILY_REMINDERS = "Daily reminders"
+    val DAILY_REMINDERS: String get() = str(R.string.reminder_daily_reminders)
 
     /** Reminder-time row label. */
-    const val REMINDER_TIME = "Reminder time"
+    val REMINDER_TIME: String get() = str(R.string.reminder_reminder_time)
 
     /** Add-a-time action label. */
-    const val ADD_A_TIME = "Add a time"
+    val ADD_A_TIME: String get() = str(R.string.reminder_add_a_time)
 
     /** The time-picker confirm — the picker always SETS (replaces) a time, so "Add" would mislead. */
-    const val SAVE_TIME = "Save"
+    val SAVE_TIME: String get() = str(R.string.reminder_save_time)
 
     /** Quiet-hours toggle label. */
-    const val QUIET_HOURS = "Quiet hours"
+    val QUIET_HOURS: String get() = str(R.string.reminder_quiet_hours)
 
     /**
      * Quiet-hours window START picker label. Reworded off the UI-SPEC §7 "Quiet hours start" because
      * "start" ⊃ the forbidden imperative "start"; "from" carries the same meaning, substring-clean.
      */
-    const val QUIET_HOURS_FROM = "Quiet hours from"
+    val QUIET_HOURS_FROM: String get() = str(R.string.reminder_quiet_hours_from)
 
     /**
      * Quiet-hours window END picker label. Reworded off the UI-SPEC §7 "Quiet hours end" for parallel
      * range wording with [QUIET_HOURS_FROM]; "until" is substring-clean.
      */
-    const val QUIET_HOURS_UNTIL = "Quiet hours until"
+    val QUIET_HOURS_UNTIL: String get() = str(R.string.reminder_quiet_hours_until)
 
     /** Footer shown when reminders are ON. */
-    const val REMINDERS_ON_FOOTER =
-        "Reminders are on. A gentle nudge to check in, always respecting your quiet hours."
+    val REMINDERS_ON_FOOTER: String get() = str(R.string.reminder_reminders_on_footer)
 
     /** Footer shown when reminders are OFF. */
-    const val REMINDERS_OFF_FOOTER =
-        "Reminders are off. For a gentle nudge to check in, turn them on above — they always respect " +
-            "your quiet hours."
+    val REMINDERS_OFF_FOOTER: String get() = str(R.string.reminder_reminders_off_footer)
 
     /** The calm line shown when notification permission was denied. */
-    const val DENIED =
-        "Notifications are turned off for Endo-App. You can turn them on anytime in Settings."
+    val DENIED: String get() = str(R.string.reminder_denied)
 
     /** The action that deep-links to the app's OS notification settings (the denied-state escape). */
-    const val OPEN_SETTINGS = "Open Settings"
+    val OPEN_SETTINGS: String get() = str(R.string.reminder_open_settings)
 
     // --- Notification + channel (the only notification surface) ---
 
     /** Notification title (generic; no health wording). */
-    const val NOTIFICATION_TITLE = "Daily check-in"
+    /** The time picker's dismiss action. */
+    val CANCEL: String get() = str(R.string.reminder_cancel)
+
+    val NOTIFICATION_TITLE: String get() = str(R.string.reminder_notification_title)
 
     /** Notification body (generic; no health wording). */
-    const val NOTIFICATION_BODY = "Whenever you have a moment, your daily check-in is ready."
+    val NOTIFICATION_BODY: String get() = str(R.string.reminder_notification_body)
 
     /** The single notification channel's user-visible name. */
-    const val CHANNEL_NAME = "Daily check-in"
+    val CHANNEL_NAME: String get() = str(R.string.reminder_channel_name)
 
     /** The single notification channel's user-visible description. */
-    const val CHANNEL_DESCRIPTION = "A gentle daily nudge to log your day."
+    val CHANNEL_DESCRIPTION: String get() = str(R.string.reminder_channel_description)
 
-    override val auditableStrings: List<String> = listOf(
+    override val auditableStrings: List<String> get() = listOf(
         REMINDERS,
         DAILY_REMINDERS,
         REMINDER_TIME,
@@ -97,6 +98,7 @@ object ReminderCopy : AuditableCopy {
         DENIED,
         OPEN_SETTINGS,
         NOTIFICATION_TITLE,
+        CANCEL,
         NOTIFICATION_BODY,
         CHANNEL_NAME,
         CHANNEL_DESCRIPTION,

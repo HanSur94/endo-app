@@ -251,7 +251,7 @@ fun RemindersSection(
             },
             dismissButton = {
                 TextButton(onClick = { editing = null }) {
-                    Text("Cancel", style = bloomButtonLabel, color = colors.inkMuted)
+                    Text(ReminderCopy.CANCEL, style = bloomButtonLabel, color = colors.inkMuted)
                 }
             },
             title = { Text(ReminderCopy.REMINDER_TIME, style = bloomH3, color = colors.ink) },

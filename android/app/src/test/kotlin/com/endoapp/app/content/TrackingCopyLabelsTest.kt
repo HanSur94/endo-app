@@ -5,12 +5,18 @@ import com.endoapp.insights.BodyRegion
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 /**
  * Label-table coverage for the two catalogs the UI indexes with `getValue` (a missing entry would
  * throw at render time). The forbidden-substring scan itself is [CopyAuditTest]'s job — these maps are
  * registered in [TrackingCopy.auditableStrings].
  */
+// Runs under Robolectric because the copy is read from the string resources (issue #52).
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class TrackingCopyLabelsTest {
 
     @Test

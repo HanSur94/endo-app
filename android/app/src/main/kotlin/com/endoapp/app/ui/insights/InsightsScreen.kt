@@ -154,7 +154,7 @@ fun InsightsDashboard(
                     .testTag("insights.header"),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Text(text = "Insights", style = bloomTitle, color = colors.ink)
+                Text(text = InsightsCopy.TITLE, style = bloomTitle, color = colors.ink)
                 Text(text = InsightsCopy.SUBTITLE, style = bloomBody, color = colors.inkSecondary)
             }
         }
@@ -182,7 +182,7 @@ fun InsightsDashboard(
 
         // Block 3 — the pinned not-medical-advice disclaimer (reused; renders Disclaimer.text verbatim).
         item(key = "disclaimer") {
-            DisclaimerBanner(text = Disclaimer.text, modifier = Modifier.testTag("insights.disclaimer"))
+            DisclaimerBanner(text = Disclaimer.localized, modifier = Modifier.testTag("insights.disclaimer"))
         }
 
         // Block 4 — the subtle, non-blocking "Updating…" caption (cached content stays visible).

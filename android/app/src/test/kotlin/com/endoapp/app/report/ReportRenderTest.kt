@@ -21,8 +21,14 @@ import com.endoapp.insights.TrendWindow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import java.time.LocalDate
 
+// Runs under Robolectric because the copy is read from the string resources (issue #52).
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class ReportRenderTest {
 
     private val start = LocalDate.of(2026, 5, 1)

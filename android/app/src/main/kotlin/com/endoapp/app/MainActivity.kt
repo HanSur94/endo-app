@@ -1,5 +1,6 @@
 package com.endoapp.app
 
+import com.endoapp.app.content.AppStrings
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -27,6 +28,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // The activity's resources carry the language this screen is shown in (device language, or a
+        // per-app language from the system settings). A language change recreates the activity.
+        AppStrings.install(applicationContext.createConfigurationContext(resources.configuration))
         if (intent.hasReminderCheckIn()) {
             dependencies.checkInRouter.pendingCheckIn = true
         }

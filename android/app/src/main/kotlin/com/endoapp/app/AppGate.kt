@@ -1,5 +1,6 @@
 package com.endoapp.app
 
+import com.endoapp.app.content.ShellCopy
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -153,7 +154,7 @@ private fun SplashScreen() {
             .fillMaxSize()
             .background(colors.canvas)
             .testTag("gate.splash")
-            .semantics { contentDescription = "Loading" },
+            .semantics { contentDescription = ShellCopy.LOADING },
     )
 }
 

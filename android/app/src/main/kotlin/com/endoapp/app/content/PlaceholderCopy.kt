@@ -7,6 +7,8 @@
 // (notably: "update"/"coming"/"arrives" are clean; no "start"/"use"/"her" host words).
 package com.endoapp.app.content
 
+import com.endoapp.app.R
+
 /**
  * The honest placeholder strings the Log / Insights / Explore tabs render THIS phase — an eyebrow +
  * heading + body per tab, marking each tab as "arrives soon" until the owning phase fills it. The
@@ -25,37 +27,37 @@ object PlaceholderCopy : AuditableCopy {
     // --- Log tab (filled in Phase 20) ---
 
     /** Log placeholder eyebrow. */
-    const val LOG_EYEBROW = "Log"
+    val LOG_EYEBROW: String get() = str(R.string.placeholder_log_eyebrow)
 
     /** Log placeholder heading. */
-    const val LOG_HEADING = "Daily log"
+    val LOG_HEADING: String get() = str(R.string.placeholder_log_heading)
 
     /** Log placeholder body. */
-    const val LOG_BODY = "Your daily tracking arrives in a coming update."
+    val LOG_BODY: String get() = str(R.string.placeholder_log_body)
 
     // --- Insights tab (filled in Phase 22) ---
 
     /** Insights placeholder eyebrow. */
-    const val INSIGHTS_EYEBROW = "Insights"
+    val INSIGHTS_EYEBROW: String get() = str(R.string.placeholder_insights_eyebrow)
 
     /** Insights placeholder heading. */
-    const val INSIGHTS_HEADING = "Your patterns"
+    val INSIGHTS_HEADING: String get() = str(R.string.placeholder_insights_heading)
 
     /** Insights placeholder body. */
-    const val INSIGHTS_BODY = "Insights from your own data appear once you have logged a few days."
+    val INSIGHTS_BODY: String get() = str(R.string.placeholder_insights_body)
 
     // --- Explore tab (filled in Phase 22) ---
 
     /** Explore placeholder eyebrow. */
-    const val EXPLORE_EYEBROW = "Explore"
+    val EXPLORE_EYEBROW: String get() = str(R.string.placeholder_explore_eyebrow)
 
     /** Explore placeholder heading. */
-    const val EXPLORE_HEADING = "Explore your data"
+    val EXPLORE_HEADING: String get() = str(R.string.placeholder_explore_heading)
 
     /** Explore placeholder body. */
-    const val EXPLORE_BODY = "Charts and overlays for your logged data arrive in a coming update."
+    val EXPLORE_BODY: String get() = str(R.string.placeholder_explore_body)
 
-    override val auditableStrings: List<String> = listOf(
+    override val auditableStrings: List<String> get() = listOf(
         LOG_EYEBROW,
         LOG_HEADING,
         LOG_BODY,

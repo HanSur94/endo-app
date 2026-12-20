@@ -4,6 +4,8 @@
 // days arrive as a Flow off the consent-gated repository (the host never touches a DAO directly).
 package com.endoapp.app.ui.tracking
 
+import com.endoapp.app.content.SettingsCopy
+import com.endoapp.app.content.DateFormats
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -43,7 +45,6 @@ import com.endoapp.app.designsystem.bloomH2
 import com.endoapp.app.designsystem.bloomH3
 import com.endoapp.app.domain.CycleSummary
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 
 /**
  * The Log-home content. [recentDays] is the live day history (newest first) off the repository;
@@ -86,7 +87,7 @@ fun LogHomeScreen(
                     .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                     .clickable(onClick = onOpenSettings)
                     .testTag("log.settingsButton")
-                    .semantics { role = Role.Button; contentDescription = "Settings" },
+                    .semantics { role = Role.Button; contentDescription = SettingsCopy.TITLE },
             )
         }
 
@@ -150,10 +151,8 @@ private fun RecentDayRow(entry: DayEntry, onEditDay: (Long) -> Unit) {
 
 /** "Fri, Oct 30" in the current year, "Fri, Oct 30, 2025" otherwise — never a raw ISO key. */
 private fun dayRowLabel(date: LocalDate): String =
-    date.format(if (date.year == LocalDate.now().year) DAY_ROW_THIS_YEAR else DAY_ROW_OTHER_YEAR)
+    date.format(if (date.year == LocalDate.now().year) DateFormats.weekdayMonthDay else DateFormats.weekdayMonthDayYear)
 
-private val DAY_ROW_THIS_YEAR: DateTimeFormatter = DateTimeFormatter.ofPattern("EEE, MMM d")
-private val DAY_ROW_OTHER_YEAR: DateTimeFormatter = DateTimeFormatter.ofPattern("EEE, MMM d, yyyy")
 
 /**
  * The rose→plum cycle card (iOS `HomeView.cycleCard` + `CycleSummaryView`). Exactly three states and
@@ -185,7 +184,7 @@ private fun CycleCard(summary: CycleSummary) {
                     Text(ReportCopy.cycleDayValue(it), style = bloomH2, color = Color.White, modifier = Modifier.testTag("log.cycleSummary.cycleDay"))
                 }
                 summary.nextPeriod?.let { range ->
-                    val window = "${CYCLE_RANGE_FORMAT.format(range.start)} – ${CYCLE_RANGE_FORMAT.format(range.endInclusive)}"
+                    val window = "${DateFormats.monthDay.format(range.start)} – ${DateFormats.monthDay.format(range.endInclusive)}"
                     Text("${ReportCopy.CYCLE_NEXT_WINDOW_LABEL}: $window", style = bloomBody, color = soft, modifier = Modifier.testTag("log.cycleSummary.nextWindow"))
                 }
                 Text(
@@ -198,7 +197,6 @@ private fun CycleCard(summary: CycleSummary) {
     }
 }
 
-private val CYCLE_RANGE_FORMAT: DateTimeFormatter = DateTimeFormatter.ofPattern("MMM d")
 
 /** The honest empty state shown when no days are logged yet. */
 @Composable
