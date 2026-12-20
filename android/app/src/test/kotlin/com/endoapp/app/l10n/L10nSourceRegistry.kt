@@ -56,7 +56,7 @@ object L10nSourceRegistry {
     private const val GLOSSARY_PATH = "l10n/glossary.json"
 
     /** The iOS string catalogs: UI copy and the Info.plist usage texts. */
-    private val STRING_CATALOG = Regex("""Sources/EndoApp/Resources/(Localizable|InfoPlist)\.xcstrings""")
+    private val STRING_CATALOG = Regex("""Sources/EndoApp/Resources/(Localizable|InfoPlist|AppShortcuts)\.xcstrings""")
 
     /** The comment prefix that takes a catalog entry out of the claims scan. */
     private const val LEGAL_EXEMPT_MARK = "l10n:legal-exempt"

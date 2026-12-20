@@ -54,6 +54,12 @@ class L10nAuditTest {
             "Both the policy framing and the glossary approved forms must be scanned.",
             strings.any { it.origin.contains("claims-policy.") } && strings.any { it.origin.contains("glossary.json") },
         )
+        for (catalog in listOf("Localizable", "InfoPlist", "AppShortcuts")) {
+            assertTrue(
+                "The German strings of $catalog.xcstrings must be scanned.",
+                strings.any { it.lang == PolicyLanguage.DE && it.origin.startsWith("$catalog.xcstrings#") },
+            )
+        }
         val findings = L10nSourceRegistry.auditFindings(strings, root)
         assertTrue(
             "Registered DE/FR/ES strings must carry no forbidden claim:\n" + findings.joinToString("\n"),
