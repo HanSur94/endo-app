@@ -6,6 +6,18 @@
 > **Re-verify the exact field labels live in Console at submission** (ASSUMED A5 —
 > Google does not publish the form wording; the *answers* below are canonical).
 
+## Status and scope
+
+Not submitted: the Android app is **not on Google Play**. Today it is an early version, English
+only, offered as an APK on the GitHub releases page, and it is behind the iOS app.
+
+This is **Play's own description**, written for what the Android app does. It is not the App Store
+description and must not be swapped for it: the Android app has no iCloud or other sync, and its
+health database is excluded from Android backup and device transfer (`data_extraction_rules.xml`,
+`full_backup_content.xml`, pinned by `BackupRulesTest`). The only way to keep a copy is the
+encrypted export in Settings. The copy below must not mention sync, cloud backup, German,
+companions, days in a row or dark mode until the Android app has them.
+
 ## Source of truth
 
 Every string below is copied **verbatim** from
@@ -86,7 +98,10 @@ First release of Endo-App for Android: private, on-device symptom and cycle logg
 ## Notes for the human submitting
 
 - The store **title** (`StoreListingCopy.title`) is independent of the app's
-  `android:label` ("Endo") — finalizing `android:label` is a separate release-time
+  `android:label` ("OpenEndo") — finalizing `android:label` is a separate release-time
   decision (see `RELEASE-CHECKLIST.md`, ASSUMED A-identity).
 - Graphics assets (icon, feature graphic, screenshots) are **not** covered by this doc
   set — they are a separate human deliverable in Console.
+- **Name:** the texts above still say "Endo-App" and the title is "Endo: Endometriosis
+  Tracker", while the launcher label (`android:label`) and the website say "OpenEndo". Decide the
+  name before submission; change it in `StoreListingCopy.kt` and `Disclaimer.text` first, then here.

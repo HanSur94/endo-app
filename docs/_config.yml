@@ -7,3 +7,25 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
+
+# The pages a visitor should find in the header of the Markdown pages (minima lists every page with
+# a title otherwise, including the internal store and release working papers).
+header_pages:
+  - privacy.md
+  - changelog.md
+  - roadmap.md
+
+# Working papers for the store consoles stay readable by their URL but are kept out of the sitemap.
+defaults:
+  - scope:
+      path: "release"
+    values:
+      sitemap: false
+  - scope:
+      path: "store"
+    values:
+      sitemap: false
+  - scope:
+      path: "store-listing.md"
+    values:
+      sitemap: false

@@ -128,4 +128,7 @@ Neu in 1.1
 
 ## Not for the listing
 
-- App Review notes, privacy answers and the Play Console variants stay in `docs/store-listing.md`.
+- App Review notes and privacy answers stay in `docs/store-listing.md`.
+- This file is App Store copy only. It mentions iCloud sync, German, companions and Apple Health, none of
+  which the Android app has: never paste it into Play Console. The Play copy is in
+  `docs/release/PLAY-LISTING.md`.

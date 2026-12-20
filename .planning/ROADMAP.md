@@ -4,12 +4,14 @@
 
 v1.0 (iOS) built the foundations, manual logging, private CloudKit sync, the Foundation-only insights engine, the live dashboard, HealthKit import, the doctor-ready PDF, recommendations and the flare early-warning; v1.1 made the charts interactive and added Explore; v2.0 ported the whole app to native Android (Kotlin + Compose + Room + Health Connect, no `INTERNET` permission). **v2.1 makes the app read in English, German, French and Spanish on both Android and iOS, chosen inside the app.** Research reframed this as a *safety-system migration that happens to involve translation*: neither platform has a string catalog today, both insight engines build English sentences by concatenation and cache the rendered text, and the claims audit only understands English. The order therefore follows hard dependencies — per-language claims policy and glossary first, then a language-neutral insight-message contract, then per-platform locale plumbing and catalog migration (Android and iOS in parallel), then locale-aware formats and the localized PDF, then the DE/FR/ES translations behind live gates, and finally localized legal/store copy plus a human review gate. Translations ship inside the app (no network, no translation service), insight logic never depends on language, and native-speaker + legal review stays a human-gated release step that no test marks done.
 
+> **Status note, 2026-12-19.** The overview above and the phase details below are the plan as written on 2026-10-31. Since then iOS 1.0.0 (2026-11-01), 1.0.1 (2026-12-11, dark mode) and 1.1.0 (2026-12-12) shipped, and German on iOS was delivered by quick task `261212-deu` by a different route than phases 27 and 30 describe. The sentence "neither platform has a string catalog today" is no longer true for iOS. Read the phase details together with the two sections **"v2.1 re-plan (proposed 2026-12-19)"** and **"Review findings and this milestone"** further down. Phases 27–33 should not be planned from the old text alone.
+
 ## Milestones
 
 - ✅ **v1.0 iOS MVP** — Phases 1–12 (39 plans), feature-complete 2026-06-10 — [roadmap](milestones/v1.0-ROADMAP.md) · [audit](milestones/v1.0-MILESTONE-AUDIT.md) · [requirements](milestones/v1.0-REQUIREMENTS.md)
 - ✅ **v1.1 Interactive Charts & Explore** — Phases 13–16 (17 plans), feature-complete 2026-06-17 — [roadmap](milestones/v1.1-ROADMAP.md) · [audit](v1.1-MILESTONE-AUDIT.md) · [requirements](milestones/v1.1-REQUIREMENTS.md)
 - ✅ **v2.0 Android Version (Port)** — Phases 17–25 (42 plans), feature-complete 2026-07-10 — [roadmap](milestones/v2.0-ROADMAP.md) · [audit](v2.0-MILESTONE-AUDIT.md) · [requirements](milestones/v2.0-REQUIREMENTS.md)
-- 🚧 **v2.1 Multilingual** — Phases 26–33 (in progress) — [requirements](REQUIREMENTS.md) · [research](research/SUMMARY.md)
+- 🚧 **v2.1 Multilingual** — Phases 26–33 (in progress: phase 26 complete; German on iOS shipped in 1.1.0 outside the phases; Android, French and Spanish open) — [requirements](REQUIREMENTS.md) · [research](research/SUMMARY.md)
 
 See [MILESTONES.md](MILESTONES.md) for shipped-version history. Release checklists carried forward unchanged (device/Console/human-gated): the iOS pre-release checklists in the archived v1.0/v1.1 roadmaps, and the Android Play checklist in `docs/release/RELEASE-CHECKLIST.md`. Phase 33 adds the per-language review items to these, it does not replace them.
 
@@ -19,7 +21,7 @@ See [MILESTONES.md](MILESTONES.md) for shipped-version history. Release checklis
 
 **Execution order:** 26 → 27 → (28 → 29 ∥ 30) → 31 → 32 → 33. Translation (32) waits for both catalog migrations (29, 30) and the formatting/PDF work (31), so every string is translated once, into its final key.
 
-**Platforms & branches:**
+**Platforms & branches:** (as planned 2026-10-31; outdated — both platforms are on `main` since the 1.0.0 release, `android/` and `Sources/` coexist there, and work now lands through pull requests against `main`)
 - **Android** work lands on `claude/endo-android-version-e608a7` (this worktree).
 - **iOS** work starts from `main` on its own branch — it does not ride on the Android branch.
 - **Both-platform phases (26, 27, 31, 32, 33)** land in two halves, one per line. The shared `l10n/` files (repo root) must be byte-identical on both lines, and the Swift halves of Phases 26 and 27 must be on the iOS line before Phase 30 starts. The Android↔iOS catalog key-parity test stays advisory until both trees coexist; until then each platform runs the glossary and claims tests against the shared `l10n/` files.
@@ -27,13 +29,13 @@ See [MILESTONES.md](MILESTONES.md) for shipped-version history. Release checklis
 **Pre-translation verification:** until Phase 32 adds real DE/FR/ES text, Phases 28–31 verify non-English behaviour with pseudo-locales (Android `en-XA`, the iOS double-length pseudolanguage) and seeded test strings; Phase 32 re-runs those checks with the real translations.
 
 - [x] **Phase 26: Shared l10n Foundation** - One shared glossary and per-language (DE/FR/ES) claims policies, enforced on both platforms before any translation exists
-- [ ] **Phase 27: Language-Neutral Insight Messages** - Both engines emit structured messages beside the unchanged English text; the insight cache becomes language-neutral
-- [ ] **Phase 28: Android Language Switching** - In-app picker + Android 13+ App languages, live switching, persistence on Android 8–16, reminders in the chosen language
-- [ ] **Phase 29: Android String Catalog** - Every Android string moves into `strings.xml` + plurals; the catalog becomes the audit registry; exports stay language-neutral
-- [ ] **Phase 30: iOS Language Switching & String Catalog** - Override spike, in-app picker, String Catalogs, reminders rescheduled in the chosen language (parallel to 28–29)
-- [ ] **Phase 31: Locale-Aware Formats & Localized PDF** - Dates/numbers in the chosen language with regional conventions; PDF report in the app language or a separate report language
-- [ ] **Phase 32: German, French & Spanish Translations** - DE/FR/ES for all UI and insight sentences behind completeness, claims, glossary and cross-platform gates
-- [ ] **Phase 33: Legal, Store & Release Gate** - Localized consent, privacy policy and store listings; per-language sweeps; named native-speaker + legal sign-off
+- [ ] **Phase 27: Language-Neutral Insight Messages** - Both engines emit structured messages beside the unchanged English text; the insight cache becomes language-neutral _(not started; superseded in part on iOS — the Swift engine renders German itself since `261212-deu`; see re-plan)_
+- [ ] **Phase 28: Android Language Switching** - In-app picker + Android 13+ App languages, live switching, persistence on Android 8–16, reminders in the chosen language _(not started)_
+- [ ] **Phase 29: Android String Catalog** - Every Android string moves into `strings.xml` + plurals; the catalog becomes the audit registry; exports stay language-neutral _(not started; issue #52 asks for the same)_
+- [ ] **Phase 30: iOS Language Switching & String Catalog** - Override spike, in-app picker, String Catalogs, reminders rescheduled in the chosen language (parallel to 28–29) _(partly delivered by `261212-deu`: String Catalogs and German, language follows iOS; no spike, no in-app picker, no pseudolanguage or literal-scan test)_
+- [ ] **Phase 31: Locale-Aware Formats & Localized PDF** - Dates/numbers in the chosen language with regional conventions; PDF report in the app language or a separate report language _(partly delivered on iOS by `261212-deu`: localised decimals and a German PDF; no report-language choice)_
+- [ ] **Phase 32: German, French & Spanish Translations** - DE/FR/ES for all UI and insight sentences behind completeness, claims, glossary and cross-platform gates _(German on iOS delivered by `261212-deu`; Android German, French and Spanish not started)_
+- [ ] **Phase 33: Legal, Store & Release Gate** - Localized consent, privacy policy and store listings; per-language sweeps; named native-speaker + legal sign-off _(not started; German consent and privacy texts shipped as an unreviewed draft, issue #57; German App Store copy exists)_
 
 ## Phase Details
 
@@ -49,7 +51,7 @@ See [MILESTONES.md](MILESTONES.md) for shipped-version history. Release checklis
   3. `l10n/glossary.json` names the approved term for every core concept in all four languages with a fixed register (DE "du", FR "vous", ES "tú"), and a test on each platform fails when a string uses a banned variant, including the wrong register
   4. The per-language check is wired to every DE/FR/ES string source the app will ship (the shared `l10n/` files now; UI catalogs and store copy register as they appear), so no later phase can add translated text that bypasses it
   5. The English claims audit, `HonestyGate`, and the enum/ClaimsPolicy drift guards pass with zero edits to the English lists or their tests
-**Plans**: 3/3 plans executed
+**Plans**: 5/5 executed — 26-01..26-03 (Android + shared `l10n/`), 26-04/26-05 (iOS half; `Sources/EndoApp/Content/ClaimsPolicy+Localized.swift`, `Sources/EndoApp/Content/L10n/Glossary.swift`; summary `phases/26-shared-l10n-foundation/26-05-SUMMARY.md`)
 - [x] 26-01-PLAN.md
 - [x] 26-02-PLAN.md
 - [x] 26-03-PLAN.md
@@ -163,9 +165,55 @@ See [MILESTONES.md](MILESTONES.md) for shipped-version history. Release checklis
 ## Coverage Notes
 
 - **Cross-platform requirements split across the parallel phases.** LANG-03, LANG-04, LANG-05 and TRNS-05 apply to both platforms; their Android half is built in Phase 28 and their iOS half in Phase 30, which run in parallel. Each is **owned by Phase 30** for traceability (completing a phase auto-closes the REQ-IDs on its Requirements line). Phase 30 was chosen because (a) it carries the iOS plumbing *and* the full iOS catalog migration, so it is expected to finish after Phase 28 and closing there means both platforms are done, and (b) its spike may re-word the iOS clause of LANG-04, so the owning phase is the one that can change it. Phase 28 lists them under **Cross-platform** and carries the Android half as success criteria. If Phase 30 ever completes before Phase 28 verifies, re-open these four until it does.
-- **PORT-01 "on the other platform."** iOS has no encrypted export/import today (no exporter/importer in `Sources/` or `EndoInsights/`), and an iOS↔Android handoff is out of scope. Phase 29 covers the clause by proving the export carries no translated text and stays platform- and language-neutral against the committed golden fixture. Building an iOS importer is not in this milestone. PORT-01 was re-worded accordingly (2026-10-31).
+- **PORT-01 "on the other platform."** _(Outdated 2026-12-19: iOS has an encrypted backup and restore in the Android file format since commit `644f8c9`, issue #31, and `Tests/EndoAppTests/BackupTests.swift` opens the Android golden file. The paragraph below is the 2026-10-31 text.)_ iOS has no encrypted export/import today (no exporter/importer in `Sources/` or `EndoInsights/`), and an iOS↔Android handoff is out of scope. Phase 29 covers the clause by proving the export carries no translated text and stays platform- and language-neutral against the committed golden fixture. Building an iOS importer is not in this milestone. PORT-01 was re-worded accordingly (2026-10-31).
 - **Spike-dependent wording.** If the Phase 30 spike adopts the Settings deep-link fallback, LANG-02 and the iOS clause of LANG-04 ("applies immediately without an app restart") are re-worded in Phase 30 — iOS relaunches the app when its language changes in system Settings.
 - **French register** is fixed to "vous" by SAFE-03 (research left it open); Phase 26 applies it rather than re-deciding it.
+
+## v2.1 re-plan (proposed 2026-12-19)
+
+This is a proposal for the owner to confirm or change. Nothing below is decided, and no phase has been planned from it.
+
+### What shipped outside the phases
+
+| Planned in | Delivered | By | Evidence |
+|------------|-----------|----|----------|
+| Phase 30 (iOS String Catalog) | `Localizable.xcstrings` (519 keys, 516 with German; the rest have no words) and `InfoPlist.xcstrings`; language follows the device or the per-app iOS setting | quick `261212-deu`, extended by later commits | `Sources/EndoApp/Resources/`, `Tests/EndoAppTests/L10nCatalogTests.swift`, `scripts/l10n-sync.sh` |
+| Phase 27 (insight messages) — different route | The Swift engine writes German itself; the German honesty gate uses the German claims rules; stored insights carry their language and are rebuilt after a change | quick `261212-deu` | `EndoInsights/Sources/EndoInsights/InsightLanguage.swift`, `GermanForbiddenTerms.swift`, `EndoInsights/Tests/EndoInsightsTests/GermanCopyTests.swift` |
+| Phase 31 (formats, PDF) — in part | Localised decimals; German PDF report | quick `261212-deu` | summary, "Numbers" and "Verification" |
+| Phase 32 (translations) — German on iOS only | All iOS UI and insight sentences in German | quick `261212-deu` | as above |
+| Phase 33 (legal, store) — in part | German consent, privacy policy and disclaimer as an unreviewed draft; German App Store copy | quick `261212-deu`, `261212-rel` | catalog comments "Legal text: have it reviewed"; `docs/store/app-store-copy.md` |
+
+Not delivered anywhere: an in-app language picker (either platform), the language-neutral message contract (`InsightMessage`, `l10n/insight-messages.json` do not exist), anything German on Android, anything French or Spanish beyond the phase-26 policies and glossary, a report-language choice, a consent record with text version and language, the per-language human review gate.
+
+### Proposed order for the rest
+
+1. **Stabilise first** — the December 2026 review findings (next section).
+2. **German legal review (human)** — the texts are already in users' hands; this should not wait for the old Phase 33 (issue #57).
+3. **Android string catalog and German** (old phases 28–29 plus the Android half of 32, and issue #52). Android first reaches parity with iOS 1.1 (issue #51), then moves copy into `strings.xml`, then gets German from the shared glossary. The in-app picker and Android 13+ App languages (LANG-01, LANG-06) are part of this step only if the picker decision below says so.
+4. **Message contract** (old Phase 27) — now a convergence step: the Swift engine renders per language, the Kotlin engine is English only. Before a third language is added, decide whether both engines move to the shared message contract (as researched) or Kotlin mirrors the Swift per-language rendering. The contract is still the cleaner base for INSL-04 (word-for-word identical sentences on both platforms).
+5. **French and Spanish** on both platforms (old Phase 32), then formats and report language (rest of old Phase 31).
+6. **Legal, store and release gate** for all languages (old Phase 33).
+
+### Decisions this needs
+
+- **Picker or system setting?** 1.1.0 follows iOS, and iOS offers a per-app language once an app ships more than one. Keeping that means re-wording LANG-02 and LANG-04 and dropping the Phase-30 spike; building the picker keeps the requirements as written.
+- **Message contract or per-language rendering in both engines** (step 4).
+- **PORT-01 wording** now that iOS reads and writes the Android backup format.
+- **Phase numbering** — keep 27–33 and re-scope them, or close them and open new phases for the steps above. Until this is decided the phase list and the progress table keep the old numbers.
+
+## Review findings and this milestone
+
+A code review in December 2026 produced GitHub issues #26 to #59 (#18–#25 were earlier findings, all closed). They are not part of the v2.1 requirement set. **Proposal, to be confirmed by the owner:** treat them as a stabilisation pass that goes before the remaining v2.1 phases, because several of them change ground the multilingual work stands on.
+
+| Group | Issues | Relation to v2.1 |
+|-------|--------|------------------|
+| Insights engine | #26, #27, #28, #29, #30, #54 | Before the message contract (step 4): engine output and the shared golden vectors should be stable before both engines are re-shaped |
+| iOS data and sync | #34, #35, #36, #40, #41 (closed: #32, #33) | Independent of language; some touch the SwiftData models, so each release needs the CloudKit schema deployed again |
+| iOS UI and privacy | #42, #43, #44, #46, #47, #48, #49, #50 (closed: #37, #38, #39, #45) | New UI text needs English and German in the catalog from the start; #48 (PDF) overlaps FMT-02 |
+| Android | #51, #52, #53, #55 | #51 and #52 are the first half of step 3 above; #53 and #55 are the Play and signing prerequisites |
+| Docs, legal, planning | #56, #57, #58, #59 (closed: #31 produced the iOS backup) | #57 is the review that LEGL-01/LEGL-03 require for German; #59 is this refresh |
+
+The open findings are in work on six pull-request branches (`fix/insights-engine`, `fix/ios-data-sync`, `fix/ios-ui-privacy`, `fix/android-parity-l10n`, `fix/ci-release`, `fix/docs-site-planning`). Their merge state is on GitHub and is deliberately not recorded here. Open/closed above is the state of 2026-12-19.
 
 ## Progress
 
@@ -176,14 +224,15 @@ See [MILESTONES.md](MILESTONES.md) for shipped-version history. Release checklis
 | 1–12 (archived) | v1.0 | 39/39 | Complete | 2026-06-10 |
 | 13–16 (archived) | v1.1 | 17/17 | Complete | 2026-06-17 |
 | 17–25 (archived) | v2.0 | 42/42 | Complete | 2026-07-10 |
-| 26. Shared l10n Foundation | v2.1 | 3/3 | In Progress | - |
-| 27. Language-Neutral Insight Messages | v2.1 | 0/TBD | Not started | - |
+| 26. Shared l10n Foundation | v2.1 | 5/5 | Complete | 2026-10-31 (Android half; date of the iOS half unverified) |
+| 27. Language-Neutral Insight Messages | v2.1 | 0/TBD | Not started (iOS German renders in the engine instead — `261212-deu`) | - |
 | 28. Android Language Switching | v2.1 | 0/TBD | Not started | - |
 | 29. Android String Catalog | v2.1 | 0/TBD | Not started | - |
-| 30. iOS Language Switching & String Catalog | v2.1 | 0/TBD | Not started | - |
-| 31. Locale-Aware Formats & Localized PDF | v2.1 | 0/TBD | Not started | - |
-| 32. German, French & Spanish Translations | v2.1 | 0/TBD | Not started | - |
-| 33. Legal, Store & Release Gate | v2.1 | 0/TBD | Not started | - |
+| 30. iOS Language Switching & String Catalog | v2.1 | 0/TBD | Not started as a phase; catalog + German delivered by `261212-deu`, picker open | - |
+| 31. Locale-Aware Formats & Localized PDF | v2.1 | 0/TBD | Not started as a phase; iOS decimals + German PDF delivered by `261212-deu` | - |
+| 32. German, French & Spanish Translations | v2.1 | 0/TBD | Not started as a phase; iOS German delivered by `261212-deu` | - |
+| 33. Legal, Store & Release Gate | v2.1 | 0/TBD | Not started; German legal draft unreviewed (issue #57) | - |
 
 ---
 *Roadmap created: 2026-10-31 — v2.1 Multilingual, Phases 26–33, 27/27 requirements mapped*
+*Updated: 2026-12-19 — status after the 1.0.0/1.0.1/1.1.0 releases, proposed v2.1 re-plan, placement of the December 2026 review findings (issue #59)*
