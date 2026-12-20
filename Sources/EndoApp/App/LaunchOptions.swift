@@ -28,6 +28,8 @@ struct LaunchOptions: Equatable {
     var storeHealthOverride: StoreHealth?
     /// `-uitest-health-seed` / `-uitest-health-denied` / `-uitest-health-empty`: the Health fixture.
     var healthFixture: HealthFixture = .none
+    /// `-uitest-report-invalid-range`: the report builder starts with an inverted custom range.
+    var reportInvalidRange = false
 
     enum HealthFixture: Equatable { case none, seed, empty }
 
@@ -58,6 +60,7 @@ struct LaunchOptions: Equatable {
         options.seedExplore = arguments.contains("-uitest-seed-explore")
         options.seedExploreSuppressed = arguments.contains("-uitest-seed-explore-suppressed")
         options.seedScatterLink = arguments.contains("-uitest-seed-scatter-link")
+        options.reportInvalidRange = arguments.contains("-uitest-report-invalid-range")
 
         if options.uiTestReset, let raw = value(after: "-uitest-select-day") {
             // Strict en_US_POSIX `yyyy-MM-dd` in the CURRENT time zone (it must match the chart's calendar).
