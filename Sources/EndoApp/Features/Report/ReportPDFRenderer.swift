@@ -7,13 +7,15 @@
 // footer + page numbers, draw a PROMINENT disclaimer band (`Disclaimer.text` verbatim) atop page 1, and
 // embed the existing `InsightTrendChart` as VECTOR via `ImageRenderer.render`.
 //
-// CHART TRANSFORM (issue #48): inside `UIGraphicsPDFRenderer`'s context (y growing DOWN), the drawing
-// closure `ImageRenderer.render` hands out mirrors y itself: with a plain translate the chart came out
-// upside down and ABOVE its origin, over the symptom table. The chart is therefore drawn through one
-// more mirror at the TOP-left corner of its box (`drawFlipped`), which puts it upright inside the box.
-// This is measured, not assumed: `ReportRenderTests` reads the position of the chart's text back from
-// the PDF (iOS 26.5 Simulator). A first attempt mirrored at the box's BOTTOM edge and drew the chart one
-// box height too low; those tests caught it.
+// CHART PLACEMENT (issue #48), two defects with one symptom ("upside down and over the symptom table"):
+//  1. `ImageRenderer` draws in Core Graphics' own convention, y growing UP from the origin, while
+//     `UIGraphicsPDFRenderer` hands out a UIKit context, y growing DOWN. With a plain translate the chart
+//     came out upside down. It is drawn through a flip (`drawFlipped`): origin at the BOTTOM-left corner
+//     of the chart box, y mirrored.
+//  2. The box was a fixed 180 pt, the chart view is taller (caption + a 200 pt plot). A view in a frame
+//     that is too short is centred, so the chart stuck out 22 pt above its box, into the table, and
+//     22 pt below. The box now has the height the view reports (`chartSize`).
+// `ReportRenderTests` reads the position of the chart's text back from the PDF to check both.
 //
 // HONESTY (inherited from the model, never re-derived here):
 //   • the three-state `CycleSection` renders verbatim — suppressed off-state / not-enough-data / a derived
@@ -359,9 +361,6 @@ enum ReportPDFRenderer {
             return
         }
 
-        let chartBox = CGSize(width: contentWidth, height: 180)
-        ensureRoom(chartBox.height + sectionGap / 2, cursor: cursor)
-
         // WR-06: thread a FIXED `asOf` (the model's range.end) into the chart so neither layout pass reads
         // `.now`; both passes are byte-identical and the two-pass page count can never drift across midnight.
         let chart = InsightTrendChart(
@@ -372,11 +371,15 @@ enum ReportPDFRenderer {
             asOf: model.range.end,
             inkColor: .black)   // single print-ink black (D-02)
 
+        // The box is as tall as the chart view really is (issue #48). It used to be a fixed 180 pt for a
+        // view that is taller (caption + a 200 pt plot), so the view stuck out above and below its box.
+        let imageRenderer = chartRenderer(chart, width: contentWidth)
+        let chartBox = chartSize(of: imageRenderer, width: contentWidth)
+        ensureRoom(chartBox.height + sectionGap / 2, cursor: cursor)
+
         let chartFrame = CGRect(x: margin, y: cursor.y, width: chartBox.width, height: chartBox.height)
         cursor.layout.chart = PlacedFrame(page: cursor.page, rect: chartFrame)
         if let ctx = cursor.context {
-            let imageRenderer = ImageRenderer(
-                content: chart.frame(width: chartBox.width, height: chartBox.height))
             imageRenderer.render { _, renderInContext in
                 drawFlipped(in: chartFrame, context: ctx.cgContext, renderInContext)
             }
@@ -384,12 +387,26 @@ enum ReportPDFRenderer {
         cursor.y += chartBox.height + sectionGap / 2
     }
 
-    /// Draw what `ImageRenderer.render`'s closure draws into `frame` of a UIKit PDF context (y growing
-    /// down). The closure mirrors y around its origin, so the origin goes to the frame's TOP-left corner
-    /// and y is mirrored once more (see the file header; `ReportRenderTests` checks the result).
+    /// The chart at the report's content width and at its OWN height, ready to be drawn into the PDF.
+    static func chartRenderer(_ chart: InsightTrendChart, width: CGFloat) -> ImageRenderer<some View> {
+        ImageRenderer(content: chart.frame(width: width).fixedSize(horizontal: false, vertical: true))
+    }
+
+    /// The size `renderer` draws at, height rounded up to a whole point. Asking does not draw anything.
+    static func chartSize<Content: View>(of renderer: ImageRenderer<Content>, width: CGFloat) -> CGSize {
+        // Caption line + spacing + the chart's fixed 200 pt plot, should the renderer report nothing.
+        var size = CGSize(width: width, height: 224)
+        renderer.render { rendered, _ in
+            if rendered.height > 0 { size.height = rendered.height.rounded(.up) }
+        }
+        return size
+    }
+
+    /// Draw content that uses Core Graphics' y-up convention (what `ImageRenderer` produces) into `frame`
+    /// of a UIKit context, whose y grows down: start at the frame's BOTTOM-left corner and mirror y.
     static func drawFlipped(in frame: CGRect, context cg: CGContext, _ draw: (CGContext) -> Void) {
         cg.saveGState()
-        cg.translateBy(x: frame.minX, y: frame.minY)
+        cg.translateBy(x: frame.minX, y: frame.maxY)
         cg.scaleBy(x: 1, y: -1)
         draw(cg)
         cg.restoreGState()

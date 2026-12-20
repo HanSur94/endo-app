@@ -227,7 +227,14 @@ struct ReportRenderTests {
         let (_, chart, captions, _) = try renderedChart(size)
         let caption = try #require(captions.first)
         #expect(caption.midY < chart.rect.midY, "Caption at \(caption), chart box \(chart.rect).")
-        #expect(caption.midY > chart.rect.minY - Self.textSlack)
+    }
+
+    /// The caption is the chart view's first line, so it starts where the box starts.
+    @Test(arguments: ReportPageSize.allCases)
+    func chartCaptionIsAtTheTopOfTheChartBox(size: ReportPageSize) throws {
+        let (_, chart, captions, _) = try renderedChart(size)
+        let caption = try #require(captions.first)
+        #expect(abs(caption.minY - chart.rect.minY) <= Self.textSlack, "Caption at \(caption), chart box \(chart.rect).")
     }
 
     @Test(arguments: ReportPageSize.allCases)
@@ -252,21 +259,26 @@ struct ReportRenderTests {
 
     // The same facts for the transform alone: one chart, one known box, nothing else on the page.
 
-    private static let probeBox = CGRect(x: 56, y: 400, width: 480, height: 180)
-
-    /// Where the caption lands when a chart is drawn into `probeBox` of an A4 page through `place`.
-    /// Empty when the text is not found (mirrored text is not readable text).
-    private func probeCaptions(_ place: @escaping (CGContext, (CGContext) -> Void) -> Void) throws -> [CGRect] {
+    private var probeChart: InsightTrendChart {
         let cal = Calendar.current
         let points = [-20, -10, 0].map { InsightPoint(date: cal.date(byAdding: .day, value: $0, to: day0)!, value: 4) }
-        let chart = InsightTrendChart(points: points, window: .last30, directionWord: InsightsCopy.directionSteady,
-                                      headline: "Demo", asOf: day0, inkColor: .black)
-        let box = Self.probeBox
+        return InsightTrendChart(points: points, window: .last30, directionWord: InsightsCopy.directionSteady,
+                                 headline: "Demo", asOf: day0, inkColor: .black)
+    }
+
+    /// A box on an A4 page, as tall as the renderer makes it for the probe chart.
+    private var probeBox: CGRect {
+        let size = ReportPDFRenderer.chartSize(of: ReportPDFRenderer.chartRenderer(probeChart, width: 480), width: 480)
+        return CGRect(x: 56, y: 300, width: size.width, height: size.height)
+    }
+
+    /// Where the caption lands when the probe chart is drawn onto an A4 page through `place`.
+    /// Empty when the text is not found (mirrored text is not readable text).
+    private func probeCaptions(_ place: @escaping (CGContext, (CGContext) -> Void) -> Void) throws -> [CGRect] {
+        let renderer = ReportPDFRenderer.chartRenderer(probeChart, width: 480)
         let data = UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: ReportPageSize.a4.size)).pdfData { ctx in
             ctx.beginPage()
-            ImageRenderer(content: chart.frame(width: box.width, height: box.height)).render { _, draw in
-                place(ctx.cgContext, draw)
-            }
+            renderer.render { _, draw in place(ctx.cgContext, draw) }
         }
         let doc = try #require(PDFDocument(data: data))
         let page = try #require(doc.page(at: 0))
@@ -274,27 +286,36 @@ struct ReportRenderTests {
     }
 
     private func flippedProbeCaption() throws -> CGRect {
-        try #require(try probeCaptions { cg, draw in
-            ReportPDFRenderer.drawFlipped(in: Self.probeBox, context: cg, draw)
+        let box = probeBox
+        return try #require(try probeCaptions { cg, draw in
+            ReportPDFRenderer.drawFlipped(in: box, context: cg, draw)
         }.first, "The caption is readable text in the PDF.")
+    }
+
+    /// The box is the chart view's own height: the caption line, the spacing and the 200 pt plot.
+    @Test func chartBoxIsAsTallAsTheChartView() {
+        #expect(probeBox.height >= 216)
+        #expect(probeBox.height < 300)
     }
 
     @Test func drawFlippedPutsTheCaptionInsideTheBox() throws {
         let caption = try flippedProbeCaption()
-        let box = Self.probeBox.insetBy(dx: -Self.textSlack, dy: -Self.textSlack)
-        #expect(box.contains(caption), "Caption at \(caption), box \(Self.probeBox).")
+        let box = probeBox.insetBy(dx: -Self.textSlack, dy: -Self.textSlack)
+        #expect(box.contains(caption), "Caption at \(caption), box \(probeBox).")
     }
 
-    @Test func drawFlippedPutsTheCaptionInTheUpperHalf() throws {
+    /// The caption is the first line of the chart view: it is at the top of the box, not merely above
+    /// the middle. A view centred in a box that is too short would put it above the box.
+    @Test func drawFlippedPutsTheCaptionAtTheTopOfTheBox() throws {
         let caption = try flippedProbeCaption()
-        #expect(caption.midY < Self.probeBox.midY, "Caption at \(caption), box \(Self.probeBox).")
-        #expect(caption.midY > Self.probeBox.minY - Self.textSlack)
+        #expect(abs(caption.minY - probeBox.minY) <= Self.textSlack, "Caption at \(caption), box \(probeBox).")
     }
 
-    /// The defect of issue #48: with a plain translate the chart is not drawn upright in its box. If a
+    /// One half of the defect of issue #48: `ImageRenderer` draws with y growing up, so with a plain
+    /// translate into the UIKit PDF context the chart is upside down, its caption at the bottom. If a
     /// future OS changes the convention so that this starts to hold, `drawFlipped` is the one to recheck.
     @Test func plainTranslateDoesNotPutAReadableCaptionInTheUpperHalfOfTheBox() throws {
-        let box = Self.probeBox
+        let box = probeBox
         let captions = try probeCaptions { cg, draw in
             cg.saveGState(); cg.translateBy(x: box.minX, y: box.minY); draw(cg); cg.restoreGState()
         }
