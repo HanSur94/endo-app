@@ -30,10 +30,17 @@ on:
 permissions:
   contents: read
 
+env:
+  # No Gradle daemon left running on the Mac mini after a job.
+  GRADLE_OPTS: -Dorg.gradle.daemon=false
+
 jobs:
   insights-jvm:
     name: ':insights JVM tests'
-    runs-on: ubuntu-latest
+    # Runs on the Mac mini (self-hosted runner with the label `openendo`). A pull request from a fork runs on a
+    # GitHub machine instead, so a stranger's code never reaches the mini; the repository also requires
+    # approval for every outside contributor's run. Setup: docs/release/SELF-HOSTED-RUNNER.md.
+    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork) && '["ubuntu-latest"]' || '["self-hosted","macOS","openendo"]') }}
     defaults:
       run:
         working-directory: android
@@ -46,7 +53,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: gradle
+          # The mini keeps its own ~/.gradle; uploading it to the Actions cache would only cost time.
+          cache: ${{ runner.environment == 'github-hosted' && 'gradle' || '' }}
 
       - name: Run :insights tests
         run: ./gradlew :insights:test --console=plain --stacktrace
@@ -63,7 +71,10 @@ jobs:
   # debug assemble prove the Android application module compiles under AGP 9 built-in Kotlin.
   app-jvm:
     name: ':app JVM tests + lint + assemble'
-    runs-on: ubuntu-latest
+    # Runs on the Mac mini (self-hosted runner with the label `openendo`). A pull request from a fork runs on a
+    # GitHub machine instead, so a stranger's code never reaches the mini; the repository also requires
+    # approval for every outside contributor's run. Setup: docs/release/SELF-HOSTED-RUNNER.md.
+    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork) && '["ubuntu-latest"]' || '["self-hosted","macOS","openendo"]') }}
     defaults:
       run:
         working-directory: android
@@ -76,7 +87,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: gradle
+          # The mini keeps its own ~/.gradle; uploading it to the Actions cache would only cost time.
+          cache: ${{ runner.environment == 'github-hosted' && 'gradle' || '' }}
 
       - name: Run :app JVM lane
         run: ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --console=plain --stacktrace

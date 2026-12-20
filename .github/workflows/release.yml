@@ -29,6 +29,10 @@ concurrency:
   group: release-${{ inputs.tag }}
   cancel-in-progress: false
 
+env:
+  # No Gradle daemon left running on the Mac mini after a job.
+  GRADLE_OPTS: -Dorg.gradle.daemon=false
+
 jobs:
   preflight:
     name: check inputs and signing secrets
@@ -54,7 +58,10 @@ jobs:
   test-android:
     name: android tests + lint
     needs: preflight
-    runs-on: ubuntu-latest
+    # Runs on the Mac mini (self-hosted runner with the label `openendo`). A pull request from a fork runs on a
+    # GitHub machine instead, so a stranger's code never reaches the mini; the repository also requires
+    # approval for every outside contributor's run. Setup: docs/release/SELF-HOSTED-RUNNER.md.
+    runs-on: [self-hosted, macOS, openendo]
     defaults:
       run:
         working-directory: android
@@ -64,7 +71,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: gradle
+          # The mini keeps its own ~/.gradle; uploading it to the Actions cache would only cost time.
+          cache: ${{ runner.environment == 'github-hosted' && 'gradle' || '' }}
       - name: JVM tests and lint
         run: ./gradlew :insights:test :app:testDebugUnitTest :app:lintDebug --console=plain --stacktrace
 
@@ -132,7 +140,10 @@ jobs:
     # always() so a skipped emulator lane (ui_tests off) does not skip the build; a FAILED lane still blocks it.
     needs: [test-android, test-android-emulator, test-ios]
     if: ${{ always() && needs.test-android.result == 'success' && needs.test-ios.result == 'success' && (needs.test-android-emulator.result == 'success' || needs.test-android-emulator.result == 'skipped') }}
-    runs-on: ubuntu-latest
+    # Runs on the Mac mini (self-hosted runner with the label `openendo`). A pull request from a fork runs on a
+    # GitHub machine instead, so a stranger's code never reaches the mini; the repository also requires
+    # approval for every outside contributor's run. Setup: docs/release/SELF-HOSTED-RUNNER.md.
+    runs-on: [self-hosted, macOS, openendo]
     defaults:
       run:
         working-directory: android
@@ -145,7 +156,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: gradle
+          # The mini keeps its own ~/.gradle; uploading it to the Actions cache would only cost time.
+          cache: ${{ runner.environment == 'github-hosted' && 'gradle' || '' }}
 
       - name: Restore the signing key from secrets
         env:

@@ -29,7 +29,10 @@ permissions:
 jobs:
   generated-pages:
     name: generated pages are in sync
-    runs-on: ubuntu-latest
+    # Runs on the Mac mini (self-hosted runner with the label `openendo`). A pull request from a fork runs on a
+    # GitHub machine instead, so a stranger's code never reaches the mini; the repository also requires
+    # approval for every outside contributor's run. Setup: docs/release/SELF-HOSTED-RUNNER.md.
+    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork) && '["ubuntu-latest"]' || '["self-hosted","macOS","openendo"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run every sync script in check mode
