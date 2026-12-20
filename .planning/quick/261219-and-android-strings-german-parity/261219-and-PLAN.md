@@ -37,7 +37,8 @@ Branch `fix/android-parity-l10n`, cut from `fix/insights-engine` (pull request #
 - **Home extras store nothing in Room.** Runs and unlocks are derived from `DayEntry`; the three display
   preferences live in their own DataStore file. No migration, export file unchanged.
 - **Companion pictures are the iOS PNGs**, byte for byte, not a vector conversion.
-- **Version stays 1.0.0 (1).** Proposed in the pull request, not changed here.
+- **Version is not touched.** Android already says 1.1.0 (110). With the five features of #51 present that
+  number is closer to the truth than before; whether to keep it is a question for the pull request.
 
 ## Not in scope
 

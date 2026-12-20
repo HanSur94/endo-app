@@ -33,7 +33,9 @@ tags: [android, l10n, german, dark-mode, streaks, companions, insights-wiring]
 ## Left open
 
 - German is a draft nobody has reviewed; German legal wording waits for #57.
-- Not ported from iOS 1.1: the finer body map, the home-screen widget, lock-screen items, and whatever else
-  the pull request lists under "Left open".
+- Still different from iOS (seen while porting, not a full audit): no setting for how the app refers to
+  things (iOS "How OpenEndo refers to things"), no way from Settings to the companion picker or the progress
+  screen (Home only), a simpler Home (no progress ring on the cycle card, no quick-log tiles, no insight
+  teaser), no sync between devices (export and import of an encrypted file instead).
 - Android has no `<plurals>` yet (singular and plural are two strings, as on iOS).
 - The root README still says the Android port is English only.
