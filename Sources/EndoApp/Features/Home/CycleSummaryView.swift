@@ -52,16 +52,15 @@ struct CycleSummaryView: View {
     /// recomputes automatically after any log / edit / delete OR a suppressed-mode flip (D-06). The
     /// derivation below reads these `@Query` results (not a fresh Repository) so the dependency is
     /// actually registered during `body` evaluation.
-    @Query private var bleedingEvents: [SchemaV1.BleedingEvent]
-    @Query private var treatmentStates: [SchemaV1.TreatmentState]
+    @Query private var bleedingEvents: [CurrentSchema.BleedingEvent]
+    @Query private var treatmentStates: [CurrentSchema.TreatmentState]
 
     private var summary: CycleSummary {
-        let cal = Calendar.current
-        // Distinct calendar days that carry a flow-bearing bleeding event.
+        // Distinct calendar days (by day key, issue #36) that carry a flow-bearing bleeding event.
         let days = Set(
             bleedingEvents
                 .filter { FlowIntensity(raw: $0.flowRaw) != nil }
-                .map { cal.startOfDay(for: $0.occurredAt) }
+                .map(\.localDay)
         )
         // Latest treatment state decides suppressed / no-cycle mode (CYCL-03).
         let suppressed = treatmentStates

@@ -37,9 +37,9 @@ struct BleedingDay: Sendable, Equatable {
 /// method MUST NOT be called before consent (ONBD-01); the concrete impl asserts it (V4).
 protocol Repository {
     /// Persist a new day entry. MUST NOT be called before consent (ONBD-01).
-    func add(_ entry: SchemaV1.DayEntry) throws
+    func add(_ entry: CurrentSchema.DayEntry) throws
     /// Fetch all persisted day entries. MUST NOT be called before consent (ONBD-01).
-    func allDayEntries() throws -> [SchemaV1.DayEntry]
+    func allDayEntries() throws -> [CurrentSchema.DayEntry]
 
     // MARK: Phase 2 — day-log write seam (D-12). Severity clamped 0...10; note bounded; consent-gated.
 
@@ -65,11 +65,14 @@ protocol Repository {
 
     /// One `BleedingDay` per calendar day that has a flow-bearing bleeding event, ascending by day.
     func bleedingDays() throws -> [BleedingDay]
-    /// `true` when the latest `TreatmentState` is "suppressed" (CYCL-03 no-cycle mode).
+    /// `true` when the latest `TreatmentState` is "suppressed" (CYCL-03 no-cycle mode): the user is in
+    /// a no-cycle period NOW. Past days are judged by `noCyclePeriods()` (issue #28).
     func isSuppressed() throws -> Bool
-    /// Write the user's suppressed / no-cycle mode (CYCL-03, D-09). `true` -> "suppressed",
-    /// `false` -> "naturallyCycling". A new first-class timestamped `TreatmentState` (append-only).
+    /// Start (`true`) or end (`false`) a no-cycle period today (CYCL-03, D-09). Appends a timestamped
+    /// `TreatmentState`; earlier periods are not changed.
     func setSuppressed(_ suppressed: Bool) throws
+    /// Every no-cycle period, oldest first (issue #28). The last one is open-ended while the mode is on.
+    func noCyclePeriods() throws -> [NoCyclePeriod]
 
     // MARK: Phase 3 — factor write seam (D-11). Calendar-bucketed; free-text bounded; consent-gated.
 
@@ -103,12 +106,12 @@ protocol Repository {
     /// by its id remain valid — history is never changed (D-06).
     func archiveMedication(_ id: UUID) throws
     /// The non-archived saved medications, sorted by `createdAt` ascending.
-    func savedMedications() throws -> [SchemaV1.Medication]
+    func savedMedications() throws -> [CurrentSchema.Medication]
 
     // MARK: Phase 3 — factor value-snapshot reads (D-11). Consumed by Phases 5–8 insights.
 
     /// All `FactorReading`s recorded on `day` (the per-day bucket helper, mirrors `symptomReadings`).
-    func factorReadings(on day: Date) throws -> [SchemaV1.FactorReading]
+    func factorReadings(on day: Date) throws -> [CurrentSchema.FactorReading]
     /// One `FactorDay` per calendar day with any factor reading, ascending by day. Defensive decode;
     /// honest nil≠0 for stress/mood (D-07/D-08).
     func factorDays() throws -> [FactorDay]
@@ -118,7 +121,7 @@ protocol Repository {
     /// One `EndoInsights.DaySnapshot` per calendar day that carries any logged signal, ascending by
     /// day. This is the ONLY place SwiftData `@Model` rows become the package's value contract (SC1):
     /// symptoms/pain/bleeding/factors → the snapshot, app-enum → package-enum (same raw value), honest
-    /// nil≠0, `hasNote` presence-only, the current suppressed flag stamped onto every snapshot. The
+    /// nil≠0, `hasNote` presence-only, `suppressed` set per day from the no-cycle periods (#28). The
     /// insights engine consumes only `[DaySnapshot]` and never touches the store. Consent-gated.
     func daySnapshots() throws -> [DaySnapshot]
 
@@ -145,21 +148,14 @@ protocol Repository {
     /// MUST NOT be called before consent (ONBD-01).
     func replaceCachedInsights(_ insights: [Insight], computedAt: Date, fingerprint: String) throws
 
-    // MARK: Phase 9 — imported-sample CRUD (DATA-05, D-01/D-02). Consent-gated; dedupe-by-uuid upsert.
+    // MARK: Phase 9 — imported Health days (DATA-05, D-01/D-02; issues #40/#41). Consent-gated; local store.
 
-    /// All `ImportedSample` rows recorded on `day` (day-bucketed, mirrors `factorReadings(on:)`).
-    /// Consent-gated. MUST NOT be called before consent (ONBD-01).
-    func importedSamples(on day: Date) throws -> [SchemaV1.ImportedSample]
-    /// Upsert one imported value, deduped by `hkSampleUUID` (Pitfall 5): an existing row with the same
-    /// UUID is updated in place; otherwise a new row is inserted. NEVER mutates manual-logging rows (D-01).
-    func upsertImportedSample(_ value: ImportedSampleValue) throws
-    /// Remove every `ImportedSample` whose `hkSampleUUID` is in `uuids` (honor HealthKit deletions).
-    func deleteImportedSamples(uuids: [String]) throws
-    /// The single entry the import service's persist closure calls: upsert each value (dedupe-by-uuid)
-    /// and delete the rows HealthKit reported deleted, in one consent-gated unit (D-09 / Pitfall 5).
-    func replaceOrInsertImported(values: [ImportedSampleValue], deletedUUIDs: [UUID]) throws
+    /// Replace the imported days of `domain` inside the inclusive day-key `range` with `days` (one row
+    /// per day and domain). NEVER mutates manual-logging rows (D-01). Returns whether anything changed.
+    @discardableResult
+    func replaceImportedDays(domain: HealthDomain, in range: ClosedRange<String>, with days: [ImportedDayValue]) throws -> Bool
     /// Per-field provenance for `day` (D-03 badge): `.manual` when manual logging supplied the winning
-    /// value, `.appleHealth` when an imported sample did, `nil` when neither — the merge's source half.
+    /// value, `.appleHealth` when an imported value did, `nil` when neither — the merge's source half.
     func daySnapshotSources(on day: Date) throws -> DaySnapshotSource
 }
 
@@ -172,9 +168,29 @@ struct SwiftDataRepository: Repository {
     ///   `true` so call sites that are already inside the consented branch need no extra wiring.
     private let consentGuard: () -> Bool
 
-    init(context: ModelContext, consentGuard: @escaping () -> Bool = { true }) {
+    /// The calendar whose time zone decides which calendar day "now" is and where a day starts.
+    /// Injected so the time-zone behaviour is testable (issue #36); the app uses the device calendar.
+    let calendar: Calendar
+
+    init(context: ModelContext, calendar: Calendar = .current, consentGuard: @escaping () -> Bool = { true }) {
         self.context = context
+        self.calendar = calendar
         self.consentGuard = consentGuard
+    }
+
+    // MARK: - The local store (issue #41)
+
+    /// Created on first use, on the thread that uses it (a `ModelContext` stays on its thread).
+    private final class LocalContext { var context: ModelContext? }
+    private let localContext = LocalContext()
+
+    /// A context of the LOCAL store paired with this repository's synced store: the insight cache and
+    /// the imported Health days. Never mirrored to iCloud. See `LocalStore`.
+    var local: ModelContext {
+        if let context = localContext.context { return context }
+        let context = ModelContext(LocalStore.container(for: self.context.container))
+        localContext.context = context
+        return context
     }
 
     // MARK: - One save per edit (issue #39)
@@ -204,57 +220,97 @@ struct SwiftDataRepository: Repository {
         }
     }
 
-    func add(_ entry: SchemaV1.DayEntry) throws {
+    func add(_ entry: CurrentSchema.DayEntry) throws {
         assertConsented()
+        if entry.dayKey == nil { entry.dayKey = key(entry.date) }
         context.insert(entry)
         try commit()
     }
 
-    func allDayEntries() throws -> [SchemaV1.DayEntry] {
+    func allDayEntries() throws -> [CurrentSchema.DayEntry] {
         assertConsented()
-        return try context.fetch(FetchDescriptor<SchemaV1.DayEntry>())
+        return try context.fetch(FetchDescriptor<CurrentSchema.DayEntry>())
     }
 
     // MARK: - Day-bucketing helpers (Calendar-based; no epoch math — research §Don't Hand-Roll)
 
     static func clampSeverity(_ value: Int) -> Int { min(10, max(0, value)) }
 
-    /// The half-open range `[start of day, start of next day)` in the user's calendar. The per-day reads
-    /// below push this range into the store as a predicate, so they load one day's rows instead of the
-    /// whole table (issue #39). Same day semantics as `Calendar.isDate(_:inSameDayAs:)`.
+    /// The half-open range `[start of day, start of next day)` in the user's calendar. Same day
+    /// semantics as `Calendar.isDate(_:inSameDayAs:)`.
     static func dayBounds(_ day: Date, calendar: Calendar = .current) -> (start: Date, end: Date) {
         let start = calendar.startOfDay(for: day)
         let end = calendar.date(byAdding: .day, value: 1, to: start) ?? start.addingTimeInterval(86_400)
         return (start, end)
     }
 
+    // MARK: - Calendar days (issue #36)
+    //
+    // A row belongs to the calendar day in its `dayKey` (`yyyy-MM-dd`). Every write sets the key AND
+    // the old date property (local midnight of that day, for devices still on 1.1.0). Rows without a
+    // key (written by 1.1.0, or synced from a device still on it) count for the day their stored
+    // instant falls on in the current time zone, exactly as before, until `backfillDayKeys` gives them
+    // a key that then stays fixed.
+
+    /// The key of the calendar day `day` falls on.
+    func key(_ day: Date) -> String { DayKey.key(for: day, calendar: calendar) }
+
+    /// The start of the calendar day `day` falls on: the value written to the old date properties.
+    func dayStart(_ day: Date) -> Date { calendar.startOfDay(for: day) }
+
+    /// The start, in the current time zone, of the day a key names (how a stored day is shown).
+    func date(forKey key: String) -> Date {
+        DayKey.date(for: key, calendar: calendar) ?? calendar.startOfDay(for: .distantPast)
+    }
+
+    /// The day a row belongs to: its key, or for a row without one the day of its stored instant.
+    func rowKey(_ stored: String?, _ date: Date) -> String {
+        DayKey.resolve(stored, fallback: date, calendar: calendar)
+    }
+
+    /// How far a row's stored instant can lie from the start of its day in another time zone (zones
+    /// span 26 hours), with room to spare. Per-day reads load this window by date, which the store
+    /// can filter, then keep the rows whose day key matches.
+    static let lookupSlack: TimeInterval = 2 * 86_400
+
+    /// The key of `day` and the instant window that surely contains every row of that day.
+    func lookup(_ day: Date) -> (key: String, from: Date, to: Date) {
+        let key = key(day)
+        let start = date(forKey: key)
+        return (key, start.addingTimeInterval(-Self.lookupSlack), start.addingTimeInterval(86_400 + Self.lookupSlack))
+    }
+
     /// All symptom readings recorded on `day` (consumed by the editor preload + edit/delete tests).
-    func symptomReadings(on day: Date) throws -> [SchemaV1.SymptomReading] {
-        let (start, end) = Self.dayBounds(day)
-        return try context.fetch(FetchDescriptor<SchemaV1.SymptomReading>(
-            predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))
+    func symptomReadings(on day: Date) throws -> [CurrentSchema.SymptomReading] {
+        let (key, from, to) = lookup(day)
+        return try context.fetch(FetchDescriptor<CurrentSchema.SymptomReading>(
+            predicate: #Predicate { $0.occurredOn >= from && $0.occurredOn < to }))
+            .filter { rowKey($0.dayKey, $0.occurredOn) == key }
     }
 
     /// All pain points recorded on `day` (consumed by the body-map preload + SYMP-02 binding tests).
-    func painPoints(on day: Date) throws -> [SchemaV1.PainPoint] {
-        let (start, end) = Self.dayBounds(day)
-        return try context.fetch(FetchDescriptor<SchemaV1.PainPoint>(
-            predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))
+    func painPoints(on day: Date) throws -> [CurrentSchema.PainPoint] {
+        let (key, from, to) = lookup(day)
+        return try context.fetch(FetchDescriptor<CurrentSchema.PainPoint>(
+            predicate: #Predicate { $0.occurredOn >= from && $0.occurredOn < to }))
+            .filter { rowKey($0.dayKey, $0.occurredOn) == key }
     }
 
-    func bleedingEvents(on day: Date) throws -> [SchemaV1.BleedingEvent] {
-        let (start, end) = Self.dayBounds(day)
-        return try context.fetch(FetchDescriptor<SchemaV1.BleedingEvent>(
-            predicate: #Predicate { $0.occurredAt >= start && $0.occurredAt < end }))
+    func bleedingEvents(on day: Date) throws -> [CurrentSchema.BleedingEvent] {
+        let (key, from, to) = lookup(day)
+        return try context.fetch(FetchDescriptor<CurrentSchema.BleedingEvent>(
+            predicate: #Predicate { $0.occurredAt >= from && $0.occurredAt < to }))
+            .filter { rowKey($0.dayKey, $0.occurredAt) == key }
     }
 
-    func dayEntries(on day: Date) throws -> [SchemaV1.DayEntry] {
-        let (start, end) = Self.dayBounds(day)
-        return try context.fetch(FetchDescriptor<SchemaV1.DayEntry>(
-            predicate: #Predicate { $0.date >= start && $0.date < end }))
+    func dayEntries(on day: Date) throws -> [CurrentSchema.DayEntry] {
+        let (key, from, to) = lookup(day)
+        return try context.fetch(FetchDescriptor<CurrentSchema.DayEntry>(
+            predicate: #Predicate { $0.date >= from && $0.date < to }))
+            .filter { rowKey($0.dayKey, $0.date) == key }
     }
 
-    func dayEntry(on day: Date) throws -> SchemaV1.DayEntry? {
+    func dayEntry(on day: Date) throws -> CurrentSchema.DayEntry? {
         try dayEntries(on: day).first
     }
 

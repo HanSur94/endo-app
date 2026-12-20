@@ -57,17 +57,17 @@ struct EditDeleteTests {
         try repo.deleteDay(day)
 
         // Every child record AND the DayEntry are gone (full cascade).
-        #expect(try ctx.fetch(FetchDescriptor<SchemaV1.SymptomReading>()).isEmpty,
+        #expect(try ctx.fetch(FetchDescriptor<CurrentSchema.SymptomReading>()).isEmpty,
                 "deleteDay must cascade-delete SymptomReadings.")
-        #expect(try ctx.fetch(FetchDescriptor<SchemaV1.PainPoint>()).isEmpty,
+        #expect(try ctx.fetch(FetchDescriptor<CurrentSchema.PainPoint>()).isEmpty,
                 "deleteDay must cascade-delete PainPoints.")
-        #expect(try ctx.fetch(FetchDescriptor<SchemaV1.BleedingEvent>()).isEmpty,
+        #expect(try ctx.fetch(FetchDescriptor<CurrentSchema.BleedingEvent>()).isEmpty,
                 "deleteDay must cascade-delete BleedingEvents.")
-        #expect(try ctx.fetch(FetchDescriptor<SchemaV1.DayEntry>()).isEmpty,
+        #expect(try ctx.fetch(FetchDescriptor<CurrentSchema.DayEntry>()).isEmpty,
                 "deleteDay must remove the DayEntry.")
         // DATA-04 local orphan gap: every Phase-3 FactorReading for the day must be gone too, or a
         // surviving row would still mirror to the user's private CloudKit store after a delete.
-        #expect(try ctx.fetch(FetchDescriptor<SchemaV1.FactorReading>()).isEmpty,
+        #expect(try ctx.fetch(FetchDescriptor<CurrentSchema.FactorReading>()).isEmpty,
                 "deleteDay must remove FactorReadings for the day (DATA-04 — no orphan to mirror).")
     }
 
@@ -89,7 +89,7 @@ struct EditDeleteTests {
         // The med DEFINITION survives a day-delete — only day-scoped records are removed.
         #expect(try repo.savedMedications().contains { $0.id == medID },
                 "A day-delete must NOT remove saved Medication definitions (not day-scoped).")
-        #expect(!(try ctx.fetch(FetchDescriptor<SchemaV1.Medication>())).isEmpty,
+        #expect(!(try ctx.fetch(FetchDescriptor<CurrentSchema.Medication>())).isEmpty,
                 "Medication definitions must survive a day-delete.")
     }
 

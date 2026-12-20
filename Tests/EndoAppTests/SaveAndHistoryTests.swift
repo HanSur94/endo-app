@@ -109,9 +109,10 @@ struct SaveAndHistoryTests {
         let repo = SwiftDataRepository(context: context)
 
         // Day 0: imported sleep only → from Apple Health. Day -1: imported sleep AND manual sleep → manual wins.
-        context.insert(SchemaV1.ImportedSample(hkSampleUUID: "a", day: day(0), domainRaw: "sleep", sleepHours: 7))
-        context.insert(SchemaV1.ImportedSample(hkSampleUUID: "b", day: day(-1), domainRaw: "sleep", sleepHours: 7))
-        try context.save()
+        let keys = [DayKey.key(for: day(-1)), DayKey.key(for: day(0))]
+        try repo.replaceImportedDays(domain: .sleep, in: keys[0]...keys[1], with: keys.map {
+            ImportedDayValue(dayKey: $0, domain: .sleep, payload: .sleep(hours: 7))
+        })
         try repo.setSleep(hours: 6, quality: .okay, on: day(-1))
 
         let summaries = try repo.historySummaries(from: day(-1), to: day(1))
@@ -132,16 +133,16 @@ struct SaveAndHistoryTests {
         for offset in -729...0 {
             let date = day(offset)
             for (index, type) in [EndoApp.SymptomType.pelvicPain, .fatigue, .headache].enumerated() {
-                context.insert(SchemaV1.SymptomReading(occurredOn: date, typeRaw: type.rawValue, severity: (abs(offset) + index * 3) % 11))
+                context.insert(CurrentSchema.SymptomReading(occurredOn: date, typeRaw: type.rawValue, severity: (abs(offset) + index * 3) % 11))
             }
-            context.insert(SchemaV1.FactorReading(occurredOn: date, kindRaw: FactorKind.sleep.rawValue, amount: 6.5, level: 2))
-            context.insert(SchemaV1.FactorReading(occurredOn: date, kindRaw: FactorKind.stress.rawValue, level: abs(offset) % 11))
-            context.insert(SchemaV1.FactorReading(occurredOn: date, kindRaw: FactorKind.mood.rawValue, level: 1 + abs(offset) % 5))
-            context.insert(SchemaV1.FactorReading(occurredOn: date, kindRaw: FactorKind.food.rawValue, valueRaw: EndoApp.FoodTag.caffeine.rawValue))
+            context.insert(CurrentSchema.FactorReading(occurredOn: date, kindRaw: FactorKind.sleep.rawValue, amount: 6.5, level: 2))
+            context.insert(CurrentSchema.FactorReading(occurredOn: date, kindRaw: FactorKind.stress.rawValue, level: abs(offset) % 11))
+            context.insert(CurrentSchema.FactorReading(occurredOn: date, kindRaw: FactorKind.mood.rawValue, level: 1 + abs(offset) % 5))
+            context.insert(CurrentSchema.FactorReading(occurredOn: date, kindRaw: FactorKind.food.rawValue, valueRaw: EndoApp.FoodTag.caffeine.rawValue))
             if abs(offset) % 28 < 5 {
-                context.insert(SchemaV1.BleedingEvent(occurredAt: date, flowRaw: EndoApp.FlowIntensity.medium.rawValue))
+                context.insert(CurrentSchema.BleedingEvent(occurredAt: date, flowRaw: EndoApp.FlowIntensity.medium.rawValue))
             }
-            context.insert(SchemaV1.DayEntry(date: date, note: offset % 7 == 0 ? "note" : nil))
+            context.insert(CurrentSchema.DayEntry(date: date, note: offset % 7 == 0 ? "note" : nil))
         }
         try context.save()
     }

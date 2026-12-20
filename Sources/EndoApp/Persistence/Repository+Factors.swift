@@ -9,18 +9,18 @@ extension SwiftDataRepository {
 
     func setFood(tags: [FoodTag], freeText: String?, on day: Date) throws {
         assertConsented()
-        let anchor = Calendar.current.startOfDay(for: day)
+        let anchor = dayStart(day), dayKey = key(day)
         // Replace the day's `.food` readings wholesale (tags + free-text are a single edit unit).
         for existing in try factorReadings(on: day) where existing.kindRaw == FactorKind.food.rawValue {
             context.delete(existing)
         }
         for tag in tags {
-            context.insert(SchemaV1.FactorReading(
-                occurredOn: anchor, kindRaw: FactorKind.food.rawValue, valueRaw: tag.rawValue))
+            context.insert(CurrentSchema.FactorReading(
+                occurredOn: anchor, kindRaw: FactorKind.food.rawValue, valueRaw: tag.rawValue, dayKey: dayKey))
         }
         if let bounded = Self.boundedNote(freeText) {
-            context.insert(SchemaV1.FactorReading(
-                occurredOn: anchor, kindRaw: FactorKind.food.rawValue, note: bounded))
+            context.insert(CurrentSchema.FactorReading(
+                occurredOn: anchor, kindRaw: FactorKind.food.rawValue, note: bounded, dayKey: dayKey))
         }
         try commit()
     }
@@ -41,10 +41,10 @@ extension SwiftDataRepository {
             first.level = level
             for extra in existing.dropFirst() { context.delete(extra) }
         } else {
-            context.insert(SchemaV1.FactorReading(
-                occurredOn: Calendar.current.startOfDay(for: day),
+            context.insert(CurrentSchema.FactorReading(
+                occurredOn: dayStart(day),
                 kindRaw: FactorKind.activity.rawValue,
-                valueRaw: type.rawValue, amount: minutes, level: level))
+                valueRaw: type.rawValue, amount: minutes, level: level, dayKey: key(day)))
         }
         try commit()
     }
@@ -63,10 +63,10 @@ extension SwiftDataRepository {
             first.valueRaw = quality?.rawValue
             for extra in existing.dropFirst() { context.delete(extra) }
         } else {
-            context.insert(SchemaV1.FactorReading(
-                occurredOn: Calendar.current.startOfDay(for: day),
+            context.insert(CurrentSchema.FactorReading(
+                occurredOn: dayStart(day),
                 kindRaw: FactorKind.sleep.rawValue,
-                valueRaw: quality?.rawValue, amount: hours))
+                valueRaw: quality?.rawValue, amount: hours, dayKey: key(day)))
         }
         try commit()
     }
@@ -93,7 +93,7 @@ extension SwiftDataRepository {
 
     func setEmotions(_ tags: [EmotionTag], on day: Date) throws {
         assertConsented()
-        let anchor = Calendar.current.startOfDay(for: day)
+        let anchor = dayStart(day), dayKey = key(day)
         // Replace the day's `.emotion` readings wholesale (the multi-select is a single edit unit),
         // mirroring `setFood`. Distinct tags only, in declaration order, so a re-save is idempotent.
         for existing in try factorReadings(on: day) where existing.kindRaw == FactorKind.emotion.rawValue {
@@ -101,8 +101,8 @@ extension SwiftDataRepository {
         }
         let chosen = Set(tags)
         for tag in EmotionTag.allCases where chosen.contains(tag) {
-            context.insert(SchemaV1.FactorReading(
-                occurredOn: anchor, kindRaw: FactorKind.emotion.rawValue, valueRaw: tag.rawValue))
+            context.insert(CurrentSchema.FactorReading(
+                occurredOn: anchor, kindRaw: FactorKind.emotion.rawValue, valueRaw: tag.rawValue, dayKey: dayKey))
         }
         try commit()
     }
@@ -112,7 +112,7 @@ extension SwiftDataRepository {
         // Ensure a DayEntry anchor exists WITHOUT inventing any symptom/factor data (D-15). The bare
         // anchor records "checked in today" — an adherence marker, not fabricated health data.
         if try dayEntry(on: day) == nil {
-            context.insert(SchemaV1.DayEntry(date: Calendar.current.startOfDay(for: day)))
+            context.insert(CurrentSchema.DayEntry(date: dayStart(day), dayKey: key(day)))
             try commit()
         }
     }
@@ -122,7 +122,7 @@ extension SwiftDataRepository {
     @discardableResult
     func addMedication(name: String?, note: String?) throws -> UUID {
         assertConsented()
-        let med = SchemaV1.Medication(
+        let med = CurrentSchema.Medication(
             name: Self.boundedNote(name), note: Self.boundedNote(note))
         context.insert(med)
         try commit()
@@ -133,37 +133,37 @@ extension SwiftDataRepository {
         assertConsented()
         // Soft-archive: flip isArchived, NEVER delete — prior `.medication` "taken" readings keyed by
         // this id stay valid so history is unchanged (D-06 / A3).
-        let meds = try context.fetch(FetchDescriptor<SchemaV1.Medication>())
+        let meds = try context.fetch(FetchDescriptor<CurrentSchema.Medication>())
         for med in meds where med.id == id { med.isArchived = true }
         try commit()
     }
 
-    func savedMedications() throws -> [SchemaV1.Medication] {
+    func savedMedications() throws -> [CurrentSchema.Medication] {
         assertConsented()
-        return try context.fetch(FetchDescriptor<SchemaV1.Medication>())
+        return try context.fetch(FetchDescriptor<CurrentSchema.Medication>())
             .filter { $0.isArchived != true }
             .sorted { $0.createdAt < $1.createdAt }
     }
 
     // MARK: - Phase 3 factor value-snapshot reads (D-11)
 
-    func factorReadings(on day: Date) throws -> [SchemaV1.FactorReading] {
+    func factorReadings(on day: Date) throws -> [CurrentSchema.FactorReading] {
         assertConsented()   // WR-05: reads health rows — assert the ONBD-01 precondition like its siblings.
-        let (start, end) = Self.dayBounds(day)
-        return try context.fetch(FetchDescriptor<SchemaV1.FactorReading>(
-            predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))
+        let (key, from, to) = lookup(day)
+        return try context.fetch(FetchDescriptor<CurrentSchema.FactorReading>(
+            predicate: #Predicate { $0.occurredOn >= from && $0.occurredOn < to }))
+            .filter { rowKey($0.dayKey, $0.occurredOn) == key }
     }
 
     func factorDays() throws -> [FactorDay] {
         assertConsented()
-        let cal = Calendar.current
-        // Bucket every FactorReading by start-of-day, then project each bucket into the Sendable,
+        // Bucket every FactorReading by day key, then project each bucket into the Sendable,
         // store-free FactorDay value (keep the result @Model-free for the insights engine).
-        var byDay: [Date: [SchemaV1.FactorReading]] = [:]
-        for reading in try context.fetch(FetchDescriptor<SchemaV1.FactorReading>()) {
-            byDay[cal.startOfDay(for: reading.occurredOn), default: []].append(reading)
+        var byDay: [String: [CurrentSchema.FactorReading]] = [:]
+        for reading in try context.fetch(FetchDescriptor<CurrentSchema.FactorReading>()) {
+            byDay[rowKey(reading.dayKey, reading.occurredOn), default: []].append(reading)
         }
-        return byDay.keys.sorted().map { Self.makeFactorDay(day: $0, readings: byDay[$0] ?? []) }
+        return byDay.keys.sorted().map { Self.makeFactorDay(day: date(forKey: $0), readings: byDay[$0] ?? []) }
     }
 
     /// The factors of ONE day, read with a day predicate (issue #39). `nil` when nothing was logged.
@@ -171,13 +171,13 @@ extension SwiftDataRepository {
         assertConsented()
         let readings = try factorReadings(on: day)
         guard !readings.isEmpty else { return nil }
-        return Self.makeFactorDay(day: Calendar.current.startOfDay(for: day), readings: readings)
+        return Self.makeFactorDay(day: dayStart(day), readings: readings)
     }
 
     /// Project one day's raw `FactorReading` rows into the Sendable snapshot. Defensive decode (T-03-02)
     /// throughout; honest nil≠0 for stress/mood (a missing row leaves the field nil; a level-0 row
     /// surfaces as 0).
-    static func makeFactorDay(day: Date, readings: [SchemaV1.FactorReading]) -> FactorDay {
+    static func makeFactorDay(day: Date, readings: [CurrentSchema.FactorReading]) -> FactorDay {
         var foodTags: [FoodTag] = []
         var foodNote: String?
         var activityType: ActivityType?
@@ -244,9 +244,9 @@ extension SwiftDataRepository {
         }
         if present {
             if existing.isEmpty {
-                context.insert(SchemaV1.FactorReading(
-                    occurredOn: Calendar.current.startOfDay(for: day),
-                    kindRaw: FactorKind.medication.rawValue, valueRaw: valueRaw))
+                context.insert(CurrentSchema.FactorReading(
+                    occurredOn: dayStart(day),
+                    kindRaw: FactorKind.medication.rawValue, valueRaw: valueRaw, dayKey: key(day)))
             }
         } else {
             for reading in existing { context.delete(reading) }
@@ -267,9 +267,9 @@ extension SwiftDataRepository {
             first.level = level
             for extra in existing.dropFirst() { context.delete(extra) }
         } else {
-            context.insert(SchemaV1.FactorReading(
-                occurredOn: Calendar.current.startOfDay(for: day),
-                kindRaw: kind.rawValue, level: level))
+            context.insert(CurrentSchema.FactorReading(
+                occurredOn: dayStart(day),
+                kindRaw: kind.rawValue, level: level, dayKey: key(day)))
         }
         try commit()
     }

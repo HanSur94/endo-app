@@ -77,9 +77,9 @@ struct FactorSnapshotTests {
         let (repo, ctx) = try makeRepo()
         let day = Calendar.current.startOfDay(for: Date(timeIntervalSince1970: 1_700_000_000))
         // Inject a corrupt food row with an unknown tag raw + an unknown activity type.
-        ctx.insert(SchemaV1.FactorReading(
+        ctx.insert(CurrentSchema.FactorReading(
             occurredOn: day, kindRaw: FactorKind.food.rawValue, valueRaw: "not-a-real-tag"))
-        ctx.insert(SchemaV1.FactorReading(
+        ctx.insert(CurrentSchema.FactorReading(
             occurredOn: day, kindRaw: FactorKind.activity.rawValue, valueRaw: "not-a-real-type"))
         try ctx.save()
 

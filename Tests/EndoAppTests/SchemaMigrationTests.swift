@@ -49,12 +49,12 @@ struct SchemaMigrationTests {
         let ctx = ModelContext(v2Container)
 
         // 3. Assert ALL V1 rows survived, readable through the V2 schema.
-        let days = try ctx.fetch(FetchDescriptor<SchemaV1.DayEntry>())
+        let days = try ctx.fetch(FetchDescriptor<CurrentSchema.DayEntry>())
         #expect(days.count == 1)
         #expect(days.first?.id == dayID)
         #expect(days.first?.note == "v1 day")
 
-        let bleeds = try ctx.fetch(FetchDescriptor<SchemaV1.BleedingEvent>())
+        let bleeds = try ctx.fetch(FetchDescriptor<CurrentSchema.BleedingEvent>())
         #expect(bleeds.count == 1)
         #expect(bleeds.first?.id == bleedID)
         #expect(bleeds.first?.occurredAt == bleedAt)
@@ -62,15 +62,15 @@ struct SchemaMigrationTests {
         // The additive `clots` column is present and defaults to nil for pre-existing V1 rows.
         #expect(bleeds.first?.clots == nil)
 
-        let states = try ctx.fetch(FetchDescriptor<SchemaV1.TreatmentState>())
+        let states = try ctx.fetch(FetchDescriptor<CurrentSchema.TreatmentState>())
         #expect(states.count == 1)
         #expect(states.first?.modeRaw == "suppressed")
         #expect(states.first?.startedAt == suppressedStart)
 
         // 4. The new V2-only models are queryable post-migration (empty, but the entities exist).
-        let symptoms = try ctx.fetch(FetchDescriptor<SchemaV1.SymptomReading>())
+        let symptoms = try ctx.fetch(FetchDescriptor<CurrentSchema.SymptomReading>())
         #expect(symptoms.isEmpty)
-        let pains = try ctx.fetch(FetchDescriptor<SchemaV1.PainPoint>())
+        let pains = try ctx.fetch(FetchDescriptor<CurrentSchema.PainPoint>())
         #expect(pains.isEmpty)
     }
 
@@ -113,35 +113,35 @@ struct SchemaMigrationTests {
         let ctx = ModelContext(v3Container)
 
         // 3. Assert ALL V2 rows survived, readable through the V3 schema.
-        let days = try ctx.fetch(FetchDescriptor<SchemaV1.DayEntry>())
+        let days = try ctx.fetch(FetchDescriptor<CurrentSchema.DayEntry>())
         #expect(days.count == 1)
         #expect(days.first?.id == dayID)
         #expect(days.first?.note == "v2 day")
 
-        let bleeds = try ctx.fetch(FetchDescriptor<SchemaV1.BleedingEvent>())
+        let bleeds = try ctx.fetch(FetchDescriptor<CurrentSchema.BleedingEvent>())
         #expect(bleeds.count == 1)
         #expect(bleeds.first?.id == bleedID)
         #expect(bleeds.first?.occurredAt == bleedAt)
         #expect(bleeds.first?.flowRaw == "light")
         #expect(bleeds.first?.clots == true)
 
-        let states = try ctx.fetch(FetchDescriptor<SchemaV1.TreatmentState>())
+        let states = try ctx.fetch(FetchDescriptor<CurrentSchema.TreatmentState>())
         #expect(states.count == 1)
         #expect(states.first?.modeRaw == "naturallyCycling")
 
-        let symptoms = try ctx.fetch(FetchDescriptor<SchemaV1.SymptomReading>())
+        let symptoms = try ctx.fetch(FetchDescriptor<CurrentSchema.SymptomReading>())
         #expect(symptoms.count == 1)
         #expect(symptoms.first?.id == symptomID)
         #expect(symptoms.first?.severity == 5)
 
-        let pains = try ctx.fetch(FetchDescriptor<SchemaV1.PainPoint>())
+        let pains = try ctx.fetch(FetchDescriptor<CurrentSchema.PainPoint>())
         #expect(pains.count == 1)
         #expect(pains.first?.id == painID)
 
         // 4. The new V3-only models are queryable post-migration (empty, but the entities exist).
-        let factors = try ctx.fetch(FetchDescriptor<SchemaV1.FactorReading>())
+        let factors = try ctx.fetch(FetchDescriptor<CurrentSchema.FactorReading>())
         #expect(factors.isEmpty, "FactorReading must be queryable (empty) after V2→V3 migration.")
-        let meds = try ctx.fetch(FetchDescriptor<SchemaV1.Medication>())
+        let meds = try ctx.fetch(FetchDescriptor<CurrentSchema.Medication>())
         #expect(meds.isEmpty, "Medication must be queryable (empty) after V2→V3 migration.")
     }
 
@@ -189,43 +189,43 @@ struct SchemaMigrationTests {
         let ctx = ModelContext(v4Container)
 
         // 3. Assert ALL V3 rows survived, readable through the V4 schema.
-        let days = try ctx.fetch(FetchDescriptor<SchemaV1.DayEntry>())
+        let days = try ctx.fetch(FetchDescriptor<CurrentSchema.DayEntry>())
         #expect(days.count == 1)
         #expect(days.first?.id == dayID)
         #expect(days.first?.note == "v3 day")
 
-        let bleeds = try ctx.fetch(FetchDescriptor<SchemaV1.BleedingEvent>())
+        let bleeds = try ctx.fetch(FetchDescriptor<CurrentSchema.BleedingEvent>())
         #expect(bleeds.count == 1)
         #expect(bleeds.first?.id == bleedID)
         #expect(bleeds.first?.occurredAt == bleedAt)
         #expect(bleeds.first?.flowRaw == "heavy")
         #expect(bleeds.first?.clots == false)
 
-        let states = try ctx.fetch(FetchDescriptor<SchemaV1.TreatmentState>())
+        let states = try ctx.fetch(FetchDescriptor<CurrentSchema.TreatmentState>())
         #expect(states.count == 1)
         #expect(states.first?.modeRaw == "naturallyCycling")
 
-        let symptoms = try ctx.fetch(FetchDescriptor<SchemaV1.SymptomReading>())
+        let symptoms = try ctx.fetch(FetchDescriptor<CurrentSchema.SymptomReading>())
         #expect(symptoms.count == 1)
         #expect(symptoms.first?.id == symptomID)
         #expect(symptoms.first?.severity == 7)
 
-        let pains = try ctx.fetch(FetchDescriptor<SchemaV1.PainPoint>())
+        let pains = try ctx.fetch(FetchDescriptor<CurrentSchema.PainPoint>())
         #expect(pains.count == 1)
         #expect(pains.first?.id == painID)
 
-        let factors = try ctx.fetch(FetchDescriptor<SchemaV1.FactorReading>())
+        let factors = try ctx.fetch(FetchDescriptor<CurrentSchema.FactorReading>())
         #expect(factors.count == 1)
         #expect(factors.first?.id == factorID)
         #expect(factors.first?.kindRaw == "stress")
         #expect(factors.first?.level == 6)
 
-        let meds = try ctx.fetch(FetchDescriptor<SchemaV1.Medication>())
+        let meds = try ctx.fetch(FetchDescriptor<CurrentSchema.Medication>())
         #expect(meds.count == 1)
         #expect(meds.first?.id == medID)
 
         // 4. The new V4-only model is queryable post-migration (empty, but the entity exists).
-        let dismissed = try ctx.fetch(FetchDescriptor<SchemaV1.DismissedInsight>())
+        let dismissed = try ctx.fetch(FetchDescriptor<CurrentSchema.DismissedInsight>())
         #expect(dismissed.isEmpty, "DismissedInsight must be queryable (empty) after V3→V4 migration.")
     }
 
@@ -276,48 +276,48 @@ struct SchemaMigrationTests {
         let ctx = ModelContext(v5Container)
 
         // 3. Assert ALL V4 rows survived, readable through the V5 schema.
-        let days = try ctx.fetch(FetchDescriptor<SchemaV1.DayEntry>())
+        let days = try ctx.fetch(FetchDescriptor<CurrentSchema.DayEntry>())
         #expect(days.count == 1)
         #expect(days.first?.id == dayID)
         #expect(days.first?.note == "v4 day")
 
-        let bleeds = try ctx.fetch(FetchDescriptor<SchemaV1.BleedingEvent>())
+        let bleeds = try ctx.fetch(FetchDescriptor<CurrentSchema.BleedingEvent>())
         #expect(bleeds.count == 1)
         #expect(bleeds.first?.id == bleedID)
         #expect(bleeds.first?.occurredAt == bleedAt)
         #expect(bleeds.first?.flowRaw == "medium")
         #expect(bleeds.first?.clots == true)
 
-        let states = try ctx.fetch(FetchDescriptor<SchemaV1.TreatmentState>())
+        let states = try ctx.fetch(FetchDescriptor<CurrentSchema.TreatmentState>())
         #expect(states.count == 1)
         #expect(states.first?.modeRaw == "suppressed")
 
-        let symptoms = try ctx.fetch(FetchDescriptor<SchemaV1.SymptomReading>())
+        let symptoms = try ctx.fetch(FetchDescriptor<CurrentSchema.SymptomReading>())
         #expect(symptoms.count == 1)
         #expect(symptoms.first?.id == symptomID)
         #expect(symptoms.first?.severity == 8)
 
-        let pains = try ctx.fetch(FetchDescriptor<SchemaV1.PainPoint>())
+        let pains = try ctx.fetch(FetchDescriptor<CurrentSchema.PainPoint>())
         #expect(pains.count == 1)
         #expect(pains.first?.id == painID)
 
-        let factors = try ctx.fetch(FetchDescriptor<SchemaV1.FactorReading>())
+        let factors = try ctx.fetch(FetchDescriptor<CurrentSchema.FactorReading>())
         #expect(factors.count == 1)
         #expect(factors.first?.id == factorID)
         #expect(factors.first?.kindRaw == "stress")
         #expect(factors.first?.level == 4)
 
-        let meds = try ctx.fetch(FetchDescriptor<SchemaV1.Medication>())
+        let meds = try ctx.fetch(FetchDescriptor<CurrentSchema.Medication>())
         #expect(meds.count == 1)
         #expect(meds.first?.id == medID)
 
-        let dismissed = try ctx.fetch(FetchDescriptor<SchemaV1.DismissedInsight>())
+        let dismissed = try ctx.fetch(FetchDescriptor<CurrentSchema.DismissedInsight>())
         #expect(dismissed.count == 1, "The V4 DismissedInsight row must survive the V4→V5 migration.")
         #expect(dismissed.first?.id == dismissedID)
         #expect(dismissed.first?.signalKey == "cyclePhase.luteal.symptom.pelvicPain")
 
         // 4. The new V5-only model is queryable post-migration (empty, but the entity exists).
-        let cached = try ctx.fetch(FetchDescriptor<SchemaV1.CachedInsight>())
+        let cached = try ctx.fetch(FetchDescriptor<CurrentSchema.CachedInsight>())
         #expect(cached.isEmpty, "CachedInsight must be queryable (empty) after V4→V5 migration.")
     }
 
@@ -373,53 +373,53 @@ struct SchemaMigrationTests {
         let ctx = ModelContext(v6Container)
 
         // 3. Assert ALL V5 rows survived, readable through the V6 schema.
-        let days = try ctx.fetch(FetchDescriptor<SchemaV1.DayEntry>())
+        let days = try ctx.fetch(FetchDescriptor<CurrentSchema.DayEntry>())
         #expect(days.count == 1)
         #expect(days.first?.id == dayID)
         #expect(days.first?.note == "v5 day")
 
-        let bleeds = try ctx.fetch(FetchDescriptor<SchemaV1.BleedingEvent>())
+        let bleeds = try ctx.fetch(FetchDescriptor<CurrentSchema.BleedingEvent>())
         #expect(bleeds.count == 1)
         #expect(bleeds.first?.id == bleedID)
         #expect(bleeds.first?.occurredAt == bleedAt)
         #expect(bleeds.first?.flowRaw == "medium")
         #expect(bleeds.first?.clots == true)
 
-        let states = try ctx.fetch(FetchDescriptor<SchemaV1.TreatmentState>())
+        let states = try ctx.fetch(FetchDescriptor<CurrentSchema.TreatmentState>())
         #expect(states.count == 1)
         #expect(states.first?.modeRaw == "suppressed")
 
-        let symptoms = try ctx.fetch(FetchDescriptor<SchemaV1.SymptomReading>())
+        let symptoms = try ctx.fetch(FetchDescriptor<CurrentSchema.SymptomReading>())
         #expect(symptoms.count == 1)
         #expect(symptoms.first?.id == symptomID)
         #expect(symptoms.first?.severity == 8)
 
-        let pains = try ctx.fetch(FetchDescriptor<SchemaV1.PainPoint>())
+        let pains = try ctx.fetch(FetchDescriptor<CurrentSchema.PainPoint>())
         #expect(pains.count == 1)
         #expect(pains.first?.id == painID)
 
-        let factors = try ctx.fetch(FetchDescriptor<SchemaV1.FactorReading>())
+        let factors = try ctx.fetch(FetchDescriptor<CurrentSchema.FactorReading>())
         #expect(factors.count == 1)
         #expect(factors.first?.id == factorID)
         #expect(factors.first?.kindRaw == "stress")
         #expect(factors.first?.level == 4)
 
-        let meds = try ctx.fetch(FetchDescriptor<SchemaV1.Medication>())
+        let meds = try ctx.fetch(FetchDescriptor<CurrentSchema.Medication>())
         #expect(meds.count == 1)
         #expect(meds.first?.id == medID)
 
-        let dismissed = try ctx.fetch(FetchDescriptor<SchemaV1.DismissedInsight>())
+        let dismissed = try ctx.fetch(FetchDescriptor<CurrentSchema.DismissedInsight>())
         #expect(dismissed.count == 1)
         #expect(dismissed.first?.id == dismissedID)
         #expect(dismissed.first?.signalKey == "cyclePhase.luteal.symptom.pelvicPain")
 
-        let cached = try ctx.fetch(FetchDescriptor<SchemaV1.CachedInsight>())
+        let cached = try ctx.fetch(FetchDescriptor<CurrentSchema.CachedInsight>())
         #expect(cached.count == 1, "The V5 CachedInsight row must survive the V5→V6 migration.")
         #expect(cached.first?.id == cachedID)
         #expect(cached.first?.signalKey == "symptom.pelvicPain.severity")
 
         // 4. The new V6-only model is queryable post-migration (empty, but the entity exists).
-        let imported = try ctx.fetch(FetchDescriptor<SchemaV1.ImportedSample>())
+        let imported = try ctx.fetch(FetchDescriptor<CurrentSchema.ImportedSample>())
         #expect(imported.isEmpty, "ImportedSample must be queryable (empty) after V5→V6 migration.")
     }
 }

@@ -3,8 +3,8 @@
 // `manualWinsOverImported` and `emptyImportLeavesFieldsNil` are non-skippable — manual entry ALWAYS
 // wins, imported fills only ABSENT fields, and a denied/empty import NEVER reads as "no symptoms".
 //
-// The store is an in-memory SchemaV6 container (fast, deterministic, no Simulator HealthKit / iCloud);
-// imported rows are written via the Phase-9 CRUD and merged into the SAME `[DaySnapshot]` the engine
+// The store is an in-memory container (fast, deterministic, no Simulator HealthKit / iCloud); imported
+// days are written to the paired local store (issue #41) via `replaceImportedDays` and merged into the SAME `[DaySnapshot]` the engine
 // consumes — proving SC1 (imported data reaches the engine) and SC3 (empty/denied contributes nothing).
 import Testing
 import Foundation
@@ -23,8 +23,11 @@ struct HealthImportMergeTests {
     // A stable, calendar-safe anchor.
     private let day0 = Date(timeIntervalSince1970: 1_700_000_000)
 
-    private func imported(_ payload: ImportedPayload, domain: HealthDomain, on day: Date) -> ImportedSampleValue {
-        ImportedSampleValue(hkUUID: UUID(), day: day, domain: domain, payload: payload)
+    /// Store one imported day (what the import service does after aggregating a day's samples).
+    private func importDay(_ payload: ImportedPayload, domain: HealthDomain, on day: Date, into repo: SwiftDataRepository) throws {
+        let key = DayKey.key(for: day)
+        try repo.replaceImportedDays(domain: domain, in: key...key,
+                                     with: [ImportedDayValue(dayKey: key, domain: domain, payload: payload)])
     }
 
     // MARK: - importedFillsAbsentManualFields (SC1)
@@ -32,10 +35,10 @@ struct HealthImportMergeTests {
     @Test func importedFillsAbsentManualFields() throws {
         let repo = try makeRepo()
         // No manual sleep/activity/flow/food on the day — only imported values.
-        try repo.upsertImportedSample(imported(.sleep(hours: 7.5, quality: .good), domain: .sleep, on: day0))
-        try repo.upsertImportedSample(imported(.workout(type: .cardio, minutes: 30), domain: .workouts, on: day0))
-        try repo.upsertImportedSample(imported(.cycle(flowRaw: EndoApp.FlowIntensity.medium.rawValue), domain: .cycle, on: day0))
-        try repo.upsertImportedSample(imported(.nutrition(ateThatDay: true), domain: .nutrition, on: day0))
+        try importDay(.sleep(hours: 7.5), domain: .sleep, on: day0, into: repo)
+        try importDay(.workout(type: .cardio, minutes: 30), domain: .workouts, on: day0, into: repo)
+        try importDay(.cycle(flowRaw: EndoApp.FlowIntensity.medium.rawValue), domain: .cycle, on: day0, into: repo)
+        try importDay(.nutrition(ateThatDay: true), domain: .nutrition, on: day0, into: repo)
 
         let snap = try #require(try repo.daySnapshots().first)
         #expect(snap.sleepHours == 7.5)
@@ -56,10 +59,10 @@ struct HealthImportMergeTests {
         try repo.setBleeding(intensity: .light, clots: false, on: day0)
         try repo.setFood(tags: [.dairy], freeText: nil, on: day0)
         // Conflicting imported values on the SAME day — must be IGNORED (manual wins, D-02).
-        try repo.upsertImportedSample(imported(.sleep(hours: 9, quality: .good), domain: .sleep, on: day0))
-        try repo.upsertImportedSample(imported(.workout(type: .strength, minutes: 90), domain: .workouts, on: day0))
-        try repo.upsertImportedSample(imported(.cycle(flowRaw: EndoApp.FlowIntensity.heavy.rawValue), domain: .cycle, on: day0))
-        try repo.upsertImportedSample(imported(.nutrition(ateThatDay: true), domain: .nutrition, on: day0))
+        try importDay(.sleep(hours: 9), domain: .sleep, on: day0, into: repo)
+        try importDay(.workout(type: .strength, minutes: 90), domain: .workouts, on: day0, into: repo)
+        try importDay(.cycle(flowRaw: EndoApp.FlowIntensity.heavy.rawValue), domain: .cycle, on: day0, into: repo)
+        try importDay(.nutrition(ateThatDay: true), domain: .nutrition, on: day0, into: repo)
 
         let snap = try #require(try repo.daySnapshots().first)
         #expect(snap.sleepHours == 6)              // MANUAL, not 9
@@ -85,8 +88,9 @@ struct HealthImportMergeTests {
         try repo.setStress(4, on: day0)
         let baseline = try #require(try repo.daySnapshots().first)
 
-        // A denied/empty import = ZERO ImportedSample rows. It must change NOTHING.
-        try repo.replaceOrInsertImported(values: [], deletedUUIDs: [])
+        // A denied/empty import = no imported days. It must change NOTHING.
+        let changed = try repo.replaceImportedDays(domain: .sleep, in: "2000-01-01"..."2100-01-01", with: [])
+        #expect(!changed)
 
         let after = try #require(try repo.daySnapshots().first)
         // Every field that was nil stays nil — never 0, never a fabricated reading.
@@ -106,7 +110,7 @@ struct HealthImportMergeTests {
         let manualDay = day0
         let importedOnlyDay = day0.addingTimeInterval(5 * 24 * 60 * 60)   // +5 days, no manual signal
         try repo.setStress(3, on: manualDay)
-        try repo.upsertImportedSample(imported(.sleep(hours: 8, quality: .okay), domain: .sleep, on: importedOnlyDay))
+        try importDay(.sleep(hours: 8), domain: .sleep, on: importedOnlyDay, into: repo)
 
         let snaps = try repo.daySnapshots()
         #expect(snaps.count == 2, "An imported-only day still produces a DaySnapshot (SC1).")
@@ -119,7 +123,7 @@ struct HealthImportMergeTests {
     @Test func sourceFlagged() throws {
         let repo = try makeRepo()
         // Imported-only sleep — the field must be distinguishable as .appleHealth for the badge.
-        try repo.upsertImportedSample(imported(.sleep(hours: 7, quality: .good), domain: .sleep, on: day0))
+        try importDay(.sleep(hours: 7), domain: .sleep, on: day0, into: repo)
 
         let sources = try #require(try repo.daySnapshotSources(on: day0))
         #expect(sources.sleep == .appleHealth)
@@ -127,80 +131,68 @@ struct HealthImportMergeTests {
         #expect(sources.flow == nil)
     }
 
-    // MARK: - multiSegmentSleepSums (CR-01, load-bearing honesty)
+    // MARK: - the sleep band follows the night's total (CR-01)
 
-    @Test func multiSegmentSleepSumsAndBandFollowsTotal() throws {
+    @Test func sleepBandFollowsTheNightsTotal() throws {
         let repo = try makeRepo()
-        // Apple Watch records ONE night as MANY short sleep-analysis segments, each its own row
-        // (distinct hkUUID). Six fragments summing to 7.5h must merge to 7.5h / .good — NOT a single
-        // ~0.4h fragment read as .poor (the CR-01 regression). Quality is the band of the SUMMED total.
-        let segments: [Double] = [1.5, 1.0, 2.0, 0.5, 1.5, 1.0]   // sums to 7.5h
-        #expect(segments.reduce(0, +) == 7.5)
-        for hours in segments {
-            // The per-segment `quality` is ADVISORY — each fragment alone (< 5h) is .poor; the merge
-            // recomputes the band from the night TOTAL, so the stored per-fragment band is irrelevant.
-            // (Payload uses the app-side SleepQuality; the merged DaySnapshot field is EndoInsights'.)
-            try repo.upsertImportedSample(
-                imported(.sleep(hours: hours, quality: EndoApp.SleepQuality.poor), domain: .sleep, on: day0))
-        }
-
+        // A night arrives as ONE row with the merged total (see HealthDayAggregationTests for the
+        // merging); the coarse band is derived from that total, never from a fragment.
+        try importDay(.sleep(hours: 7.5), domain: .sleep, on: day0, into: repo)
         let snap = try #require(try repo.daySnapshots().first)
-        #expect(snap.sleepHours == 7.5)                          // SUMMED, not last-writer-wins on one fragment
-        #expect(snap.sleepQuality == EndoInsights.SleepQuality.good)  // band of the 7.5h TOTAL (>= 7.0), not a fragment's .poor
+        #expect(snap.sleepHours == 7.5)
+        #expect(snap.sleepQuality == EndoInsights.SleepQuality.good)
     }
 
-    // MARK: - replaceOrInsertImported batch (CR-02, atomic delete+upsert)
+    // MARK: - one row per day and domain; a range is replaced as a whole (issue #40)
 
-    @Test func sameUUIDDeleteThenReAddNetsToPresent() throws {
+    @Test func replacingARangeUpdatesInsertsAndRemovesDays() throws {
         let repo = try makeRepo()
-        // Seed a sleep row with a known UUID.
-        let uuid = UUID()
-        let seed = ImportedSampleValue(hkUUID: uuid, day: day0, domain: .sleep,
-                                       payload: .sleep(hours: 7.5, quality: .good))
-        try repo.upsertImportedSample(seed)
+        let first = [
+            ImportedDayValue(dayKey: "2026-03-01", domain: .sleep, payload: .sleep(hours: 7)),
+            ImportedDayValue(dayKey: "2026-03-02", domain: .sleep, payload: .sleep(hours: 6)),
+            ImportedDayValue(dayKey: "2026-03-09", domain: .sleep, payload: .sleep(hours: 5)),
+        ]
+        #expect(try repo.replaceImportedDays(domain: .sleep, in: "2026-03-01"..."2026-03-09", with: first))
+        try repo.replaceImportedDays(domain: .workouts, in: "2026-03-02"..."2026-03-02", with: [
+            ImportedDayValue(dayKey: "2026-03-02", domain: .workouts, payload: .workout(type: .cardio, minutes: 30)),
+        ])
 
-        // A pull that reports the SAME UUID as both deleted AND re-added (the degenerate same-UUID case).
-        // The single atomic transaction must net to "present" — the upsert re-creates the row.
-        let readd = ImportedSampleValue(hkUUID: uuid, day: day0, domain: .sleep,
-                                        payload: .sleep(hours: 8.0, quality: .good))
-        try repo.replaceOrInsertImported(values: [readd], deletedUUIDs: [uuid])
+        // Days 1–3 are read again: day 1 unchanged, day 2 changed, day 3 new. Day 9 is outside the range.
+        let changed = try repo.replaceImportedDays(domain: .sleep, in: "2026-03-01"..."2026-03-03", with: [
+            ImportedDayValue(dayKey: "2026-03-01", domain: .sleep, payload: .sleep(hours: 7)),
+            ImportedDayValue(dayKey: "2026-03-02", domain: .sleep, payload: .sleep(hours: 8)),
+            ImportedDayValue(dayKey: "2026-03-03", domain: .sleep, payload: .sleep(hours: 4)),
+        ])
+        #expect(changed)
 
-        let snap = try #require(try repo.daySnapshots().first)
-        #expect(snap.sleepHours == 8.0)   // present, with the re-added value (not dropped by delete-first)
+        let byDay = try repo.importedDaysByKey()
+        func sleep(_ key: String) -> Double? { byDay[key]?.first { $0.domainRaw == HealthDomain.sleep.rawValue }?.sleepHours }
+        #expect(sleep("2026-03-01") == 7)
+        #expect(sleep("2026-03-02") == 8)
+        #expect(sleep("2026-03-03") == 4)
+        #expect(sleep("2026-03-09") == 5)                       // outside the range: untouched
+        #expect(byDay["2026-03-02"]?.count == 2)                // the workout row of another domain survives
+        #expect(byDay.values.flatMap { $0 }.count == 5)         // one row per day and domain
+
+        // The samples of day 2 disappear from Health: reading the range again removes the row.
+        #expect(try repo.replaceImportedDays(domain: .sleep, in: "2026-03-02"..."2026-03-02", with: []))
+        #expect(try repo.importedDaysByKey()["2026-03-02"]?.count == 1)
     }
 
-    @Test func batchAppliesDeletionsAndUpsertsAsOneUnit() throws {
+    @Test func storingTheSameDaysAgainChangesNothing() throws {
         let repo = try makeRepo()
-        // Two existing rows; one will be deleted in the next pull, one will survive, plus a new insert.
-        let keep = UUID(), drop = UUID(), add = UUID()
-        try repo.upsertImportedSample(
-            ImportedSampleValue(hkUUID: keep, day: day0, domain: .nutrition, payload: .nutrition(ateThatDay: true)))
-        try repo.upsertImportedSample(
-            ImportedSampleValue(hkUUID: drop, day: day0, domain: .workouts, payload: .workout(type: .cardio, minutes: 30)))
-
-        try repo.replaceOrInsertImported(
-            values: [ImportedSampleValue(hkUUID: add, day: day0, domain: .sleep, payload: .sleep(hours: 7, quality: .good))],
-            deletedUUIDs: [drop])
-
-        let rows = try repo.importedSamples(on: day0)
-        let uuids = Set(rows.compactMap(\.hkSampleUUID))
-        #expect(uuids.contains(keep.uuidString))     // untouched survivor
-        #expect(!uuids.contains(drop.uuidString))    // honored deletion
-        #expect(uuids.contains(add.uuidString))      // new insert — all in one atomic save
+        let days = [ImportedDayValue(dayKey: "2026-03-01", domain: .sleep, payload: .sleep(hours: 7))]
+        #expect(try repo.replaceImportedDays(domain: .sleep, in: "2026-03-01"..."2026-03-01", with: days))
+        #expect(try !repo.replaceImportedDays(domain: .sleep, in: "2026-03-01"..."2026-03-01", with: days))
     }
 
-    // MARK: - multiWorkoutCollapse (WR-04, deterministic)
-
-    @Test func multiWorkoutSumsMinutesAndKeepsLongestType() throws {
-        let repo = try makeRepo()
-        // Two workouts on one day: a 20-min walk and a 45-min strength session. The day's imported
-        // activity must be deterministic: minutes SUM to 65, type is the LONGEST session's (.strength) —
-        // never an arbitrary last-writer-wins on whichever row iterates last.
-        try repo.upsertImportedSample(imported(.workout(type: .walking, minutes: 20), domain: .workouts, on: day0))
-        try repo.upsertImportedSample(imported(.workout(type: .strength, minutes: 45), domain: .workouts, on: day0))
-
-        let snap = try #require(try repo.daySnapshots().first)
-        #expect(snap.activityMinutes == 65)      // SUM of both sessions
-        #expect(snap.activityType == .strength)  // the LONGEST session's type (deterministic)
+    @Test func importedDaysAreNotInTheSyncedStore() throws {
+        let container = try makeModelContainer(inMemory: true)
+        let repo = SwiftDataRepository(context: ModelContext(container))
+        try importDay(.sleep(hours: 7), domain: .sleep, on: day0, into: repo)
+        // The synced store's legacy table stays empty; the row is in the paired local store.
+        #expect(try ModelContext(container).fetchCount(FetchDescriptor<CurrentSchema.ImportedSample>()) == 0)
+        let local = ModelContext(LocalStore.container(for: container))
+        #expect(try local.fetchCount(FetchDescriptor<LocalSchema.HealthDayRecord>()) == 1)
     }
 }

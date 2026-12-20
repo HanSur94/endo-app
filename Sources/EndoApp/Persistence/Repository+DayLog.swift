@@ -20,10 +20,11 @@ extension SwiftDataRepository {
         if let existing = readings.first(where: { $0.typeRaw == type.rawValue }) {
             existing.severity = clamped
         } else {
-            context.insert(SchemaV1.SymptomReading(
-                occurredOn: Calendar.current.startOfDay(for: day),
+            context.insert(CurrentSchema.SymptomReading(
+                occurredOn: dayStart(day),
                 typeRaw: type.rawValue,
-                severity: clamped))
+                severity: clamped,
+                dayKey: key(day)))
         }
         try commit()
     }
@@ -43,10 +44,11 @@ extension SwiftDataRepository {
         if let existing = points.first(where: { $0.regionRaw == region.rawValue }) {
             existing.severity = clamped
         } else {
-            context.insert(SchemaV1.PainPoint(
-                occurredOn: Calendar.current.startOfDay(for: day),
+            context.insert(CurrentSchema.PainPoint(
+                occurredOn: dayStart(day),
                 regionRaw: region.rawValue,
-                severity: clamped))
+                severity: clamped,
+                dayKey: key(day)))
         }
         try commit()
     }
@@ -74,10 +76,11 @@ extension SwiftDataRepository {
             // Collapse any accidental duplicates onto a single record for the day.
             for extra in existing.dropFirst() { context.delete(extra) }
         } else {
-            context.insert(SchemaV1.BleedingEvent(
-                occurredAt: Calendar.current.startOfDay(for: day),
+            context.insert(CurrentSchema.BleedingEvent(
+                occurredAt: dayStart(day),
                 flowRaw: intensity.rawValue,
-                clots: clots))
+                clots: clots,
+                dayKey: key(day)))
         }
         try commit()
     }
@@ -91,7 +94,7 @@ extension SwiftDataRepository {
             return clipped.isEmpty ? nil : clipped
         }()
         let entry = try dayEntry(on: day) ?? {
-            let created = SchemaV1.DayEntry(date: Calendar.current.startOfDay(for: day))
+            let created = CurrentSchema.DayEntry(date: dayStart(day), dayKey: key(day))
             context.insert(created)
             return created
         }()
@@ -118,32 +121,121 @@ extension SwiftDataRepository {
 
     func bleedingDays() throws -> [BleedingDay] {
         assertConsented()
-        let cal = Calendar.current
-        let events = try context.fetch(FetchDescriptor<SchemaV1.BleedingEvent>())
-        // A day "had flow" when it carries a decodable FlowIntensity. Bucket by start-of-day and
-        // map @Model rows -> the Sendable BleedingDay value snapshot (keep the result SwiftData-free).
-        var byDay: [Date: Bool] = [:]
+        let events = try context.fetch(FetchDescriptor<CurrentSchema.BleedingEvent>())
+        // A day "had flow" when it carries a decodable FlowIntensity. Bucket by day key and map
+        // @Model rows -> the Sendable BleedingDay value snapshot (keep the result SwiftData-free).
+        var keys = Set<String>()
         for event in events where FlowIntensity(raw: event.flowRaw) != nil {
-            let key = cal.startOfDay(for: event.occurredAt)
-            byDay[key] = true
+            keys.insert(rowKey(event.dayKey, event.occurredAt))
         }
-        return byDay.keys.sorted().map { BleedingDay(day: $0, hadFlow: byDay[$0] ?? false) }
+        return keys.sorted().map { BleedingDay(day: date(forKey: $0), hadFlow: true) }
     }
+
+    // MARK: - No-cycle periods (CYCL-03, issue #28)
+    //
+    // The `TreatmentState` rows are an append-only log of mode changes. Read in time order they ARE the
+    // history of no-cycle periods: a "suppressed" row starts a period on its day, the next row with any
+    // other mode ends it (that row's day is the first natural day again). 1.1.0 only looked at the
+    // latest row and applied it to the whole history; the rows it wrote already carry the day each
+    // change was made, so no data needs converting: the period simply starts on that day.
 
     func isSuppressed() throws -> Bool {
         assertConsented()
-        let states = try context.fetch(FetchDescriptor<SchemaV1.TreatmentState>())
-        guard let latest = states.max(by: { $0.startedAt < $1.startedAt }) else { return false }
-        return latest.modeRaw == "suppressed"
+        return try sortedTreatmentStates().last?.modeRaw == Self.suppressedMode
     }
 
     func setSuppressed(_ suppressed: Bool) throws {
         assertConsented()
-        // Append a new first-class, timestamped TreatmentState (D-19). `isSuppressed()` reads the
-        // latest by `startedAt`, so the newest write wins without mutating prior history.
-        context.insert(SchemaV1.TreatmentState(
-            startedAt: .now,
-            modeRaw: suppressed ? "suppressed" : "naturallyCycling"))
+        // Append a new first-class, timestamped TreatmentState (D-19). The newest row decides the
+        // current mode, here and on a device still on 1.1.0, without mutating prior history.
+        let now = Date.now
+        context.insert(CurrentSchema.TreatmentState(
+            startedAt: now,
+            modeRaw: suppressed ? Self.suppressedMode : "naturallyCycling",
+            dayKey: key(now)))
         try commit()
+    }
+
+    func noCyclePeriods() throws -> [NoCyclePeriod] {
+        assertConsented()
+        var periods: [NoCyclePeriod] = []
+        var open: (startKey: String, ids: [UUID])?
+        for state in try sortedTreatmentStates() {
+            let dayKey = rowKey(state.dayKey, state.startedAt)
+            if state.modeRaw == Self.suppressedMode {
+                if open == nil { open = (dayKey, [state.id]) } else { open?.ids.append(state.id) }
+            } else if let current = open {
+                // The day the mode was switched back is the first natural day: the period ends the day
+                // before. A period switched on and off on the same day covers no day and is left out.
+                if let endKey = DayKey.key(dayKey, addingDays: -1), endKey >= current.startKey {
+                    periods.append(NoCyclePeriod(
+                        startKey: current.startKey, endKey: endKey, stateIDs: current.ids + [state.id],
+                        start: date(forKey: current.startKey), end: date(forKey: endKey)))
+                }
+                open = nil
+            }
+        }
+        if let current = open {
+            periods.append(NoCyclePeriod(startKey: current.startKey, endKey: nil, stateIDs: current.ids,
+                                         start: date(forKey: current.startKey), end: nil))
+        }
+        return periods
+    }
+
+    /// Move the first day of the CURRENT (open-ended) no-cycle period to `day`, for a user who switches
+    /// the mode on some time after their treatment began. The day is kept between the previous mode
+    /// change and today. Does nothing when no period is open.
+    func setCurrentNoCyclePeriodStart(_ day: Date) throws {
+        assertConsented()
+        let states = try sortedTreatmentStates()
+        guard let period = try noCyclePeriods().last, period.endKey == nil,
+              let opening = states.first(where: { $0.id == period.stateIDs.first }) else { return }
+        let previous = states.last { $0.startedAt < opening.startedAt }
+        // Never before the previous change (the order of the rows is the history), never in the future.
+        var start = min(dayStart(day), dayStart(.now))
+        if let previous { start = max(start, previous.startedAt.addingTimeInterval(1)) }
+        opening.startedAt = start
+        opening.dayKey = previous.map { max(key(start), rowKey($0.dayKey, $0.startedAt)) } ?? key(start)
+        // Later "suppressed" rows of the same period (the mode switched on twice) stay as they are.
+        try commit()
+    }
+
+    /// Remove a FINISHED no-cycle period: its days count as natural again. The rows that opened and
+    /// closed it are deleted; every other period is untouched.
+    func deleteNoCyclePeriod(_ period: NoCyclePeriod) throws {
+        assertConsented()
+        guard period.endKey != nil else { return }
+        let ids = Set(period.stateIDs)
+        for state in try context.fetch(FetchDescriptor<CurrentSchema.TreatmentState>()) where ids.contains(state.id) {
+            context.delete(state)
+        }
+        try commit()
+    }
+
+    static let suppressedMode = "suppressed"
+
+    /// Mode changes in the order they were made (ties broken by id so every device agrees).
+    func sortedTreatmentStates() throws -> [CurrentSchema.TreatmentState] {
+        try context.fetch(FetchDescriptor<CurrentSchema.TreatmentState>()).sorted {
+            $0.startedAt != $1.startedAt ? $0.startedAt < $1.startedAt : $0.id.uuidString < $1.id.uuidString
+        }
+    }
+}
+
+/// One stretch of days without a natural cycle (issue #28), e.g. on continuous hormonal treatment.
+/// Both ends are calendar days and both are inclusive; `endKey == nil` means it is still going on.
+struct NoCyclePeriod: Equatable, Sendable, Identifiable {
+    var startKey: String
+    var endKey: String?
+    /// The `TreatmentState` rows that form the period (the opening row first).
+    var stateIDs: [UUID]
+    /// The same days as dates in the device's time zone, for display and for the insights engine.
+    var start: Date
+    var end: Date?
+
+    var id: String { startKey }
+
+    func contains(dayKey: String) -> Bool {
+        dayKey >= startKey && (endKey.map { dayKey <= $0 } ?? true)
     }
 }

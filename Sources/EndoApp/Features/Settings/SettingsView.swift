@@ -57,13 +57,13 @@ struct SettingsView: View {
     @State private var authStatus: UNAuthorizationStatus = .notDetermined
 
     /// The active (non-archived) saved medications, loaded from the Repository (D-06).
-    @State private var savedMeds: [SchemaV1.Medication] = []
+    @State private var savedMeds: [CurrentSchema.Medication] = []
     /// The add-medication sheet + its bounded free-text drafts.
     @State private var showingAddMed = false
     @State private var newMedName = ""
     @State private var newMedNote = ""
     /// The medication pending soft-archive confirmation (drives the destructive `.confirmationDialog`).
-    @State private var medPendingRemoval: SchemaV1.Medication?
+    @State private var medPendingRemoval: CurrentSchema.Medication?
 
     var body: some View {
         // No own NavigationStack — pushed onto the shell's stack (HomeView's NavigationStack).
@@ -750,7 +750,7 @@ struct SettingsView: View {
 
     /// Soft-archive a saved med (D-06) — never a hard delete. Prior "taken" history keyed by its id
     /// stays valid.
-    private func removeMed(_ med: SchemaV1.Medication) {
+    private func removeMed(_ med: CurrentSchema.Medication) {
         try? SwiftDataRepository(context: modelContext).archiveMedication(med.id)
         medPendingRemoval = nil
         reloadMeds()
@@ -763,11 +763,7 @@ struct SettingsView: View {
     /// contributes nothing (SC3) — the action is always safe to tap and never nags. No read-status probe.
     private func refreshFromHealth() {
         let service = healthImportService
-        Task {
-            for domain in HealthDomain.allCases {
-                await service.importNew(for: domain)
-            }
-        }
+        Task { await service.refreshAll(automatic: false) }
     }
 }
 

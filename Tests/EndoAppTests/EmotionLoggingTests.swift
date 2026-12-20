@@ -31,7 +31,7 @@ struct EmotionLoggingTests {
 
         let fd = try #require(try repo.factorDays().first)
         #expect(fd.emotions == [.calm])
-        let rows = try ctx.fetch(FetchDescriptor<SchemaV1.FactorReading>())
+        let rows = try ctx.fetch(FetchDescriptor<CurrentSchema.FactorReading>())
         #expect(rows.count == 1, "One row per distinct feeling — a re-save must not accumulate.")
         #expect(rows.first?.kindRaw == "emotion")
         #expect(rows.first?.valueRaw == "calm")
@@ -43,7 +43,7 @@ struct EmotionLoggingTests {
         try repo.setEmotions([.lonely], on: day)
         try repo.setEmotions([], on: day)
 
-        #expect(try ctx.fetch(FetchDescriptor<SchemaV1.FactorReading>()).isEmpty)
+        #expect(try ctx.fetch(FetchDescriptor<CurrentSchema.FactorReading>()).isEmpty)
         #expect(try repo.factorDays().isEmpty)
     }
 
@@ -63,8 +63,8 @@ struct EmotionLoggingTests {
     // A tag written by a NEWER app version is not shown — and never mapped onto another feeling.
     @Test func anUnknownTag_isDropped_notRemapped() throws {
         let (repo, ctx) = try makeRepo()
-        ctx.insert(SchemaV1.FactorReading(occurredOn: day, kindRaw: "emotion", valueRaw: "a_feeling_from_the_future"))
-        ctx.insert(SchemaV1.FactorReading(occurredOn: day, kindRaw: "emotion", valueRaw: "proud"))
+        ctx.insert(CurrentSchema.FactorReading(occurredOn: day, kindRaw: "emotion", valueRaw: "a_feeling_from_the_future"))
+        ctx.insert(CurrentSchema.FactorReading(occurredOn: day, kindRaw: "emotion", valueRaw: "proud"))
         try ctx.save()
 
         let fd = try #require(try repo.factorDays().first)
@@ -91,8 +91,8 @@ struct EmotionLoggingTests {
         try repo.checkInMarker(on: day)
         try repo.deleteDay(day)
 
-        #expect(try ctx.fetch(FetchDescriptor<SchemaV1.FactorReading>()).isEmpty)
-        #expect(try ctx.fetch(FetchDescriptor<SchemaV1.DayEntry>()).isEmpty)
+        #expect(try ctx.fetch(FetchDescriptor<CurrentSchema.FactorReading>()).isEmpty)
+        #expect(try ctx.fetch(FetchDescriptor<CurrentSchema.DayEntry>()).isEmpty)
     }
 
     @Test func everyFeeling_hasALabel_andBelongsToOneGroup() {

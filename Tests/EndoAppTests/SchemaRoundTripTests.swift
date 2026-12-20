@@ -16,10 +16,10 @@ struct SchemaRoundTripTests {
         let container = try makeModelContainer(inMemory: true)
         let ctx = ModelContext(container)
         let id = UUID()
-        ctx.insert(SchemaV1.DayEntry(id: id, note: "hello"))
+        ctx.insert(CurrentSchema.DayEntry(id: id, note: "hello"))
         try ctx.save()
 
-        let fetched = try ctx.fetch(FetchDescriptor<SchemaV1.DayEntry>())
+        let fetched = try ctx.fetch(FetchDescriptor<CurrentSchema.DayEntry>())
         #expect(fetched.count == 1)
         #expect(fetched.first?.id == id)
         #expect(fetched.first?.note == "hello")
@@ -31,10 +31,10 @@ struct SchemaRoundTripTests {
         let ctx = ModelContext(container)
         let id = UUID()
         let occurredAt = Date(timeIntervalSince1970: 1_700_000_000)
-        ctx.insert(SchemaV1.BleedingEvent(id: id, occurredAt: occurredAt, flowRaw: "medium"))
+        ctx.insert(CurrentSchema.BleedingEvent(id: id, occurredAt: occurredAt, flowRaw: "medium"))
         try ctx.save()
 
-        let fetched = try ctx.fetch(FetchDescriptor<SchemaV1.BleedingEvent>())
+        let fetched = try ctx.fetch(FetchDescriptor<CurrentSchema.BleedingEvent>())
         #expect(fetched.count == 1)
         #expect(fetched.first?.id == id)
         #expect(fetched.first?.occurredAt == occurredAt)
@@ -51,15 +51,15 @@ struct SchemaRoundTripTests {
         // A user suppressed for ~8 months: a first-class "suppressed" TreatmentState and NO
         // BleedingEvent for the period. This must persist without any cycle requirement.
         let startedAt = Calendar.current.date(byAdding: .month, value: -8, to: .now)!
-        ctx.insert(SchemaV1.TreatmentState(startedAt: startedAt, modeRaw: "suppressed"))
+        ctx.insert(CurrentSchema.TreatmentState(startedAt: startedAt, modeRaw: "suppressed"))
         try ctx.save()
 
-        let states = try ctx.fetch(FetchDescriptor<SchemaV1.TreatmentState>())
+        let states = try ctx.fetch(FetchDescriptor<CurrentSchema.TreatmentState>())
         #expect(states.count == 1)
         #expect(states.first?.modeRaw == "suppressed")
 
         // No phantom/implicit bleeding was created by persisting a suppression state.
-        let bleeds = try ctx.fetch(FetchDescriptor<SchemaV1.BleedingEvent>())
+        let bleeds = try ctx.fetch(FetchDescriptor<CurrentSchema.BleedingEvent>())
         #expect(bleeds.isEmpty)
 
         // Structural guard: the model exposes no required cycle column — the only stored members of
@@ -79,11 +79,11 @@ struct SchemaRoundTripTests {
 
         let withClots = UUID()
         let withoutClots = UUID()
-        ctx.insert(SchemaV1.BleedingEvent(id: withClots, flowRaw: "heavy", clots: true))
-        ctx.insert(SchemaV1.BleedingEvent(id: withoutClots, flowRaw: "spotting", clots: nil))
+        ctx.insert(CurrentSchema.BleedingEvent(id: withClots, flowRaw: "heavy", clots: true))
+        ctx.insert(CurrentSchema.BleedingEvent(id: withoutClots, flowRaw: "spotting", clots: nil))
         try ctx.save()
 
-        let fetched = try ctx.fetch(FetchDescriptor<SchemaV1.BleedingEvent>())
+        let fetched = try ctx.fetch(FetchDescriptor<CurrentSchema.BleedingEvent>())
         #expect(fetched.count == 2)
         let a = try #require(fetched.first { $0.id == withClots })
         #expect(a.flowRaw == "heavy")
@@ -100,17 +100,17 @@ struct SchemaRoundTripTests {
 
         let sID = UUID()
         let pID = UUID()
-        ctx.insert(SchemaV1.SymptomReading(id: sID, typeRaw: "pelvicPain", severity: 7))
-        ctx.insert(SchemaV1.PainPoint(id: pID, regionRaw: "lowerBack", severity: 3))
+        ctx.insert(CurrentSchema.SymptomReading(id: sID, typeRaw: "pelvicPain", severity: 7))
+        ctx.insert(CurrentSchema.PainPoint(id: pID, regionRaw: "lowerBack", severity: 3))
         try ctx.save()
 
-        let symptoms = try ctx.fetch(FetchDescriptor<SchemaV1.SymptomReading>())
+        let symptoms = try ctx.fetch(FetchDescriptor<CurrentSchema.SymptomReading>())
         #expect(symptoms.count == 1)
         #expect(symptoms.first?.id == sID)
         #expect(symptoms.first?.typeRaw == "pelvicPain")
         #expect(symptoms.first?.severity == 7)
 
-        let pains = try ctx.fetch(FetchDescriptor<SchemaV1.PainPoint>())
+        let pains = try ctx.fetch(FetchDescriptor<CurrentSchema.PainPoint>())
         #expect(pains.count == 1)
         #expect(pains.first?.id == pID)
         #expect(pains.first?.regionRaw == "lowerBack")

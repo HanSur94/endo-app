@@ -18,11 +18,11 @@ struct SymptomLoggingTests {
         let ctx = ModelContext(container)
         let id = UUID()
         let occurredOn = Date(timeIntervalSince1970: 1_700_000_000)
-        ctx.insert(SchemaV1.SymptomReading(
+        ctx.insert(CurrentSchema.SymptomReading(
             id: id, occurredOn: occurredOn, typeRaw: SymptomType.fatigue.rawValue, severity: 6))
         try ctx.save()
 
-        let fetched = try ctx.fetch(FetchDescriptor<SchemaV1.SymptomReading>())
+        let fetched = try ctx.fetch(FetchDescriptor<CurrentSchema.SymptomReading>())
         #expect(fetched.count == 1)
         #expect(fetched.first?.id == id)
         #expect(fetched.first?.occurredOn == occurredOn)
@@ -36,10 +36,10 @@ struct SymptomLoggingTests {
     @Test func symptomReading_absentSeverity_isNil_notZero() async throws {
         let container = try makeModelContainer(inMemory: true)
         let ctx = ModelContext(container)
-        ctx.insert(SchemaV1.SymptomReading(typeRaw: SymptomType.fatigue.rawValue, severity: nil))
+        ctx.insert(CurrentSchema.SymptomReading(typeRaw: SymptomType.fatigue.rawValue, severity: nil))
         try ctx.save()
 
-        let fetched = try ctx.fetch(FetchDescriptor<SchemaV1.SymptomReading>())
+        let fetched = try ctx.fetch(FetchDescriptor<CurrentSchema.SymptomReading>())
         #expect(fetched.count == 1)
         #expect(fetched.first?.severity == nil,
                 "Absent severity must persist as nil — never coerced to 0/healthy (D-02).")
@@ -50,11 +50,11 @@ struct SymptomLoggingTests {
         let container = try makeModelContainer(inMemory: true)
         let ctx = ModelContext(container)
         let id = UUID()
-        ctx.insert(SchemaV1.PainPoint(
+        ctx.insert(CurrentSchema.PainPoint(
             id: id, regionRaw: BodyRegion.lowerAbdomenPelvis.rawValue, severity: 4))
         try ctx.save()
 
-        let fetched = try ctx.fetch(FetchDescriptor<SchemaV1.PainPoint>())
+        let fetched = try ctx.fetch(FetchDescriptor<CurrentSchema.PainPoint>())
         #expect(fetched.count == 1)
         #expect(fetched.first?.id == id)
         #expect(fetched.first?.regionRaw == "lowerAbdomenPelvis")

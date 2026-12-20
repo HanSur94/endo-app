@@ -35,7 +35,7 @@ struct AvatarBadge: View {
 }
 
 struct AvatarPickerView: View {
-    @Query private var days: [SchemaV1.DayEntry]
+    @Query private var days: [CurrentSchema.DayEntry]
     @AppStorage(AvatarPreference.selectedKey) private var selectedRaw = Avatar.starter.rawValue
     @AppStorage(AvatarPreference.seenUnlockedCountKey) private var seenUnlockedCount = 1
 

@@ -17,26 +17,33 @@ extension SwiftDataRepository {
     /// How many history rows the Home screen shows at first, and how many each "show earlier days" adds.
     static let historyPageSize = 30
 
-    /// One summary per day in `[start, end)`, keyed by start of day, from FOUR range reads in total —
+    /// One summary per day in `[start, end)`, keyed by start of day, from a few range reads in total —
     /// not several reads per row. Built once per data change for the rows on screen.
-    func historySummaries(from start: Date, to end: Date, calendar: Calendar = .current) throws -> [Date: HomeDaySummary] {
+    func historySummaries(from start: Date, to end: Date) throws -> [Date: HomeDaySummary] {
         assertConsented()
-        let readings = try context.fetch(FetchDescriptor<SchemaV1.SymptomReading>(
-            predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))
-        let events = try context.fetch(FetchDescriptor<SchemaV1.BleedingEvent>(
-            predicate: #Predicate { $0.occurredAt >= start && $0.occurredAt < end }))
-        let factors = try context.fetch(FetchDescriptor<SchemaV1.FactorReading>(
-            predicate: #Predicate { $0.occurredOn >= start && $0.occurredOn < end }))
-        let imported = try context.fetch(FetchDescriptor<SchemaV1.ImportedSample>(
-            predicate: #Predicate { $0.day >= start && $0.day < end }))
+        let firstKey = key(start)
+        // `end` is exclusive: the last day is the one the instant just before it falls on.
+        let lastKey = max(firstKey, key(end.addingTimeInterval(-1)))
+        let keys = firstKey...lastKey
+        // Rows are loaded by a date window the store can filter (see `lookup`), then kept by day key.
+        let from = dayStart(start).addingTimeInterval(-Self.lookupSlack)
+        let to = end.addingTimeInterval(Self.lookupSlack)
 
-        let eventsByDay = Dictionary(grouping: events) { calendar.startOfDay(for: $0.occurredAt) }
-        let factorsByDay = Dictionary(grouping: factors) { calendar.startOfDay(for: $0.occurredOn) }
-        let importedByDay = Dictionary(grouping: imported) { calendar.startOfDay(for: $0.day) }
+        let readings = try context.fetch(FetchDescriptor<CurrentSchema.SymptomReading>(
+            predicate: #Predicate { $0.occurredOn >= from && $0.occurredOn < to }))
+        let events = try context.fetch(FetchDescriptor<CurrentSchema.BleedingEvent>(
+            predicate: #Predicate { $0.occurredAt >= from && $0.occurredAt < to }))
+        let factors = try context.fetch(FetchDescriptor<CurrentSchema.FactorReading>(
+            predicate: #Predicate { $0.occurredOn >= from && $0.occurredOn < to }))
 
-        var result: [Date: HomeDaySummary] = [:]
+        let eventsByDay = Dictionary(grouping: events) { rowKey($0.dayKey, $0.occurredAt) }.filter { keys.contains($0.key) }
+        let factorsByDay = Dictionary(grouping: factors) { rowKey($0.dayKey, $0.occurredOn) }.filter { keys.contains($0.key) }
+        let importedByDay = try importedDaysByKey().filter { keys.contains($0.key) }
+
+        var result: [String: HomeDaySummary] = [:]
         for reading in readings {
-            result[calendar.startOfDay(for: reading.occurredOn), default: HomeDaySummary()].symptomCount += 1
+            let key = rowKey(reading.dayKey, reading.occurredOn)
+            if keys.contains(key) { result[key, default: HomeDaySummary()].symptomCount += 1 }
         }
         for (day, dayEvents) in eventsByDay {
             result[day, default: HomeDaySummary()].flow = dayEvents.first.flatMap { FlowIntensity(raw: $0.flowRaw) }
@@ -46,12 +53,12 @@ extension SwiftDataRepository {
                 .filter { FactorKind(raw: $0.kindRaw) == .emotion }
                 .compactMap { EmotionTag(raw: $0.valueRaw) }).count
         }
-        for day in Set(importedByDay.keys) {
+        for day in importedByDay.keys {
             let sources = Self.sources(
                 factors: factorsByDay[day] ?? [], bleeding: eventsByDay[day] ?? [], imported: importedByDay[day] ?? [])
             result[day, default: HomeDaySummary()].fromAppleHealth =
                 [sources.flow, sources.sleep, sources.activity, sources.food].contains(.appleHealth)
         }
-        return result
+        return Dictionary(uniqueKeysWithValues: result.map { (date(forKey: $0.key), $0.value) })
     }
 }

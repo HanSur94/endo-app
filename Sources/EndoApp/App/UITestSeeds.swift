@@ -27,21 +27,22 @@ enum UITestSeeds {
         if options.seedScatterLink { seedScatterCorrelation(into: repo) }
     }
 
-    /// The deterministic `-uitest-health-seed` fixture (T-09-06): a handful of imported values across the
-    /// four domains, dated within the backfill window, so the E2E can prove an imported value renders the
-    /// "from Apple Health" badge and a Refresh pulls + recomputes. PAIRED with the in-memory store; it
-    /// never touches a real `HKHealthStore`. `.none` delta ⇒ a re-pull replays the same seed (dedupe).
+    /// The deterministic `-uitest-health-seed` fixture (T-09-06): a few Health samples for today across
+    /// three domains, so the E2E can prove an imported value renders the "from Apple Health" badge and a
+    /// Refresh imports + recomputes. PAIRED with the in-memory store; it never touches a real
+    /// `HKHealthStore`. A second import finds nothing new and changes nothing.
     static func healthSeedFixture() -> FixtureHealthDataReading.Fixture {
         let day = Calendar.current.startOfDay(for: Date())
-        let values: [ImportedSampleValue] = [
-            ImportedSampleValue(hkUUID: UUID(), day: day, domain: .sleep,
-                                payload: .sleep(hours: 7.5, quality: .good)),
-            ImportedSampleValue(hkUUID: UUID(), day: day, domain: .workouts,
-                                payload: .workout(type: .cardio, minutes: 35)),
-            ImportedSampleValue(hkUUID: UUID(), day: day, domain: .nutrition,
-                                payload: .nutrition(ateThatDay: true)),
+        let samples: [HealthSample] = [
+            // Last night: 7.5 h asleep, ending this morning — counts for today (the wake-up day).
+            HealthSample(uuid: UUID(), start: day.addingTimeInterval(-1 * 3600), end: day.addingTimeInterval(6.5 * 3600),
+                         kind: .asleep),
+            HealthSample(uuid: UUID(), start: day.addingTimeInterval(7 * 3600), end: day.addingTimeInterval(7 * 3600 + 35 * 60),
+                         kind: .workout(.cardio)),
+            HealthSample(uuid: UUID(), start: day.addingTimeInterval(8 * 3600), end: day.addingTimeInterval(8 * 3600),
+                         kind: .dietaryEnergy),
         ]
-        return .seed(values: values, deleted: [], delta: .none)
+        return .seed(samples: samples)
     }
 
     /// Test-only fixture seam (T-08-06): insert a deterministic, threshold-crossing symptom history so the

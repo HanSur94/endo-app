@@ -37,9 +37,6 @@ struct ReportRenderTests {
         InsightsEngine.insights(from: snapshots, asOf: asOf, dismissed: [])
     }
 
-    private func imported(_ payload: ImportedPayload, domain: HealthDomain, on day: Date) -> ImportedSampleValue {
-        ImportedSampleValue(hkUUID: UUID(), day: day, domain: domain, payload: payload)
-    }
 
     /// A POPULATED fixture: MANUAL symptoms across many distinct days + manual lifestyle/bleeding (so the
     /// sections aggregate to Self-reported and the symptoms section clears the 3-day trend floor + renders a
@@ -69,7 +66,9 @@ struct ReportRenderTests {
         }
         // ONE imported sample on a day with NO manual lifestyle → an appleHealth provenance contribution
         // (so the legend surfaces the "From Apple Health" line, RPRT-02).
-        try repo.upsertImportedSample(imported(.sleep(hours: 8, quality: .good), domain: .sleep, on: day(-12)))
+        let importedKey = DayKey.key(for: day(-12))
+        try repo.replaceImportedDays(domain: .sleep, in: importedKey...importedKey,
+                                     with: [ImportedDayValue(dayKey: importedKey, domain: .sleep, payload: .sleep(hours: 8))])
 
         return try ReportModel.assemble(range: range, repository: repo, engine: engine, asOf: day0)
     }

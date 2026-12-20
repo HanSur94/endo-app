@@ -81,7 +81,7 @@ private struct HealthImportServiceKey: EnvironmentKey {
     static let defaultValue = HealthImportService(
         reader: FixtureHealthDataReading(.empty),
         anchorStore: HealthAnchorStore(kv: InMemoryAnchorStore()),
-        persist: { _, _ in },
+        persist: { _, _, _ in false },
         recompute: {},
         consentGuard: { false })
 }

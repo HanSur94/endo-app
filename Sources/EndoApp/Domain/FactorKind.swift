@@ -3,7 +3,7 @@
 // Pure value type: Foundation only — NO `import SwiftData`, NO `import SwiftUI`. This keeps the
 // vocabulary portable to the future insights engine (Phases 5–8) and unit-testable without a store.
 //
-// Backing convention: persisted as the optional `kindRaw: String?` on `SchemaV1.FactorReading`
+// Backing convention: persisted as the optional `kindRaw: String?` on `CurrentSchema.FactorReading`
 // (mirrors the `typeRaw`/`flowRaw` optional-backing-string convention, CloudKit-safe).
 //
 // Copy posture (D-21 / Pitfall 5): each `plainLabel` is a short, non-diagnostic descriptive noun

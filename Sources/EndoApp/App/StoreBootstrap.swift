@@ -65,7 +65,7 @@ extension AppDependencies {
 
         let fm = FileManager.default
         let url = storeURL ?? ModelConfiguration(
-            schema: Schema(versionedSchema: SchemaV6.self), isStoredInMemoryOnly: false, cloudKitDatabase: .none
+            schema: Schema(versionedSchema: CurrentSchema.self), isStoredInMemoryOnly: false, cloudKitDatabase: .none
         ).url
         let stamp = Int(now.timeIntervalSince1970)
         // The store plus its SQLite WAL/SHM sidecars (same basename, suffixed) move together.

@@ -10,47 +10,43 @@ extension SwiftDataRepository {
 
     func daySnapshots() throws -> [DaySnapshot] {
         assertConsented()   // ONBD-01 / V4 — first statement, like every sibling read.
-        let cal = Calendar.current
 
-        // Bucket every day-scoped @Model type by start-of-day (mirrors factorDays). The union of all
-        // day keys drives one DaySnapshot per day that carries ANY logged signal.
-        var symptomsByDay: [Date: [SchemaV1.SymptomReading]] = [:]
-        for r in try context.fetch(FetchDescriptor<SchemaV1.SymptomReading>()) {
-            symptomsByDay[cal.startOfDay(for: r.occurredOn), default: []].append(r)
+        // Bucket every day-scoped @Model type by its day key (mirrors factorDays). The union of all
+        // keys drives one DaySnapshot per day that carries ANY logged signal.
+        var symptomsByDay: [String: [CurrentSchema.SymptomReading]] = [:]
+        for r in try context.fetch(FetchDescriptor<CurrentSchema.SymptomReading>()) {
+            symptomsByDay[rowKey(r.dayKey, r.occurredOn), default: []].append(r)
         }
-        var painByDay: [Date: [SchemaV1.PainPoint]] = [:]
-        for p in try context.fetch(FetchDescriptor<SchemaV1.PainPoint>()) {
-            painByDay[cal.startOfDay(for: p.occurredOn), default: []].append(p)
+        var painByDay: [String: [CurrentSchema.PainPoint]] = [:]
+        for p in try context.fetch(FetchDescriptor<CurrentSchema.PainPoint>()) {
+            painByDay[rowKey(p.dayKey, p.occurredOn), default: []].append(p)
         }
-        var bleedingByDay: [Date: [SchemaV1.BleedingEvent]] = [:]
-        for e in try context.fetch(FetchDescriptor<SchemaV1.BleedingEvent>()) {
-            bleedingByDay[cal.startOfDay(for: e.occurredAt), default: []].append(e)
+        var bleedingByDay: [String: [CurrentSchema.BleedingEvent]] = [:]
+        for e in try context.fetch(FetchDescriptor<CurrentSchema.BleedingEvent>()) {
+            bleedingByDay[rowKey(e.dayKey, e.occurredAt), default: []].append(e)
         }
-        var factorsByDay: [Date: [SchemaV1.FactorReading]] = [:]
+        var factorsByDay: [String: [CurrentSchema.FactorReading]] = [:]
         // `.emotion` rows are left out of the union: the insights snapshot carries no feelings, so a
         // feelings-only day must not add an all-empty DaySnapshot (quick 261212-dar).
-        for f in try context.fetch(FetchDescriptor<SchemaV1.FactorReading>())
+        for f in try context.fetch(FetchDescriptor<CurrentSchema.FactorReading>())
         where FactorKind(raw: f.kindRaw) != .emotion {
-            factorsByDay[cal.startOfDay(for: f.occurredOn), default: []].append(f)
+            factorsByDay[rowKey(f.dayKey, f.occurredOn), default: []].append(f)
         }
-        var noteDays: Set<Date> = []
-        for entry in try context.fetch(FetchDescriptor<SchemaV1.DayEntry>()) where entry.note != nil {
-            noteDays.insert(cal.startOfDay(for: entry.date))
+        var noteDays: Set<String> = []
+        for entry in try context.fetch(FetchDescriptor<CurrentSchema.DayEntry>()) where entry.note != nil {
+            noteDays.insert(rowKey(entry.dayKey, entry.date))
         }
-        // Phase 9 (D-02/D-04): bucket imported samples by start-of-day too, so an imported-only day
-        // joins the union (importedDayJoinsTheUnion) and each day's imported rows feed the manual-wins
-        // merge. Imported rows NEVER mutate manual rows (D-01) — they only fill ABSENT fields below.
-        var importedByDay: [Date: [SchemaV1.ImportedSample]] = [:]
-        for sample in try context.fetch(FetchDescriptor<SchemaV1.ImportedSample>()) {
-            importedByDay[cal.startOfDay(for: sample.day), default: []].append(sample)
-        }
+        // Phase 9 (D-02/D-04): imported days join the union (an imported-only day gets a snapshot) and
+        // feed the manual-wins merge. Imported values NEVER mutate manual rows (D-01) — they only fill
+        // ABSENT fields below.
+        let importedByDay = try importedDaysByKey()
 
-        // The suppressed flag is a single current value (latest TreatmentState, matches CycleMath);
-        // stamp it onto every snapshot so the per-day DaySnapshot shape (D-03) is preserved.
-        let suppressed = try isSuppressed()
+        // Issue #28: a day is "suppressed" when it lies in one of the user's no-cycle periods — not
+        // because the mode happens to be on today.
+        let periods = try noCyclePeriods()
 
-        // Union of all day keys across every signal type, sorted ascending.
-        var dayKeys = Set<Date>()
+        // Union of all day keys across every signal type, sorted ascending (keys sort in date order).
+        var dayKeys = Set<String>()
         dayKeys.formUnion(symptomsByDay.keys)
         dayKeys.formUnion(painByDay.keys)
         dayKeys.formUnion(bleedingByDay.keys)
@@ -60,14 +56,14 @@ extension SwiftDataRepository {
 
         return dayKeys.sorted().map { key in
             Self.makeDaySnapshot(
-                day: key,
+                day: date(forKey: key),
                 symptoms: symptomsByDay[key] ?? [],
                 pain: painByDay[key] ?? [],
                 bleeding: bleedingByDay[key] ?? [],
                 factors: factorsByDay[key] ?? [],
                 imported: ImportedSignals(rows: importedByDay[key] ?? []),
                 hasNote: noteDays.contains(key),
-                suppressed: suppressed)
+                suppressed: periods.contains { $0.contains(dayKey: key) })
         }
     }
 
@@ -79,15 +75,15 @@ extension SwiftDataRepository {
         return Self.sources(
             factors: try factorReadings(on: day),
             bleeding: try bleedingEvents(on: day),
-            imported: try importedSamples(on: day))
+            imported: try importedDays(on: day))
     }
 
     /// The provenance decision for one day's rows — the one place it is made, for the single-day read
     /// above and for the Home history's range read (`historySummaries`).
     static func sources(
-        factors manualFactors: [SchemaV1.FactorReading],
-        bleeding manualBleeding: [SchemaV1.BleedingEvent],
-        imported rows: [SchemaV1.ImportedSample]
+        factors manualFactors: [CurrentSchema.FactorReading],
+        bleeding manualBleeding: [CurrentSchema.BleedingEvent],
+        imported rows: [LocalSchema.HealthDayRecord]
     ) -> DaySnapshotSource {
         let manualFood = manualFactors.contains { FactorKind(raw: $0.kindRaw) == .food }
         let manualSleep = manualFactors.contains { FactorKind(raw: $0.kindRaw) == .sleep }
@@ -121,10 +117,10 @@ extension SwiftDataRepository {
     /// when no flow-bearing bleeding event. App-enum → package-enum is a same-raw-value passthrough.
     static func makeDaySnapshot(
         day: Date,
-        symptoms: [SchemaV1.SymptomReading],
-        pain: [SchemaV1.PainPoint],
-        bleeding: [SchemaV1.BleedingEvent],
-        factors: [SchemaV1.FactorReading],
+        symptoms: [CurrentSchema.SymptomReading],
+        pain: [CurrentSchema.PainPoint],
+        bleeding: [CurrentSchema.BleedingEvent],
+        factors: [CurrentSchema.FactorReading],
         imported: ImportedSignals,
         hasNote: Bool,
         suppressed: Bool
@@ -138,7 +134,7 @@ extension SwiftDataRepository {
             return SymptomPoint(type: type, severity: r.severity)
         }
 
-        // Pain → fully-qualified EndoInsights.PainPoint (name-clash with SchemaV1.PainPoint @Model).
+        // Pain → fully-qualified EndoInsights.PainPoint (name-clash with CurrentSchema.PainPoint @Model).
         // A point whose region decodes to nil (unknown) is DROPPED, never crashed.
         let painPoints: [EndoInsights.PainPoint] = pain.compactMap { p in
             guard let region = EndoInsights.BodyRegion(raw: p.regionRaw) else { return nil }
@@ -202,7 +198,7 @@ extension SwiftDataRepository {
     /// package-side view of a day cannot drift (issue #50). App enum → package enum is a same-raw-value
     /// passthrough (the package's parity test pins that). Left out on purpose: the food free text
     /// (D-01 privacy) and the feelings (not part of the insights snapshot, quick 261212-dar).
-    static func projectFactors(_ readings: [SchemaV1.FactorReading]) -> (
+    static func projectFactors(_ readings: [CurrentSchema.FactorReading]) -> (
         foodTags: [EndoInsights.FoodTag],
         activityType: EndoInsights.ActivityType?,
         activityMinutes: Double?,

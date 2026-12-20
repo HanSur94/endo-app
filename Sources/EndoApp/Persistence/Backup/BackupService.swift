@@ -87,36 +87,41 @@ enum BackupService {
 
     static func makeEnvelope(context: ModelContext, now: Date = .now) throws -> BackupEnvelope {
         var envelope = BackupEnvelope(exportedAt: instantString(now))
-        envelope.dayEntries = try context.fetch(FetchDescriptor<SchemaV1.DayEntry>()).map {
-            .init(id: idString($0.id), day: dayString($0.date), note: $0.note)
+        envelope.dayEntries = try context.fetch(FetchDescriptor<CurrentSchema.DayEntry>()).map {
+            .init(id: idString($0.id), day: DayKey.resolve($0.dayKey, fallback: $0.date, calendar: isoCalendar), note: $0.note)
         }
-        envelope.symptomReadings = try context.fetch(FetchDescriptor<SchemaV1.SymptomReading>()).map {
-            .init(id: idString($0.id), day: dayString($0.occurredOn), typeRaw: $0.typeRaw, severity: $0.severity, note: $0.note)
+        envelope.symptomReadings = try context.fetch(FetchDescriptor<CurrentSchema.SymptomReading>()).map {
+            .init(id: idString($0.id), day: DayKey.resolve($0.dayKey, fallback: $0.occurredOn, calendar: isoCalendar), typeRaw: $0.typeRaw, severity: $0.severity, note: $0.note)
         }
-        envelope.painPoints = try context.fetch(FetchDescriptor<SchemaV1.PainPoint>()).map {
-            .init(id: idString($0.id), day: dayString($0.occurredOn), regionRaw: $0.regionRaw, severity: $0.severity)
+        envelope.painPoints = try context.fetch(FetchDescriptor<CurrentSchema.PainPoint>()).map {
+            .init(id: idString($0.id), day: DayKey.resolve($0.dayKey, fallback: $0.occurredOn, calendar: isoCalendar), regionRaw: $0.regionRaw, severity: $0.severity)
         }
-        envelope.bleedingEvents = try context.fetch(FetchDescriptor<SchemaV1.BleedingEvent>()).map {
-            .init(id: idString($0.id), day: dayString($0.occurredAt), flowRaw: $0.flowRaw, note: $0.note, clots: $0.clots)
+        envelope.bleedingEvents = try context.fetch(FetchDescriptor<CurrentSchema.BleedingEvent>()).map {
+            .init(id: idString($0.id), day: DayKey.resolve($0.dayKey, fallback: $0.occurredAt, calendar: isoCalendar), flowRaw: $0.flowRaw, note: $0.note, clots: $0.clots)
         }
-        envelope.factorReadings = try context.fetch(FetchDescriptor<SchemaV1.FactorReading>()).map {
-            .init(id: idString($0.id), day: dayString($0.occurredOn), kindRaw: $0.kindRaw,
+        envelope.factorReadings = try context.fetch(FetchDescriptor<CurrentSchema.FactorReading>()).map {
+            .init(id: idString($0.id), day: DayKey.resolve($0.dayKey, fallback: $0.occurredOn, calendar: isoCalendar), kindRaw: $0.kindRaw,
                   valueRaw: medicationValue($0.valueRaw, kindRaw: $0.kindRaw, forFile: true),
                   amount: $0.amount, level: $0.level, note: $0.note)
         }
-        envelope.medications = try context.fetch(FetchDescriptor<SchemaV1.Medication>()).map {
+        envelope.medications = try context.fetch(FetchDescriptor<CurrentSchema.Medication>()).map {
             .init(id: idString($0.id), name: $0.name, note: $0.note, createdAt: instantString($0.createdAt), isArchived: $0.isArchived)
         }
-        envelope.treatmentStates = try context.fetch(FetchDescriptor<SchemaV1.TreatmentState>()).map {
+        envelope.treatmentStates = try context.fetch(FetchDescriptor<CurrentSchema.TreatmentState>()).map {
             .init(id: idString($0.id), startedAt: instantString($0.startedAt), modeRaw: $0.modeRaw)
         }
-        envelope.importedSamples = try context.fetch(FetchDescriptor<SchemaV1.ImportedSample>()).map {
-            .init(id: idString($0.id), hcRecordId: $0.hkSampleUUID, day: dayString($0.day), domainRaw: $0.domainRaw,
-                  flowRaw: $0.flowRaw, sleepHours: $0.sleepHours, sleepQualityRaw: $0.sleepQualityRaw,
+        // Imported Health values live in the local store, one row per day and domain (issue #40/#41).
+        // They are written in the file's per-sample shape, one entry per row, with an id derived from
+        // the day and domain so two exports of the same data are identical.
+        let local = ModelContext(LocalStore.container(for: context.container))
+        envelope.importedSamples = try local.fetch(FetchDescriptor<LocalSchema.HealthDayRecord>()).map {
+            .init(id: idString(uuid(fromID: "health-day|\($0.dayKey)|\($0.domainRaw)")), hcRecordId: nil,
+                  day: $0.dayKey, domainRaw: $0.domainRaw, flowRaw: $0.flowRaw, sleepHours: $0.sleepHours,
+                  sleepQualityRaw: $0.sleepHours.map { HealthSampleMapping.sleepQuality(forAsleepHours: $0).rawValue },
                   activityTypeRaw: $0.activityTypeRaw, activityMinutes: $0.activityMinutes,
-                  ateThatDay: $0.ateThatDay, importedAt: instantString($0.importedAt))
+                  ateThatDay: $0.ateThatDay, importedAt: instantString($0.updatedAt))
         }
-        envelope.dismissedInsights = try context.fetch(FetchDescriptor<SchemaV1.DismissedInsight>()).map {
+        envelope.dismissedInsights = try context.fetch(FetchDescriptor<CurrentSchema.DismissedInsight>()).map {
             .init(id: idString($0.id), signalKey: $0.signalKey, dismissedAt: instantString($0.dismissedAt))
         }
         // A stable order, so two exports of the same data differ only in salt and nonce.
@@ -143,6 +148,7 @@ enum BackupService {
     static func restore(_ envelope: BackupEnvelope, into context: ModelContext) throws -> ImportSummary {
         var summary = ImportSummary()
         var days = Set<String>()
+        let local = ModelContext(LocalStore.container(for: context.container))
         do {
             func existing<Row: PersistentModel>(_ type: Row.Type, id: KeyPath<Row, UUID>) throws -> [UUID: Row] {
                 Dictionary(try context.fetch(FetchDescriptor<Row>()).map { ($0[keyPath: id], $0) }, uniquingKeysWith: { first, _ in first })
@@ -152,57 +158,62 @@ enum BackupService {
                 note.map { String($0.prefix(SwiftDataRepository.maxNoteLength)) }.flatMap { $0.isEmpty ? nil : $0 }
             }
 
-            var entries = try existing(SchemaV1.DayEntry.self, id: \.id)
+            var entries = try existing(CurrentSchema.DayEntry.self, id: \.id)
             for dto in envelope.dayEntries {
                 guard let day = date(fromDay: dto.day) else { summary.skipped += 1; continue }
                 let id = uuid(fromID: dto.id)
-                let row = entries[id] ?? { let new = SchemaV1.DayEntry(id: id); context.insert(new); entries[id] = new; return new }()
+                let row = entries[id] ?? { let new = CurrentSchema.DayEntry(id: id); context.insert(new); entries[id] = new; return new }()
                 row.date = day
+                row.dayKey = dto.day
                 row.note = bounded(dto.note)
                 days.insert(dto.day); summary.rows += 1
             }
 
-            var symptoms = try existing(SchemaV1.SymptomReading.self, id: \.id)
+            var symptoms = try existing(CurrentSchema.SymptomReading.self, id: \.id)
             for dto in envelope.symptomReadings {
                 guard let day = date(fromDay: dto.day) else { summary.skipped += 1; continue }
                 let id = uuid(fromID: dto.id)
-                let row = symptoms[id] ?? { let new = SchemaV1.SymptomReading(id: id); context.insert(new); symptoms[id] = new; return new }()
+                let row = symptoms[id] ?? { let new = CurrentSchema.SymptomReading(id: id); context.insert(new); symptoms[id] = new; return new }()
                 row.occurredOn = day
+                row.dayKey = dto.day
                 row.typeRaw = dto.typeRaw
                 row.severity = clamped(dto.severity)
                 row.note = bounded(dto.note)
                 days.insert(dto.day); summary.rows += 1
             }
 
-            var points = try existing(SchemaV1.PainPoint.self, id: \.id)
+            var points = try existing(CurrentSchema.PainPoint.self, id: \.id)
             for dto in envelope.painPoints {
                 guard let day = date(fromDay: dto.day) else { summary.skipped += 1; continue }
                 let id = uuid(fromID: dto.id)
-                let row = points[id] ?? { let new = SchemaV1.PainPoint(id: id); context.insert(new); points[id] = new; return new }()
+                let row = points[id] ?? { let new = CurrentSchema.PainPoint(id: id); context.insert(new); points[id] = new; return new }()
                 row.occurredOn = day
+                row.dayKey = dto.day
                 row.regionRaw = dto.regionRaw
                 row.severity = clamped(dto.severity)
                 days.insert(dto.day); summary.rows += 1
             }
 
-            var bleeding = try existing(SchemaV1.BleedingEvent.self, id: \.id)
+            var bleeding = try existing(CurrentSchema.BleedingEvent.self, id: \.id)
             for dto in envelope.bleedingEvents {
                 guard let day = date(fromDay: dto.day) else { summary.skipped += 1; continue }
                 let id = uuid(fromID: dto.id)
-                let row = bleeding[id] ?? { let new = SchemaV1.BleedingEvent(id: id); context.insert(new); bleeding[id] = new; return new }()
+                let row = bleeding[id] ?? { let new = CurrentSchema.BleedingEvent(id: id); context.insert(new); bleeding[id] = new; return new }()
                 row.occurredAt = day
+                row.dayKey = dto.day
                 row.flowRaw = dto.flowRaw
                 row.note = bounded(dto.note)
                 row.clots = dto.clots
                 days.insert(dto.day); summary.rows += 1
             }
 
-            var factors = try existing(SchemaV1.FactorReading.self, id: \.id)
+            var factors = try existing(CurrentSchema.FactorReading.self, id: \.id)
             for dto in envelope.factorReadings {
                 guard let day = date(fromDay: dto.day) else { summary.skipped += 1; continue }
                 let id = uuid(fromID: dto.id)
-                let row = factors[id] ?? { let new = SchemaV1.FactorReading(id: id); context.insert(new); factors[id] = new; return new }()
+                let row = factors[id] ?? { let new = CurrentSchema.FactorReading(id: id); context.insert(new); factors[id] = new; return new }()
                 row.occurredOn = day
+                row.dayKey = dto.day
                 row.kindRaw = dto.kindRaw
                 row.valueRaw = medicationValue(dto.valueRaw, kindRaw: dto.kindRaw, forFile: false)
                 row.amount = dto.amount
@@ -211,11 +222,11 @@ enum BackupService {
                 days.insert(dto.day); summary.rows += 1
             }
 
-            var medications = try existing(SchemaV1.Medication.self, id: \.id)
+            var medications = try existing(CurrentSchema.Medication.self, id: \.id)
             for dto in envelope.medications {
                 guard let createdAt = instant(dto.createdAt) else { summary.skipped += 1; continue }
                 let id = uuid(fromID: dto.id)
-                let row = medications[id] ?? { let new = SchemaV1.Medication(id: id); context.insert(new); medications[id] = new; return new }()
+                let row = medications[id] ?? { let new = CurrentSchema.Medication(id: id); context.insert(new); medications[id] = new; return new }()
                 row.name = dto.name
                 row.note = dto.note
                 row.createdAt = createdAt
@@ -223,47 +234,59 @@ enum BackupService {
                 summary.rows += 1
             }
 
-            var states = try existing(SchemaV1.TreatmentState.self, id: \.id)
+            var states = try existing(CurrentSchema.TreatmentState.self, id: \.id)
             for dto in envelope.treatmentStates {
                 guard let startedAt = instant(dto.startedAt) else { summary.skipped += 1; continue }
                 let id = uuid(fromID: dto.id)
-                let row = states[id] ?? { let new = SchemaV1.TreatmentState(id: id); context.insert(new); states[id] = new; return new }()
+                let row = states[id] ?? { let new = CurrentSchema.TreatmentState(id: id); context.insert(new); states[id] = new; return new }()
                 row.startedAt = startedAt
+                row.dayKey = DayKey.key(for: startedAt)
                 row.modeRaw = dto.modeRaw
                 summary.rows += 1
             }
 
-            var samples = try existing(SchemaV1.ImportedSample.self, id: \.id)
+            // Imported Health values (from this app, or Health Connect records in an Android file): the
+            // file has one entry per source record, the local store one row per day and domain. A day and
+            // domain that already has a local row is left alone — this device's own Apple Health wins.
+            var healthDays: [String: [BackupEnvelope.ImportedSampleDTO]] = [:]
             for dto in envelope.importedSamples {
-                guard let day = date(fromDay: dto.day), let importedAt = instant(dto.importedAt) else { summary.skipped += 1; continue }
-                let id = uuid(fromID: dto.id)
-                let row = samples[id] ?? { let new = SchemaV1.ImportedSample(id: id); context.insert(new); samples[id] = new; return new }()
-                row.hkSampleUUID = dto.hcRecordId
-                row.day = day
-                row.domainRaw = dto.domainRaw
-                row.flowRaw = dto.flowRaw
-                row.sleepHours = dto.sleepHours
-                row.sleepQualityRaw = dto.sleepQualityRaw
-                row.activityTypeRaw = dto.activityTypeRaw
-                row.activityMinutes = dto.activityMinutes
-                row.ateThatDay = dto.ateThatDay
-                row.importedAt = importedAt
+                guard date(fromDay: dto.day) != nil, instant(dto.importedAt) != nil,
+                      let domain = dto.domainRaw, HealthDomain(rawValue: domain) != nil else { summary.skipped += 1; continue }
+                healthDays["\(dto.day)|\(domain)", default: []].append(dto)
                 days.insert(dto.day); summary.rows += 1
             }
+            let existingHealth = Set(try local.fetch(FetchDescriptor<LocalSchema.HealthDayRecord>()).map { "\($0.dayKey)|\($0.domainRaw)" })
+            for (key, dtos) in healthDays where !existingHealth.contains(key) {
+                guard let first = dtos.first, let domain = first.domainRaw else { continue }
+                var seen = Set<String>()
+                let unique = dtos.filter { dto in dto.hcRecordId.map { seen.insert($0).inserted } ?? true }
+                let row = LocalSchema.HealthDayRecord(dayKey: first.day, domainRaw: domain)
+                row.flowRaw = unique.compactMap(\.flowRaw).last
+                let sleep = unique.compactMap(\.sleepHours)
+                row.sleepHours = sleep.isEmpty ? nil : sleep.reduce(0, +)
+                let minutes = unique.compactMap(\.activityMinutes)
+                row.activityMinutes = minutes.isEmpty ? nil : minutes.reduce(0, +)
+                row.activityTypeRaw = unique.max { ($0.activityMinutes ?? -1) < ($1.activityMinutes ?? -1) }?.activityTypeRaw
+                row.ateThatDay = unique.contains { $0.ateThatDay == true } ? true : nil
+                row.updatedAt = unique.compactMap { instant($0.importedAt) }.max() ?? .now
+                local.insert(row)
+            }
 
-            var dismissed = try existing(SchemaV1.DismissedInsight.self, id: \.id)
+            var dismissed = try existing(CurrentSchema.DismissedInsight.self, id: \.id)
             for dto in envelope.dismissedInsights {
                 guard let dismissedAt = instant(dto.dismissedAt) else { summary.skipped += 1; continue }
                 let id = uuid(fromID: dto.id)
-                let row = dismissed[id] ?? { let new = SchemaV1.DismissedInsight(id: id); context.insert(new); dismissed[id] = new; return new }()
+                let row = dismissed[id] ?? { let new = CurrentSchema.DismissedInsight(id: id); context.insert(new); dismissed[id] = new; return new }()
                 row.signalKey = dto.signalKey
                 row.dismissedAt = dismissedAt
                 summary.rows += 1
             }
 
             try context.save()
+            try local.save()
         } catch {
             context.rollback()
+            local.rollback()
             throw error
         }
         summary.days = days.count

@@ -98,7 +98,7 @@ struct DayDot: View {
 // MARK: - Progress screen
 
 struct LoggingProgressView: View {
-    @Query private var days: [SchemaV1.DayEntry]
+    @Query private var days: [CurrentSchema.DayEntry]
     @AppStorage(AvatarPreference.selectedKey) private var selectedAvatarRaw = Avatar.starter.rawValue
 
     /// The first day of the month on show.

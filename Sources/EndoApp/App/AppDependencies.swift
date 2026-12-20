@@ -90,6 +90,11 @@ final class AppDependencies {
 
         let store = Self.openStore(syncMode: syncMode, inMemory: uiTestReset)
         self.modelContainer = store.container
+        // The LOCAL store beside it (issue #41): insight cache and imported Health days, never synced.
+        // When the main store is only in memory this launch, so is this one.
+        LocalStore.register(
+            LocalStore.open(inMemory: uiTestReset || store.health == .memoryOnly),
+            for: store.container)
         // UI-test / preview hook: show the store-health banner without having to corrupt a store.
         self.storeHealth = options.storeHealthOverride ?? store.health
         self.consentStore = UserDefaultsConsentStore()
@@ -160,23 +165,26 @@ final class AppDependencies {
             #endif
         }
 
-        // The persist closure wraps the Repository imported CRUD. The service's `persist` is `@Sendable`
-        // and runs SYNCHRONOUSLY on the `HealthImportService` actor's executor (NOT the main actor), so we
-        // must NOT `MainActor.assumeIsolated` here — that would trap. Instead the DEDICATED `ModelContext`
-        // is confined to this box and only ever touched through the single-threaded import service, so it
-        // is effectively actor-isolated. The box is `@unchecked Sendable` to cross into the `@Sendable`
-        // closure (mirrors the 09-02 test seam). A dedicated context keeps the import write isolated from
-        // the cache writes.
+        // The persist closure wraps the Repository's imported-day store. The service's `persist` is
+        // `@Sendable` and runs SYNCHRONOUSLY on the `HealthImportService` actor's executor (NOT the main
+        // actor), so we must NOT `MainActor.assumeIsolated` here — that would trap. Instead the DEDICATED
+        // repository is confined to this box and only ever touched through the single-threaded import
+        // service, so it is effectively actor-isolated. The box is `@unchecked Sendable` to cross into
+        // the `@Sendable` closure (mirrors the 09-02 test seam).
         let healthRepoBox = RepoBox(SwiftDataRepository(context: ModelContext(self.modelContainer)))
         let coordinator = self.insightsCoordinator
+        // 1.1.0 kept imported samples in the synced store; this version keeps imported days in the local
+        // one, which starts empty. Anchors from 1.1.0 are discarded once so the first import refills it.
+        let anchorStore = HealthAnchorStore()
+        anchorStore.resetAnchorsIfFormatChanged()
 
         self.healthImportService = HealthImportService(
             reader: healthReader,
-            anchorStore: HealthAnchorStore(),
-            persist: { values, deletedUUIDs in
-                // Runs on the import-service actor's executor (single-threaded). The box's context is only
-                // ever touched here, so the upsert+delete are a confined, race-free unit.
-                try healthRepoBox.repo.replaceOrInsertImported(values: values, deletedUUIDs: deletedUUIDs)
+            anchorStore: anchorStore,
+            persist: { domain, range, days in
+                // Runs on the import-service actor's executor (single-threaded). The box's repository is
+                // only ever touched here.
+                try healthRepoBox.repo.replaceImportedDays(domain: domain, in: range, with: days)
             },
             recompute: {
                 // D-12: fire the EXISTING Phase-8 recompute seam. The coordinator is `@MainActor`-isolated
