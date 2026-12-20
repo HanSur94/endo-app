@@ -14,12 +14,31 @@ The Android app is behind the iOS app: an entry applies to iOS unless it says An
 
 ## Unreleased
 
+### Added
+- iOS: an encrypted backup file you can create and restore yourself, in the same file format the
+  Android version uses.
+- iOS: export of your entries as CSV, and "erase all data" in Settings.
+- iOS: the Insights screen opens with the strongest patterns and folds the rest.
+- Insights: early patterns and overview cards for the first weeks of logging.
+- Android: feelings in the check-in and the day editor.
+
 ### Changed
+- Insights: the note about a harder stretch says what it compares with and how often the pattern
+  held in your own entries, and needs a rise above your own weekly range before it shows.
+- Insights: wording follows the direction of a pattern; pairs that say nothing are left out.
+- iOS: faster day editor, check-in and history with long logs.
 - Android sideload builds are now signed with one persistent key, so a newer build installs over an older
   one. Builds up to and including v1.1.0 were each signed with a different key: to move from one of those,
   export your data in the app first (Settings, encrypted export), uninstall, install the new build, then
   import. See `docs/release/SIDELOAD-NOTES.md`.
 - The Android release build is shrunk with R8.
+
+### Fixed
+- iOS: Home refreshes after a change that arrived through iCloud.
+- iOS: insights are recomputed after an edit to an existing day and when the date changes.
+- iOS: no reminder on a day that is already logged; withdrawing consent turns reminders off.
+- iOS: duplicate rows created by two devices are folded into one.
+- iOS: a store that cannot be read is kept and reported instead of being replaced.
 
 ## 1.1.0 (2026-12-12)
 
