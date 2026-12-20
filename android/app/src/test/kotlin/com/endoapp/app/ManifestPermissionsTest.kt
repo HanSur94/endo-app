@@ -144,15 +144,21 @@ class ManifestPermissionsTest {
         val moduleDir = source.parentFile?.parentFile?.parentFile ?: return null
         val intermediates = File(moduleDir, "build/intermediates")
         if (!intermediates.isDirectory) return null
-        return intermediates.walkTopDown()
+        // Only the APP's merged manifest counts. The build also writes merged manifests for the test
+        // variants (`debugUnitTest`, `debugAndroidTest`); those carry permissions of the test libraries
+        // (e.g. REORDER_TASKS) that never ship. Which file a directory walk meets first depends on the
+        // file system, so the test variants are excluded and the rest is sorted to make the pick stable.
+        val appManifests = intermediates.walkTopDown()
             .filter { it.isFile && it.name == "AndroidManifest.xml" }
             .filter { it.path.contains("merged_manifest") || it.path.contains("merged-manifest") }
-            .firstOrNull { it.path.contains("debug", ignoreCase = true) }
-            ?: intermediates.walkTopDown()
-                .filter { it.isFile && it.name == "AndroidManifest.xml" }
-                .firstOrNull {
-                    it.path.contains("merged_manifest") || it.path.contains("merged-manifest")
+            .filterNot { file ->
+                file.invariantSeparatorsPath.split('/').any { segment ->
+                    segment.endsWith("UnitTest") || segment.endsWith("AndroidTest")
                 }
+            }
+            .sortedBy { it.invariantSeparatorsPath }
+            .toList()
+        return appManifests.firstOrNull { "/debug/" in it.invariantSeparatorsPath } ?: appManifests.firstOrNull()
     }
 
     /**
