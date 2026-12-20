@@ -4,7 +4,8 @@
 // no logging UI is built before consent. It shows:
 //   - a reverse-chronological day history list (`@Query(sort: \DayEntry.date, order: .reverse)`),
 //     rows id `home.dayRow.<index>`, each a brief symptom/bleeding summary line;
-//   - a prominent "Log today" affordance (`home.logTodayButton`) presenting `DayLogEditorView` for today;
+//   - ONE primary action for logging today (`home.dailyCheckInButton`, the fast check-in) with the
+//     detailed editor as a secondary link under it (`home.logTodayButton`) — issue #44;
 //   - the gear -> `SettingsView` toolbar route (`home.settingsButton`, carried from the skeleton);
 //   - the cycle-summary slot (`home.cycleSummary`).
 //
@@ -42,6 +43,12 @@ struct HomeView: View {
     /// Presents the fast `DailyCheckInView` sheet (CHCK-01). Driven by the prominent Home CTA AND, via
     /// the injected `@Observable CheckInRouter`, by the reminder notification deep-link (D-16).
     @State private var presentingCheckIn = false
+    /// The history day waiting for the "delete this day?" confirmation (issue #44).
+    @State private var dayPendingDeletion: Date?
+    /// The clock the greeting is read from. Injected so a test or a preview can fix the time of day;
+    /// re-read whenever the app comes back to the front.
+    var clock: () -> Date = { .now }
+    @State private var now: Date?
 
     /// The deep-link router (D-16). The notification delegate flips `router.presentCheckIn`; this view
     /// mirrors it into local `.sheet` state so the check-in sheet is presented INSIDE the consented
@@ -69,7 +76,7 @@ struct HomeView: View {
                     // Cycle summary (CYCL-02/03/04): the rose→plum gradient card with a decorative ring.
                     cycleCard
 
-                    // Prominent fast "Daily check-in" CTA (CHCK-01 / D-16) — the plum primary button.
+                    // The ONE primary logging action (fast check-in) + the detailed editor as a link (#44).
                     checkInCard
 
                     // Which days are logged + the current run (quick 261212-dar).
@@ -77,9 +84,6 @@ struct HomeView: View {
 
                     // The optional daily affirmation (quick 261212-dar; Settings switch).
                     if affirmationsEnabled { AffirmationCard() }
-
-                    // Quick-log tile row — the "Log today" affordance (home.logTodayButton) lives here.
-                    quickLogTiles
 
                     // Honest insight teaser carrying the "Not medical advice" tag.
                     insightTeaser
@@ -125,7 +129,25 @@ struct HomeView: View {
                     router.presentCheckIn = false
                 }
             }
+            .confirmationDialog(
+                "Delete this day's log?",
+                isPresented: Binding(
+                    get: { dayPendingDeletion != nil },
+                    set: { if !$0 { dayPendingDeletion = nil } }),
+                titleVisibility: .visible,
+                presenting: dayPendingDeletion
+            ) { day in
+                Button("Delete", role: .destructive) { delete(day) }
+                    .accessibilityIdentifier("home.dayRow.deleteConfirm")
+                Button("Cancel", role: .cancel) {}
+            } message: { day in
+                // The date, then the same sentence the editor's own delete confirmation shows.
+                Text(day, format: .dateTime.weekday(.wide).month(.wide).day())
+                    + Text(verbatim: "\n")
+                    + Text("This removes the symptoms, pain areas, bleeding, and note logged for this day. It cannot be undone.")
+            }
             .onAppear {
+                now = clock()
                 // Honor a deep-link that arrived before HomeView was on screen (tap-to-launch).
                 if router.presentCheckIn {
                     presentingCheckIn = true
@@ -137,8 +159,7 @@ struct HomeView: View {
 
     // MARK: - Sections (visual)
 
-    /// "Good morning" eyebrow + a serif date heading. ("Good morning" passes ClaimsPolicy — no forbidden
-    /// verb/gendered/imperative/alarmist substring.)
+    /// A greeting for the time of day (issue #44, `Greeting`) + a serif date heading.
     private var header: some View {
         let progress = progress
         let avatar = Avatar.resolved(storedRaw: selectedAvatarRaw, progress: progress)
@@ -166,12 +187,14 @@ struct HomeView: View {
             .accessibilityIdentifier("home.avatarButton")
 
             VStack(alignment: .leading, spacing: 4) {
-                EyebrowLabel(text: String(localized: "Good morning"))
-                Text(Date.now, format: .dateTime.weekday(.wide).month(.wide).day())
+                EyebrowLabel(text: Greeting.at(now ?? clock()).text)
+                    .accessibilityIdentifier("home.greeting")
+                Text(now ?? clock(), format: .dateTime.weekday(.wide).month(.wide).day())
                     .bloomTitle()
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .onChange(of: scenePhase) { _, phase in if phase == .active { now = clock() } }
     }
 
     /// "Your week" (quick 261212-dar): the last seven days, a checkmark on each logged one, the current
@@ -254,7 +277,9 @@ struct HomeView: View {
         .shadow(color: Color.plumFill.opacity(0.22), radius: 18, x: 0, y: 10)
     }
 
-    /// The daily check-in card with the plum primary CTA (home.dailyCheckInButton unchanged).
+    /// The logging card (issue #44): ONE primary action — the fast check-in for today
+    /// (`home.dailyCheckInButton`) — and, under it, the detailed editor as a plain link
+    /// (`home.logTodayButton`, same id and same action as before: `editingDay = startOfDay`).
     private var checkInCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Take a moment for today").bloomH3()
@@ -264,50 +289,27 @@ struct HomeView: View {
             Button {
                 presentingCheckIn = true
             } label: {
-                Label(CheckInCopy.title, systemImage: "checkmark.circle")
+                Label(String(localized: "Log today"), systemImage: "checkmark.circle")
             }
             .bloomPrimaryButton()
             .accessibilityIdentifier("home.dailyCheckInButton")
-        }
-        .bloomCard()
-    }
 
-    /// A row of tinted quick-log tiles. The "Log today" affordance (home.logTodayButton) is one tile and
-    /// keeps its exact id + action (editingDay = startOfDay).
-    private var quickLogTiles: some View {
-        HStack(spacing: 12) {
             Button {
                 editingDay = Calendar.current.startOfDay(for: .now)
             } label: {
-                quickTile(symbol: "square.and.pencil", label: String(localized: "Log today"), tint: .plum)
+                HStack(spacing: 4) {
+                    Text("Open the detailed editor")
+                    Image(systemName: "chevron.right").font(.caption.weight(.semibold))
+                }
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Color.plum)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("home.logTodayButton")
-
-            Button {
-                presentingCheckIn = true
-            } label: {
-                quickTile(symbol: "checkmark.circle", label: String(localized: "Check in"), tint: .rose)
-            }
-            .buttonStyle(.plain)
-            .accessibilityHidden(true)   // mirrors home.dailyCheckInButton; not a new contract id
         }
-    }
-
-    private func quickTile(symbol: String, label: String, tint: Color) -> some View {
-        VStack(spacing: 8) {
-            ZStack {
-                Circle().fill(tint.opacity(0.14)).frame(width: 52, height: 52)
-                Image(systemName: symbol)
-                    .font(.system(size: 20, weight: .semibold))
-                    .foregroundStyle(tint)
-            }
-            Text(label)
-                .font(.system(size: 13, weight: .medium))
-                .foregroundStyle(Color.ink)
-        }
-        .frame(maxWidth: .infinity)
-        .bloomCard(padding: 14)
+        .bloomCard()
     }
 
     /// An honest insight teaser — presentational chrome carrying the allowed-framing "Not medical advice"
@@ -347,9 +349,18 @@ struct HomeView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("home.dayRow.\(index)")
-                        .swipeActions(edge: .trailing) {
+                        // Delete from the row (issue #44). The rows are cards in a stack, not `List`
+                        // rows, so a swipe action never appeared here; a context menu does (touch and
+                        // hold; VoiceOver lists it under Actions). It asks first, like the editor.
+                        .contextMenu {
+                            Button {
+                                editingDay = day.localDay
+                            } label: {
+                                Label("Edit", systemImage: "square.and.pencil")
+                            }
+                            .accessibilityIdentifier("home.dayRow.\(index).edit")
                             Button(role: .destructive) {
-                                delete(day.localDay)
+                                dayPendingDeletion = day.localDay
                             } label: {
                                 Label("Delete", systemImage: "trash")
                             }

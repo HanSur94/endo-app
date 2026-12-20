@@ -19,6 +19,7 @@ struct LaunchOptions: Equatable {
     var seedExplore = false             // -uitest-seed-explore
     var seedExploreSuppressed = false   // -uitest-seed-explore-suppressed
     var seedScatterLink = false         // -uitest-seed-scatter-link
+    var seedIrregularCycle = false      // -uitest-seed-irregular-cycle
 
     /// `-uitest-select-day <yyyy-MM-dd>`: the chart selection the scrub tests start with.
     var scrubDay: Date?
@@ -60,6 +61,7 @@ struct LaunchOptions: Equatable {
         options.seedExplore = arguments.contains("-uitest-seed-explore")
         options.seedExploreSuppressed = arguments.contains("-uitest-seed-explore-suppressed")
         options.seedScatterLink = arguments.contains("-uitest-seed-scatter-link")
+        options.seedIrregularCycle = arguments.contains("-uitest-seed-irregular-cycle")
         options.reportInvalidRange = arguments.contains("-uitest-report-invalid-range")
 
         if options.uiTestReset, let raw = value(after: "-uitest-select-day") {

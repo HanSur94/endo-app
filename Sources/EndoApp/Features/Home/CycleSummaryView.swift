@@ -29,6 +29,9 @@ enum CycleSummaryCopy {
     static let cycleDayPrefix = String(localized: "Cycle day")
     static let nextWindowLabel = String(localized: "Estimated next window")
     static let basisNote = String(localized: "Based on your logs.")
+    /// Shown in place of the date range when the cycles vary so much that the window would span more
+    /// than two weeks (`CycleMath.maxUsefulWindowDays`, issue #44).
+    static let windowWithheld = String(localized: "Not enough regular cycles yet for an estimated window.")
 
     static func confidenceWord(_ confidence: Confidence) -> String {
         // NB: avoid "higher"/"lower" — they contain the gendered substring "her" (ClaimsPolicy).
@@ -42,7 +45,7 @@ enum CycleSummaryCopy {
 
     /// Every fixed string this view can show — the surface CopyAuditTests scans.
     static var auditableStrings: [String] {
-        [suppressed, notEnoughData, cycleDayPrefix, nextWindowLabel, basisNote]
+        [suppressed, notEnoughData, cycleDayPrefix, nextWindowLabel, basisNote, windowWithheld]
             + Confidence.allCases.map(confidenceWord)
     }
 }
@@ -113,8 +116,7 @@ struct CycleSummaryView: View {
         VStack(alignment: .leading, spacing: 4) {
             if let cycleDay = summary.cycleDay {
                 Text("\(CycleSummaryCopy.cycleDayPrefix) \(cycleDay)")
-                    .font(.system(size: 22, weight: .semibold))
-                    .fontDesign(.serif)
+                    .bloomFont(size: 22, weight: .semibold, design: .serif, relativeTo: .title2)
                     .foregroundStyle(Self.primaryText)
                     .accessibilityIdentifier("home.cycleSummary.cycleDay")
             }
@@ -124,6 +126,12 @@ struct CycleSummaryView: View {
                     .font(.subheadline)
                     .foregroundStyle(Self.softText)
                     .accessibilityIdentifier("home.cycleSummary.nextWindow")
+            } else if summary.estimateWithheld {
+                // Too irregular for a useful range: say so instead of a window of several weeks (#44).
+                Text(CycleSummaryCopy.windowWithheld)
+                    .font(.subheadline)
+                    .foregroundStyle(Self.softText)
+                    .accessibilityIdentifier("home.cycleSummary.windowWithheld")
             }
             Text("\(CycleSummaryCopy.confidenceWord(summary.confidence)) \u{00B7} \(CycleSummaryCopy.basisNote)")
                 .font(.caption)

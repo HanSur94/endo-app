@@ -788,16 +788,6 @@
         }
       }
     },
-    "Check in" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Check-in"
-          }
-        }
-      }
-    },
     "Checked in for today." : {
       "localizations" : {
         "de" : {
@@ -1328,6 +1318,16 @@
         }
       }
     },
+    "Edit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bearbeiten"
+          }
+        }
+      }
+    },
     "Emotionally drained" : {
       "localizations" : {
         "de" : {
@@ -1594,12 +1594,32 @@
         }
       }
     },
+    "Good afternoon" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guten Tag"
+          }
+        }
+      }
+    },
     "Good days and hard days both belong to me." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gute Tage und schwere Tage gehören beide zu mir."
+          }
+        }
+      }
+    },
+    "Good evening" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guten Abend"
           }
         }
       }
@@ -1690,6 +1710,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Igel"
+          }
+        }
+      }
+    },
+    "Hello" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hallo"
           }
         }
       }
@@ -2755,6 +2785,16 @@
         }
       }
     },
+    "Not enough regular cycles yet for an estimated window." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nicht genug regelmäßige Zyklen für ein geschätztes Zeitfenster."
+          }
+        }
+      }
+    },
     "Not logged" : {
       "localizations" : {
         "de" : {
@@ -2891,6 +2931,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Einstellungen öffnen"
+          }
+        }
+      }
+    },
+    "Open the detailed editor" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausführlichen Eintrag öffnen"
           }
         }
       }

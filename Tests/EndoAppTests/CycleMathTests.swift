@@ -68,12 +68,13 @@ struct CycleMathTests {
     // MARK: CYCL-02 — irregular cycler: wider range / lower confidence.
 
     @Test func irregularCycler_widerRange_lowerConfidence() async throws {
-        // Gaps of 24, 35, 27, 40 days → high spread, irregular.
-        let starts = [0, 24, 59, 86, 126]
+        // Gaps of 26, 30, 28, 33 days → spread 7: irregular, but the window is still within two weeks.
+        let starts = [0, 26, 56, 84, 117]
         let days = Self.bleedingDays(starts: starts)
-        let summary = summarize(days, todayOffset: 130)
+        let summary = summarize(days, todayOffset: 120)
 
         #expect(summary.hasEnoughData == true)
+        #expect(summary.estimateWithheld == false)
         let irregularNext = try #require(summary.nextPeriod)
         // Confidence is strictly lower than the regular fixture's .high.
         #expect(summary.confidence == .low || summary.confidence == .medium)
@@ -86,6 +87,39 @@ struct CycleMathTests {
         let irregularWidth = irregularNext.upperBound.timeIntervalSince(irregularNext.lowerBound)
         let regularWidth = regularNext.upperBound.timeIntervalSince(regularNext.lowerBound)
         #expect(irregularWidth > regularWidth)
+    }
+
+    // MARK: Issue #44 — a window of several weeks is withheld, not shown.
+
+    @Test func veryIrregularCycler_windowWithheld_cycleDayKept() async throws {
+        // Gaps of 24, 35, 27, 40 days → spread 16: the window would span 26 days.
+        let days = Self.bleedingDays(starts: [0, 24, 59, 86, 126])
+        let summary = summarize(days, todayOffset: 130)
+
+        #expect(summary.hasEnoughData == true)
+        #expect(summary.estimateWithheld == true)
+        #expect(summary.nextPeriod == nil)
+        #expect(summary.cycleDay == 5)
+        #expect(summary.confidence == .low)
+    }
+
+    @Test func shownWindow_neverWiderThanTheLimit() async throws {
+        // Every spread from perfectly regular to wildly irregular, with two and with four cycle lengths.
+        for spread in 0...30 {
+            for starts in [[0, 28, 56 + spread], [0, 28, 56, 84, 112 + spread]] {
+                let summary = summarize(Self.bleedingDays(starts: starts), todayOffset: 150)
+                if let next = summary.nextPeriod {
+                    let width = Self.calendar.dateComponents([.day], from: next.lowerBound, to: next.upperBound).day!
+                    #expect(width <= CycleMath.maxUsefulWindowDays)
+                    #expect(summary.estimateWithheld == false)
+                } else {
+                    #expect(summary.estimateWithheld == true)
+                }
+            }
+        }
+        // The boundary itself: three cycle lengths 9 days apart are shown, 10 days apart are not.
+        #expect(summarize(Self.bleedingDays(starts: [0, 28, 56, 93]), todayOffset: 100).nextPeriod != nil)
+        #expect(summarize(Self.bleedingDays(starts: [0, 28, 56, 94]), todayOffset: 100).nextPeriod == nil)
     }
 
     // MARK: CYCL-03 — suppressed: emits nothing (the no-phantom-cycle proof).

@@ -110,6 +110,59 @@ final class LoggingFlowUITests: XCTestCase {
         saveScreenshot(app, named: "logging-05-after-delete")
     }
 
+    // Issue #44: a history row is deleted from its context menu (touch and hold), after a confirmation.
+    // The swipe action that used to be attached to the row never appeared: the rows are not `List` rows.
+    func testDeleteDayFromHistoryRowMenu() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitest-reset"]
+        app.launch()
+        let grantButton = app.buttons["consent.grantButton"]
+        XCTAssertTrue(grantButton.waitForExistence(timeout: 10))
+        grantButton.tap()
+
+        // One primary action on Home; the detailed editor is the link under it.
+        let checkIn = app.buttons["home.dailyCheckInButton"]
+        XCTAssertTrue(checkIn.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["home.logTodayButton"].exists, "The detailed editor stays reachable.")
+        XCTAssertEqual(checkIn.label, "Log today")
+        checkIn.tap()
+        let confirmCheckIn = app.buttons["checkin.confirmButton"]
+        XCTAssertTrue(confirmCheckIn.waitForExistence(timeout: 10))
+        confirmCheckIn.tap()
+
+        let firstRow = app.descendants(matching: .any)["home.dayRow.0"]
+        var scrolls = 0
+        while !(firstRow.exists && firstRow.isHittable) && scrolls < 6 { app.swipeUp(); scrolls += 1 }
+        XCTAssertTrue(firstRow.waitForExistence(timeout: 10))
+        firstRow.press(forDuration: 1.2)
+        let delete = app.buttons["home.dayRow.0.delete"]
+        XCTAssertTrue(delete.waitForExistence(timeout: 5), "Touch and hold on a history row offers Delete.")
+        delete.tap()
+
+        // Nothing is deleted before the confirmation.
+        let confirm = app.buttons["home.dayRow.deleteConfirm"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5), "Delete must require confirmation.")
+        XCTAssertTrue(firstRow.exists)
+        confirm.tap()
+        XCTAssertTrue(firstRow.waitForNonExistence(timeout: 10), "The day is gone after confirming.")
+    }
+
+    // Issue #44: cycles too irregular for a useful window show a sentence, not a range of several weeks.
+    func testIrregularCyclesShowNoEstimatedWindow() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitest-reset", "-uitest-seed-irregular-cycle"]
+        app.launch()
+        let grantButton = app.buttons["consent.grantButton"]
+        XCTAssertTrue(grantButton.waitForExistence(timeout: 10))
+        grantButton.tap()
+
+        XCTAssertTrue(app.descendants(matching: .any)["home.cycleSummary.cycleDay"].waitForExistence(timeout: 10),
+                      "There are enough cycles for a cycle day.")
+        XCTAssertTrue(app.descendants(matching: .any)["home.cycleSummary.windowWithheld"].exists)
+        XCTAssertFalse(app.descendants(matching: .any)["home.cycleSummary.nextWindow"].exists)
+        XCTAssertTrue(app.staticTexts["home.greeting"].exists)
+    }
+
     // GREEN (Plan 02-02): the day-log vertical slice — log today's symptom + severity + bleeding +
     // note, Save, and the day appears in the reverse-chronological history. (Edit/delete + body map
     // land in Plan 04; this asserts only the Plan-02-02 slice.)
