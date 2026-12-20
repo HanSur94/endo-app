@@ -506,6 +506,41 @@ class LaggedAssociationTests {
         val all = InsightsEngine.insights(days, today, emptySet())
         assertTrue(all.none { it.kind == InsightKind.RECOMMENDATION && it.signalKey.contains("lag") })
     }
+
+    /** The Swift suite checks its day index directly; this engine looks the earlier day up inline, so the
+     *  rule is checked through the output: with a log on every second day there is no "day before". */
+    @Test
+    fun aDayWithoutASnapshotBefore_isUnobservedForTheLag() {
+        val days = (0 until 90).map { i ->
+            Fixtures.snapshot(
+                offset = 2 * (i - 89),
+                symptoms = listOf(SymptomPoint(SymptomType.PELVIC_PAIN, if (i % 3 == 1) 7 else 2)),
+                foodTags = listOf(if (i % 3 == 0) FoodTag.DAIRY else FoodTag.OTHER),
+            )
+        }
+        val keys = CorrelationEngine.insights(days, today).map { it.signalKey }
+        assertTrue(keys.none { it.contains(".lag1.") }, "$keys")
+        assertTrue("correlation.food.dairy.lag2.symptom.pelvicPain" in keys, "$keys")
+    }
+
+    /** Medication and as-needed doses are not factors of the correlation engine at all, and the phase is
+     *  not shifted: no lagged card may name one. Checked on the fixtures with findings. */
+    @Test
+    fun lags_areNotTestedForThePhaseOrForMedication() {
+        val histories = listOf(
+            painTheDayAfterDairy(), Fixtures.strongAssociationFixture(), Fixtures.twoFactorsSameBleedingTargetFixture(),
+            Fixtures.flareProximityFixture(extraHigherPhaseDays = true), Fixtures.regularCycleFixture(),
+        )
+        for (days in histories) {
+            val asOf = days.maxOf { it.day }
+            for (card in CorrelationEngine.insights(days, asOf).filter { it.signalKey.contains(".lag") }) {
+                assertFalse(
+                    card.signalKey.contains("cyclePhase") || card.signalKey.contains("medication") || card.signalKey.contains("prn"),
+                    card.signalKey,
+                )
+            }
+        }
+    }
 }
 
 // MARK: - #30 medications, pain regions, sleep hours, activity minutes

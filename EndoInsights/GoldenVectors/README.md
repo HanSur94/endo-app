@@ -21,6 +21,21 @@ In a day object, a key with its default value is left out: no `flow` means no bl
 raw values both engines share (`SnapshotEnums.swift` / `SnapshotEnums.kt`). Every run uses a Gregorian
 UTC calendar.
 
+## Scenarios
+
+| Name | What it holds |
+|------|---------------|
+| `natural-cycle-rich` | 200 days with regular cycles and several real associations |
+| `first-three-weeks` | 18 days of sparse logging: early overview cards, no tested finding |
+| `rising-week` | A steady history and a clearly higher last week (flare card) |
+| `next-day-food` | A symptom that is higher the day after a food tag, not on the day itself (lag) |
+| `medication-regions-sleep` | Medications first logged mid-history, pain regions, sleep hours and activity minutes; medication names in the run context |
+| `all-days-suppressed-flag` | Every day carries the per-day suppressed flag (how the apps call the engine today) |
+| `suppression-period-in-history` | Natural cycles, a suppression period passed in the run context, natural cycles again |
+| `suppressed-now-after-natural-cycles` | Natural cycles, then an open-ended suppression period |
+
+Each input file carries a longer `description`.
+
 ## Who reads them
 
 - `EndoInsights/Tests/EndoInsightsTests/GoldenVectorTests.swift`

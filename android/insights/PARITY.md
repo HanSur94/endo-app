@@ -146,6 +146,59 @@ runs once per language (EN, DE); the Kotlin one covers English.
 changed) and the early patterns of the correlation engine. Both sides run the same seeded simulation and
 report the same shares: with nothing going with anything, an early pattern appears for 0–3.5% of 200
 simulated loggers (days 14, 21, 30, 45); with pelvic pain 3 points higher on caffeine days, the pair is
-shown (early or gated) for 16.5% at day 14, 64.5% at day 21 and 94.5% at day 30, against 0.5%, 42% and
-84.5% for the gated finding alone. The Swift copy test also checks German; the Kotlin engine is English
+shown (early or gated) for 2% at day 14, 28.5% at day 21 and 64.5% at day 30, against 0%, 16% and
+46.5% for the gated finding alone. (Before issues #26 and #27 these were 16.5% / 64.5% / 94.5% and 0.5% /
+42% / 84.5%: every factor is now also tested one and two days earlier in the same false-discovery family,
+and a day without any food tag no longer counts as a day without caffeine. A real pattern is seen later;
+the test bars are 1%, 20% and 55%.) The Swift copy test also checks German; the Kotlin engine is English
 only. The Swift simulation cases are parameterised; the Kotlin cases loop over the same arguments.
+
+## December 2026 — issues #26–#30 and #54
+
+| Swift file | Swift @Test | Kotlin file | Kotlin count | Status |
+|------------|------------:|-------------|-------------:|--------|
+| `EngineHonestyDecember2026Tests.swift` | 36 | `EngineHonestyDecember2026Tests.kt` | 35 | ✅ done |
+| `GoldenVectorTests.swift` | 6 | `GoldenVectorTests.kt` | 2 | ✅ done |
+| `SinglePassCorrelationTests.swift` | 5 | — | 0 | Swift only |
+| `StatsGoldensGeneratorTests.swift` | 2 | `SpecialFunctionsGoldenTests.kt` (reader) | 3 | ✅ done |
+| `DirectionAndCycleRegressionTests.swift` | 23 | `DirectionAndCycleRegressionTests.kt` | 22 | ✅ done |
+
+Totals at this point: `swift test` runs 261 tests in 30 suites; `:insights:test` runs 326 test cases in 35
+classes. The two numbers are not comparable one to one (parameterised Swift tests, Kotlin-only guards).
+
+**What holds the two engines together now is `EndoInsights/GoldenVectors/`** (issue #54): eight seeded
+histories with the insights the Swift engine returns for them. `GoldenVectorTests.kt` reads the same files,
+runs the Kotlin engine with the same run context (suppression periods, medication names) and compares every
+field of every insight, in order. The four extra Swift cases write and guard the files (generator and
+committed input agree, the write mode, the codec round trip); the Kotlin side only reads.
+
+`EngineHonestyDecember2026Tests` covers, on both sides with the same fixtures:
+
+- **#28** suppression as periods: periods from mode changes, merging, per-day flags as the old path, a
+  period in the middle of a history (natural cycles on both sides keep their phases, suppressed days have
+  none, the bridged gap is no cycle), the bleeding trend only for windows that do not touch a period,
+  suppressed days left out of the bleeding target, explicit periods replacing the flags, and a suppressed
+  user keeping the flare card and symptom recommendations.
+- **#27** confounding: absent only when the factor's part of the log was used, the exact rank test against
+  brute force and a known value, the stratified exact table test, a factor that only follows the phase is
+  no finding, one card per factor and target, phase associations against the other cycle days, and the
+  trend band as 5% of the scale.
+- **#26** lags: the day-after finding with its key and wording, every lag passing the claims rules, no
+  lagged recommendation, no lag where the earlier day was not logged.
+- **#30** logged-data cards: medication before and after, numbering and name handling, both windows
+  complete, the cap, pain regions, every region name through the gate, sleep and activity bands.
+
+Swift cases without a Kotlin mirror, on purpose: the three German copy cases (this engine is English
+only), `strongPair_isShownOnce_notOncePerArm` (folded into `atMostOneCardPerFactorAndTarget`), and
+`SinglePassCorrelationTests` (issue #29: the Swift suite proves that the single-pass pipeline returns what
+the separately composed engines return; the Kotlin pipeline has the same shape and is held to the same
+output by the golden vectors). `lags_areNotTestedForThePhaseOrForMedication` runs over the golden scenarios
+in Swift and over fixtures in Kotlin.
+
+Earlier rows that changed meaning: a suppressed user now keeps symptom recommendations and the flare card
+(the 17-06 / 17-07 notes above say "suppressed → ZERO"; that was the rule until issue #28), and
+`HonestyGate.minSample(CYCLE_PHASE)` is 3, not 2.
+
+Not equal between the platforms: the Swift engine also writes every sentence in German. The Android app does
+not yet pass suppression periods or medication names to the engine (neither does the iOS app; see the
+pull request of these issues).
