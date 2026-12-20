@@ -158,28 +158,8 @@ extension SwiftDataRepository {
 
     func noCyclePeriods() throws -> [NoCyclePeriod] {
         assertConsented()
-        var periods: [NoCyclePeriod] = []
-        var open: (startKey: String, ids: [UUID])?
-        for state in try sortedTreatmentStates() {
-            let dayKey = rowKey(state.dayKey, state.startedAt)
-            if state.modeRaw == Self.suppressedMode {
-                if open == nil { open = (dayKey, [state.id]) } else { open?.ids.append(state.id) }
-            } else if let current = open {
-                // The day the mode was switched back is the first natural day: the period ends the day
-                // before. A period switched on and off on the same day covers no day and is left out.
-                if let endKey = DayKey.key(dayKey, addingDays: -1), endKey >= current.startKey {
-                    periods.append(NoCyclePeriod(
-                        startKey: current.startKey, endKey: endKey, stateIDs: current.ids + [state.id],
-                        start: date(forKey: current.startKey), end: date(forKey: endKey)))
-                }
-                open = nil
-            }
-        }
-        if let current = open {
-            periods.append(NoCyclePeriod(startKey: current.startKey, endKey: nil, stateIDs: current.ids,
-                                         start: date(forKey: current.startKey), end: nil))
-        }
-        return periods
+        return NoCyclePeriod.periods(from: try context.fetch(FetchDescriptor<CurrentSchema.TreatmentState>()),
+                                     calendar: calendar)
     }
 
     /// Move the first day of the CURRENT (open-ended) no-cycle period to `day`, for a user who switches
@@ -212,13 +192,11 @@ extension SwiftDataRepository {
         try commit()
     }
 
-    static let suppressedMode = "suppressed"
+    static var suppressedMode: String { NoCyclePeriod.suppressedMode }
 
     /// Mode changes in the order they were made (ties broken by id so every device agrees).
     func sortedTreatmentStates() throws -> [CurrentSchema.TreatmentState] {
-        try context.fetch(FetchDescriptor<CurrentSchema.TreatmentState>()).sorted {
-            $0.startedAt != $1.startedAt ? $0.startedAt < $1.startedAt : $0.id.uuidString < $1.id.uuidString
-        }
+        NoCyclePeriod.sorted(try context.fetch(FetchDescriptor<CurrentSchema.TreatmentState>()))
     }
 }
 
@@ -237,5 +215,55 @@ struct NoCyclePeriod: Equatable, Sendable, Identifiable {
 
     func contains(dayKey: String) -> Bool {
         dayKey >= startKey && (endKey.map { dayKey <= $0 } ?? true)
+    }
+
+    static let suppressedMode = "suppressed"
+
+    /// Mode changes in the order they were made (ties broken by id so every device agrees).
+    static func sorted(_ states: [CurrentSchema.TreatmentState]) -> [CurrentSchema.TreatmentState] {
+        states.sorted {
+            $0.startedAt != $1.startedAt ? $0.startedAt < $1.startedAt : $0.id.uuidString < $1.id.uuidString
+        }
+    }
+
+    /// The periods a history of mode changes describes, oldest first. Pure: views that observe the
+    /// rows with `@Query` use it directly.
+    static func periods(from states: [CurrentSchema.TreatmentState], calendar: Calendar = .current) -> [NoCyclePeriod] {
+        func date(_ key: String) -> Date { DayKey.date(for: key, calendar: calendar) ?? .distantPast }
+        var periods: [NoCyclePeriod] = []
+        var open: (startKey: String, ids: [UUID])?
+        for state in sorted(states) {
+            let dayKey = DayKey.resolve(state.dayKey, fallback: state.startedAt, calendar: calendar)
+            if state.modeRaw == suppressedMode {
+                if open == nil { open = (dayKey, [state.id]) } else { open?.ids.append(state.id) }
+            } else if let current = open {
+                // The day the mode was switched back is the first natural day: the period ends the day
+                // before. A period switched on and off on the same day covers no day and is left out.
+                if let endKey = DayKey.key(dayKey, addingDays: -1), endKey >= current.startKey {
+                    periods.append(NoCyclePeriod(
+                        startKey: current.startKey, endKey: endKey, stateIDs: current.ids + [state.id],
+                        start: date(current.startKey), end: date(endKey)))
+                }
+                open = nil
+            }
+        }
+        if let current = open {
+            periods.append(NoCyclePeriod(startKey: current.startKey, endKey: nil, stateIDs: current.ids,
+                                         start: date(current.startKey), end: nil))
+        }
+        return periods
+    }
+
+    /// Whether the user is in a no-cycle period now (the latest mode change says "suppressed").
+    static func isActive(_ states: [CurrentSchema.TreatmentState]) -> Bool {
+        sorted(states).last?.modeRaw == suppressedMode
+    }
+
+    /// The bleeding days a cycle estimate may use: those AFTER the last no-cycle period that has
+    /// ended. Bleeding during such a period is not a period of a natural cycle, and a cycle length
+    /// measured across it would be meaningless, so the estimate starts over once it ends.
+    static func daysForCycleEstimate(_ dayKeys: [String], periods: [NoCyclePeriod]) -> [String] {
+        guard let lastEnd = periods.compactMap(\.endKey).max() else { return dayKeys }
+        return dayKeys.filter { $0 > lastEnd }
     }
 }

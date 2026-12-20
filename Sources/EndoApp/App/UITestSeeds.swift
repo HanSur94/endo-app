@@ -141,6 +141,9 @@ enum UITestSeeds {
         // is NOT suppressed, so the bleeding chips ARE offered (the normal chip-render path).
         if suppressed {
             try? repo.setSuppressed(true)
+            // The no-cycle period covers the whole seeded history (it starts on the day it is switched
+            // on unless the user moves the start back, issue #28).
+            try? repo.setCurrentNoCyclePeriodStart(Calendar.current.date(byAdding: .year, value: -1, to: .now) ?? .now)
         }
     }
 

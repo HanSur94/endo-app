@@ -45,7 +45,6 @@ struct SettingsView: View {
     @State private var displayName: String = ""
     @State private var pronouns: String = ""
     // Suppressed / no-cycle mode (CYCL-03, D-09) — reflects the latest TreatmentState.
-    @State private var suppressed = false
 
     // MARK: - Reminders (CHCK-02) + manage-meds (D-06) state
 
@@ -103,20 +102,8 @@ struct SettingsView: View {
 
                 manageMedsSection
 
-                // Suppressed / no-cycle mode (CYCL-03, D-09). When on, the home cycle summary shows
-                // NOTHING cycle-related — the app stays fully useful for symptom + bleeding logging.
-                Section {
-                    Toggle(isOn: suppressedBinding) {
-                        Text("Cycle tracking is off")
-                    }
-                    .accessibilityIdentifier("settings.suppressedToggle")
-                } footer: {
-                    Text("""
-                        Turn this on if you don't have a cycle right now — for example on continuous \
-                        treatment. OpenEndo stops showing any cycle estimate, and you can still log \
-                        symptoms and bleeding as usual.
-                        """)
-                }
+                // Suppressed / no-cycle mode (CYCL-03, D-09), kept as periods of time (issue #28).
+                NoCycleSection { insightsCoordinator.dataChanged() }
 
                 // Connect Apple Health (D-07): a passive connect affordance + a "Refresh from Health"
                 // action. No launch mega-prompt (D-05 anti-pattern) — the contextual affordance lives here
@@ -196,9 +183,10 @@ struct SettingsView: View {
                 } footer: {
                     Text("""
                         Withdrawing your consent returns the app to the welcome screen and stops \
-                        any further processing of your health data. Reminders are turned off. \
-                        Anything you have already logged stays on your device, and in your iCloud \
-                        if sync is on, until you erase it; you can give consent again at any time.
+                        any further processing of your health data. Reminders are turned off and \
+                        this device stops syncing with iCloud. Anything you have already logged \
+                        stays on this device, and what was already synced stays in your iCloud, \
+                        until you erase it; you can give consent again at any time.
                         """)
                 }
             }
@@ -209,7 +197,6 @@ struct SettingsView: View {
             .onAppear {
                 displayName = terminologyStore.preference.displayName ?? ""
                 pronouns = terminologyStore.preference.pronouns ?? ""
-                suppressed = (try? SwiftDataRepository(context: modelContext).isSuppressed()) ?? false
                 reloadMeds()
                 // Reading the CURRENT status is a passive query (no prompt) — only `requestAuthorization`
                 // shows the system alert, and that is gated behind the enable handler (D-20).
@@ -237,7 +224,6 @@ struct SettingsView: View {
             .sheet(item: $pickedBackup) { picked in
                 NavigationStack {
                     BackupImportSheet(fileData: picked.data) {
-                        suppressed = (try? SwiftDataRepository(context: modelContext).isSuppressed()) ?? false
                         csvExport = nil
                         reloadMeds()
                         insightsCoordinator.dataChanged()
@@ -271,9 +257,11 @@ struct SettingsView: View {
                 Button("Keep consent", role: .cancel) {}
             } message: {
                 Text("""
-                    You'll return to the welcome screen, reminders are turned off and the app will \
-                    stop processing your health data. Your existing entries stay on your device, \
-                    and in your iCloud if sync is on, until you erase them.
+                    You'll return to the welcome screen, reminders are turned off, this device \
+                    stops syncing with iCloud and the app will stop processing your health data. \
+                    Your existing entries stay on this device, and in your iCloud if they were \
+                    synced, until you erase them. If you erase them now, they are also deleted \
+                    from your iCloud and your other devices.
                     """)
             }
             // Add-medication entry (D-06). Free-text bounded at the Repository seam on commit.
@@ -374,6 +362,8 @@ struct SettingsView: View {
     private func withdrawConsent(erasing: Bool) {
         if erasing {
             guard eraseAllData() else { return }
+            // The deletions still have to reach iCloud: sync stays on until they have (`SyncConsent`).
+            SyncConsent.markEraseUploadPending()
         }
         reminders.enabled = false
         let scheduler = notificationScheduler
@@ -393,7 +383,6 @@ struct SettingsView: View {
         let anchors = HealthAnchorStore()
         for domain in HealthDomain.allCases { anchors.setAnchor(nil, for: domain) }
         csvExport = nil
-        suppressed = false
         reloadMeds()
         insightsCoordinator.dataChanged()
         return true
@@ -577,18 +566,6 @@ struct SettingsView: View {
     }
 
     // MARK: - Bindings / persistence
-
-    /// Writes the suppressed / no-cycle mode through the Repository (CYCL-03). A new timestamped
-    /// `TreatmentState` is appended; `isSuppressed()` reads the latest.
-    private var suppressedBinding: Binding<Bool> {
-        Binding(
-            get: { suppressed },
-            set: { newValue in
-                suppressed = newValue
-                try? SwiftDataRepository(context: modelContext).setSuppressed(newValue)
-            }
-        )
-    }
 
     private var bleedingTermBinding: Binding<TerminologyPreference.BleedingTerm> {
         Binding(
