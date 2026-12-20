@@ -8,7 +8,7 @@
 
 [versions]
 kotlin = "2.5.0"
-agp = "9.2.0"
+agp = "9.5.3"
 ksp = "2.3.16"                    # standalone versioning since KSP 2.3.0; works with Kotlin 2.2+
 composeBom = "2026.06.00"        # single version knob for all androidx.compose artifacts (Phase 19 UI)
 activityCompose = "1.13.0"       # ComponentActivity.setContent host; own release train (not BOM-managed)
