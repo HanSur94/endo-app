@@ -40,6 +40,13 @@ enum ReportCopy {
 
     static let shareAction = String(localized: "Share")
 
+    /// The paper-size switch in the builder (issue #48).
+    static let pageSizeLabel = String(localized: "Paper size")
+    static let pageSizeA4 = String(localized: "A4")
+    static let pageSizeLetter = String(localized: "US Letter")
+    static let pageSizeFooter =
+        String(localized: "Set from your region. Change it if your printer uses a different size.")
+
     static let emptyHeading = String(localized: "Nothing to report yet")
     /// Reworded from the UI-SPEC draft to pass the substring audit (no "there's"/"here's"/"will fill").
     static let emptyBody =
@@ -158,6 +165,7 @@ enum ReportCopy {
             settingsEntryLabel, settingsEntryFooter, builderTitle, generateCTA,
             presetLast30, presetLast90, presetCustom,
             rangeFromLabel, rangeToLabel, shareAction,
+            pageSizeLabel, pageSizeA4, pageSizeLetter, pageSizeFooter,
             emptyHeading, emptyBody, generatingCaption,
             errorHeading, errorBody, errorRetry, invalidRange,
             // Surface 2

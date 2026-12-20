@@ -14,12 +14,25 @@ The Android app is behind the iOS app: an entry applies to iOS unless it says An
 - iOS: the Insights screen opens with the strongest patterns and folds the rest.
 - Insights: early patterns and overview cards for the first weeks of logging.
 - Android: feelings in the check-in and the day editor.
+- iOS: optional app lock with Face ID, Touch ID or the device passcode (Settings). The app's content is
+  covered in the app switcher, lock or not.
+- iOS: the PDF report comes in A4 or US Letter. The size follows the region and can be switched in the
+  report builder.
+- iOS: "Send feedback" in Settings.
+- iOS: Shortcuts and Siri actions "Log today" and "Log pain level", and a "Log now" action on the daily
+  reminder.
+- iPad: a sidebar instead of the tab bar at full width, two columns in Insights and Explore, and forms at
+  a comfortable reading width.
 
 ### Changed
 - Insights: the note about a harder stretch says what it compares with and how often the pattern
   held in your own entries, and needs a rise above your own weekly range before it shows.
 - Insights: wording follows the direction of a pattern; pairs that say nothing are left out.
 - iOS: faster day editor, check-in and history with long logs.
+- iOS: Home has one main action, "Log today", a greeting for the time of day, and a menu on each day in the
+  history to edit or delete it. With very irregular cycles it says that there is no estimated window yet
+  instead of showing one that spans several weeks.
+- iOS: better support for VoiceOver, large text sizes, Increase Contrast and Differentiate Without Colour.
 - Android sideload builds are now signed with one persistent key, so a newer build installs over an older
   one. Builds up to and including v1.1.0 were each signed with a different key: to move from one of those,
   export your data in the app first (Settings, encrypted export), uninstall, install the new build, then
@@ -32,6 +45,7 @@ The Android app is behind the iOS app: an entry applies to iOS unless it says An
 - iOS: no reminder on a day that is already logged; withdrawing consent turns reminders off.
 - iOS: duplicate rows created by two devices are folded into one.
 - iOS: a store that cannot be read is kept and reported instead of being replaced.
+- iOS: the trend chart in the PDF report was drawn upside down and reached into the symptom table.
 
 ## 1.1.0 (2026-12-12)
 

@@ -18,6 +18,9 @@ import SwiftUI
 final class CheckInRouter {
     /// When `true`, the consented-branch UI should present the daily check-in sheet, then reset this.
     var presentCheckIn = false
+    /// When the daily check-in was last saved in this run of the app. Home reads it to decide whether
+    /// this is a good moment to ask for a rating (issue #47). Not persisted.
+    var lastCheckInSaved: Date?
 
     init(presentCheckIn: Bool = false) {
         self.presentCheckIn = presentCheckIn

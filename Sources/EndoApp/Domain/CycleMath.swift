@@ -22,6 +22,13 @@ import Foundation
 /// Pure derived-cycle engine. No store, no UI, no I/O, no logging (V7) — a value-in/value-out function.
 enum CycleMath {
 
+    /// The widest next-window (first to last day, inclusive of both ends' distance) that is still shown
+    /// as a date range (issue #44). A wider window is not shown at all. Two weeks: with the padding in
+    /// `predictRange` that is cycles whose lengths differ by up to 9 days over three or more cycles, or
+    /// by up to 5 days when only two cycle lengths are known. Beyond that the range covers a large part
+    /// of a cycle and tells the user nothing they could plan with.
+    static let maxUsefulWindowDays = 14
+
     /// Summarize derived cycle state from the calendar days that had any flow.
     ///
     /// - Parameters:
@@ -59,6 +66,11 @@ enum CycleMath {
             spread: spread, confidence: confidence, calendar: calendar
         )
 
+        // 9b. A window wider than two weeks is withheld (issue #44): the UI says there are not enough
+        // regular cycles yet instead of showing a range of several weeks.
+        let windowDays = calendar.dateComponents([.day], from: nextRange.lowerBound, to: nextRange.upperBound).day ?? 0
+        let withheld = windowDays > maxUsefulWindowDays
+
         // 10. derived day-of-cycle: days since the last period start, +1.
         let today0 = calendar.startOfDay(for: today)
         let lastStart0 = calendar.startOfDay(for: lastStart)
@@ -68,9 +80,10 @@ enum CycleMath {
             isSuppressed: false,
             cycleDay: cycleDay,
             phase: nil,                 // held nil this phase — Phase 6 populates named phases (OQ 2).
-            nextPeriod: nextRange,
+            nextPeriod: withheld ? nil : nextRange,
             confidence: confidence,
-            hasEnoughData: true
+            hasEnoughData: true,
+            estimateWithheld: withheld
         )
     }
 

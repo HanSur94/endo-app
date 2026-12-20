@@ -16,6 +16,7 @@ struct PrivacyPolicyView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding()
+            .readableContentWidth()
         }
         .navigationTitle("Privacy")
         .navigationBarTitleDisplayMode(.inline)

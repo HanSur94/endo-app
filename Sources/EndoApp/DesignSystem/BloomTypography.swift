@@ -1,10 +1,45 @@
 // Bloom design system — typography (quick task 260615-wld).
 //
-// RESTYLE-ONLY. Editorial headings use the SYSTEM serif via `.fontDesign(.serif)` (no bundled font
-// files, global constraint 3); body/UI text uses the default system sans. An uppercase tracked
-// "eyebrow" style labels sections. Everything is exposed as `ViewModifier`s plus convenience
-// `View` extensions (`.bloomDisplay()`, `.bloomTitle()`, `.bloomH2()`, `.bloomH3()`, `.bloomEyebrow()`).
+// Editorial headings use the SYSTEM serif (no bundled font files); body/UI text uses the default
+// system sans. An uppercase tracked "eyebrow" style labels sections. Everything is exposed as
+// `ViewModifier`s plus convenience `View` extensions (`.bloomDisplay()`, `.bloomTitle()`, `.bloomH2()`,
+// `.bloomH3()`, `.bloomEyebrow()`).
+//
+// DYNAMIC TYPE (issue #43): every size here is the size at the default text size and SCALES with the
+// user's setting, through `BloomScaledFont` (`@ScaledMetric` relative to a text style). At the default
+// setting nothing looks different from the fixed sizes used before. `.bloomFont(size:…)` is the one
+// place in the app that calls `Font.system(size:)` with a design size; `DynamicTypeTests` fails on
+// any other fixed size that is not on its short, reasoned allow-list.
 import SwiftUI
+
+// MARK: - Scaled font
+
+/// A system font of `size` points at the default text size that grows and shrinks with Dynamic Type
+/// like the text style `relativeTo`.
+struct BloomScaledFont: ViewModifier {
+    @ScaledMetric private var size: CGFloat
+    private let weight: Font.Weight
+    private let design: Font.Design
+
+    init(size: CGFloat, weight: Font.Weight = .regular, design: Font.Design = .default,
+         relativeTo style: Font.TextStyle = .body) {
+        _size = ScaledMetric(wrappedValue: size, relativeTo: style)
+        self.weight = weight
+        self.design = design
+    }
+
+    func body(content: Content) -> some View {
+        content.font(.system(size: size, weight: weight, design: design))
+    }
+}
+
+extension View {
+    /// A system font that is `size` points at the default text size and scales with Dynamic Type.
+    func bloomFont(size: CGFloat, weight: Font.Weight = .regular, design: Font.Design = .default,
+                   relativeTo style: Font.TextStyle = .body) -> some View {
+        modifier(BloomScaledFont(size: size, weight: weight, design: design, relativeTo: style))
+    }
+}
 
 // MARK: - Serif heading modifiers
 
@@ -12,8 +47,7 @@ import SwiftUI
 struct BloomDisplayModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .font(.system(size: 30, weight: .semibold))
-            .fontDesign(.serif)
+            .bloomFont(size: 30, weight: .semibold, design: .serif, relativeTo: .largeTitle)
             .foregroundStyle(Color.ink)
     }
 }
@@ -22,8 +56,7 @@ struct BloomDisplayModifier: ViewModifier {
 struct BloomTitleModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .font(.system(size: 28, weight: .semibold))
-            .fontDesign(.serif)
+            .bloomFont(size: 28, weight: .semibold, design: .serif, relativeTo: .title)
             .foregroundStyle(Color.ink)
     }
 }
@@ -32,8 +65,7 @@ struct BloomTitleModifier: ViewModifier {
 struct BloomH2Modifier: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .font(.system(size: 22, weight: .semibold))
-            .fontDesign(.serif)
+            .bloomFont(size: 22, weight: .semibold, design: .serif, relativeTo: .title2)
             .foregroundStyle(Color.ink)
     }
 }
@@ -42,8 +74,7 @@ struct BloomH2Modifier: ViewModifier {
 struct BloomH3Modifier: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .font(.system(size: 19, weight: .semibold))
-            .fontDesign(.serif)
+            .bloomFont(size: 19, weight: .semibold, design: .serif, relativeTo: .title3)
             .foregroundStyle(Color.ink)
     }
 }
@@ -53,7 +84,7 @@ struct BloomEyebrowModifier: ViewModifier {
     var tint: Color = .inkMuted
     func body(content: Content) -> some View {
         content
-            .font(.system(size: 12, weight: .bold))
+            .bloomFont(size: 12, weight: .bold, relativeTo: .caption)
             .kerning(1.4)
             .textCase(.uppercase)
             .foregroundStyle(tint)

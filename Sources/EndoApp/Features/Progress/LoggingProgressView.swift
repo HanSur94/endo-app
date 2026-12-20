@@ -146,7 +146,8 @@ struct LoggingProgressView: View {
     private func statTile(value: Int, label: String, id: String) -> some View {
         VStack(spacing: 4) {
             Text("\(value)")
-                .font(.system(size: 30, weight: .semibold, design: .serif).monospacedDigit())
+                .bloomFont(size: 30, weight: .semibold, design: .serif, relativeTo: .largeTitle)
+                .monospacedDigit()
                 .foregroundStyle(Color.plum)
             Text(label)
                 .font(.caption.weight(.medium))

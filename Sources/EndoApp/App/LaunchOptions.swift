@@ -19,6 +19,7 @@ struct LaunchOptions: Equatable {
     var seedExplore = false             // -uitest-seed-explore
     var seedExploreSuppressed = false   // -uitest-seed-explore-suppressed
     var seedScatterLink = false         // -uitest-seed-scatter-link
+    var seedIrregularCycle = false      // -uitest-seed-irregular-cycle
 
     /// `-uitest-select-day <yyyy-MM-dd>`: the chart selection the scrub tests start with.
     var scrubDay: Date?
@@ -30,6 +31,9 @@ struct LaunchOptions: Equatable {
     var healthFixture: HealthFixture = .none
     /// `-uitest-report-invalid-range`: the report builder starts with an inverted custom range.
     var reportInvalidRange = false
+    /// `-uitest-app-lock <pass|fail,…>`: the app lock is on for this launch and a scripted authenticator
+    /// gives these answers in turn (issue #42). `nil`: the real setting and the real authenticator.
+    var appLockAnswers: [Bool]?
 
     enum HealthFixture: Equatable { case none, seed, empty }
 
@@ -60,6 +64,7 @@ struct LaunchOptions: Equatable {
         options.seedExplore = arguments.contains("-uitest-seed-explore")
         options.seedExploreSuppressed = arguments.contains("-uitest-seed-explore-suppressed")
         options.seedScatterLink = arguments.contains("-uitest-seed-scatter-link")
+        options.seedIrregularCycle = arguments.contains("-uitest-seed-irregular-cycle")
         options.reportInvalidRange = arguments.contains("-uitest-report-invalid-range")
 
         if options.uiTestReset, let raw = value(after: "-uitest-select-day") {
@@ -73,6 +78,10 @@ struct LaunchOptions: Equatable {
         if options.uiTestReset, let raw = value(after: "-uitest-scatter-axes") {
             let ids = raw.split(separator: ",").map(String.init)
             if ids.count == 2 { options.scatterAxes = ids }
+        }
+        if options.uiTestReset, let raw = value(after: "-uitest-app-lock") {
+            let answers = raw.split(separator: ",").map { $0 == "pass" }
+            if !answers.isEmpty { options.appLockAnswers = answers }
         }
         switch value(after: "-uitest-store-health") {
         case "memoryOnly":   options.storeHealthOverride = .memoryOnly

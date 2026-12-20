@@ -49,7 +49,7 @@ struct EmotionPickerSection: View {
             HStack(spacing: 5) {
                 if isSelected {
                     Image(systemName: "checkmark")
-                        .font(.system(size: 11, weight: .bold))
+                        .font(.caption2.weight(.bold))
                 }
                 Text(tag.plainLabel)
                     .font(.subheadline.weight(.medium))

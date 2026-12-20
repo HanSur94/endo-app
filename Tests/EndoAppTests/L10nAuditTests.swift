@@ -119,12 +119,13 @@ extension L10nAuditTests {
         let golden = candidates.filter { L10nSourceRegistry.wholeMatch(L10nSourceRegistry.goldenGerman, $0) }
         #expect(golden.count >= 8, "every golden scenario has a German expectation file, got \(golden)")
         #expect(candidates.filter { !golden.contains($0) } == [
+                               "Sources/EndoApp/Resources/AppShortcuts.xcstrings",
                                "Sources/EndoApp/Resources/InfoPlist.xcstrings",
                                "Sources/EndoApp/Resources/Localizable.xcstrings",
                                "android/app/src/main/res/values-de/strings.xml",
                                "l10n/README.md", "l10n/claims-policy.de.json", "l10n/claims-policy.es.json",
                                "l10n/claims-policy.fr.json", "l10n/glossary.json"],
-                "the tree should yield the two string catalogs, the Android German strings and the five l10n/ files, got \(candidates)")
+                "the tree should yield the three string catalogs, the Android German strings and the five l10n/ files, got \(candidates)")
         #expect(candidates.allSatisfy { L10nSourceRegistry.claim($0) != nil })
     }
 

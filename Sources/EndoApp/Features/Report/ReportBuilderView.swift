@@ -13,9 +13,11 @@
 // model's per-section "Not enough data" lines), never a fake full report. A Custom range with To < From
 // keeps Generate DISABLED with an inline guard message (`ReportRangeMapping.isValid`).
 //
-// PRIVACY (T-10-09 / V8): the PRODUCER owns cleanup of the Art.9 throwaway file — before each fresh
-// generation we DELETE any prior temp PDF here. The preview no longer deletes on dismiss (CR-01: that
-// raced the system share sheet, which reads the URL lazily after the preview disappears).
+// PRIVACY (T-10-09 / V8, issue #42): the PRODUCER owns cleanup of the Art.9 throwaway file. The PDF is
+// deleted before each fresh generation AND when this screen is left (back to Settings, or to another
+// tab while no preview is open); a launch removes any that an app closed mid-preview left behind. The
+// PREVIEW still does not delete on dismiss (CR-01: that raced the system share sheet, which reads the
+// URL lazily after the preview disappears) — the file lives exactly as long as the report screens do.
 //
 // NO networking anywhere in this module (RPRT-03) — asserted by ReportNoNetworkTests.
 import SwiftUI
@@ -52,6 +54,11 @@ struct ReportBuilderView: View {
     /// Drives the navigation push to `ReportPreviewView` once a temp-file URL is ready.
     @State private var previewURL: URL?
 
+    /// The paper size (issue #48): the user's choice on this device, or their region's size when they
+    /// never chose (`ReportPageSize.resolved`).
+    @AppStorage(ReportPageSize.storageKey) private var pageSizeRaw = ""
+    private var pageSize: ReportPageSize { ReportPageSize.resolved(storedRaw: pageSizeRaw) }
+
     private enum Phase: Equatable {
         case idle
         case generating
@@ -62,8 +69,10 @@ struct ReportBuilderView: View {
         Form {
             presetSection
             if preset == .custom { customRangeSection }
+            pageSizeSection
             generateSection
         }
+        .readableFormWidth(beside: Color(.systemGroupedBackground))
         .navigationTitle(ReportCopy.builderTitle)
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("report.builder")
@@ -71,6 +80,31 @@ struct ReportBuilderView: View {
         // pre-delete (CR-01) — the preview no longer deletes on dismiss.
         .navigationDestination(item: $previewURL) { url in
             ReportPreviewView(url: url)
+        }
+        // Leaving the report screen removes the PDF (issue #42). While the preview is pushed on top
+        // (`previewURL != nil`) this screen "disappears" too, and the file has to stay for it.
+        .onDisappear {
+            if previewURL == nil { ReportTempFiles.removeAll() }
+        }
+    }
+
+    /// The paper-size switch (issue #48).
+    private var pageSizeSection: some View {
+        Section {
+            Picker(ReportCopy.pageSizeLabel, selection: Binding(
+                get: { pageSize },
+                set: { pageSizeRaw = $0.rawValue })
+            ) {
+                ForEach(ReportPageSize.allCases, id: \.self) { size in
+                    Text(size.label).tag(size)
+                }
+            }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("report.pageSize")
+        } header: {
+            Text(ReportCopy.pageSizeLabel)
+        } footer: {
+            Text(ReportCopy.pageSizeFooter)
         }
     }
 
@@ -156,11 +190,10 @@ struct ReportBuilderView: View {
     private func generate() {
         guard isRangeValid else { return }
         // Delete any prior temp PDF before a fresh generation (the producer owns cleanup — CR-01).
-        if let prior = previewURL {
-            try? FileManager.default.removeItem(at: prior)
-            previewURL = nil
-        }
+        previewURL = nil
+        ReportTempFiles.removeAll()
         phase = .generating
+        let pageSize = self.pageSize
 
         // WR-04: the assemble does a full daySnapshots() fetch + one daySnapshotSources(on:) round-trip
         // PER in-range day — ~90 SwiftData reads for a 90-day range. Running that on the main actor freezes
@@ -196,7 +229,7 @@ struct ReportBuilderView: View {
 
                 // The render is @MainActor (ImageRenderer requirement) — hop for the brief draw only.
                 // WR-05: renderToTempFile returns nil on a write failure → route to the honest error state.
-                let url = await MainActor.run { ReportPDFRenderer.renderToTempFile(model: model) }
+                let url = await MainActor.run { ReportPDFRenderer.renderToTempFile(model: model, pageSize: pageSize) }
                 guard let url else {
                     phase = .failed   // honest failure — never push a blank/missing-file preview (WR-05)
                     return

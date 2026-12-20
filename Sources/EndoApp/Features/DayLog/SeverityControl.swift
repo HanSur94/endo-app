@@ -28,6 +28,28 @@ struct SeverityControl: View {
         )
     }
 
+    /// The severity one step up or down, kept in `0...10`. The VoiceOver adjustable action (swipe up
+    /// or down on the slider) and its tests share this.
+    static func stepped(_ severity: Int, _ direction: AccessibilityAdjustmentDirection) -> Int {
+        let current = min(10, max(0, severity))
+        switch direction {
+        case .increment: return min(10, current + 1)
+        case .decrement: return max(0, current - 1)
+        @unknown default: return current
+        }
+    }
+
+    /// What VoiceOver reads as the slider's value: the number out of ten, and the preset word when the
+    /// value is exactly one of the presets ("6 of 10, Moderate").
+    static func spokenValue(_ severity: Int) -> String {
+        let current = min(10, max(0, severity))
+        let number = String(localized: "\(current) of 10")
+        if let preset = presets.first(where: { $0.value == current }) {
+            return "\(number), \(preset.label)"
+        }
+        return number
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
@@ -38,6 +60,7 @@ struct SeverityControl: View {
                 Text("\(min(10, max(0, severity)))/10")
                     .font(.subheadline.monospacedDigit())
                     .foregroundStyle(Color.plum)
+                    .accessibilityHidden(true)     // the slider reads the value
             }
 
             Slider(value: clampedBinding, in: 0...10, step: 1) {
@@ -45,22 +68,36 @@ struct SeverityControl: View {
             }
             .tint(Color.rose)
             .accessibilityIdentifier("daylog.severitySlider")
-            .accessibilityValue("\(min(10, max(0, severity))) of 10")
-
-            HStack(spacing: 8) {
-                ForEach(Self.presets, id: \.value) { preset in
-                    let isSelected = min(10, max(0, severity)) == preset.value
-                    Button(preset.label) { severity = preset.value }
-                        .buttonStyle(.plain)
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(isSelected ? .white : Color.plum)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 7)
-                        .background(isSelected ? Color.plumFill : Color.petal, in: Capsule())
-                        .overlay(Capsule().stroke(Color.petalLine, lineWidth: 1))
-                        .accessibilityIdentifier("daylog.severityPreset.\(preset.token)")
-                }
+            .accessibilityValue(Self.spokenValue(severity))
+            // One whole step per swipe (issue #43). Without this the system moves a slider by a tenth
+            // of its range, which happens to be one step here, but only as long as the range is 0–10.
+            .accessibilityAdjustableAction { direction in
+                severity = Self.stepped(severity, direction)
             }
+
+            // The presets wrap onto further lines at the largest text sizes instead of being cut off.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) { presetButtons }
+                VStack(alignment: .leading, spacing: 8) { presetButtons }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var presetButtons: some View {
+        ForEach(Self.presets, id: \.value) { preset in
+            let isSelected = min(10, max(0, severity)) == preset.value
+            Button(preset.label) { severity = preset.value }
+                .buttonStyle(.plain)
+                .font(.footnote.weight(.semibold))         // 13pt at the default size
+                .foregroundStyle(isSelected ? .white : Color.plum)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
+                .background(isSelected ? Color.plumFill : Color.petal, in: Capsule())
+                .overlay(Capsule().stroke(Color.petalLine, lineWidth: 1))
+                .selectionOutline(isSelected, in: Capsule())
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
+                .accessibilityIdentifier("daylog.severityPreset.\(preset.token)")
         }
     }
 }

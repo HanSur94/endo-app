@@ -111,3 +111,19 @@ extension EnvironmentValues {
         set { self[UITestScrubDayKey.self] = newValue }
     }
 }
+
+/// Environment key carrying the app lock (issue #42). The default is a lock that is off, so previews
+/// and tests that inject nothing are never locked.
+private struct AppLockKey: EnvironmentKey {
+    static var defaultValue: AppLock {
+        MainActor.assumeIsolated { AppLock(enabledOverride: false) }
+    }
+}
+
+extension EnvironmentValues {
+    /// The app lock the Settings switch turns on and off (issue #42).
+    var appLock: AppLock {
+        get { self[AppLockKey.self] }
+        set { self[AppLockKey.self] = newValue }
+    }
+}

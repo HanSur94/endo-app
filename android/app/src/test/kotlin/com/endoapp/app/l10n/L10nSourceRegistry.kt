@@ -56,7 +56,7 @@ object L10nSourceRegistry {
     private const val GLOSSARY_PATH = "l10n/glossary.json"
 
     /** The iOS string catalogs: UI copy and the Info.plist usage texts. */
-    private val STRING_CATALOG = Regex("""Sources/EndoApp/Resources/(Localizable|InfoPlist)\.xcstrings""")
+    private val STRING_CATALOG = Regex("""Sources/EndoApp/Resources/(Localizable|InfoPlist|AppShortcuts)\.xcstrings""")
 
     /** The German expectation files of the shared golden vectors. */
     private val GOLDEN_GERMAN = Regex("""EndoInsights/GoldenVectors/[a-z0-9-]+\.expected\.de\.json""")

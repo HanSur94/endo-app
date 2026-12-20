@@ -163,6 +163,9 @@ struct SettingsView: View {
 
                 yourDataSection
 
+                // Optional app lock: Face ID / Touch ID / passcode (issue #42).
+                AppLockSection()
+
                 // (c) Privacy reachable from Settings (ONBD-04).
                 Section {
                     NavigationLink {
@@ -170,6 +173,21 @@ struct SettingsView: View {
                     } label: {
                         Label("Privacy", systemImage: "lock.shield")
                     }
+                }
+
+                // Feedback (issue #47): e-mail to the project mailbox, or the public issue page while
+                // the project has none (`FeedbackChannel`).
+                Section {
+                    NavigationLink {
+                        FeedbackView()
+                    } label: {
+                        Label(FeedbackCopy.row, systemImage: "envelope")
+                    }
+                    .accessibilityIdentifier("settings.feedback.entry")
+                } header: {
+                    Text(FeedbackCopy.sectionTitle)
+                } footer: {
+                    Text(FeedbackCopy.rowFooter)
                 }
 
                 // (a) Withdraw consent (D-04).
@@ -193,6 +211,7 @@ struct SettingsView: View {
             .scrollContentBackground(.hidden)
             .background(Color.canvas)
             .tint(Color.plum)
+            .readableFormWidth()
             .navigationTitle("Settings")
             .onAppear {
                 displayName = terminologyStore.preference.displayName ?? ""

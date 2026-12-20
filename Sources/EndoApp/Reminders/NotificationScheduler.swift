@@ -31,6 +31,31 @@ enum ReminderCopy {
     static var auditableStrings: [String] { [title, body] }
 }
 
+// MARK: - The reminder's action (issue #46)
+
+/// The category of the daily reminder: one action, "Log now", which opens the app on the check-in.
+/// (Tapping the reminder itself does the same; the action makes that visible on a long press and on
+/// the Lock Screen.) It carries no health data, like the reminder.
+enum ReminderCategory {
+    static let identifier = "checkin.reminder"
+    static let logNowAction = "checkin.logNow"
+
+    static func make() -> UNNotificationCategory {
+        UNNotificationCategory(
+            identifier: identifier,
+            actions: [UNNotificationAction(
+                identifier: logNowAction, title: QuickLogCopy.reminderAction, options: [.foreground])],
+            intentIdentifiers: [])
+    }
+
+    /// Whether a response to a notification opens the check-in: a tap on the reminder or its "Log now"
+    /// action, not a swipe-away, and only for the reminder (`deepLink`).
+    static func opensCheckIn(actionIdentifier: String, deepLink: String?) -> Bool {
+        guard deepLink == "checkin" else { return false }
+        return actionIdentifier == UNNotificationDefaultActionIdentifier || actionIdentifier == logNowAction
+    }
+}
+
 // MARK: - Protocol seam (mirrors the Repository seam — testable/mockable)
 
 /// The notification-scheduling seam (D-17). `@MainActor` because `UNUserNotificationCenter` and the
@@ -244,6 +269,7 @@ struct SystemNotificationScheduler: NotificationScheduler {
         content.title = ReminderCopy.title
         content.body = ReminderCopy.body
         content.userInfo = ["deepLink": "checkin"]   // D-16: tap deep-links into the check-in sheet
+        content.categoryIdentifier = ReminderCategory.identifier   // adds the "Log now" action (#46)
 
         let plan = plannedReminders(
             times: times, quietHours: quietHours, now: Date(),

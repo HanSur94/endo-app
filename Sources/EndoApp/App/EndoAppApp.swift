@@ -35,12 +35,18 @@ struct EndoAppApp: App {
         self.notificationDelegate = delegate
         // Set the delegate EARLY (composition root) so a notification that launched the app is routed.
         UNUserNotificationCenter.current().delegate = delegate
+        // The daily reminder's "Log now" action (issue #46).
+        UNUserNotificationCenter.current().setNotificationCategories([ReminderCategory.make()])
     }
 
     var body: some Scene {
         WindowGroup {
+            // The app lock and the app-switcher cover sit OUTSIDE everything that is rebuilt when the
+            // store is reopened (`.id(storeGeneration)`), so a reopen never lifts the lock (issue #42).
+            PrivacyGate(lock: dependencies.appLock, shield: dependencies.privacyShield) {
             AppGate()
                 .environment(\.consentStore, dependencies.consentStore)
+                .environment(\.appLock, dependencies.appLock)
                 .environment(\.terminologyStore, dependencies.terminologyStore)
                 .environment(\.notificationScheduler, dependencies.notificationScheduler)
                 .environment(\.accountAvailability, dependencies.accountAvailability)
@@ -65,6 +71,7 @@ struct EndoAppApp: App {
                     SyncConsent.clearEraseUpload()
                     followConsent()
                 }
+            }
         }
     }
 
@@ -101,7 +108,8 @@ final class CheckInNotificationDelegate: NSObject, UNUserNotificationCenterDeleg
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
         let deepLink = response.notification.request.content.userInfo["deepLink"] as? String
-        if deepLink == "checkin" {
+        // A tap on the reminder or on its "Log now" action (issue #46); a swipe-away opens nothing.
+        if ReminderCategory.opensCheckIn(actionIdentifier: response.actionIdentifier, deepLink: deepLink) {
             // Hop to the main actor: the router is `@MainActor`-isolated and drives SwiftUI state.
             // Capture the router into a local so the task closure does NOT capture task-isolated `self`
             // (Swift 6 sending-self data-race guard) — the `@MainActor` reference crosses safely.

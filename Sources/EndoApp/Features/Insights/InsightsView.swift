@@ -77,6 +77,10 @@ struct InsightsView: View {
     @AppStorage("insights.seenSignalKeys") private var seenKeysStored: String?
     /// The "new" marks of THIS visit, fixed on appear so they do not vanish while the user is reading.
     @State private var newKeys: Set<String> = []
+    /// The width of the screen's content area. Wide enough (an iPad at regular width): the cards of a
+    /// category are laid out in two columns (issue #49). An iPhone stays below the limit.
+    @State private var contentWidth: CGFloat = 0
+    private var columns: Int { BloomLayout.columns(forContentWidth: contentWidth) }
 
     var body: some View {
         NavigationStack {
@@ -162,6 +166,7 @@ struct InsightsView: View {
             }
             .scrollContentBackground(.hidden)
             .background(Color.canvas)
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { contentWidth = $0 }
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
             .accessibilityIdentifier("insights.screen")
@@ -218,20 +223,23 @@ struct InsightsView: View {
             // card's scatter affordance (SCAT-04).
             let isSuppressed = suppressed
             Section(title) {
-                ForEach(kindInsights) { insight in
-                    InsightCardView(
-                        insight: insight,
-                        onDismiss: { dismiss(insight) },
-                        suppressed: isSuppressed,
-                        onOpenScatter: { pending in
-                            // SCAT-04: carry the resolver's TYPED axes to the router, then switch to the
-                            // Explore tab so the consented-branch `ExploreView` consumes the payload (prefill
-                            // + mode=.scatter). Order: set payload BEFORE selecting the tab so the value is
-                            // present the moment ExploreView observes the router on appear/onChange.
-                            scatterRouter.pendingScatter = pending
-                            selectedTab.wrappedValue = .explore
+                if columns > 1 {
+                    // Wide screen: the cards side by side, in reading order. A row is keyed by its first
+                    // card, which is where "Strongest patterns" jumps to (`rowID`). In a row the swipe
+                    // is not available; the card's menu (touch and hold) and its VoiceOver action
+                    // remove a card as before.
+                    ForEach(BloomLayout.rows(kindInsights, columns: columns), id: \.[0].id) { row in
+                        HStack(alignment: .top, spacing: 16) {
+                            ForEach(row) { insight in card(insight, suppressed: isSuppressed) }
+                            if row.count < columns {
+                                Color.clear.frame(maxWidth: .infinity).accessibilityHidden(true)
+                            }
                         }
-                    )
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+                    }
+                } else {
+                    ForEach(kindInsights) { insight in card(insight, suppressed: isSuppressed) }
                 }
                 if ranked.count > InsightsLayout.visible(ranked, expanded: false).count {
                     let isExpanded = expandedKinds.contains(kind)
@@ -245,6 +253,32 @@ struct InsightsView: View {
             }
             .accessibilityIdentifier(identifier)
         }
+    }
+
+    private func card(_ insight: Insight, suppressed isSuppressed: Bool) -> some View {
+        InsightCardView(
+            insight: insight,
+            onDismiss: { dismiss(insight) },
+            suppressed: isSuppressed,
+            onOpenScatter: { pending in
+                // SCAT-04: carry the resolver's TYPED axes to the router, then switch to the
+                // Explore tab so the consented-branch `ExploreView` consumes the payload (prefill
+                // + mode=.scatter). Order: set payload BEFORE selecting the tab so the value is
+                // present the moment ExploreView observes the router on appear/onChange.
+                scatterRouter.pendingScatter = pending
+                selectedTab.wrappedValue = .explore
+            }
+        )
+    }
+
+    /// The id of the list row that shows `insight`: the card itself in one column, the first card of
+    /// its row in two.
+    private func rowID(of insight: Insight) -> Insight.ID {
+        guard columns > 1 else { return insight.id }
+        let ranked = InsightsLayout.ranked(coordinator.insights, kind: insight.kind)
+        let visible = InsightsLayout.visible(ranked, expanded: expandedKinds.contains(insight.kind))
+        guard let index = visible.firstIndex(where: { $0.id == insight.id }) else { return insight.id }
+        return visible[index - index % columns].id
     }
 
     /// The visit is over: the full note has been shown once, and what was on screen now counts as seen.
@@ -270,7 +304,7 @@ struct InsightsView: View {
                 // in one list, the jump would land on the row that was just tapped.
                 ForEach(highlights, id: \.signalKey) { insight in
                     Button {
-                        withAnimation { proxy.scrollTo(insight.id, anchor: .top) }
+                        withAnimation { proxy.scrollTo(rowID(of: insight), anchor: .top) }
                     } label: {
                         HStack(alignment: .firstTextBaseline, spacing: 8) {
                             Text(insight.headline)

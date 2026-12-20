@@ -291,6 +291,40 @@
         }
       }
     },
+    "0" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0"
+          }
+        }
+      }
+    },
+    "1" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1"
+          }
+        }
+      }
+    },
     "1 day in a row" : {
       "localizations" : {
         "de" : {
@@ -341,12 +375,63 @@
         }
       }
     },
+    "10" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10"
+          }
+        }
+      }
+    },
+    "2" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2"
+          }
+        }
+      }
+    },
     "2. Coverage" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "2. Datengrundlage"
+          }
+        }
+      }
+    },
+    "3" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3"
           }
         }
       }
@@ -361,12 +446,46 @@
         }
       }
     },
+    "4" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4"
+          }
+        }
+      }
+    },
     "4. Cycle & bleeding" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "4. Zyklus & Blutung"
+          }
+        }
+      }
+    },
+    "5" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5"
           }
         }
       }
@@ -381,6 +500,23 @@
         }
       }
     },
+    "6" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6"
+          }
+        }
+      }
+    },
     "6. Patterns" : {
       "localizations" : {
         "de" : {
@@ -391,12 +527,63 @@
         }
       }
     },
+    "7" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7"
+          }
+        }
+      }
+    },
     "7. Source labels" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "7. Quellenangaben"
+          }
+        }
+      }
+    },
+    "8" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8"
+          }
+        }
+      }
+    },
+    "9" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "9"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "9"
           }
         }
       }
@@ -444,6 +631,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ein Gedanke für heute"
+          }
+        }
+      }
+    },
+    "A4" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A4"
           }
         }
       }
@@ -548,6 +745,16 @@
         }
       }
     },
+    "App lock" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-Sperre"
+          }
+        }
+      }
+    },
     "Apple Health" : {
       "localizations" : {
         "de" : {
@@ -594,6 +801,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schmerzmittel bei Bedarf"
+          }
+        }
+      }
+    },
+    "Asks for Face ID, Touch ID or your device passcode when you open OpenEndo and after it was in the background. This setting stays on this device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fragt nach Face ID, Touch ID oder deinem Gerätecode, wenn du OpenEndo öffnest und nachdem die App im Hintergrund war. Diese Einstellung bleibt auf diesem Gerät."
           }
         }
       }
@@ -784,16 +1001,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Katze"
-          }
-        }
-      }
-    },
-    "Check in" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Check-in"
           }
         }
       }
@@ -1004,6 +1211,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Weiter"
+          }
+        }
+      }
+    },
+    "Copy address" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse kopieren"
           }
         }
       }
@@ -1328,6 +1545,16 @@
         }
       }
     },
+    "Edit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bearbeiten"
+          }
+        }
+      }
+    },
     "Emotionally drained" : {
       "localizations" : {
         "de" : {
@@ -1424,6 +1651,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rehkitz"
+          }
+        }
+      }
+    },
+    "Feedback" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feedback"
           }
         }
       }
@@ -1594,12 +1831,32 @@
         }
       }
     },
+    "Good afternoon" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guten Tag"
+          }
+        }
+      }
+    },
     "Good days and hard days both belong to me." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gute Tage und schwere Tage gehören beide zu mir."
+          }
+        }
+      }
+    },
+    "Good evening" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guten Abend"
           }
         }
       }
@@ -1690,6 +1947,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Igel"
+          }
+        }
+      }
+    },
+    "Hello" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hallo"
           }
         }
       }
@@ -2015,6 +2282,16 @@
         }
       }
     },
+    "Include app and iOS version" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App- und iOS-Version mitsenden"
+          }
+        }
+      }
+    },
     "Insights" : {
       "localizations" : {
         "de" : {
@@ -2265,6 +2542,16 @@
         }
       }
     },
+    "Lock OpenEndo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenEndo sperren"
+          }
+        }
+      }
+    },
     "Log" : {
       "localizations" : {
         "de" : {
@@ -2281,6 +2568,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sobald in diesem Zeitraum ein paar Tage eingetragen sind, füllt sich dein Bericht. Du kannst einen größeren Zeitraum wählen oder zuerst einen Tag eintragen."
+          }
+        }
+      }
+    },
+    "Log now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt eintragen"
+          }
+        }
+      }
+    },
+    "Log pain level" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schmerzstärke eintragen"
+          }
+        }
+      }
+    },
+    "Log pain level ${level}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schmerzstärke ${level} eintragen"
           }
         }
       }
@@ -2685,6 +3002,16 @@
         }
       }
     },
+    "No e-mail app is set up on this device. You can write to this address from any e-mail account:" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem Gerät ist keine E-Mail-App eingerichtet. Du kannst von jedem E-Mail-Konto an diese Adresse schreiben:"
+          }
+        }
+      }
+    },
     "No medications saved yet." : {
       "localizations" : {
         "de" : {
@@ -2755,6 +3082,16 @@
         }
       }
     },
+    "Not enough regular cycles yet for an estimated window." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nicht genug regelmäßige Zyklen für ein geschätztes Zeitfenster."
+          }
+        }
+      }
+    },
     "Not logged" : {
       "localizations" : {
         "de" : {
@@ -2791,6 +3128,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nur Notiz"
+          }
+        }
+      }
+    },
+    "Nothing from your log is sent with your feedback." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit deinem Feedback wird nichts aus deinen Einträgen gesendet."
           }
         }
       }
@@ -2895,6 +3242,26 @@
         }
       }
     },
+    "Open the detailed editor" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausführlichen Eintrag öffnen"
+          }
+        }
+      }
+    },
+    "Open the project page" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projektseite öffnen"
+          }
+        }
+      }
+    },
     "OpenEndo can read your cycle, sleep, workout, and meal-day records from Apple Health so you do not have to log them twice. It stays on your device and in your private iCloud, and it is entirely optional." : {
       "localizations" : {
         "de" : {
@@ -2915,6 +3282,16 @@
         }
       }
     },
+    "OpenEndo feedback" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feedback zu OpenEndo"
+          }
+        }
+      }
+    },
     "OpenEndo is an informational self-tracking tool. It is not medical advice and not a medical device. It does not diagnose, treat, cure, or prevent any condition. The patterns it surfaces come from your own data and are meant to help you understand your body and have better conversations with your clinician — not to replace professional care." : {
       "comment" : "l10n:legal-exempt: a disclaimer has to name what the app does NOT do (diagnose, treat). Legal text: have it reviewed before release.",
       "localizations" : {
@@ -2922,6 +3299,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OpenEndo ist ein informatives Werkzeug zur Selbstbeobachtung. Es ist keine medizinische Beratung und kein Medizinprodukt. Es diagnostiziert, behandelt, heilt und verhindert keine Erkrankung. Die Muster, die es zeigt, stammen aus deinen eigenen Daten und sollen dir helfen, deinen Körper zu verstehen und bessere Gespräche mit deinem Behandlungsteam zu führen – nicht, professionelle Versorgung zu ersetzen."
+          }
+        }
+      }
+    },
+    "OpenEndo is locked" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenEndo ist gesperrt"
+          }
+        }
+      }
+    },
+    "OpenEndo is not set up yet. Open the app and agree to keeping your log first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenEndo ist noch nicht eingerichtet. Öffne die App und stimme zuerst dem Speichern deiner Einträge zu."
           }
         }
       }
@@ -2972,6 +3369,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Datei wird geöffnet …"
+          }
+        }
+      }
+    },
+    "Opens today's check-in in OpenEndo." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet den heutigen Check-in in OpenEndo."
           }
         }
       }
@@ -3068,6 +3475,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schmerzen bei Intimität"
+          }
+        }
+      }
+    },
+    "Pain level" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schmerzstärke"
+          }
+        }
+      }
+    },
+    "Paper size" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papierformat"
           }
         }
       }
@@ -3714,6 +4141,26 @@
         }
       }
     },
+    "Saved for today: %@, %lld of 10." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für heute gespeichert: %1$@, %2$lld von 10."
+          }
+        }
+      }
+    },
+    "Saves today's pain level from 0 to 10 in your OpenEndo log. Saying it again changes today's value." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speichert die heutige Schmerzstärke von 0 bis 10 in deinen OpenEndo-Einträgen. Wenn du es noch einmal sagst, ändert sich der heutige Wert."
+          }
+        }
+      }
+    },
     "Saying no is one way I care for myself." : {
       "localizations" : {
         "de" : {
@@ -3815,12 +4262,42 @@
         }
       }
     },
+    "Send feedback" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feedback senden"
+          }
+        }
+      }
+    },
     "Series" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Datenreihe"
+          }
+        }
+      }
+    },
+    "Set a passcode for this device in the Settings app to use the app lock." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lege in der App „Einstellungen“ einen Code für dieses Gerät fest, um die App-Sperre zu nutzen."
+          }
+        }
+      }
+    },
+    "Set from your region. Change it if your printer uses a different size." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach deiner Region eingestellt. Ändere es, wenn dein Drucker ein anderes Format nutzt."
           }
         }
       }
@@ -4075,12 +4552,42 @@
         }
       }
     },
+    "Tell us what works, what does not and what is missing. Your message goes to the project by e-mail. Nothing from your log is attached." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreib uns, was gut funktioniert, was nicht und was fehlt. Deine Nachricht geht per E-Mail an das Projekt. Aus deinen Einträgen wird nichts angehängt."
+          }
+        }
+      }
+    },
     "Thanks — we won't show that again." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Danke – das zeigen wir nicht mehr an."
+          }
+        }
+      }
+    },
+    "That could not be saved. Open OpenEndo and try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das konnte nicht gespeichert werden. Öffne OpenEndo und probier es noch einmal."
+          }
+        }
+      }
+    },
+    "That page is public and needs a GitHub account. Please do not post anything about your health on it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Seite ist öffentlich und braucht ein GitHub-Konto. Bitte schreib dort nichts über deine Gesundheit."
           }
         }
       }
@@ -4145,6 +4652,16 @@
         }
       }
     },
+    "The project does not have its own mailbox yet. Until it does, feedback goes through the project's public page on GitHub." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Projekt hat noch kein eigenes Postfach. Bis dahin läuft Feedback über die öffentliche Projektseite auf GitHub."
+          }
+        }
+      }
+    },
     "The two passphrases don't match." : {
       "localizations" : {
         "de" : {
@@ -4161,6 +4678,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese beiden Faktoren wurden an zu wenigen gleichen Tagen eingetragen, um sie darzustellen. Mit jedem weiteren Eintrag füllt sich das nach und nach."
+          }
+        }
+      }
+    },
+    "These two lines are added to the e-mail. You can read and change everything before you send it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese zwei Zeilen werden in die E-Mail eingefügt. Du kannst alles lesen und ändern, bevor du sie abschickst."
           }
         }
       }
@@ -4336,6 +4863,26 @@
         }
       }
     },
+    "Turn off the app lock" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-Sperre ausschalten"
+          }
+        }
+      }
+    },
+    "Turn on the app lock" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-Sperre einschalten"
+          }
+        }
+      }
+    },
     "Turn this on if you don't have a cycle right now — for example on continuous treatment. OpenEndo stops showing any cycle estimate, and you can still log symptoms and bleeding as usual. Days in such a time are left out of cycle estimates; days before and after it are not." : {
       "localizations" : {
         "de" : {
@@ -4352,6 +4899,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Art oder Notiz (optional)"
+          }
+        }
+      }
+    },
+    "Unlock" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entsperren"
+          }
+        }
+      }
+    },
+    "Unlock OpenEndo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenEndo entsperren"
+          }
+        }
+      }
+    },
+    "Unlock to see your log." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entsperre die App, um deine Einträge zu sehen."
           }
         }
       }
@@ -4412,6 +4989,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beschwerden beim Wasserlassen"
+          }
+        }
+      }
+    },
+    "US Letter" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "US Letter"
           }
         }
       }
@@ -4553,6 +5140,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Besorgt"
+          }
+        }
+      }
+    },
+    "Write e-mail" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-Mail schreiben"
           }
         }
       }

@@ -73,6 +73,16 @@ private struct ConsentedShell: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.healthImportService) private var healthImportService
     @Environment(\.notificationScheduler) private var notificationScheduler
+    @Environment(\.checkInRouter) private var checkInRouter
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    /// iPad at regular width: a sidebar beside the content replaces the tab bar (issue #49). The
+    /// `TabView` stays the same view either way, so every tab keeps its state when the window is
+    /// resized into or out of Split View.
+    private var usesSidebar: Bool {
+        BloomLayout.usesSidebar(
+            isPad: UIDevice.current.userInterfaceIdiom == .pad, horizontalSizeClass: horizontalSizeClass)
+    }
 
     // Apply the Bloom palette to the stock tab bar ONCE (petal-tinted appearance + plum selection) so
     // the chrome matches the reskin while the native tab items — and the `tab.insights` id on the
@@ -89,9 +99,20 @@ private struct ConsentedShell: View {
         VStack(spacing: 0) {
             StoreHealthBanner(health: storeHealth)
                 .padding(.bottom, storeHealth == .persistent ? 0 : 8)
-            tabs
+            HStack(spacing: 0) {
+                if usesSidebar {
+                    BloomSidebar(selection: $selectedTab)
+                    Divider().ignoresSafeArea()
+                }
+                tabs
+            }
         }
         .background(Color.canvas.ignoresSafeArea())
+        // The check-in is presented from the Log tab: a reminder, a shortcut or the "Log now" action
+        // that arrives while another tab is open brings that tab forward (issue #46).
+        .onChange(of: checkInRouter.presentCheckIn) { _, wanted in
+            if wanted { selectedTab = .log }
+        }
         // Issue #32: the same day logged on two devices arrives as two rows after sync. Fold them at
         // launch, on returning to the app, and shortly after the store reports a change from iCloud.
         .task {
@@ -142,6 +163,7 @@ private struct ConsentedShell: View {
     private var tabs: some View {
         TabView(selection: $selectedTab) {
             HomeView()
+                .toolbar(usesSidebar ? .hidden : .automatic, for: .tabBar)
                 .tabItem {
                     Label("Log", systemImage: "square.and.pencil")
                 }
@@ -150,6 +172,7 @@ private struct ConsentedShell: View {
             // The Insights dashboard observes the scatter router (via the env) and, on the affordance tap,
             // selects the Explore tab through this binding (SCAT-04).
             InsightsView(selectedTab: $selectedTab)
+                .toolbar(usesSidebar ? .hidden : .automatic, for: .tabBar)
                 .tabItem {
                     // The id MUST live on the tab-item label: a `.accessibilityIdentifier` on the tab's
                     // CONTENT view does not propagate to the tab-bar button XCUITest queries (UI-SPEC §D).
@@ -159,6 +182,7 @@ private struct ConsentedShell: View {
                 .tag(ConsentedTab.insights)
 
             ExploreView()
+                .toolbar(usesSidebar ? .hidden : .automatic, for: .tabBar)
                 .tabItem {
                     // Mirror the id-on-Label pattern (Pitfall 5): the id MUST be on the `Label`, not the
                     // content view, to reach the tab-bar button. Symbol `square.stack.3d.up` (lanes-
@@ -169,5 +193,55 @@ private struct ConsentedShell: View {
                 .tag(ConsentedTab.explore)
         }
         .tint(Color.plum)
+    }
+}
+
+/// The sidebar of the iPad layout (issue #49): the same three destinations as the tab bar.
+private struct BloomSidebar: View {
+    @Binding var selection: ConsentedTab
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(verbatim: "OpenEndo")
+                    .bloomTitle()
+                    .padding(.horizontal, 12)
+                    .padding(.bottom, 14)
+                    .accessibilityAddTraits(.isHeader)
+                // The same ids as the tab-bar items they stand in for, so one UI test drives both.
+                row(.log, "Log", "square.and.pencil", id: "tab.log")
+                row(.insights, "Insights", "chart.line.uptrend.xyaxis", id: "tab.insights")
+                row(.explore, "Explore", "square.stack.3d.up", id: "tab.explore")
+            }
+            .padding(.horizontal, 12)
+            .padding(.top, 20)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .frame(width: BloomLayout.sidebarWidth)
+        .background(Color.petal.opacity(0.35).ignoresSafeArea())
+        .accessibilityIdentifier("sidebar")
+    }
+
+    private func row(_ tab: ConsentedTab, _ title: LocalizedStringKey, _ symbol: String, id: String) -> some View {
+        let isSelected = selection == tab
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        return Button {
+            selection = tab
+        } label: {
+            Label(title, systemImage: symbol)
+                .font(.body.weight(isSelected ? .semibold : .regular))
+                .foregroundStyle(isSelected ? Color.plum : Color.ink)
+                .frame(maxWidth: .infinity, minHeight: 28, alignment: .leading)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .background(isSelected ? Color.petal : Color.clear, in: shape)
+                .contentShape(shape)
+        }
+        .buttonStyle(.plain)
+        // Not by colour alone (Differentiate Without Colour, issue #43).
+        .selectionOutline(isSelected, in: shape)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .accessibilityIdentifier(id)
+        .hoverEffect(.highlight)
     }
 }

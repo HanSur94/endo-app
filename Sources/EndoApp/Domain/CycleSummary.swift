@@ -40,6 +40,10 @@ struct CycleSummary: Equatable, Sendable {
     var confidence: Confidence
     /// `false` → "not enough data yet" (CYCL-04): hide the cycle summary entirely.
     var hasEnoughData: Bool
+    /// `true` when there are enough cycles for a cycle day, but they vary so much that the next
+    /// window would span more than `CycleMath.maxUsefulWindowDays` (issue #44). `nextPeriod` is `nil`
+    /// then, and the UI says so instead of showing a range of several weeks.
+    var estimateWithheld: Bool = false
 
     /// Suppressed / no-cycle mode — emits NOTHING derivable (the no-phantom-cycle proof, D-09).
     static let suppressed = CycleSummary(

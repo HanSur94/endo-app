@@ -89,6 +89,7 @@ struct DailyCheckInView: View {
 
     /// After a successful check-in the insights are recomputed (debounced), as after a day edit.
     @Environment(\.insightsCoordinator) private var insightsCoordinator
+    @Environment(\.checkInRouter) private var checkInRouter
     @State private var didLoad = false
     /// A failed save keeps the sheet open and shows an alert (issue #39).
     @State private var saveFailed = false
@@ -380,21 +381,18 @@ struct DailyCheckInView: View {
     /// Mood (LIFE-03, D-08): an overall 1–5 day-mood, text-labelled + SF Symbols. Stays nil until tapped.
     private var moodSection: some View {
         Section {
-            HStack(spacing: 8) {
+            // Side by side; one under the other at the accessibility text sizes (issue #43).
+            AdaptiveChoiceStack {
                 ForEach(Self.moodScale, id: \.value) { option in
                     let isSelected = mood == option.value
                     Button {
                         mood = isSelected ? nil : option.value
                     } label: {
-                        VStack(spacing: 4) {
-                            Image(systemName: option.symbol).imageScale(.large)
-                            Text(option.label)
-                                .font(.caption)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .multilineTextAlignment(.center)
-                        }
-                        .frame(maxWidth: .infinity, minHeight: 44)
+                        AdaptiveChoiceLabel(symbol: option.symbol, title: option.label)
                         .foregroundStyle(isSelected ? Color.plum : Color.secondary)
+                        // Selected is otherwise only a colour: outline it when the user asks for
+                        // cues that do not depend on colour (issue #43).
+                        .selectionOutline(isSelected, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("checkin.mood.\(option.value)")
@@ -610,6 +608,7 @@ struct DailyCheckInView: View {
             return
         }
         if !hadInput { checkedInConfirmation = true }
+        checkInRouter.lastCheckInSaved = .now
         insightsCoordinator.dataChanged()
         autoSuppressAndDismiss()
     }

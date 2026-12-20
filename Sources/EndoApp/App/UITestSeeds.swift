@@ -25,6 +25,20 @@ enum UITestSeeds {
             seedExploreFixture(into: repo, suppressed: options.seedExploreSuppressed)
         }
         if options.seedScatterLink { seedScatterCorrelation(into: repo) }
+        if options.seedIrregularCycle { seedIrregularCycle(into: repo) }
+    }
+
+    /// Five bleeding runs 24, 35, 27 and 40 days apart (issue #44): enough cycles for a cycle day, but
+    /// so irregular that the next window would span 26 days. Home must say so instead of showing it.
+    static func seedIrregularCycle(into repo: SwiftDataRepository) {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        for start in [130, 106, 71, 44, 4] {
+            for dayOfRun in 0..<4 {
+                guard let day = calendar.date(byAdding: .day, value: -start + dayOfRun, to: today) else { continue }
+                try? repo.setBleeding(intensity: dayOfRun < 2 ? .medium : .light, clots: false, on: day)
+            }
+        }
     }
 
     /// The deterministic `-uitest-health-seed` fixture (T-09-06): a few Health samples for today across
