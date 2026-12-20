@@ -201,8 +201,10 @@ Earlier rows that changed meaning: a suppressed user now keeps symptom recommend
 `HonestyGate.minSample(CYCLE_PHASE)` is 3, not 2.
 
 Not equal between the platforms at that point: the Swift engine also wrote every sentence in German (closed
-since, see "German" below). The Android app does not yet pass suppression periods or medication names to
-the engine (neither does the iOS app; see the pull request of these issues).
+since, see "German" below). At that point neither app passed suppression periods or medication names to the
+engine. The Android app does now (`EndoRepository.insightsContext()`: periods from the history of the
+cycle-tracking switch, names of the saved medications; both are part of the insights cache key, together
+with the language). For the iOS app see the pull request of these issues.
 
 The counts in the table above are the ones of that time; the current ones are in the next section.
 
