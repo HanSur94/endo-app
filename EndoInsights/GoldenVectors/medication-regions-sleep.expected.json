@@ -1,0 +1,582 @@
+{
+  "insights": [
+    {
+      "confidence": "high",
+      "detail": "Average severity for the 2 symptoms you logged in both periods stayed within half a point.",
+      "headline": "The last 30 days looked much like the 30 days before",
+      "id": "ac8bc35e-6554-5579-ae19-2f2b7ff9c508",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "summary.changes",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Across 140 logged days, half of your readings were between 3 and 6; the lowest was 2 and the highest 8.",
+      "headline": "Fatigue: your usual severity is around 4",
+      "id": "a3696dcf-589a-5e56-85f1-c4ef88e85910",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 140,
+        "first": "2025-01-01",
+        "last": "2025-05-20",
+        "sum": "665.000000"
+      },
+      "sampleSize": 140,
+      "signalKey": "symptom.fatigue.baseline",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Across 140 logged days, half of your readings were between 4 and 6; the lowest was 3 and the highest 7.",
+      "headline": "Pelvic pain: your usual severity is around 5",
+      "id": "a9ddf8dd-d831-5d6e-837a-c60bbfa515d7",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 140,
+        "first": "2025-01-01",
+        "last": "2025-05-20",
+        "sum": "674.000000"
+      },
+      "sampleSize": 140,
+      "signalKey": "symptom.pelvicPain.baseline",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Average severity was 5.2 across 20 Sundays and 4.2 across 20 Tuesdays. With this few days per weekday, the order can change as you log more.",
+      "headline": "Fatigue: highest on Sundays, lowest on Tuesdays so far",
+      "id": "8a3bbf3b-0f72-56f6-aad5-6044d581f8e0",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 140,
+      "signalKey": "symptom.fatigue.weekday",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "You logged fatigue on 7 of the 7 days you tracked anything in the last 7 days.",
+      "headline": "Fatigue logged on 7 of 7 days you tracked anything",
+      "id": "51fb717a-71c9-5ae7-8fdf-1059c64203b6",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-05-14",
+        "last": "2025-05-20",
+        "sum": "7.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.fatigue.frequency",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Average logged fatigue severity was 5.0, about the same as the prior period.",
+      "headline": "Fatigue severity averaged 5.0 in the last 7 days",
+      "id": "420ff2bd-5d0b-5c70-80be-c8989472d9ed",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-05-14",
+        "last": "2025-05-20",
+        "sum": "35.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.fatigue.severity",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "You logged pelvic pain on 7 of the 7 days you tracked anything in the last 7 days.",
+      "headline": "Pelvic pain logged on 7 of 7 days you tracked anything",
+      "id": "856d60f6-ae79-5e86-9358-b2cfb7810a69",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-05-14",
+        "last": "2025-05-20",
+        "sum": "7.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Average logged pelvic pain severity was 4.0, about the same as the prior period.",
+      "headline": "Pelvic pain severity averaged 4.0 in the last 7 days",
+      "id": "e6ae926e-97cb-5dd9-ac37-a599e4fb209d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-05-14",
+        "last": "2025-05-20",
+        "sum": "28.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Average logged stress was 4.7, about the same as the prior period.",
+      "headline": "Stress averaged 4.7 in the last 7 days",
+      "id": "012ad92c-f635-5e5e-bd8f-fc0fe7dcc231",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-05-20",
+        "last": "2025-05-20",
+        "sum": "4.714286"
+      },
+      "sampleSize": 7,
+      "signalKey": "factor.stress.mean",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "You rated sleep poor on 3 of the 7 days you logged sleep in the last 7 days.",
+      "headline": "Poor sleep on 3 of 7 logged sleep days",
+      "id": "a15972a3-dbc3-5781-851a-3f922b21549a",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-05-14",
+        "last": "2025-05-20",
+        "sum": "3.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "factor.sleep.poor.frequency",
+      "window": "last7"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged fatigue on 30 of the 30 days you tracked anything in the last 30 days.",
+      "headline": "Fatigue logged on 30 of 30 days you tracked anything",
+      "id": "8ff1dd92-1f0d-54b3-b1cc-4cf7e51bd598",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-04-21",
+        "last": "2025-05-20",
+        "sum": "30.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.fatigue.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged fatigue severity was 4.7, about the same as the prior period.",
+      "headline": "Fatigue severity averaged 4.7 in the last 30 days",
+      "id": "2809e2ca-5f68-50cc-9619-9f9f30516976",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-04-21",
+        "last": "2025-05-20",
+        "sum": "141.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.fatigue.severity",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged pelvic pain on 30 of the 30 days you tracked anything in the last 30 days.",
+      "headline": "Pelvic pain logged on 30 of 30 days you tracked anything",
+      "id": "fb327c02-1c5e-5121-89cf-af3e9c36a7c6",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-04-21",
+        "last": "2025-05-20",
+        "sum": "30.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged pelvic pain severity was 4.0, about the same as the prior period.",
+      "headline": "Pelvic pain severity averaged 4.0 in the last 30 days",
+      "id": "9422cc53-ddfa-54cb-9e8d-0eeebb138b5d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-04-21",
+        "last": "2025-05-20",
+        "sum": "121.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged stress was 4.1, lower than the prior period.",
+      "headline": "Stress averaged 4.1 in the last 30 days",
+      "id": "9f44f239-6fa9-59fa-83ee-7f57172c0e98",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-05-20",
+        "last": "2025-05-20",
+        "sum": "4.100000"
+      },
+      "sampleSize": 30,
+      "signalKey": "factor.stress.mean",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "You rated sleep poor on 9 of the 30 days you logged sleep in the last 30 days.",
+      "headline": "Poor sleep on 9 of 30 logged sleep days",
+      "id": "cb391f33-c073-5022-b770-a8e60239be5a",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-04-21",
+        "last": "2025-05-20",
+        "sum": "9.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "factor.sleep.poor.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged fatigue on 90 of the 90 days you tracked anything in the last 90 days.",
+      "headline": "Fatigue logged on 90 of 90 days you tracked anything",
+      "id": "3516e19d-46e5-52d2-97b9-7806b3375ba1",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-02-20",
+        "last": "2025-05-20",
+        "sum": "90.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.fatigue.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged fatigue severity was 4.7, about the same as the prior period.",
+      "headline": "Fatigue severity averaged 4.7 in the last 90 days",
+      "id": "d60dfca3-1a74-5dac-98e5-8f52a045e836",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-02-20",
+        "last": "2025-05-20",
+        "sum": "419.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.fatigue.severity",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged pelvic pain on 90 of the 90 days you tracked anything in the last 90 days.",
+      "headline": "Pelvic pain logged on 90 of 90 days you tracked anything",
+      "id": "09afa025-8f24-513f-ab41-9cfffc5fdbff",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-02-20",
+        "last": "2025-05-20",
+        "sum": "90.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged pelvic pain severity was 4.2, lower than the prior period.",
+      "headline": "Pelvic pain severity averaged 4.2 in the last 90 days",
+      "id": "8aeb2442-d100-55db-b4cf-1d2b5f9ee826",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-02-20",
+        "last": "2025-05-20",
+        "sum": "379.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged stress was 4.3, about the same as the prior period.",
+      "headline": "Stress averaged 4.3 in the last 90 days",
+      "id": "8dd92115-653c-519a-95b1-0d5dd599f6d0",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-05-20",
+        "last": "2025-05-20",
+        "sum": "4.266667"
+      },
+      "sampleSize": 90,
+      "signalKey": "factor.stress.mean",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "You rated sleep poor on 26 of the 90 days you logged sleep in the last 90 days.",
+      "headline": "Poor sleep on 26 of 90 logged sleep days",
+      "id": "152580f4-fcb5-5063-8db1-b723a6c31b24",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-02-20",
+        "last": "2025-05-20",
+        "sum": "26.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "factor.sleep.poor.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged fatigue on 140 of the 140 days you tracked anything across all your logs.",
+      "headline": "Fatigue logged on 140 of 140 days you tracked anything",
+      "id": "5af63862-1a1e-5481-ae2b-a534ef5cc768",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 140,
+        "first": "2025-01-01",
+        "last": "2025-05-20",
+        "sum": "140.000000"
+      },
+      "sampleSize": 140,
+      "signalKey": "symptom.fatigue.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged fatigue severity was 4.8.",
+      "headline": "Fatigue severity averaged 4.8 across all your logs",
+      "id": "736b85ad-9f16-56b1-a55c-21c016bb028a",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 140,
+        "first": "2025-01-01",
+        "last": "2025-05-20",
+        "sum": "665.000000"
+      },
+      "sampleSize": 140,
+      "signalKey": "symptom.fatigue.severity",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged pelvic pain on 140 of the 140 days you tracked anything across all your logs.",
+      "headline": "Pelvic pain logged on 140 of 140 days you tracked anything",
+      "id": "d0c9fe9d-c05e-5acc-88f3-40cbe0dd521b",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 140,
+        "first": "2025-01-01",
+        "last": "2025-05-20",
+        "sum": "140.000000"
+      },
+      "sampleSize": 140,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged pelvic pain severity was 4.8.",
+      "headline": "Pelvic pain severity averaged 4.8 across all your logs",
+      "id": "69d98d51-f9f6-5dbf-a3e5-22dc4c78be50",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 140,
+        "first": "2025-01-01",
+        "last": "2025-05-20",
+        "sum": "674.000000"
+      },
+      "sampleSize": 140,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged stress was 4.2.",
+      "headline": "Stress averaged 4.2 across all your logs",
+      "id": "f852468d-0572-5230-8a84-4262cad95867",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-05-20",
+        "last": "2025-05-20",
+        "sum": "4.192857"
+      },
+      "sampleSize": 140,
+      "signalKey": "factor.stress.mean",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "You rated sleep poor on 43 of the 140 days you logged sleep across all your logs.",
+      "headline": "Poor sleep on 43 of 140 logged sleep days",
+      "id": "2a9962dd-b526-5160-bcc7-bcd4939df14d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 140,
+        "first": "2025-01-01",
+        "last": "2025-05-20",
+        "sum": "43.000000"
+      },
+      "sampleSize": 140,
+      "signalKey": "factor.sleep.poor.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Fatigue severity averaged 4.8 across 30 logged days in the 30 days before you first logged Demo medication A, and 4.4 across 30 logged days in the 30 days from that day on. Many things change over time, so this describes your log and says nothing about the medication itself.",
+      "headline": "Fatigue severity before and after you first logged Demo medication A",
+      "id": "cb5cf2c5-58d5-5d46-ab23-a84ea08db0e6",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 60,
+      "signalKey": "medication.0a0a0a0a-0000-4000-8000-00000000000a.beforeAfter",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "You marked this area on 15 of the last 30 days and on 13 of the 30 days before. The marked severity averaged 4.8 across 15 days with a severity.",
+      "headline": "Lower left side: pain logged on 15 of the last 30 days",
+      "id": "239d80d9-8071-50d7-a157-c0f3727c8c68",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 15,
+      "signalKey": "pain.lowerQuadrantLeft.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "medium",
+      "detail": "You marked this area on 11 of the last 30 days and on 7 of the 30 days before. The marked severity averaged 3.5 across 11 days with a severity.",
+      "headline": "Lower back: pain logged on 11 of the last 30 days",
+      "id": "1156f43d-c2e5-5729-a1be-30059967eaaa",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 11,
+      "signalKey": "pain.lowerBack.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "low",
+      "detail": "You marked this area on 4 of the last 30 days and on 2 of the 30 days before.",
+      "headline": "Head: pain logged on 4 of the last 30 days",
+      "id": "9fbe8745-af04-5002-9fd3-d28f171ca3c2",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 4,
+      "signalKey": "pain.head.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Average severity was 7.1 across 43 days with under 6 hours of sleep, 4.2 across 59 days with 6 to 8 hours of sleep and 2.9 across 38 days with over 8 hours of sleep. This describes your log; with this few days per group, the order can change as you log more.",
+      "headline": "Fatigue severity by hours of sleep",
+      "id": "883d37ae-898b-55f2-aa4d-efd92e4b21ab",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 140,
+      "signalKey": "sleep.hours.bands.symptom.fatigue",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Among the days you logged fatigue, its severity averaged ~3 points higher on the days you also logged poor sleep — a descriptive co-occurrence only.",
+      "headline": "Higher fatigue severity possibly associated with logging poor sleep",
+      "id": "5ca45468-e6a4-5e4a-9a36-252b592657b8",
+      "isInsufficiencyNotice": false,
+      "kind": "correlation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 140,
+      "signalKey": "correlation.sleep.poor.symptom.fatigue",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "This is a pattern in your own data, not advice — something to discuss with your clinician.",
+      "headline": "Your fatigue tends to be more intense on days with poor sleep — something you might explore.",
+      "id": "0e5b61b7-1718-5a0f-8e5e-8e140700e0d2",
+      "isInsufficiencyNotice": false,
+      "kind": "recommendation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 140,
+      "signalKey": "recommendation.sleep.poor.symptom.fatigue",
+      "window": "allTime"
+    }
+  ],
+  "name": "medication-regions-sleep"
+}

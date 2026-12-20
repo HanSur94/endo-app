@@ -14,6 +14,17 @@
 // cycle-phase factor derives ONLY from `CyclePhaseMapper`'s windows, so a suppressed/irregular stream
 // yields no phase windows → no `factor.cyclePhase.*` pair is ever tested (D-04 BY CONSTRUCTION).
 //
+// WHAT A PAIR IS (December 2026, GitHub issues #26, #27, #28, #29) — the same as in the Swift engine:
+//   • a factor, a target and a LAG: the factor on the same day, the day before, or two days before (#26).
+//     All lags sit in the SAME false-discovery family.
+//   • a factor counts as absent only when its part of the log was used that day (#27, `Factor.stateOf`).
+//   • the comparison is made WITHIN the estimated cycle phase when a cycle model exists (#27), and the
+//     p-value is exact for small samples (`CorrelationStats`).
+//   • at most ONE finding per factor and target is shown: not both arms, not several lags, and not
+//     "activity" next to a specific activity (#27).
+//   • a suppressed day has no phase label and is left out of the bleeding target (#28).
+//   • the pipeline runs once per recompute ([analyze]), with one rank pass per pair (#29).
+//
 // SINGLE SOURCE OF TRUTH: the per-pair sample floor reads [correlationMinSample] — the ONE correlation
 // floor (mirrors `HonestyGate.minSample(for: .correlation) == 10`, which lands in 17-08). No second magic
 // number. This engine does NOT touch `HonestyGate` / `InsightsEngine`.
@@ -34,6 +45,10 @@ object CorrelationEngine {
     /** The top-N strongest gate-eligible survivors emitted (D-10, A6) — caps the flood at the source. */
     const val topN: Int = 5
 
+    /** The lags a factor is tested at, in days (issue #26): the same day, the day before the target day,
+     *  two days before it. */
+    val lagDays: List<Int> = listOf(0, 1, 2)
+
     /** The per-pair sample floor (Phase 7 D-14/A1). WIRED (17-08) to `HonestyGate.minSample(CORRELATION)`
      *  — the ONE source of truth now that the gate exists. This producer self-gates at the SAME floor the
      *  gate enforces, so the gate's min-sample backstop never count-drops a valid correlation survivor. */
@@ -47,16 +62,28 @@ object CorrelationEngine {
     private const val presenceMediumFloor: Double = 0.20
     private const val presenceLargeFloor: Double = 0.35
 
-    // MARK: - The single public entry point (mirrors CyclePhaseMapper.insights EXACTLY).
+    // MARK: - Entry points.
 
     /** The `.correlation` `List<Insight>` for these snapshots as of the injected [asOf] day (never read from
-     *  the clock inside → deterministic). Maps the shared survivor pipeline to public insights. */
-    fun insights(from: List<DaySnapshot>, asOf: LocalDate): List<Insight> {
-        val result = pipeline(from = from, asOf = asOf)
-        // Issue #25: after the gated findings, the few EARLY patterns — pairs that are not there yet but
-        // clear a looser, stated bar. Worded as early, at the lowest confidence, never re-framed as a
-        // recommendation ([scoredCandidates] returns the gated survivors only).
-        return result.survivors.map { it.makeInsight() } + result.emerging.map { it.makeEmergingInsight() }
+     *  the clock inside → deterministic). */
+    fun insights(from: List<DaySnapshot>, asOf: LocalDate): List<Insight> = analyze(from, asOf, null).insights
+
+    /** ONE run of the correlation pipeline, in both shapes its consumers need (GitHub issue #29).
+     *  `InsightsEngine` calls this once per recompute and hands [findings] to `RecommendationsEngine` and
+     *  `FlareEngine`, so the pair statistics are no longer computed three times. */
+    internal class Analysis(
+        /** The `.correlation` insights: the gated findings, then the early patterns (issue #25). */
+        val insights: List<Insight>,
+        /** The gated findings as typed values, same order. Early patterns are NOT in here. */
+        val findings: List<CorrelationFinding>,
+    )
+
+    internal fun analyze(from: List<DaySnapshot>, asOf: LocalDate, suppression: Suppression? = null): Analysis {
+        val result = pipeline(from = from, asOf = asOf, explicit = suppression)
+        return Analysis(
+            insights = result.survivors.map { it.makeInsight() } + result.emerging.map { it.makeEmergingInsight() },
+            findings = result.survivors.map { it.makeFinding() },
+        )
     }
 
     // MARK: - Early patterns (GitHub issue #25)
@@ -74,68 +101,82 @@ object CorrelationEngine {
     /** The observed days the early card names as "a firmer picture". */
     const val firmerPictureDays: Int = 30
 
-    /** PACKAGE-INTERNAL typed accessor for `RecommendationsEngine` (Phase 11 / plan 07). Returns EXACTLY the
-     *  same survivors [insights] emits, in the SAME deterministic order, but as typed [CorrelationFinding]s
-     *  carrying a `direction` recovered from the SIGNED effect (`meanDiff`/`riskRatio`) — NEVER by parsing the
-     *  audited public `.correlation` copy. No public engine egress is added. */
-    internal fun scoredCandidates(from: List<DaySnapshot>, asOf: LocalDate): List<CorrelationFinding> =
-        scoredSurvivors(from = from, asOf = asOf).map { it.makeFinding() }
-
-    /** The SINGLE shared survivor pipeline (steps 0–6) feeding BOTH [insights] and [scoredCandidates]. Returns
-     *  the sorted, gate-filtered (`confidence >= LOW`), top-N survivors. The public `.correlation` behavior
-     *  stays byte-identical whichever entry point calls it. */
-    private fun scoredSurvivors(from: List<DaySnapshot>, asOf: LocalDate): List<ScoredCandidate> =
-        pipeline(from = from, asOf = asOf).survivors
+    /** PACKAGE-INTERNAL typed accessor. Returns EXACTLY the survivors [insights] emits, in the SAME order,
+     *  as typed [CorrelationFinding]s carrying a `direction` recovered from the SIGNED effect — NEVER by
+     *  parsing the audited public `.correlation` copy. */
+    internal fun scoredCandidates(
+        from: List<DaySnapshot>,
+        asOf: LocalDate,
+        suppression: Suppression? = null,
+    ): List<CorrelationFinding> = analyze(from, asOf, suppression).findings
 
     private class PipelineResult(val survivors: List<ScoredCandidate>, val emerging: List<Candidate>)
 
-    /** Steps 0–6 once, for both outputs: the gated `survivors` and the `emerging` early patterns. */
-    private fun pipeline(from: List<DaySnapshot>, asOf: LocalDate): PipelineResult {
-        // (0) DEFEND THE PACKAGE BOUNDARY (CR-01/WR-04): a caller that supplies two snapshots with the same
-        //     `day` (un-normalized dates, a repository mapping bug, a fixture) must NOT crash the pipeline.
-        //     Collapse to ONE snapshot per `day` deterministically — keep the LAST by input order
-        //     (`associateBy` is last-wins on a key collision, matching `cyclePhaseLabels`' last-write-wins
-        //     idiom so both maps agree on duplicates) — then sort by day so the whole engine sees a clean,
+    /** The pipeline once, for both outputs: the gated `survivors` and the `emerging` early patterns. */
+    private fun pipeline(from: List<DaySnapshot>, asOf: LocalDate, explicit: Suppression?): PipelineResult {
+        // (0) DEFEND THE PACKAGE BOUNDARY (CR-01/WR-04): collapse to ONE snapshot per `day` (keep the LAST
+        //     by input order), then sort by day, so every array below runs parallel to a clean,
         //     de-duplicated, ordered stream.
         val snapshots = from.associateBy { it.day }.values.sortedBy { it.day }
+        val suppression = Suppression.resolve(explicit, snapshots)
 
-        // (1) Label every day with its estimated CyclePhase via CyclePhaseMapper (reused VERBATIM, D-04/D-17).
-        //     A suppressed/irregular/under-sampled stream → [] windows → every label is null → no phase factor
-        //     is ever present → no cyclePhase pair is tested (D-04 by construction, no extra code).
-        val phaseByDay = cyclePhaseLabels(snapshots, asOf = asOf)
+        // (1) Label every day with its estimated CyclePhase via the shared cycle model (D-04/D-17).
+        //     Suppressed days, and every day of an irregular or under-sampled history, have no label.
+        val phases = cyclePhaseLabels(snapshots, suppression)
 
-        // (2) Enumerate the bounded (factor × symptomTarget) pairs (D-09); build a candidate per pair that
+        // (2) The target side of every pair, read once (#29); the stratum of every day (#27): its estimated
+        //     phase, or "no phase" for a day outside every window.
+        val table = DayTable(snapshots, suppression)
+        val phaseStrata = IntArray(snapshots.size) { index ->
+            phases[index]?.let { CyclePhase.entries.indexOf(it) + 1 } ?: 0
+        }
+        val oneStratum = IntArray(snapshots.size)
+        val strataCount = CyclePhase.entries.size + 1
+        val indexByDay = HashMap<LocalDate, Int>()
+        snapshots.forEachIndexed { index, snap -> indexByDay[snap.day] = index }
+
+        // (3) Enumerate the bounded (factor × lag × target) pairs (D-09), build a candidate per pair that
         //     clears the sample floor + per-group minimum. Defer FDR + confidence (need ALL p-values first).
-        val factors = enumerateFactors(phaseByDay = phaseByDay)
+        val factors = enumerateFactors(anyPhaseLabel = phases.any { it != null })
         val candidates = mutableListOf<Candidate>()
 
         for (factor in factors) {
-            // The per-day observed state for this factor (UNOBSERVED = excluded from both groups). `snapshots`
-            // is already de-duplicated (step 0), so no collision can occur here.
-            val stateByDay: Map<LocalDate, FactorState> = snapshots.associate { snap ->
-                snap.day to Factor.stateOf(factor, snap, phaseByDay[snap.day])
-            }
+            val sameDay = List(snapshots.size) { index -> Factor.stateOf(factor, snapshots[index], phases[index]) }
+            // A cycle-phase factor IS the stratum, so it is compared across the whole history, and it has
+            // no lag (the phase of the day before is nearly always the same phase).
+            val isPhaseFactor = factor is Factor.CyclePhaseFactor
+            val strata = if (isPhaseFactor) oneStratum else phaseStrata
 
-            // Severity arm + presence arm, per symptom; bleeding presence arm (OQ3). Sorted for determinism.
-            // Excluded pairs are skipped BEFORE they become candidates, so they neither surface nor count
-            // toward the number of tests the FDR step corrects for.
-            for (symptom in SymptomType.entries) {
-                if (isExcludedPair(factor, symptom)) continue
-                severityCandidate(factor, symptom, snapshots, stateByDay)?.let { candidates.add(it) }
-                presenceCandidate(factor, PresenceTarget.Symptom(symptom), snapshots, stateByDay)?.let { candidates.add(it) }
-            }
-            if (!isExcludedPair(factor, null)) {
-                presenceCandidate(factor, PresenceTarget.Bleeding, snapshots, stateByDay)?.let { candidates.add(it) }
+            for (lag in if (isPhaseFactor) listOf(0) else lagDays) {
+                // The factor's state `lag` days before each target day; a day without a snapshot that many
+                // days earlier is unobserved for this lag.
+                val states = if (lag == 0) sameDay else List(snapshots.size) { index ->
+                    indexByDay[snapshots[index].day.minusDays(lag.toLong())]?.let { sameDay[it] } ?: FactorState.UNOBSERVED
+                }
+                val pair = PairContext(factor, lag, states, strata, strataCount)
+
+                // Severity arm + presence arm, per symptom; bleeding presence arm (OQ3). Excluded pairs are
+                // skipped BEFORE they become candidates, so they neither surface nor count toward the
+                // number of tests the FDR step corrects for.
+                for (symptom in SymptomType.entries) {
+                    if (isExcludedPair(factor, symptom)) continue
+                    severityCandidate(pair, symptom, table)?.let { candidates.add(it) }
+                    presenceCandidate(pair, PresenceTarget.Symptom(symptom), table)?.let { candidates.add(it) }
+                }
+                if (!isExcludedPair(factor, null)) {
+                    presenceCandidate(pair, PresenceTarget.Bleeding, table)?.let { candidates.add(it) }
+                }
             }
         }
 
         if (candidates.isEmpty()) return PipelineResult(emptyList(), emptyList())
 
-        // (3) Collect ALL K p-values and run BH-FDR ONCE over the full candidate set (NEVER per-pair).
+        // (4) Collect ALL K p-values and run BH-FDR ONCE over the full candidate set (NEVER per-pair).
+        //     Every lag of every pair is in this one family (#26).
         val pValues = candidates.map { it.pValue }
         val passingIndices = CorrelationStats.benjaminiHochbergPasses(pValues, q = fdrQ)
 
-        // (4) Map each candidate to its InsightConfidence via the three-AND gate (effect floor, n, FDR).
+        // (5) Map each candidate to its InsightConfidence via the three-AND gate (effect floor, n, FDR).
         val scored = candidates.mapIndexed { idx, candidate ->
             val confidence = CorrelationStats.confidence(
                 effectMag = candidate.effectMagnitude,
@@ -148,7 +189,7 @@ object CorrelationEngine {
             ScoredCandidate(candidate = candidate, confidence = confidence)
         }
 
-        // (5) Deterministic order: confidence desc, effectMag desc, pairedDays desc, signalKey asc.
+        // (6) Deterministic order: confidence desc, effectMag desc, pairedDays desc, signalKey asc.
         val sorted = scored.sortedWith(
             compareByDescending<ScoredCandidate> { it.confidence }
                 .thenByDescending { it.candidate.effectMagnitude }
@@ -156,18 +197,20 @@ object CorrelationEngine {
                 .thenBy { it.candidate.signalKey },
         )
 
-        // (6) Emit ONLY the top-5 surviving candidates whose confidence >= LOW. Below-gate (`NONE`) pairs are
-        //     NOT emitted at all — so "the engine surfaces zero false positives" is direct and the top-N cap
-        //     is over gate-ELIGIBLE survivors only (a withheld `NONE` never occupies a slot).
-        val survivors = sorted
-            .filter { it.confidence >= InsightConfidence.LOW }
-            .take(topN)
+        // (7) Emit ONLY the top-5 surviving candidates whose confidence >= LOW, ONE per factor and target
+        //     (#27): the strongest of its arms and lags, in the order above.
+        val shown = ShownPairs()
+        val survivors = mutableListOf<ScoredCandidate>()
+        for (entry in sorted) {
+            if (survivors.size >= topN) break
+            if (entry.confidence < InsightConfidence.LOW) continue
+            if (shown.claim(entry.candidate)) survivors.add(entry)
+        }
 
-        // (7) Early patterns (issue #25): pairs the gate withheld that still have a medium effect and clear
-        //     the looser `emergingQ` over the SAME family of tests, while the data is young. A pair already
-        //     shown as a finding (by either arm) is not repeated as an early pattern.
+        // (8) Early patterns (issue #25): pairs the gate withheld that still have a medium effect and clear
+        //     the looser `emergingQ` over the SAME family of tests, while the data is young. A factor and
+        //     target already shown (by any arm or lag) is not repeated as an early pattern.
         val emergingPasses = CorrelationStats.benjaminiHochbergPasses(pValues, q = emergingQ)
-        val namedPairs = survivors.map { it.candidate.pairName }.toMutableSet()
         val emerging = mutableListOf<Candidate>()
         val eligible = candidates
             .filterIndexed { idx, c ->
@@ -181,35 +224,52 @@ object CorrelationEngine {
             )
         for (candidate in eligible) {
             if (emerging.size >= emergingTopN) break
-            if (namedPairs.add(candidate.pairName)) emerging.add(candidate)
+            if (shown.claim(candidate)) emerging.add(candidate)
         }
         return PipelineResult(survivors, emerging)
     }
 
+    // MARK: - One finding per factor and target (GitHub issue #27).
+
+    /** Which (factor, target) pairs already have a card. The severity and the presence arm of a pair, and
+     *  its three lags, are ONE pair. "Any activity" and a specific activity for the same target are the
+     *  same statement at two levels of detail, so only the first of them is shown. */
+    private class ShownPairs {
+        private val taken = HashSet<String>()
+
+        /** `true` (and the pair is recorded) when no card for this factor and target exists yet. */
+        fun claim(candidate: Candidate): Boolean {
+            val own = "${candidate.factorKey}|${candidate.targetKey}"
+            if (own in taken) return false
+            val anyActivity = Factor.ActivityPresent.key
+            val marker = "activity.*"
+            val isAnyActivity = candidate.factorKey == anyActivity
+            val isSpecificActivity = !isAnyActivity && candidate.factorKey.startsWith("activity.")
+            if (isAnyActivity && "$marker|${candidate.targetKey}" in taken) return false
+            if (isSpecificActivity && "$anyActivity|${candidate.targetKey}" in taken) return false
+            taken.add(own)
+            if (isSpecificActivity) taken.add("$marker|${candidate.targetKey}")
+            return true
+        }
+    }
+
     // MARK: - (1) Cycle-phase labelling — reuse CyclePhaseMapper's windows VERBATIM (D-04/D-17).
 
-    /** Per-day estimated `CyclePhase?` label. Re-derives runs/starts/gaps/median/spread the SAME way
-     *  `CyclePhaseMapper.insights` does, then labels each day via `phase(day, windows)`. Suppressed/irregular/
-     *  under-sampled → [] windows → every label is `null` → no phase factor (D-04). A day present in the map
-     *  with a `null` value means "outside any window"; a non-null value means "labelled in that phase". */
-    private fun cyclePhaseLabels(snapshots: List<DaySnapshot>, asOf: LocalDate): Map<LocalDate, CyclePhase?> {
-        val labels = HashMap<LocalDate, CyclePhase?>()
-        for (snap in snapshots) labels[snap.day] = null // default: outside any window
-
-        // Suppressed / irregular / under-sampled → no model → every label stays null (D-04).
-        val windows = CyclePhaseMapper.cycleModel(snapshots)?.windows ?: return labels
-        if (windows.isEmpty()) return labels
-
-        for (snap in snapshots) labels[snap.day] = CyclePhaseMapper.phase(snap.day, windows)
-        return labels
+    /** The estimated `CyclePhase?` of every snapshot day (parallel to `snapshots`), from the shared
+     *  `CyclePhaseMapper.cycleModel`. Suppressed/irregular/under-sampled → no windows → every label is
+     *  `null` → no phase factor (D-04). */
+    private fun cyclePhaseLabels(snapshots: List<DaySnapshot>, suppression: Suppression): List<CyclePhase?> {
+        val windows = CyclePhaseMapper.cycleModel(snapshots, suppression)?.windows
+            ?: return List(snapshots.size) { null }
+        return snapshots.map { CyclePhaseMapper.phase(it.day, windows) }
     }
 
     // MARK: - Pairs that are never tested (mirrors Swift `isExcludedPair`).
 
     /** `true` for a (factor, target) pair whose association says nothing the user does not already know, or
-     *  that reads backwards. `symptom == null` is the bleeding target.
+     *  that reads backwards. `symptom == null` is the bleeding target. The rule holds at every lag.
      *    - medication / as-needed pain relief × anything: people take them BECAUSE of the symptom, so a
-     *      same-day co-occurrence would read as "pain is higher on days with pain relief".
+     *      co-occurrence would read as "pain is higher on days with pain relief".
      *    - low mood (the factor) × low mood (the symptom): the same thing logged twice.
      *    - any cycle phase × bleeding: the phases are derived from the bleeding days.
      *    - menstrual phase × period pain: period pain is pain during the period by definition. */
@@ -225,7 +285,7 @@ object CorrelationEngine {
 
     /** The bounded factor families (07-RESEARCH §1). The cycle-phase family is included ONLY if at least one
      *  day carries a non-null phase label (suppressed/irregular → none → no phase pairs tested, D-04). */
-    private fun enumerateFactors(phaseByDay: Map<LocalDate, CyclePhase?>): List<Factor> {
+    private fun enumerateFactors(anyPhaseLabel: Boolean): List<Factor> {
         val factors = mutableListOf<Factor>()
         factors += FoodTag.entries.map { Factor.Food(it) }
         factors += Factor.ActivityPresent
@@ -237,7 +297,6 @@ object CorrelationEngine {
         factors += Factor.PrnTaken
 
         // Cycle-phase factors only when SOME day has a phase label (D-04 by construction).
-        val anyPhaseLabel = phaseByDay.values.any { it != null }
         if (anyPhaseLabel) factors += CyclePhase.entries.map { Factor.CyclePhaseFactor(it) }
 
         // Deterministic key order (Pitfall 4) — sort the whole set by stable key before testing.
@@ -259,39 +318,59 @@ object CorrelationEngine {
         }
     }
 
-    /** Severity arm: Cliff's δ + mean-diff + Mann–Whitney p over the two groups of non-null severities for
-     *  `symptom`, split by the factor's observed state. Null severities are EXCLUDED (absence ≠ 0). */
-    private fun severityCandidate(
-        factor: Factor,
-        symptom: SymptomType,
-        snapshots: List<DaySnapshot>,
-        stateByDay: Map<LocalDate, FactorState>,
-    ): Candidate? {
-        val present = mutableListOf<Double>()
-        val absent = mutableListOf<Double>()
-        for (snap in snapshots) {
-            val state = stateByDay[snap.day] ?: continue
-            if (state == FactorState.UNOBSERVED) continue
-            // ONE OBSERVATION PER DAY (WR-02): a day may carry more than one SymptomPoint of the same type;
-            // appending each would inflate `n`/`sampleSize` past the observed-day count and violate Mann–
-            // Whitney's independence assumption. Reduce the day to ONE value (the max recorded severity) so
-            // `n` counts DAYS. Null severities are excluded (absence ≠ 0).
-            val daySeverities = snap.symptoms.filter { it.type == symptom }.mapNotNull { it.severity }
-            val s = daySeverities.maxOrNull() ?: continue
-            if (state == FactorState.PRESENT) present.add(s.toDouble()) else absent.add(s.toDouble())
+    /** The factor side of a pair: the factor, its lag, its state on (or before) every target day, and the
+     *  stratum of every target day. */
+    private class PairContext(
+        val factor: Factor,
+        val lag: Int,
+        val states: List<FactorState>,
+        val strata: IntArray,
+        val strataCount: Int,
+    ) {
+        /** `food.dairy`, or `food.dairy.lag1` for the day before. */
+        val keyFragment: String get() = if (lag == 0) factor.key else "${factor.key}.lag$lag"
+    }
+
+    /** Severity arm: Cliff's δ + mean difference + rank-test p over the two groups of non-null severities
+     *  for `symptom`, split by the factor's observed state and compared within each stratum. Null
+     *  severities are EXCLUDED (absence ≠ 0): this arm speaks about the days the symptom was logged with a
+     *  severity, and its copy says so. */
+    private fun severityCandidate(pair: PairContext, symptom: SymptomType, table: DayTable): Candidate? {
+        val severities = table.severity[symptom] ?: return null // never logged with a severity
+        val present = List(pair.strataCount) { mutableListOf<Double>() }
+        val absent = List(pair.strataCount) { mutableListOf<Double>() }
+        for (index in pair.states.indices) {
+            // ONE OBSERVATION PER DAY (WR-02): `DayTable` already reduced a day to its max recorded severity.
+            val s = severities[index] ?: continue
+            when (pair.states[index]) {
+                FactorState.PRESENT -> present[pair.strata[index]].add(s)
+                FactorState.ABSENT -> absent[pair.strata[index]].add(s)
+                FactorState.UNOBSERVED -> {}
+            }
         }
-        val pairedDays = present.size + absent.size
-        if (!passesSampleFloor(pairedDays = pairedDays, present = present.size, absent = absent.size)) return null
-        val delta = CorrelationStats.cliffsDelta(present = present, absent = absent) ?: return null
-        val meanDiff = CorrelationStats.meanDifference(present = present, absent = absent) ?: return null
-        val p = CorrelationStats.mannWhitneyP(present = present, absent = absent)
+        // Only strata with BOTH groups can compare anything; the others leave the pair.
+        val strata = (0 until pair.strataCount).mapNotNull { k ->
+            if (present[k].isEmpty() || absent[k].isEmpty()) null else CorrelationStats.RankStratum(present[k], absent[k])
+        }
+        val presentDays = strata.sumOf { it.present.size }
+        val absentDays = strata.sumOf { it.absent.size }
+        val pairedDays = presentDays + absentDays
+        if (!passesSampleFloor(pairedDays = pairedDays, present = presentDays, absent = absentDays)) return null
+        // Issue #29: ONE rank pass per stratum gives both Cliff's δ and the p-value.
+        val ranks = CorrelationStats.stratifiedRanks(strata) ?: return null
+        val meanDiff = CorrelationStats.stratifiedMeanDifference(strata) ?: return null
+        val p = CorrelationStats.stratifiedRankP(strata)
 
         return Candidate(
-            signalKey = "correlation.${factor.key}.symptom.${symptom.raw}",
-            factorLabel = factor.displayLabel,
+            signalKey = "correlation.${pair.keyFragment}.symptom.${symptom.raw}",
+            factorKey = pair.factor.key,
+            targetKey = "symptom.${symptom.raw}",
+            lag = pair.lag,
+            withinPhase = strata.size > 1,
+            factorLabel = pair.factor.displayLabel,
             targetLabel = CyclePhaseMapper.displayName(symptom),
             arm = Arm.Severity(meanDiff = meanDiff),
-            effectMagnitude = abs(delta),
+            effectMagnitude = abs(ranks.delta),
             pairedDays = pairedDays,
             pValue = p,
             mediumFloor = severityMediumFloor,
@@ -299,36 +378,48 @@ object CorrelationEngine {
         )
     }
 
-    /** Presence arm: a 2×2 over paired/observed days → RD + RR + Fisher p. The target is "logged that day". */
-    private fun presenceCandidate(
-        factor: Factor,
-        target: PresenceTarget,
-        snapshots: List<DaySnapshot>,
-        stateByDay: Map<LocalDate, FactorState>,
-    ): Candidate? {
-        var a = 0
-        var b = 0
-        var c = 0
-        var d = 0 // a: factor+ & target+, b: factor+ & target-, c: factor- & target+, d: factor- & target-
-        for (snap in snapshots) {
-            val state = stateByDay[snap.day] ?: continue
-            if (state == FactorState.UNOBSERVED) continue
-            val targetPresent = when (target) {
-                is PresenceTarget.Symptom -> snap.symptoms.any { it.type == target.type }
-                is PresenceTarget.Bleeding -> snap.flow != null
+    /** Presence arm: a 2×2 per stratum over observed days → risk difference + risk ratio + exact p. The
+     *  target is "logged that day". */
+    private fun presenceCandidate(pair: PairContext, target: PresenceTarget, table: DayTable): Candidate? {
+        val logged: BooleanArray
+        val observed: BooleanArray?
+        when (target) {
+            is PresenceTarget.Symptom -> {
+                // A symptom that was never logged is still a tested pair (all-false column): it stays in
+                // the family of tests the false-discovery step corrects for.
+                logged = table.logged[target.type] ?: table.neverLogged
+                observed = null
             }
-            when {
-                state == FactorState.PRESENT && targetPresent -> a += 1
-                state == FactorState.PRESENT && !targetPresent -> b += 1
-                state == FactorState.ABSENT && targetPresent -> c += 1
-                state == FactorState.ABSENT && !targetPresent -> d += 1
+            is PresenceTarget.Bleeding -> {
+                logged = table.bleeding
+                observed = table.bleedingObserved // a suppressed day says nothing about bleeding (#28)
             }
         }
-        val pairedDays = a + b + c + d
-        if (!passesSampleFloor(pairedDays = pairedDays, present = a + b, absent = c + d)) return null
-        val rd = CorrelationStats.riskDifference(a = a, b = b, c = c, d = d) ?: return null
-        val rr = CorrelationStats.riskRatio(a = a, b = b, c = c, d = d)
-        val p = CorrelationStats.fisherExactTwoTailed(a = a, b = b, c = c, d = d)
+        // a: factor+ & target+, b: factor+ & target-, c: factor- & target+, d: factor- & target-
+        val a = IntArray(pair.strataCount)
+        val b = IntArray(pair.strataCount)
+        val c = IntArray(pair.strataCount)
+        val d = IntArray(pair.strataCount)
+        for (index in pair.states.indices) {
+            if (observed != null && !observed[index]) continue
+            val k = pair.strata[index]
+            when (pair.states[index]) {
+                FactorState.PRESENT -> if (logged[index]) a[k] += 1 else b[k] += 1
+                FactorState.ABSENT -> if (logged[index]) c[k] += 1 else d[k] += 1
+                FactorState.UNOBSERVED -> {}
+            }
+        }
+        val strata = (0 until pair.strataCount).mapNotNull { k ->
+            val t = CorrelationStats.TableStratum(a[k], b[k], c[k], d[k])
+            if (t.factorDays > 0 && t.otherDays > 0) t else null
+        }
+        val presentDays = strata.sumOf { it.factorDays }
+        val absentDays = strata.sumOf { it.otherDays }
+        val pairedDays = presentDays + absentDays
+        if (!passesSampleFloor(pairedDays = pairedDays, present = presentDays, absent = absentDays)) return null
+        val rd = CorrelationStats.stratifiedRiskDifference(strata) ?: return null
+        val rr = CorrelationStats.stratifiedRiskRatio(strata)
+        val p = CorrelationStats.stratifiedExactTableP(strata)
 
         val targetLabel = when (target) {
             is PresenceTarget.Symptom -> CyclePhaseMapper.displayName(target.type)
@@ -336,8 +427,12 @@ object CorrelationEngine {
         }
 
         return Candidate(
-            signalKey = "correlation.${factor.key}.${target.keyFragment}",
-            factorLabel = factor.displayLabel,
+            signalKey = "correlation.${pair.keyFragment}.${target.keyFragment}",
+            factorKey = pair.factor.key,
+            targetKey = target.keyFragment,
+            lag = pair.lag,
+            withinPhase = strata.size > 1,
+            factorLabel = pair.factor.displayLabel,
             targetLabel = targetLabel,
             arm = Arm.Presence(riskRatio = rr),
             effectMagnitude = abs(rd),
@@ -383,7 +478,49 @@ object CorrelationEngine {
         /** `true` when the finding is about HOW OFTEN the target was logged (the presence arm), `false`
          *  when it is about how strong it was. The recommendation wording follows it (issue #24). */
         val isPresence: Boolean = false,
+        /** How many days before the target day the factor was logged (issue #26). The recommendation copy
+         *  and the flare card speak about the same day, so they use the findings with `0` only. */
+        val lagDays: Int = 0,
     )
+
+    // MARK: - Per-day target arrays (GitHub issue #29).
+
+    /** The target side of every pair, read from the snapshots once. All arrays run parallel to the
+     *  de-duplicated, day-sorted snapshot list. */
+    internal class DayTable(snapshots: List<DaySnapshot>, suppression: Suppression = Suppression.none) {
+        /** The day's severity for a symptom (the max, when the day carries the symptom more than once),
+         *  `null` when it was not logged with a severity. Only symptoms with a severity have a column. */
+        val severity: Map<SymptomType, Array<Double?>>
+
+        /** Whether the symptom was logged that day. Only symptoms logged at least once have a column. */
+        val logged: Map<SymptomType, BooleanArray>
+
+        /** Whether bleeding was logged that day. */
+        val bleeding: BooleanArray = BooleanArray(snapshots.size) { snapshots[it].flow != null }
+
+        /** `false` on a suppressed day: the day is left out of the bleeding target (issue #28). */
+        val bleedingObserved: BooleanArray =
+            BooleanArray(snapshots.size) { suppression.isEmpty || !suppression.contains(snapshots[it].day) }
+
+        /** An all-`false` column, for a symptom that was never logged. */
+        val neverLogged: BooleanArray = BooleanArray(snapshots.size)
+
+        init {
+            val severity = HashMap<SymptomType, Array<Double?>>()
+            val logged = HashMap<SymptomType, BooleanArray>()
+            snapshots.forEachIndexed { index, snap ->
+                for (point in snap.symptoms) {
+                    logged.getOrPut(point.type) { BooleanArray(snapshots.size) }[index] = true
+                    val s = point.severity ?: continue
+                    val column = severity.getOrPut(point.type) { arrayOfNulls(snapshots.size) }
+                    val value = s.toDouble()
+                    column[index] = maxOf(column[index] ?: value, value)
+                }
+            }
+            this.severity = severity
+            this.logged = logged
+        }
+    }
 
     // MARK: - Candidate value types.
 
@@ -412,6 +549,14 @@ object CorrelationEngine {
      *  (severity) or |RD| (presence); `pValue` feeds the single BH-FDR pass. */
     private data class Candidate(
         val signalKey: String,
+        /** `Factor.key`, without the lag. */
+        val factorKey: String,
+        /** `symptom.<raw>` or `bleeding`. */
+        val targetKey: String,
+        /** Days between the factor and the target day (0, 1 or 2). */
+        val lag: Int,
+        /** `true` when more than one cycle-phase stratum was compared. */
+        val withinPhase: Boolean,
         val factorLabel: String,
         val targetLabel: String,
         val arm: Arm,
@@ -421,21 +566,19 @@ object CorrelationEngine {
         val mediumFloor: Double,
         val largeFloor: Double,
     ) {
-        /** The factor and target, whichever arm tested them. */
-        val pairName: String get() = "$factorLabel\u001F$targetLabel"
-
         /** The EARLY-pattern card (issue #25): says what was seen, on how many days, that it may fade, and
          *  how many more days give a firmer picture. Lowest confidence; its own signal key, so dismissing
          *  the early card does not hide a later gated finding. */
         fun makeEmergingInsight(): Insight {
             val target = targetLabel.lowercase()
+            val whenLogged = LagCopy.whenLogged(lag, factorLabel)
             val headline = when (val a = arm) {
                 is Arm.Severity ->
-                    if (a.meanDiff.isFinite() && a.meanDiff < 0) "Early pattern: lower $target severity on days you logged $factorLabel"
-                    else "Early pattern: higher $target severity on days you logged $factorLabel"
+                    if (a.meanDiff.isFinite() && a.meanDiff < 0) "Early pattern: lower $target severity $whenLogged"
+                    else "Early pattern: higher $target severity $whenLogged"
                 is Arm.Presence ->
-                    if (a.direction == RecommendationDirection.BENEFICIAL) "Early pattern: $target logged less often on days you logged $factorLabel"
-                    else "Early pattern: $target logged more often on days you logged $factorLabel"
+                    if (a.direction == RecommendationDirection.BENEFICIAL) "Early pattern: $target logged less often $whenLogged"
+                    else "Early pattern: $target logged more often $whenLogged"
             }
             val remaining = firmerPictureDays - pairedDays
             var detail = "Based on $pairedDays observed days so far \u2014 too few to be sure, and it may fade as you log more."
@@ -454,6 +597,27 @@ object CorrelationEngine {
         }
     }
 
+    /** The words for WHEN the factor was logged, relative to the target day (issue #26). Descriptive only:
+     *  "the day after you logged …" says what the log shows, not what the factor did. English only for
+     *  now; every sentence part is built here so a translation has one place to go. */
+    private object LagCopy {
+        fun whenLogged(lag: Int, factor: String): String = when (lag) {
+            0 -> "on days you logged $factor"
+            1 -> "the day after you logged $factor"
+            else -> "two days after you logged $factor"
+        }
+
+        /** Appended to a headline that ends in the factor. */
+        fun headlineSuffix(lag: Int): String = when (lag) {
+            0 -> ""
+            1 -> " the day before"
+            else -> " two days before"
+        }
+
+        /** The sentence added when the comparison was made within the estimated cycle phase (#27). */
+        const val withinPhase: String = " Compared within the same estimated cycle phase."
+    }
+
     /** A candidate with its computed `InsightConfidence` (`NONE` ⇒ withheld, never emitted). */
     private data class ScoredCandidate(val candidate: Candidate, val confidence: InsightConfidence) {
 
@@ -463,8 +627,10 @@ object CorrelationEngine {
         fun makeInsight(): Insight {
             val factorLabel = candidate.factorLabel
             val targetLabel = candidate.targetLabel
+            val lag = candidate.lag
+            val suffix = LagCopy.headlineSuffix(lag)
             val headline: String
-            val detail: String
+            var detail: String
 
             when (val arm = candidate.arm) {
                 is Arm.Severity -> {
@@ -479,18 +645,42 @@ object CorrelationEngine {
                     } else {
                         "slightly $word" // a consistent but small difference: never print "~0 points"
                     }
-                    headline = "${if (lower) "Lower" else "Higher"} ${targetLabel.lowercase()} severity possibly associated with logging $factorLabel"
-                    detail = "On the days you logged $factorLabel, ${targetLabel.lowercase()} severity averaged " +
-                        "$amount than on other observed days — a descriptive co-occurrence only."
+                    headline = "${if (lower) "Lower" else "Higher"} ${targetLabel.lowercase()} severity possibly associated with logging $factorLabel$suffix"
+                    // Issue #27: this arm only knows the days the symptom was logged with a severity, and
+                    // the sentence says so instead of comparing with "other observed days".
+                    val whenLogged = when (lag) {
+                        0 -> "on the days you also logged $factorLabel"
+                        1 -> "the day after you logged $factorLabel"
+                        else -> "two days after you logged $factorLabel"
+                    }
+                    detail = "Among the days you logged ${targetLabel.lowercase()}, its severity averaged " +
+                        "$amount $whenLogged — a descriptive co-occurrence only."
                 }
 
                 is Arm.Presence -> {
                     val rr = arm.riskRatio
-                    headline = "${targetLabel.capitalizedLikeSwift()} possibly associated with logging $factorLabel"
+                    headline = "${targetLabel.capitalizedLikeSwift()} possibly associated with logging $factorLabel$suffix"
+                    // Where the sentence places the factor: same day, the day after, two days after.
+                    val whenLogged: String
+                    val never: String
+                    when (lag) {
+                        0 -> {
+                            whenLogged = "on the days you logged $factorLabel"
+                            never = "on any of the days you logged $factorLabel"
+                        }
+                        1 -> {
+                            whenLogged = "the day after you logged $factorLabel"
+                            never = "on any of the days right after you logged $factorLabel"
+                        }
+                        else -> {
+                            whenLogged = "two days after you logged $factorLabel"
+                            never = "on any of the days two days after you logged $factorLabel"
+                        }
+                    }
                     if (rr != null && rr.isFinite() && rr == 0.0) {
                         // Never logged on the factor days: say exactly that.
-                        detail = "You did not log ${targetLabel.lowercase()} on any of the days you logged " +
-                            "$factorLabel, across ${candidate.pairedDays} observed days — a descriptive co-occurrence only."
+                        detail = "You did not log ${targetLabel.lowercase()} $never, " +
+                            "across ${candidate.pairedDays} observed days — a descriptive co-occurrence only."
                     } else {
                         val liftPhrase: String = if (rr != null && rr.isFinite()) {
                             val times = (rr * 10).roundedAwayFromZero() / 10
@@ -498,11 +688,12 @@ object CorrelationEngine {
                         } else {
                             "more often" // no finite ratio: not logged at all on the other observed days
                         }
-                        detail = "You logged ${targetLabel.lowercase()} $liftPhrase on the days you logged " +
-                            "$factorLabel, across ${candidate.pairedDays} observed days — a descriptive co-occurrence only."
+                        detail = "You logged ${targetLabel.lowercase()} $liftPhrase $whenLogged, " +
+                            "across ${candidate.pairedDays} observed days — a descriptive co-occurrence only."
                     }
                 }
             }
+            if (candidate.withinPhase) detail += LagCopy.withinPhase
 
             return Insight.derived(
                 kind = InsightKind.CORRELATION,
@@ -528,11 +719,12 @@ object CorrelationEngine {
             effectMagnitude = candidate.effectMagnitude,
             direction = candidate.arm.direction,
             isPresence = candidate.arm is Arm.Presence,
+            lagDays = candidate.lag,
         )
 
         private fun formatLift(value: Double): String =
             if (value == value.roundedAwayFromZero()) value.toInt().toString()
-            else String.format(Locale.ROOT, "%.1f", value)
+            else TrendsEngine.format(value)
     }
 }
 

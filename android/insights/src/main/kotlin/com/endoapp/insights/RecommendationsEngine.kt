@@ -44,15 +44,26 @@ object RecommendationsEngine {
 
     /** Re-frame the typed `CorrelationEngine.scoredCandidates(...)` survivors into top-N (<= [topN])
      *  direction-aware, non-prescriptive `.recommendation` Insights. NO re-derived statistics (D-01). */
-    fun recommendations(from: List<DaySnapshot>, asOf: LocalDate): List<Insight> {
-        // HONEST ABSENCE FOR A SUPPRESSED USER (D-08/SC3): a user who has turned insight derivation OFF (any
-        // `suppressed` snapshot) gets ZERO recommendations — the most prescriptive-adjacent surface is MORE
-        // conservative than raw correlations. Never fabricate a "do this" for a suppressed user.
-        if (from.any { it.suppressed }) return emptyList()
+    fun recommendations(from: List<DaySnapshot>, asOf: LocalDate): List<Insight> =
+        recommendations(from, asOf, null, null)
+
+    internal fun recommendations(
+        from: List<DaySnapshot>,
+        asOf: LocalDate,
+        precomputed: List<CorrelationEngine.CorrelationFinding>?,
+        suppression: Suppression?,
+    ): List<Insight> {
+        // Issue #28: suppression is no longer a switch that removes every recommendation. A suppressed day
+        // carries no cycle or bleeding information (the correlation engine leaves it out of the bleeding
+        // target and gives it no phase label); the symptom findings stay, and so do the recommendations
+        // built on them.
 
         // The typed survivors — ALREADY gate-filtered, deterministically sorted, top-N-by-correlation. The
         // recommendation engine runs NO statistics; it only re-frames these (D-01).
-        val findings = CorrelationEngine.scoredCandidates(from = from, asOf = asOf)
+        // Issue #29: `InsightsEngine` passes the findings of its ONE correlation run.
+        // Issue #26: the templates say "on days with …", so only same-day findings are re-framed.
+        val findings = (precomputed ?: CorrelationEngine.scoredCandidates(from = from, asOf = asOf, suppression = suppression))
+            .filter { it.lagDays == 0 }
 
         // Honest absence by omission: an Insight is ONLY ever produced by mapping a REAL surviving finding —
         // never appended outside this. Sparse/flood → no findings → [].

@@ -1,0 +1,271 @@
+{
+  "insights": [
+    {
+      "confidence": "high",
+      "detail": "Headache severity averaged 2.9, down from 3.9.",
+      "headline": "What changed in the last 30 days",
+      "id": "ac8bc35e-6554-5579-ae19-2f2b7ff9c508",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "summary.changes",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Across 150 logged days, half of your readings were between 2 and 5; the lowest was 1 and the highest 7.",
+      "headline": "Headache: your usual severity is around 2",
+      "id": "b907dc4d-db97-5bbd-8bbb-43d3e16928d5",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 150,
+        "first": "2025-01-01",
+        "last": "2025-05-30",
+        "sum": "456.000000"
+      },
+      "sampleSize": 150,
+      "signalKey": "symptom.headache.baseline",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Average severity was 3.7 across 22 Fridays and 2.5 across 22 Wednesdays. With this few days per weekday, the order can change as you log more.",
+      "headline": "Headache: highest on Fridays, lowest on Wednesdays so far",
+      "id": "60af39f8-6200-564d-8c47-b5a029f267e2",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 150,
+      "signalKey": "symptom.headache.weekday",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "You logged headache on 7 of the 7 days you tracked anything in the last 7 days.",
+      "headline": "Headache logged on 7 of 7 days you tracked anything",
+      "id": "ad6411a1-3e30-55e2-b3d4-17a88cdaf1fa",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-05-24",
+        "last": "2025-05-30",
+        "sum": "7.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.headache.frequency",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Average logged headache severity was 2.4, lower than the prior period.",
+      "headline": "Headache severity averaged 2.4 in the last 7 days",
+      "id": "3ed7d9d4-3361-5de0-8cd9-0bc846220d9c",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-05-24",
+        "last": "2025-05-30",
+        "sum": "17.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.headache.severity",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Average logged stress was 5.3, about the same as the prior period.",
+      "headline": "Stress averaged 5.3 in the last 7 days",
+      "id": "012ad92c-f635-5e5e-bd8f-fc0fe7dcc231",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-05-30",
+        "last": "2025-05-30",
+        "sum": "5.285714"
+      },
+      "sampleSize": 7,
+      "signalKey": "factor.stress.mean",
+      "window": "last7"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged headache on 30 of the 30 days you tracked anything in the last 30 days.",
+      "headline": "Headache logged on 30 of 30 days you tracked anything",
+      "id": "930df2fa-330c-550f-b958-eb8746ad72a1",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-05-01",
+        "last": "2025-05-30",
+        "sum": "30.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.headache.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged headache severity was 2.9, lower than the prior period.",
+      "headline": "Headache severity averaged 2.9 in the last 30 days",
+      "id": "3cb4d013-7569-5ad3-aec6-476666fbde7e",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-05-01",
+        "last": "2025-05-30",
+        "sum": "86.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.headache.severity",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged stress was 4.7, about the same as the prior period.",
+      "headline": "Stress averaged 4.7 in the last 30 days",
+      "id": "9f44f239-6fa9-59fa-83ee-7f57172c0e98",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-05-30",
+        "last": "2025-05-30",
+        "sum": "4.666667"
+      },
+      "sampleSize": 30,
+      "signalKey": "factor.stress.mean",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged headache on 90 of the 90 days you tracked anything in the last 90 days.",
+      "headline": "Headache logged on 90 of 90 days you tracked anything",
+      "id": "b94f9300-4251-5733-8b29-904fb7904149",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-03-02",
+        "last": "2025-05-30",
+        "sum": "90.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.headache.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged headache severity was 3.4, higher than the prior period.",
+      "headline": "Headache severity averaged 3.4 in the last 90 days",
+      "id": "7a0d3f08-ea53-58ba-94b4-737533176587",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-03-02",
+        "last": "2025-05-30",
+        "sum": "308.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.headache.severity",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged stress was 4.4, about the same as the prior period.",
+      "headline": "Stress averaged 4.4 in the last 90 days",
+      "id": "8dd92115-653c-519a-95b1-0d5dd599f6d0",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-05-30",
+        "last": "2025-05-30",
+        "sum": "4.411111"
+      },
+      "sampleSize": 90,
+      "signalKey": "factor.stress.mean",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged headache on 150 of the 150 days you tracked anything across all your logs.",
+      "headline": "Headache logged on 150 of 150 days you tracked anything",
+      "id": "20ae6f97-8f3e-5f26-a02d-15c5f96c7652",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 150,
+        "first": "2025-01-01",
+        "last": "2025-05-30",
+        "sum": "150.000000"
+      },
+      "sampleSize": 150,
+      "signalKey": "symptom.headache.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged headache severity was 3.0.",
+      "headline": "Headache severity averaged 3.0 across all your logs",
+      "id": "790051c7-4f70-564d-ab25-a0a36f3cd14e",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 150,
+        "first": "2025-01-01",
+        "last": "2025-05-30",
+        "sum": "456.000000"
+      },
+      "sampleSize": 150,
+      "signalKey": "symptom.headache.severity",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged stress was 4.6.",
+      "headline": "Stress averaged 4.6 across all your logs",
+      "id": "f852468d-0572-5230-8a84-4262cad95867",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-05-30",
+        "last": "2025-05-30",
+        "sum": "4.560000"
+      },
+      "sampleSize": 150,
+      "signalKey": "factor.stress.mean",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Among the days you logged headache, its severity averaged ~4 points higher the day after you logged alcohol — a descriptive co-occurrence only.",
+      "headline": "Higher headache severity possibly associated with logging alcohol the day before",
+      "id": "e685f8ad-d607-5737-bc96-cc117e7d0db4",
+      "isInsufficiencyNotice": false,
+      "kind": "correlation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 149,
+      "signalKey": "correlation.food.alcohol.lag1.symptom.headache",
+      "window": "allTime"
+    }
+  ],
+  "name": "next-day-food"
+}

@@ -48,6 +48,11 @@ tasks.test {
     inputs.dir(l10nDir)
         .withPathSensitivity(PathSensitivity.RELATIVE)
         .withPropertyName("l10nData")
+    // Issue #54: the golden vectors shared with the Swift engine are read by path, so they are a declared
+    // input too: a regenerated vector re-runs the Kotlin tests instead of reusing a cached green result.
+    inputs.dir(rootDir.parentFile.resolve("EndoInsights/GoldenVectors"))
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+        .withPropertyName("goldenVectors")
     // SAFE-01 (Pitfall 6): tests resolve the repo root from this property, never by walking up
     // `user.dir` (this worktree is nested inside the main checkout, which may have its own `l10n/`).
     systemProperty("endo.repoRoot", rootDir.parentFile.absolutePath)

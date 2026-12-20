@@ -29,7 +29,7 @@ internal object HonestyGate {
      *  `sampleSize` (CR-01/WR-02/IN-01).
      *
      *   - `TREND`          -> 3  (LOCKED == `TrendsEngine.minLoggedDays`; the no-regression invariant, D-06).
-     *   - `CYCLE_PHASE`    -> 2  (mirrors `CyclePhaseMapper`'s `gaps.count >= 2`).
+     *   - `CYCLE_PHASE`    -> 3  (issue #27: the same floor as `CyclePhaseMapper.minLoggedInPhase`).
      *   - `CORRELATION`    -> 10 (Phase 7 LOCKED — D-14/A1; == the engine self-gate floor).
      *   - `RECOMMENDATION` -> 10 (Phase 11 LOCKED — inherits minSample(CORRELATION) (D-02): a recommendation
      *                         re-frames an already-gated correlation, so a 14 floor would silently drop valid
@@ -37,7 +37,7 @@ internal object HonestyGate {
      *   - `FLARE`          -> 21 (Phase 12). */
     fun minSample(kind: InsightKind): Int = when (kind) {
         InsightKind.TREND -> 3
-        InsightKind.CYCLE_PHASE -> 2
+        InsightKind.CYCLE_PHASE -> 3
         InsightKind.CORRELATION -> 10
         InsightKind.RECOMMENDATION -> 10
         InsightKind.FLARE -> 21

@@ -56,13 +56,16 @@ struct CorrelationEngineTests {
         #expect(Factor.state(of: .moodLow, on: noMood) == .unobserved)
     }
 
-    @Test func foodBinarization_emptyOnLoggedDayIsAbsent_trulyEmptyIsUnobserved() async throws {
+    @Test func foodBinarization_absentNeedsAnotherFoodTag_elseUnobserved() async throws {
         // dairy present.
         let dairy = Fixtures.snapshot(offset: 0, foodTags: [.dairy])
         #expect(Factor.state(of: .food(.dairy), on: dairy) == .present)
-        // a day with SOME log (a symptom) but no dairy → absent (A7), not unobserved.
-        let loggedNoDairy = Fixtures.snapshot(offset: -1, symptoms: [SymptomPoint(type: .pelvicPain, severity: 4)])
-        #expect(Factor.state(of: .food(.dairy), on: loggedNoDairy) == .absent)
+        // Issue #27: a day with only a symptom says nothing about food → unobserved, not "no dairy".
+        let symptomOnly = Fixtures.snapshot(offset: -1, symptoms: [SymptomPoint(type: .pelvicPain, severity: 4)])
+        #expect(Factor.state(of: .food(.dairy), on: symptomOnly) == .unobserved)
+        // The food list was filled in and holds no dairy → absent.
+        let otherFood = Fixtures.snapshot(offset: -1, foodTags: [.caffeine])
+        #expect(Factor.state(of: .food(.dairy), on: otherFood) == .absent)
         // a truly empty day → unobserved.
         let empty = Fixtures.snapshot(offset: -2)
         #expect(Factor.state(of: .food(.dairy), on: empty) == .unobserved)

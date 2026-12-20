@@ -34,22 +34,38 @@ object InsightsEngine {
         from: List<DaySnapshot>,
         asOf: LocalDate,
         dismissed: Set<String> = emptySet(),
+    ): List<Insight> = insights(from, asOf, dismissed, InsightsContext())
+
+    /** The same run with the optional extra inputs (GitHub issues #28 and #30):
+     *    - `context.suppression`: the periods without a natural cycle. Given, they replace the per-day
+     *      `suppressed` flags; only cycle and bleeding outputs are gated, and only for the affected days.
+     *    - `context.medicationNames`: the user's names for their medications, for the per-medication cards. */
+    fun insights(
+        from: List<DaySnapshot>,
+        asOf: LocalDate,
+        dismissed: Set<String>,
+        context: InsightsContext,
     ): List<Insight> {
+        // Issue #28: suppression is resolved ONCE and every engine reads the same periods.
+        val suppression = Suppression.resolve(context.suppression?.let { Suppression.of(it) }, from)
+        // Issue #29: the correlation pipeline runs ONCE per recompute. Its typed findings are handed to the
+        // two engines that build on them, instead of each of them running the pipeline again.
+        val correlations = CorrelationEngine.analyze(from = from, asOf = asOf, suppression = suppression)
         val candidates =
             // Issue #25: the descriptive overview cards (what changed, usual level, weekdays). They need no
             // test and appear in the first weeks; first among the trends.
             EarlyPatternsEngine.insights(from = from, asOf = asOf) +
-                TrendsEngine.trends(from = from, asOf = asOf) +
-                CyclePhaseMapper.insights(from = from, asOf = asOf) +
-                CorrelationEngine.insights(from = from, asOf = asOf) +
+                TrendsEngine.trends(from = from, asOf = asOf, explicit = suppression) +
+                // Issue #30: medications, pain regions, sleep hours and activity minutes as descriptive cards.
+                LoggedDataEngine.insights(from = from, asOf = asOf) +
+                CyclePhaseMapper.insights(from = from, asOf = asOf, suppression = suppression) +
+                correlations.insights +
                 // Phase 11 (INST-05, D-08): re-framed associations. Concatenated AFTER the correlations they
                 // derive from and routed through the SAME single HonestyGate below — no separate gating path.
-                RecommendationsEngine.recommendations(from = from, asOf = asOf) +
-                // Phase 12 (INST-06): the composed flare warning, routed through the SAME single HonestyGate.
-                // Candidate order does not affect gating; the dashboard places the .flare section first as a
-                // pure UI concern (D-06/D-07). minSample(FLARE)==21 + the confidence floor + the typed
-                // isInsufficiencyNotice carve-out + the fail-closed forbidden-term scan handle the candidate.
-                FlareEngine.flareWarning(from = from, asOf = asOf)
-        return HonestyGate.apply(candidates, dismissed)
+                RecommendationsEngine.recommendations(from, asOf, correlations.findings, suppression) +
+                // Phase 12 (INST-06): the composed flare card, routed through the SAME single HonestyGate.
+                FlareEngine.flareWarning(from, asOf, correlations.findings, suppression)
+        // The names go in AFTER the gate: they are the user's own text, not engine copy.
+        return LoggedDataEngine.resolveNames(HonestyGate.apply(candidates, dismissed), context.medicationNames)
     }
 }

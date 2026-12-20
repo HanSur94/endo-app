@@ -50,17 +50,23 @@ enum RecommendationsEngine {
     static func recommendations(
         from snapshots: [DaySnapshot],
         asOf today: Date,
-        calendar: Calendar = .current
+        calendar: Calendar = .current,
+        findings precomputed: [CorrelationEngine.CorrelationFinding]? = nil,
+        suppression: Suppression? = nil
     ) -> [Insight] {
-        // HONEST ABSENCE FOR A SUPPRESSED USER (D-08/SC3, Pitfall 5): a user who has turned cycle/insight
-        // derivation OFF (any `suppressed` snapshot) gets ZERO recommendations — recommendations are the
-        // most prescriptive-adjacent surface, so they are MORE conservative than raw correlations (which
-        // only suppress the cycle-phase factor). Never fabricate a "do this" for a suppressed user.
-        guard !snapshots.contains(where: { $0.suppressed }) else { return [] }
+        // Issue #28: suppression is no longer a switch that removes every recommendation. A suppressed
+        // day carries no cycle or bleeding information (the correlation engine leaves it out of the
+        // bleeding target and gives it no phase label); the symptom findings stay, and so do the
+        // recommendations built on them.
 
         // The typed survivors — ALREADY gate-filtered, deterministically sorted, top-N-by-correlation
         // (Plan 01). The recommendation engine runs NO statistics; it only re-frames these (D-01).
-        let findings = CorrelationEngine.scoredCandidates(from: snapshots, asOf: today, calendar: calendar)
+        // Issue #29: `InsightsEngine` passes the findings of its ONE correlation run. Without them
+        // (a direct call, as the tests make) the pipeline runs here; the result is the same.
+        // Issue #26: the templates say "on days with …", so only same-day findings are re-framed.
+        let findings = (precomputed
+            ?? CorrelationEngine.scoredCandidates(from: snapshots, asOf: today, calendar: calendar, suppression: suppression))
+            .filter { $0.lagDays == 0 }
 
         // Honest absence by omission (Pitfall 5): an Insight is ONLY ever produced by mapping a REAL
         // surviving finding — never appended outside this. Sparse/flood → no findings → [].

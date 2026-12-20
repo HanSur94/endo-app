@@ -1,21 +1,29 @@
 // EndoInsights — the .correlation producer (Phase 7, Plan 02, INST-03 / D-04..D-18 / SC1 / V7).
 //
-// THE MVP vertical slice that turns the proven Plan-01 math (`CorrelationStats`) into HONEST findings.
-// Foundation ONLY — NO SwiftData/SwiftUI/UIKit (SC1; BoundaryLint is the proof). Pure: an INJECTED
-// `today` + `calendar`, NO `Date.now`/`Date()`/`UUID()`/RNG/`print` (V7/D-16). Mirrors `CyclePhaseMapper`
-// exactly: an `enum` namespace, one `static func insights(from:asOf:calendar:)` entry, `Equatable`
-// `[Insight]` output — same snapshots + same injected `today` → an equal `[Insight]`.
+// Turns the proven math (`CorrelationStats`) into HONEST findings. Foundation ONLY — NO
+// SwiftData/SwiftUI/UIKit (SC1; BoundaryLint is the proof). Pure: an INJECTED `today` + `calendar`, NO
+// `Date.now`/`Date()`/`UUID()`/RNG/`print` (V7/D-16). An `enum` namespace, `Equatable` `[Insight]`
+// output — same snapshots + same injected `today` → an equal `[Insight]`.
 //
 // THE DELIVERABLE IS THE SUPPRESSION (D-18). The engine emits a `.correlation` Insight ONLY for the
 // top-5 survivors that clear the three-AND hard gate (n ≥ minSample & each group ≥ 3, |δ|/|RD| ≥ the
 // medium floor, AND passes BH-FDR q=0.10 over ALL tested pairs). An under-sampled / spurious /
-// multiple-comparison-flood pair never clears the gate → it is NOT emitted (zero false positives). The
-// cycle-phase factor derives ONLY from `CyclePhaseMapper.phaseWindows`, so a suppressed/irregular stream
-// yields no phase windows → no `factor.cyclePhase.*` pair is ever tested (D-04 by construction).
+// multiple-comparison-flood pair never clears the gate → it is NOT emitted (zero false positives).
+//
+// WHAT A PAIR IS (December 2026, GitHub issues #26, #27, #28, #29):
+//   • a factor, a target (a symptom's severity, a symptom being logged, or bleeding), and a LAG: the
+//     factor on the same day, the day before, or two days before (#26). All lags sit in the SAME
+//     false-discovery family.
+//   • a factor counts as absent only when its part of the log was used that day (#27, `Factor.state`).
+//   • the comparison is made WITHIN the estimated cycle phase when a cycle model exists (#27), and
+//     the p-value is exact for small samples (`CorrelationStats`).
+//   • at most ONE finding per factor and target is shown: not both arms, not several lags, and not
+//     "activity" next to a specific activity (#27).
+//   • a suppressed day has no phase label and is left out of the bleeding target (#28).
+//   • the pipeline runs once per recompute (`analyze`), with one rank pass per pair (#29).
 //
 // SINGLE SOURCE OF TRUTH: the per-pair sample floor reads `HonestyGate.minSample(for: .correlation)` —
-// no second magic number. The gate (Plan 03) re-enforces it as a superset backstop. This engine does
-// NOT touch `HonestyGate`/`InsightsEngine`.
+// no second magic number. The gate re-enforces it as a superset backstop.
 import Foundation
 
 enum CorrelationEngine {
@@ -26,6 +34,9 @@ enum CorrelationEngine {
     static let fdrQ = 0.10
     /// The top-N strongest gate-eligible survivors emitted (D-10, A6) — caps the flood at the source.
     static let topN = 5
+    /// The lags a factor is tested at, in days (issue #26): the same day, the day before the target
+    /// day, two days before it.
+    static let lagDays = [0, 1, 2]
 
     // Cliff's-δ effect-magnitude floors (severity arm) — the locked Romano bands (07-RESEARCH §2A).
     private static let severityMediumFloor = 0.33
@@ -34,27 +45,47 @@ enum CorrelationEngine {
     private static let presenceMediumFloor = 0.20
     private static let presenceLargeFloor = 0.35
 
-    // MARK: - The single public entry point (mirrors CyclePhaseMapper.insights signature EXACTLY).
+    // MARK: - Entry points.
 
     /// - Parameters:
     ///   - snapshots: the per-day value snapshots (order-independent).
     ///   - today: injected reference date (never read from the clock inside) → deterministic.
     ///   - calendar: injected calendar for day-bucketing (defaults to `.current`).
+    ///   - suppression: the suppression periods of the run; `nil` reads the per-day flags.
     static func insights(
         from rawSnapshots: [DaySnapshot],
         asOf today: Date,
-        calendar: Calendar = .current
+        calendar: Calendar = .current,
+        suppression: Suppression? = nil
     ) -> [Insight] {
-        // Phase 11 (D-01 "compose, never re-derive"): `insights(...)` and `scoredCandidates(...)` share
-        // ONE private survivor pipeline (`scoredSurvivors`). This entry maps the survivors to the public
-        // `.correlation` `[Insight]` via `makeInsight()`; `scoredCandidates(...)` maps the SAME survivors
-        // to typed `[CorrelationFinding]`. A finding exists iff the correlation insight exists, with
-        // identical signalKey/confidence/pairedDays — the math runs once.
-        let result = pipeline(from: rawSnapshots, asOf: today, calendar: calendar)
+        analyze(from: rawSnapshots, asOf: today, calendar: calendar, suppression: suppression).insights
+    }
+
+    /// ONE run of the correlation pipeline, in both shapes its consumers need (GitHub issue #29).
+    /// `InsightsEngine` calls this once per recompute and hands `findings` to `RecommendationsEngine`
+    /// and `FlareEngine`, so the pair statistics are no longer computed three times.
+    struct Analysis: Equatable {
+        /// The `.correlation` insights: the gated findings, then the early patterns (issue #25).
+        let insights: [Insight]
+        /// The gated findings as typed values, same order. Early patterns are NOT in here: they are
+        /// never re-framed as a recommendation and never count as an active factor for the flare card.
+        let findings: [CorrelationFinding]
+
+        static let empty = Analysis(insights: [], findings: [])
+    }
+
+    static func analyze(
+        from rawSnapshots: [DaySnapshot],
+        asOf today: Date,
+        calendar: Calendar = .current,
+        suppression: Suppression? = nil
+    ) -> Analysis {
+        let result = pipeline(from: rawSnapshots, asOf: today, calendar: calendar, suppression: suppression)
         // Issue #25: after the gated findings, the few EARLY patterns — pairs that are not there yet but
-        // clear a looser, stated bar. Worded as early, at the lowest confidence, never re-framed as a
-        // recommendation (`scoredCandidates` returns the gated survivors only).
-        return result.survivors.map { $0.makeInsight() } + result.emerging.map { $0.makeEmergingInsight() }
+        // clear a looser, stated bar. Worded as early, at the lowest confidence.
+        return Analysis(
+            insights: result.survivors.map { $0.makeInsight() } + result.emerging.map { $0.makeEmergingInsight() },
+            findings: result.survivors.map { $0.makeFinding() })
     }
 
     // MARK: - Early patterns (GitHub issue #25)
@@ -69,97 +100,94 @@ enum CorrelationEngine {
     /// The observed days the early card names as "a firmer picture".
     static let firmerPictureDays = 30
 
-    /// PACKAGE-INTERNAL (NOT public) typed accessor for `RecommendationsEngine` (Phase 11, INST-05, D-01;
-    /// RESEARCH Pattern 2 Option A). Returns EXACTLY the same survivors `insights(...)` emits, in the SAME
-    /// deterministic order, but as typed `CorrelationFinding`s carrying a `direction` recovered from the
-    /// SIGNED effect (`meanDiff`/`riskRatio`) — NEVER by parsing the audited public `.correlation` copy
-    /// (RESEARCH Anti-Patterns; the one real engineering decision, Pitfall 1). No public symbol is added,
-    /// so the package boundary (BoundaryLintTests) stays Foundation-only with zero new egress.
+    /// PACKAGE-INTERNAL typed accessor (Phase 11, INST-05, D-01). Returns EXACTLY the survivors
+    /// `insights(...)` emits, in the SAME order, as typed `CorrelationFinding`s carrying a `direction`
+    /// recovered from the SIGNED effect — NEVER by parsing the audited public copy.
     static func scoredCandidates(
         from rawSnapshots: [DaySnapshot],
         asOf today: Date,
-        calendar: Calendar = .current
+        calendar: Calendar = .current,
+        suppression: Suppression? = nil
     ) -> [CorrelationFinding] {
-        scoredSurvivors(from: rawSnapshots, asOf: today, calendar: calendar).map { $0.makeFinding() }
+        analyze(from: rawSnapshots, asOf: today, calendar: calendar, suppression: suppression).findings
     }
 
-    /// The SINGLE shared survivor pipeline (steps 0–6) feeding BOTH `insights(...)` and
-    /// `scoredCandidates(...)`. Returns the sorted, gate-filtered (`confidence >= .low`), top-N
-    /// `ScoredCandidate` list. Extracted from the former `insights(...)` body VERBATIM so the public
-    /// `.correlation` behavior stays byte-identical (CorrelationEngineTests/InsightsEngineTests stay GREEN).
-    private static func scoredSurvivors(
-        from rawSnapshots: [DaySnapshot],
-        asOf today: Date,
-        calendar: Calendar
-    ) -> [ScoredCandidate] {
-        pipeline(from: rawSnapshots, asOf: today, calendar: calendar).survivors
-    }
-
-    /// Steps 0–6 once, for both outputs: the gated `survivors` and the `emerging` early patterns.
+    /// The pipeline once, for both outputs: the gated `survivors` and the `emerging` early patterns.
     private static func pipeline(
         from rawSnapshots: [DaySnapshot],
         asOf today: Date,
-        calendar: Calendar
+        calendar: Calendar,
+        suppression explicit: Suppression?
     ) -> (survivors: [ScoredCandidate], emerging: [Candidate]) {
-        // (0) DEFEND THE PACKAGE BOUNDARY (CR-01/WR-04): the `DaySnapshot` header documents "one per
-        //     calendar day," but nothing upstream enforces it. A caller that supplies two snapshots with
-        //     the same `day` (un-normalized dates, a repository mapping bug, a fixture) must NOT crash the
-        //     public insights pipeline — that contradicts the package's honesty/robustness posture.
-        //     Collapse to ONE snapshot per `day` deterministically: keep the LAST by input order
-        //     (matches `cyclePhaseLabels`' last-write-wins idiom so both maps agree on duplicates), then
-        //     sort by day so the whole engine — including the severity/presence loops that iterate
-        //     `snapshots` directly — sees a clean, de-duplicated, ordered stream.
+        // (0) DEFEND THE PACKAGE BOUNDARY (CR-01/WR-04): collapse to ONE snapshot per `day` (keep the
+        //     LAST by input order), then sort by day, so every array below runs parallel to a clean,
+        //     de-duplicated, ordered stream.
         let snapshots = Dictionary(rawSnapshots.map { ($0.day, $0) }, uniquingKeysWith: { _, last in last })
             .values
             .sorted { $0.day < $1.day }
+        let suppression = Suppression.resolve(explicit, snapshots: snapshots, calendar: calendar)
 
-        // (1) Label every day with its estimated CyclePhase via CyclePhaseMapper (reused VERBATIM, D-04/D-17).
-        //     A suppressed/irregular/under-sampled stream → [] windows → every label is nil → no phase
-        //     factor is ever present → no cyclePhase pair is tested (D-04 by construction, no extra code).
-        let phaseByDay = cyclePhaseLabels(snapshots, asOf: today, calendar: calendar)
+        // (1) Label every day with its estimated CyclePhase via the shared cycle model (D-04/D-17).
+        //     Suppressed days, and every day of an irregular or under-sampled history, have no label.
+        let phases = cyclePhaseLabels(snapshots, calendar: calendar, suppression: suppression)
 
-        // (2) Enumerate the bounded (factor × symptomTarget) pairs (D-09), build a candidate per pair that
+        // (2) The target side of every pair, read once (#29); the stratum of every day (#27): its
+        //     estimated phase, or "no phase" for a day outside every window.
+        let table = DayTable(snapshots, suppression: suppression, calendar: calendar)
+        let phaseStrata: [Int] = phases.map { phase in
+            phase.flatMap { CyclePhase.allCases.firstIndex(of: $0) }.map { $0 + 1 } ?? 0
+        }
+        let oneStratum = [Int](repeating: 0, count: snapshots.count)
+        let strataCount = CyclePhase.allCases.count + 1
+        let earlier = EarlierDayIndex(snapshots, calendar: calendar)
+
+        // (3) Enumerate the bounded (factor × lag × target) pairs (D-09), build a candidate per pair that
         //     clears the sample floor + per-group minimum. Defer FDR + confidence (need ALL p-values first).
-        let factors = enumerateFactors(snapshots, phaseByDay: phaseByDay, calendar: calendar)
+        let factors = enumerateFactors(anyPhaseLabel: phases.contains { $0 != nil })
         var candidates: [Candidate] = []
 
         for factor in factors {
-            // The per-day observed state for this factor (nil = unobserved → excluded from both groups).
-            // `snapshots` is already de-duplicated to one entry per `day` (step 0), so no collision can
-            // occur here; use `uniquingKeysWith:` (last-wins) rather than `uniqueKeysWithValues:` so the
-            // construction is duplicate-TOLERANT by idiom — both engine maps now agree (WR-04), and the
-            // duplicate-day trap can never reappear if a future edit touches only one path.
-            let stateByDay: [Date: FactorState] = Dictionary(
-                snapshots.map { snap in
-                    (snap.day, Factor.state(of: factor, on: snap, phase: phaseByDay[snap.day] ?? nil))
-                },
-                uniquingKeysWith: { _, last in last }
-            )
-
-            // Severity arm + presence arm, per symptom; bleeding presence arm (OQ3). Sorted for determinism.
-            // Excluded pairs are skipped BEFORE they become candidates, so they neither surface nor
-            // count toward the number of tests the FDR step corrects for.
-            for symptom in SymptomType.allCases where !isExcludedPair(factor, symptom: symptom) {
-                if let c = severityCandidate(factor: factor, symptom: symptom, snapshots: snapshots, stateByDay: stateByDay) {
-                    candidates.append(c)
-                }
-                if let c = presenceCandidate(factor: factor, target: .symptom(symptom), snapshots: snapshots, stateByDay: stateByDay) {
-                    candidates.append(c)
-                }
+            let sameDay: [FactorState] = snapshots.indices.map { index in
+                Factor.state(of: factor, on: snapshots[index], phase: phases[index])
             }
-            if !isExcludedPair(factor, symptom: nil),
-               let c = presenceCandidate(factor: factor, target: .bleeding, snapshots: snapshots, stateByDay: stateByDay) {
-                candidates.append(c)
+            // A cycle-phase factor IS the stratum, so it is compared across the whole history, and it
+            // has no lag (the phase of the day before is nearly always the same phase).
+            let isPhaseFactor: Bool = { if case .cyclePhase = factor { return true } else { return false } }()
+            let strata = isPhaseFactor ? oneStratum : phaseStrata
+
+            for lag in (isPhaseFactor ? [0] : lagDays) {
+                // The factor's state `lag` days before each target day; a day without a snapshot that
+                // many days earlier is unobserved for this lag.
+                let states: [FactorState] = lag == 0
+                    ? sameDay
+                    : snapshots.indices.map { index in
+                        earlier.index(of: index, daysBefore: lag).map { sameDay[$0] } ?? .unobserved
+                    }
+                let pair = PairContext(
+                    factor: factor, lag: lag, states: states, strata: strata, strataCount: strataCount)
+
+                // Severity arm + presence arm, per symptom; bleeding presence arm (OQ3). Excluded pairs
+                // are skipped BEFORE they become candidates, so they neither surface nor count toward
+                // the number of tests the FDR step corrects for.
+                for symptom in SymptomType.allCases where !isExcludedPair(factor, symptom: symptom) {
+                    if let c = severityCandidate(pair, symptom: symptom, table: table) { candidates.append(c) }
+                    if let c = presenceCandidate(pair, target: .symptom(symptom), table: table) { candidates.append(c) }
+                }
+                if !isExcludedPair(factor, symptom: nil),
+                   let c = presenceCandidate(pair, target: .bleeding, table: table) {
+                    candidates.append(c)
+                }
             }
         }
 
         guard !candidates.isEmpty else { return ([], []) }
 
-        // (3) Collect ALL K p-values and run BH-FDR ONCE over the full candidate set (NEVER per-pair).
+        // (4) Collect ALL K p-values and run BH-FDR ONCE over the full candidate set (NEVER per-pair).
+        //     Every lag of every pair is in this one family (#26).
         let pValues = candidates.map(\.pValue)
         let passingIndices = CorrelationStats.benjaminiHochbergPasses(pValues, q: fdrQ)
 
-        // (4) Map each candidate to its InsightConfidence via the three-AND gate (effect floor, n, FDR).
+        // (5) Map each candidate to its InsightConfidence via the three-AND gate (effect floor, n, FDR).
         var scored: [ScoredCandidate] = []
         for (idx, candidate) in candidates.enumerated() {
             let confidence = CorrelationStats.confidence(
@@ -173,7 +201,7 @@ enum CorrelationEngine {
             scored.append(ScoredCandidate(candidate: candidate, confidence: confidence))
         }
 
-        // (5) Deterministic order: confidence desc, effectMag desc, pairedDays desc, signalKey asc.
+        // (6) Deterministic order: confidence desc, effectMag desc, pairedDays desc, signalKey asc.
         scored.sort { a, b in
             if a.confidence != b.confidence { return a.confidence > b.confidence }
             if a.candidate.effectMagnitude != b.candidate.effectMagnitude {
@@ -185,16 +213,18 @@ enum CorrelationEngine {
             return a.candidate.signalKey < b.candidate.signalKey
         }
 
-        // (6) Emit ONLY the top-5 surviving candidates whose confidence >= .low. Below-gate (`.none`) pairs
-        //     are NOT emitted at all — so "the engine surfaces zero false positives" is direct and the
-        //     top-N cap is over gate-ELIGIBLE survivors only (a withheld `.none` never occupies a slot).
-        let survivors = Array(scored.filter { $0.confidence >= .low }.prefix(topN))
+        // (7) Emit ONLY the top-5 surviving candidates whose confidence >= .low, ONE per factor and
+        //     target (#27): the strongest of its arms and lags, in the order above.
+        var shown = ShownPairs()
+        var survivors: [ScoredCandidate] = []
+        for entry in scored where entry.confidence >= .low && survivors.count < topN {
+            if shown.claim(entry.candidate) { survivors.append(entry) }
+        }
 
-        // (7) Early patterns (issue #25): pairs the gate withheld that still have a medium effect and
-        //     clear the looser `emergingQ` over the SAME family of tests, while the data is young. A pair
-        //     already shown as a finding (by either arm) is not repeated as an early pattern.
+        // (8) Early patterns (issue #25): pairs the gate withheld that still have a medium effect and
+        //     clear the looser `emergingQ` over the SAME family of tests, while the data is young. A
+        //     factor and target already shown (by any arm or lag) is not repeated as an early pattern.
         let emergingPasses = CorrelationStats.benjaminiHochbergPasses(pValues, q: emergingQ)
-        var namedPairs = Set(survivors.map { $0.candidate.pairName })
         var emerging: [Candidate] = []
         let eligible = candidates.enumerated()
             .filter { idx, c in
@@ -208,44 +238,57 @@ enum CorrelationEngine {
                 return a.signalKey < b.signalKey
             }
         for candidate in eligible where emerging.count < emergingTopN {
-            if namedPairs.insert(candidate.pairName).inserted { emerging.append(candidate) }
+            if shown.claim(candidate) { emerging.append(candidate) }
         }
         return (survivors, emerging)
     }
 
+    // MARK: - One finding per factor and target (GitHub issue #27).
+
+    /// Which (factor, target) pairs already have a card. The severity and the presence arm of a pair,
+    /// and its three lags, are ONE pair. "Any activity" and a specific activity for the same target
+    /// are the same statement at two levels of detail, so only the first of them is shown.
+    private struct ShownPairs {
+        private var taken: Set<String> = []
+        private static let anyActivity = Factor.activityPresent.key
+        private static let specificActivityMarker = "activity.*"
+
+        /// `true` (and the pair is recorded) when no card for this factor and target exists yet.
+        mutating func claim(_ candidate: Candidate) -> Bool {
+            let own = "\(candidate.factorKey)|\(candidate.targetKey)"
+            guard !taken.contains(own) else { return false }
+            let isAnyActivity = candidate.factorKey == Self.anyActivity
+            let isSpecificActivity = !isAnyActivity && candidate.factorKey.hasPrefix("activity.")
+            if isAnyActivity, taken.contains("\(Self.specificActivityMarker)|\(candidate.targetKey)") { return false }
+            if isSpecificActivity, taken.contains("\(Self.anyActivity)|\(candidate.targetKey)") { return false }
+            taken.insert(own)
+            if isSpecificActivity { taken.insert("\(Self.specificActivityMarker)|\(candidate.targetKey)") }
+            return true
+        }
+    }
+
     // MARK: - (1) Cycle-phase labelling — reuse CyclePhaseMapper's windows VERBATIM (D-04/D-17).
 
-    /// Per-day estimated `CyclePhase?` label from the shared `CyclePhaseMapper.cycleModel`, which covers
-    /// every recorded cycle, not only the current one.
-    /// Suppressed/irregular/under-sampled → `[]` windows → every label is `nil` → no phase factor (D-04).
+    /// The estimated `CyclePhase?` of every snapshot day (parallel to `snapshots`), from the shared
+    /// `CyclePhaseMapper.cycleModel`, which covers every recorded natural cycle.
+    /// Suppressed/irregular/under-sampled → no windows → every label is `nil` → no phase factor (D-04).
     private static func cyclePhaseLabels(
         _ snapshots: [DaySnapshot],
-        asOf today: Date,
-        calendar: Calendar
-    ) -> [Date: CyclePhase?] {
-        var labels: [Date: CyclePhase?] = [:]
-        for snap in snapshots { labels[snap.day] = .some(nil) }   // default: outside any window
-
-        // Suppressed / irregular / under-sampled → no model → every label stays nil (D-04).
-        guard let windows = CyclePhaseMapper.cycleModel(from: snapshots, calendar: calendar)?.windows else {
-            return labels
+        calendar: Calendar,
+        suppression: Suppression
+    ) -> [CyclePhase?] {
+        guard let windows = CyclePhaseMapper.cycleModel(
+            from: snapshots, calendar: calendar, suppression: suppression)?.windows else {
+            return [CyclePhase?](repeating: nil, count: snapshots.count)
         }
-
-        for snap in snapshots {
-            labels[snap.day] = .some(CyclePhaseMapper.phase(for: snap.day, in: windows, calendar: calendar))
-        }
-        return labels
+        return snapshots.map { CyclePhaseMapper.phase(for: $0.day, in: windows, calendar: calendar) }
     }
 
     // MARK: - (2) Factor enumeration — the bounded factor set (D-09), in a deterministic order.
 
     /// The bounded factor families (07-RESEARCH §1). The cycle-phase family is included ONLY if at least
-    /// one day carries a non-nil phase label (suppressed/irregular → none → no phase pairs tested, D-04).
-    private static func enumerateFactors(
-        _ snapshots: [DaySnapshot],
-        phaseByDay: [Date: CyclePhase?],
-        calendar: Calendar
-    ) -> [Factor] {
+    /// one day carries a phase label (suppressed/irregular → none → no phase pairs tested, D-04).
+    private static func enumerateFactors(anyPhaseLabel: Bool) -> [Factor] {
         var factors: [Factor] = []
         factors += FoodTag.allCases.map { Factor.food($0) }
         factors.append(.activityPresent)
@@ -255,13 +298,9 @@ enum CorrelationEngine {
         factors.append(.moodLow)
         factors.append(.medicationTaken)
         factors.append(.prnTaken)
-
-        // Cycle-phase factors only when SOME day has a phase label (D-04 by construction).
-        let anyPhaseLabel = phaseByDay.values.contains { $0 != nil }
         if anyPhaseLabel {
             factors += CyclePhase.allCases.map { Factor.cyclePhase($0) }
         }
-
         // Deterministic key order (Pitfall 4) — sort the whole set by stable key before testing.
         return factors.sorted { $0.key < $1.key }
     }
@@ -269,9 +308,9 @@ enum CorrelationEngine {
     // MARK: - Pairs that are never tested.
 
     /// `true` for a (factor, target) pair whose association says nothing the user does not already know,
-    /// or that reads backwards. `symptom == nil` is the bleeding target.
+    /// or that reads backwards. `symptom == nil` is the bleeding target. The rule holds at every lag.
     ///   • medication / as-needed pain relief × anything: people take them BECAUSE of the symptom, so a
-    ///     same-day co-occurrence would read as "pain is higher on days with pain relief".
+    ///     co-occurrence would read as "pain is higher on days with pain relief".
     ///   • low mood (the factor) × low mood (the symptom): the same thing logged twice.
     ///   • any cycle phase × bleeding: the phases are derived from the bleeding days.
     ///   • menstrual phase × period pain: period pain is pain during the period by definition.
@@ -291,6 +330,19 @@ enum CorrelationEngine {
 
     // MARK: - (3) Per-pair candidate construction (severity arm + presence arm).
 
+    /// The factor side of a pair: the factor, its lag, its state on (or before) every target day, and
+    /// the stratum of every target day.
+    private struct PairContext {
+        let factor: Factor
+        let lag: Int
+        let states: [FactorState]
+        let strata: [Int]
+        let strataCount: Int
+
+        /// `food.dairy`, or `food.dairy.lag1` for the day before.
+        var keyFragment: String { lag == 0 ? factor.key : "\(factor.key).lag\(lag)" }
+    }
+
     /// What a presence-arm factor is correlated against (D-09: each symptom, plus bleeding per OQ3).
     private enum PresenceTarget {
         case symptom(SymptomType)
@@ -304,40 +356,51 @@ enum CorrelationEngine {
         }
     }
 
-    /// Severity arm: Cliff's δ + mean-diff + Mann–Whitney p over the two groups of non-nil severities for
-    /// `symptom`, split by the factor's observed state. nil severities are EXCLUDED (absence ≠ 0).
+    /// Severity arm: Cliff's δ + mean difference + rank-test p over the two groups of non-nil severities
+    /// for `symptom`, split by the factor's observed state and compared within each stratum. nil
+    /// severities are EXCLUDED (absence ≠ 0): this arm speaks about the days the symptom was logged
+    /// with a severity, and its copy says so.
     private static func severityCandidate(
-        factor: Factor,
+        _ pair: PairContext,
         symptom: SymptomType,
-        snapshots: [DaySnapshot],
-        stateByDay: [Date: FactorState]
+        table: DayTable
     ) -> Candidate? {
-        var present: [Double] = []
-        var absent: [Double] = []
-        for snap in snapshots {
-            guard let state = stateByDay[snap.day], state != .unobserved else { continue }
-            // The severities for THIS symptom on this day (nil severities excluded — absence ≠ 0).
-            // ONE OBSERVATION PER DAY (WR-02): a single day may carry more than one SymptomPoint of the
-            // same type ([SymptomPoint] is not contract-unique-per-type), and appending each one would
-            // make a single day contribute 2+ data points — inflating `n`/`sampleSize` past the observed
-            // day count, weakening the n ≥ minSample floor, and violating Mann–Whitney's independence
-            // assumption. Reduce the day to ONE value (the max recorded severity) so `n` counts DAYS.
-            let daySeverities = snap.symptoms.filter { $0.type == symptom }.compactMap { $0.severity }
-            guard let s = daySeverities.max() else { continue }
-            if state == .present { present.append(Double(s)) } else { absent.append(Double(s)) }
+        guard let severities = table.severity[symptom] else { return nil }   // never logged with a severity
+        var present = [[Double]](repeating: [], count: pair.strataCount)
+        var absent = [[Double]](repeating: [], count: pair.strataCount)
+        for index in pair.states.indices {
+            // ONE OBSERVATION PER DAY (WR-02): `DayTable` already reduced a day to its max recorded
+            // severity for this symptom.
+            guard let s = severities[index] else { continue }
+            switch pair.states[index] {
+            case .present:    present[pair.strata[index]].append(s)
+            case .absent:     absent[pair.strata[index]].append(s)
+            case .unobserved: break
+            }
         }
-        let pairedDays = present.count + absent.count
-        guard passesSampleFloor(pairedDays: pairedDays, present: present.count, absent: absent.count) else { return nil }
-        guard let delta = CorrelationStats.cliffsDelta(present: present, absent: absent),
-              let meanDiff = CorrelationStats.meanDifference(present: present, absent: absent) else { return nil }
-        let p = CorrelationStats.mannWhitneyP(present: present, absent: absent)
+        // Only strata with BOTH groups can compare anything; the others leave the pair.
+        let strata: [CorrelationStats.RankStratum] = (0..<pair.strataCount).compactMap { k in
+            present[k].isEmpty || absent[k].isEmpty ? nil : CorrelationStats.RankStratum(present: present[k], absent: absent[k])
+        }
+        let presentDays = strata.reduce(0) { $0 + $1.present.count }
+        let absentDays = strata.reduce(0) { $0 + $1.absent.count }
+        let pairedDays = presentDays + absentDays
+        guard passesSampleFloor(pairedDays: pairedDays, present: presentDays, absent: absentDays) else { return nil }
+        // Issue #29: ONE rank pass per stratum gives both Cliff's δ and the p-value.
+        guard let ranks = CorrelationStats.stratifiedRanks(strata),
+              let meanDiff = CorrelationStats.stratifiedMeanDifference(strata) else { return nil }
+        let p = CorrelationStats.stratifiedRankP(strata)
 
         return Candidate(
-            signalKey: "correlation.\(factor.key).symptom.\(symptom.rawValue)",
-            factorLabel: factor.displayLabel,
+            signalKey: "correlation.\(pair.keyFragment).symptom.\(symptom.rawValue)",
+            factorKey: pair.factor.key,
+            targetKey: "symptom.\(symptom.rawValue)",
+            lag: pair.lag,
+            withinPhase: strata.count > 1,
+            factorLabel: pair.factor.displayLabel,
             targetLabel: CyclePhaseMapper.displayName(symptom),
             arm: .severity(meanDiff: meanDiff),
-            effectMagnitude: abs(delta),
+            effectMagnitude: abs(ranks.delta),
             pairedDays: pairedDays,
             pValue: p,
             mediumFloor: severityMediumFloor,
@@ -345,34 +408,49 @@ enum CorrelationEngine {
         )
     }
 
-    /// Presence arm: a 2×2 over paired/observed days → RD + RR + Fisher p. The target is "logged that day".
+    /// Presence arm: a 2×2 per stratum over observed days → risk difference + risk ratio + exact p.
+    /// The target is "logged that day".
     private static func presenceCandidate(
-        factor: Factor,
+        _ pair: PairContext,
         target: PresenceTarget,
-        snapshots: [DaySnapshot],
-        stateByDay: [Date: FactorState]
+        table: DayTable
     ) -> Candidate? {
-        var a = 0, b = 0, c = 0, d = 0   // a: factor+ & target+, b: factor+ & target-, c: factor- & target+, d: factor- & target-
-        for snap in snapshots {
-            guard let state = stateByDay[snap.day], state != .unobserved else { continue }
-            let targetPresent: Bool
-            switch target {
-            case .symptom(let t): targetPresent = snap.symptoms.contains { $0.type == t }
-            case .bleeding:       targetPresent = snap.flow != nil
-            }
-            switch (state, targetPresent) {
-            case (.present, true):  a += 1
-            case (.present, false): b += 1
-            case (.absent, true):   c += 1
-            case (.absent, false):  d += 1
+        let logged: [Bool]
+        let observed: [Bool]?
+        switch target {
+        case .symptom(let t):
+            // A symptom that was never logged is still a tested pair (all-false column): it stays in
+            // the family of tests the false-discovery step corrects for.
+            logged = table.logged[t] ?? table.neverLogged
+            observed = nil
+        case .bleeding:
+            logged = table.bleeding
+            observed = table.bleedingObserved      // a suppressed day says nothing about bleeding (#28)
+        }
+        // a: factor+ & target+, b: factor+ & target-, c: factor- & target+, d: factor- & target-
+        var a = [Int](repeating: 0, count: pair.strataCount), b = a, c = a, d = a
+        for index in pair.states.indices {
+            if let observed, !observed[index] { continue }
+            let k = pair.strata[index]
+            switch (pair.states[index], logged[index]) {
+            case (.present, true):  a[k] += 1
+            case (.present, false): b[k] += 1
+            case (.absent, true):   c[k] += 1
+            case (.absent, false):  d[k] += 1
             case (.unobserved, _):  break
             }
         }
-        let pairedDays = a + b + c + d
-        guard passesSampleFloor(pairedDays: pairedDays, present: a + b, absent: c + d) else { return nil }
-        guard let rd = CorrelationStats.riskDifference(a: a, b: b, c: c, d: d) else { return nil }
-        let rr = CorrelationStats.riskRatio(a: a, b: b, c: c, d: d)
-        let p = CorrelationStats.fisherExactTwoTailed(a: a, b: b, c: c, d: d)
+        let strata: [CorrelationStats.TableStratum] = (0..<pair.strataCount).compactMap { k in
+            let t = CorrelationStats.TableStratum(a: a[k], b: b[k], c: c[k], d: d[k])
+            return t.factorDays > 0 && t.otherDays > 0 ? t : nil
+        }
+        let presentDays = strata.reduce(0) { $0 + $1.factorDays }
+        let absentDays = strata.reduce(0) { $0 + $1.otherDays }
+        let pairedDays = presentDays + absentDays
+        guard passesSampleFloor(pairedDays: pairedDays, present: presentDays, absent: absentDays) else { return nil }
+        guard let rd = CorrelationStats.stratifiedRiskDifference(strata) else { return nil }
+        let rr = CorrelationStats.stratifiedRiskRatio(strata)
+        let p = CorrelationStats.stratifiedExactTableP(strata)
 
         let targetLabel: String
         switch target {
@@ -381,8 +459,12 @@ enum CorrelationEngine {
         }
 
         return Candidate(
-            signalKey: "correlation.\(factor.key).\(target.keyFragment)",
-            factorLabel: factor.displayLabel,
+            signalKey: "correlation.\(pair.keyFragment).\(target.keyFragment)",
+            factorKey: pair.factor.key,
+            targetKey: target.keyFragment,
+            lag: pair.lag,
+            withinPhase: strata.count > 1,
+            factorLabel: pair.factor.displayLabel,
             targetLabel: targetLabel,
             arm: .presence(riskRatio: rr),
             effectMagnitude: abs(rd),
@@ -404,9 +486,8 @@ enum CorrelationEngine {
     // MARK: - Phase 11 direction recovery (INST-05, D-03; RESEARCH Pattern 2 "Direction semantics").
 
     /// PACKAGE-INTERNAL typed association direction for a surviving correlation candidate, recovered from
-    /// the SIGNED effect (RESEARCH Pattern 2 Option A). `RecommendationsEngine` (Plan 02) re-frames this
-    /// typed value into direction-aware discussion-prompt copy — it is NEVER inferred from the audited
-    /// public correlation copy (the fragile-substring anti-pattern).
+    /// the SIGNED effect. `RecommendationsEngine` re-frames this typed value into direction-aware
+    /// discussion-prompt copy — it is NEVER inferred from the audited public correlation copy.
     enum RecommendationDirection: Equatable {
         /// The factor's present-group fares BETTER (lower symptom severity, or the symptom logged LESS often).
         case beneficial
@@ -414,10 +495,9 @@ enum CorrelationEngine {
         case aggravating
     }
 
-    /// PACKAGE-INTERNAL typed survivor the recommendation engine consumes (RESEARCH Pattern 2 Option A).
-    /// Carries the same identity/evidence fields the emitted `.correlation` Insight does, PLUS the typed
-    /// `direction`. A `CorrelationFinding` exists iff the matching `.correlation` Insight exists (same
-    /// shared `scoredSurvivors` pipeline), with identical `signalKey`/`confidence`/`pairedDays`.
+    /// PACKAGE-INTERNAL typed survivor the recommendation engine consumes. Carries the same
+    /// identity/evidence fields the emitted `.correlation` Insight does, PLUS the typed `direction`.
+    /// A `CorrelationFinding` exists iff the matching `.correlation` Insight exists.
     struct CorrelationFinding: Equatable {
         let signalKey: String
         let factorLabel: String
@@ -430,6 +510,69 @@ enum CorrelationEngine {
         /// when it is about how strong it was (the severity arm). The recommendation wording follows it
         /// (issue #24).
         var isPresence: Bool = false
+        /// How many days before the target day the factor was logged (issue #26). The recommendation
+        /// copy and the flare card speak about the same day, so they use the findings with `0` only.
+        var lagDays: Int = 0
+    }
+
+    // MARK: - Per-day target arrays (GitHub issue #29).
+
+    /// The target side of every pair, read from the snapshots once. All arrays run parallel to the
+    /// de-duplicated, day-sorted snapshot list.
+    struct DayTable {
+        /// The day's severity for a symptom (the max, when the day carries the symptom more than once),
+        /// `nil` when it was not logged with a severity. Only symptoms with at least one severity have a column.
+        let severity: [SymptomType: [Double?]]
+        /// Whether the symptom was logged that day. Only symptoms logged at least once have a column.
+        let logged: [SymptomType: [Bool]]
+        /// Whether bleeding was logged that day.
+        let bleeding: [Bool]
+        /// `false` on a suppressed day: the day is left out of the bleeding target (issue #28).
+        let bleedingObserved: [Bool]
+        /// An all-`false` column, for a symptom that was never logged.
+        let neverLogged: [Bool]
+
+        init(_ snapshots: [DaySnapshot], suppression: Suppression = .none, calendar: Calendar = .current) {
+            var severity: [SymptomType: [Double?]] = [:]
+            var logged: [SymptomType: [Bool]] = [:]
+            for (index, snap) in snapshots.enumerated() {
+                for point in snap.symptoms {
+                    if logged[point.type] == nil { logged[point.type] = Array(repeating: false, count: snapshots.count) }
+                    logged[point.type]![index] = true
+                    guard let s = point.severity else { continue }
+                    if severity[point.type] == nil { severity[point.type] = Array(repeating: nil, count: snapshots.count) }
+                    let value = Double(s)
+                    severity[point.type]![index] = max(severity[point.type]![index] ?? value, value)
+                }
+            }
+            self.severity = severity
+            self.logged = logged
+            self.bleeding = snapshots.map { $0.flow != nil }
+            self.bleedingObserved = suppression.isEmpty
+                ? Array(repeating: true, count: snapshots.count)
+                : snapshots.map { !suppression.contains($0.day, calendar: calendar) }
+            self.neverLogged = Array(repeating: false, count: snapshots.count)
+        }
+    }
+
+    /// Finds the snapshot a given number of calendar days before another one (issue #26).
+    struct EarlierDayIndex {
+        private let indexByDay: [Date: Int]
+        private let days: [Date]
+        private let calendar: Calendar
+
+        init(_ snapshots: [DaySnapshot], calendar: Calendar) {
+            self.calendar = calendar
+            self.days = snapshots.map { calendar.startOfDay(for: $0.day) }
+            self.indexByDay = Dictionary(days.enumerated().map { ($1, $0) }, uniquingKeysWith: { _, last in last })
+        }
+
+        /// The index of the snapshot `daysBefore` calendar days before snapshot `index`, or `nil` when
+        /// that day has no snapshot.
+        func index(of index: Int, daysBefore: Int) -> Int? {
+            guard let day = calendar.date(byAdding: .day, value: -daysBefore, to: days[index]) else { return nil }
+            return indexByDay[calendar.startOfDay(for: day)]
+        }
     }
 
     // MARK: - Candidate value types.
@@ -439,7 +582,7 @@ enum CorrelationEngine {
         case severity(meanDiff: Double)
         case presence(riskRatio: Double?)
 
-        /// The typed association direction (RESEARCH Pattern 2 "Direction semantics"):
+        /// The typed association direction:
         /// - SEVERITY arm: `beneficial` when `meanDiff < 0` (the factor's present-group has LOWER symptom
         ///   severity), `aggravating` when `meanDiff > 0` (higher). A `0`/non-finite diff defaults to
         ///   `aggravating` (a surviving severity finding with a sign-less effect is the conservative read).
@@ -458,10 +601,46 @@ enum CorrelationEngine {
         }
     }
 
+    /// The words for WHEN the factor was logged, relative to the target day (issue #26). Descriptive
+    /// only: "the day after you logged …" says what the log shows, not what the factor did.
+    private enum LagCopy {
+        /// "on days you logged dairy" / "the day after you logged dairy" / "two days after you logged dairy".
+        static func whenLogged(_ lag: Int, factor: String) -> String {
+            switch lag {
+            case 0:  return loc("on days you logged \(factor)", de: "an Tagen mit dem Eintrag \(quoted(factor))")
+            case 1:  return loc("the day after you logged \(factor)", de: "am Tag nach dem Eintrag \(quoted(factor))")
+            default: return loc("two days after you logged \(factor)", de: "zwei Tage nach dem Eintrag \(quoted(factor))")
+            }
+        }
+
+        /// Appended to a headline that ends in the factor: "" / " the day before" / " two days before".
+        static func headlineSuffix(_ lag: Int) -> String {
+            switch lag {
+            case 0:  return ""
+            case 1:  return loc(" the day before", de: " am Vortag")
+            default: return loc(" two days before", de: " zwei Tage zuvor")
+            }
+        }
+
+        /// The sentence added when the comparison was made within the estimated cycle phase (#27).
+        static var withinPhase: String {
+            loc(" Compared within the same estimated cycle phase.",
+                de: " Verglichen wurde jeweils innerhalb derselben geschätzten Zyklusphase.")
+        }
+    }
+
     /// A tested pair that cleared the sample floor, awaiting FDR + confidence. `effectMagnitude` is |δ|
     /// (severity) or |RD| (presence); `pValue` feeds the single BH-FDR pass.
     private struct Candidate {
         let signalKey: String
+        /// `Factor.key`, without the lag.
+        let factorKey: String
+        /// `symptom.<rawValue>` or `bleeding`.
+        let targetKey: String
+        /// Days between the factor and the target day (0, 1 or 2).
+        let lag: Int
+        /// `true` when more than one cycle-phase stratum was compared.
+        let withinPhase: Bool
         let factorLabel: String
         let targetLabel: String
         let arm: Arm
@@ -471,27 +650,27 @@ enum CorrelationEngine {
         let mediumFloor: Double
         let largeFloor: Double
 
-        /// The factor and target, whichever arm tested them.
-        var pairName: String { "\(factorLabel)\u{1F}\(targetLabel)" }
-
         /// The EARLY-pattern card (issue #25): says what was seen, on how many days, that it may fade,
         /// and how many more days give a firmer picture. Lowest confidence; its own signal key, so
         /// dismissing the early card does not hide a later gated finding.
         func makeEmergingInsight() -> Insight {
             let headline: String
+            let target = targetLabel.lowercased()
+            // Already in the current language (as `factorLabel` is), so it serves both sides of `loc`.
+            let when = LagCopy.whenLogged(lag, factor: factorLabel)
             switch arm {
             case .severity(let meanDiff):
                 headline = (meanDiff.isFinite && meanDiff < 0)
-                    ? loc("Early pattern: lower \(targetLabel.lowercased()) severity on days you logged \(factorLabel)",
-                          de: "Frühes Muster: \(targetLabel) \u{2013} niedrigere Stärke an Tagen mit dem Eintrag \(quoted(factorLabel))")
-                    : loc("Early pattern: higher \(targetLabel.lowercased()) severity on days you logged \(factorLabel)",
-                          de: "Frühes Muster: \(targetLabel) \u{2013} höhere Stärke an Tagen mit dem Eintrag \(quoted(factorLabel))")
+                    ? loc("Early pattern: lower \(target) severity \(when)",
+                          de: "Frühes Muster: \(targetLabel) \u{2013} niedrigere Stärke \(when)")
+                    : loc("Early pattern: higher \(target) severity \(when)",
+                          de: "Frühes Muster: \(targetLabel) \u{2013} höhere Stärke \(when)")
             case .presence:
                 headline = arm.direction == .beneficial
-                    ? loc("Early pattern: \(targetLabel.lowercased()) logged less often on days you logged \(factorLabel)",
-                          de: "Frühes Muster: \(targetLabel) seltener eingetragen an Tagen mit dem Eintrag \(quoted(factorLabel))")
-                    : loc("Early pattern: \(targetLabel.lowercased()) logged more often on days you logged \(factorLabel)",
-                          de: "Frühes Muster: \(targetLabel) öfter eingetragen an Tagen mit dem Eintrag \(quoted(factorLabel))")
+                    ? loc("Early pattern: \(target) logged less often \(when)",
+                          de: "Frühes Muster: \(targetLabel) seltener eingetragen \(when)")
+                    : loc("Early pattern: \(target) logged more often \(when)",
+                          de: "Frühes Muster: \(targetLabel) öfter eingetragen \(when)")
             }
             let remaining = CorrelationEngine.firmerPictureDays - pairedDays
             var detail = loc(
@@ -523,13 +702,15 @@ enum CorrelationEngine {
         let confidence: InsightConfidence
 
         /// Build the emitted `.correlation` Insight with hand-written NON-CAUSAL copy (D-12/Pitfall 3):
-        /// ONLY "possibly associated with" / "tended to co-occur with" / "logged more often"; NEVER
-        /// trigger/cause/will/because/linked to/worsen/improve/reduce (mirrors CyclePhaseMapper line 261).
+        /// ONLY "possibly associated with" / "logged more often" / "the day after you logged"; NEVER
+        /// trigger/cause/will/because/linked to/worsen/improve/reduce.
         func makeInsight() -> Insight {
             let factorLabel = candidate.factorLabel
             let targetLabel = candidate.targetLabel
+            let lag = candidate.lag
+            let suffix = LagCopy.headlineSuffix(lag)
             let headline: String
-            let detail: String
+            var detail: String
 
             switch candidate.arm {
             case .severity(let meanDiff):
@@ -552,27 +733,60 @@ enum CorrelationEngine {
                 }
                 headline = lower
                     ? loc(
-                        "Lower \(targetLabel.lowercased()) severity possibly associated with logging \(factorLabel)",
-                        de: "\(targetLabel): niedrigere Stärke \u{2013} möglicher Zusammenhang mit dem Eintrag \(quoted(factorLabel))")
+                        "Lower \(targetLabel.lowercased()) severity possibly associated with logging \(factorLabel)\(suffix)",
+                        de: "\(targetLabel): niedrigere Stärke \u{2013} möglicher Zusammenhang mit dem Eintrag \(quoted(factorLabel))\(suffix)")
                     : loc(
-                        "Higher \(targetLabel.lowercased()) severity possibly associated with logging \(factorLabel)",
-                        de: "\(targetLabel): höhere Stärke \u{2013} möglicher Zusammenhang mit dem Eintrag \(quoted(factorLabel))")
+                        "Higher \(targetLabel.lowercased()) severity possibly associated with logging \(factorLabel)\(suffix)",
+                        de: "\(targetLabel): höhere Stärke \u{2013} möglicher Zusammenhang mit dem Eintrag \(quoted(factorLabel))\(suffix)")
+                // Issue #27: this arm only knows the days the symptom was logged with a severity, and
+                // the sentence says so instead of comparing with "other observed days".
+                let whenEN: String
+                let whenDE: String
+                switch lag {
+                case 0:
+                    whenEN = "on the days you also logged \(factorLabel)"
+                    whenDE = "wenn am selben Tag auch \(quoted(factorLabel)) eingetragen war"
+                case 1:
+                    whenEN = "the day after you logged \(factorLabel)"
+                    whenDE = "wenn am Vortag \(quoted(factorLabel)) eingetragen war"
+                default:
+                    whenEN = "two days after you logged \(factorLabel)"
+                    whenDE = "wenn zwei Tage zuvor \(quoted(factorLabel)) eingetragen war"
+                }
                 detail = loc(
-                    "On the days you logged \(factorLabel), \(targetLabel.lowercased()) severity averaged "
-                        + "\(amount) than on other observed days — a descriptive co-occurrence only.",
-                    de: "An Tagen mit dem Eintrag \(quoted(factorLabel)) lag die Stärke von \(targetLabel) im Schnitt "
-                        + "\(amount) als an anderen beobachteten Tagen \u{2013} eine reine Beschreibung des gemeinsamen Auftretens.")
+                    "Among the days you logged \(targetLabel.lowercased()), its severity averaged "
+                        + "\(amount) \(whenEN) — a descriptive co-occurrence only.",
+                    de: "An den Tagen, an denen du \(targetLabel) eingetragen hast, lag die Stärke im Schnitt "
+                        + "\(amount), \(whenDE) \u{2013} eine reine Beschreibung des gemeinsamen Auftretens.")
 
             case .presence(let riskRatio):
                 headline = loc(
-                    "\(targetLabel.capitalized) possibly associated with logging \(factorLabel)",
-                    de: "\(targetLabel) \u{2013} möglicher Zusammenhang mit dem Eintrag \(quoted(factorLabel))")
+                    "\(targetLabel.capitalized) possibly associated with logging \(factorLabel)\(suffix)",
+                    de: "\(targetLabel) \u{2013} möglicher Zusammenhang mit dem Eintrag \(quoted(factorLabel))\(suffix)")
+                // Where the sentence places the factor: same day, the day after, two days after.
+                let whenEN: String
+                let neverEN: String
+                let leadDE: String
+                switch lag {
+                case 0:
+                    whenEN = "on the days you logged \(factorLabel)"
+                    neverEN = "on any of the days you logged \(factorLabel)"
+                    leadDE = "An Tagen mit dem Eintrag \(quoted(factorLabel))"
+                case 1:
+                    whenEN = "the day after you logged \(factorLabel)"
+                    neverEN = "on any of the days right after you logged \(factorLabel)"
+                    leadDE = "Am Tag nach dem Eintrag \(quoted(factorLabel))"
+                default:
+                    whenEN = "two days after you logged \(factorLabel)"
+                    neverEN = "on any of the days two days after you logged \(factorLabel)"
+                    leadDE = "Zwei Tage nach dem Eintrag \(quoted(factorLabel))"
+                }
                 if let rr = riskRatio, rr.isFinite, rr == 0 {
                     // Never logged on the factor days: say exactly that.
                     detail = loc(
-                        "You did not log \(targetLabel.lowercased()) on any of the days you logged "
-                            + "\(factorLabel), across \(candidate.pairedDays) observed days — a descriptive co-occurrence only.",
-                        de: "An Tagen mit dem Eintrag \(quoted(factorLabel)) hast du \(targetLabel) an keinem Tag eingetragen, "
+                        "You did not log \(targetLabel.lowercased()) \(neverEN), "
+                            + "across \(candidate.pairedDays) observed days — a descriptive co-occurrence only.",
+                        de: "\(leadDE) hast du \(targetLabel) an keinem Tag eingetragen, "
                             + "über \(candidate.pairedDays) beobachtete Tage hinweg \u{2013} eine reine Beschreibung des gemeinsamen Auftretens.")
                 } else {
                     let liftPhrase: String
@@ -588,12 +802,13 @@ enum CorrelationEngine {
                         liftPhrase = loc("more often", de: "öfter")
                     }
                     detail = loc(
-                        "You logged \(targetLabel.lowercased()) \(liftPhrase) on the days you logged "
-                            + "\(factorLabel), across \(candidate.pairedDays) observed days — a descriptive co-occurrence only.",
-                        de: "An Tagen mit dem Eintrag \(quoted(factorLabel)) hast du \(targetLabel) \(liftPhrase) eingetragen, "
+                        "You logged \(targetLabel.lowercased()) \(liftPhrase) \(whenEN), "
+                            + "across \(candidate.pairedDays) observed days — a descriptive co-occurrence only.",
+                        de: "\(leadDE) hast du \(targetLabel) \(liftPhrase) eingetragen, "
                             + "über \(candidate.pairedDays) beobachtete Tage hinweg \u{2013} eine reine Beschreibung des gemeinsamen Auftretens.")
                 }
             }
+            if candidate.withinPhase { detail += LagCopy.withinPhase }
 
             return Insight.derived(
                 kind: .correlation,
@@ -619,7 +834,8 @@ enum CorrelationEngine {
                 pairedDays: candidate.pairedDays,
                 effectMagnitude: candidate.effectMagnitude,
                 direction: candidate.arm.direction,
-                isPresence: { if case .presence = candidate.arm { return true } else { return false } }()
+                isPresence: { if case .presence = candidate.arm { return true } else { return false } }(),
+                lagDays: candidate.lag
             )
         }
 

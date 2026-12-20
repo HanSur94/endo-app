@@ -10,7 +10,8 @@
 // engine's phase signal, so the three can never disagree about which day is in which phase.
 //
 // HONESTY — the deliverable IS the omission (the #1 endo pitfall, SC1):
-//   • suppressed   → return [] (mirrors `CycleMath`'s `if isSuppressed { return .suppressed }`).
+//   • suppressed   → a suppressed day is never a period day and lies in no phase window; a history that
+//                    is suppressed throughout returns [] (issue #28: periods, not one global switch).
 //   • < 2 cycles   → return [] (no phantom phase from a single bleed).
 //   • spread > 9   → return [] (irregular: the cycle is too unstable to estimate phases, D-03).
 //   • confidence   → caps at `.medium`, NEVER `.high` — a phase window is an estimate even at best (D-02).
@@ -34,10 +35,11 @@ enum CyclePhaseMapper {
     static func insights(
         from snapshots: [DaySnapshot],
         asOf today: Date,
-        calendar: Calendar = .current
+        calendar: Calendar = .current,
+        suppression: Suppression? = nil
     ) -> [Insight] {
         // Suppressed / under-sampled / irregular → no model → emit NOTHING (SC1, D-03).
-        guard let model = cycleModel(from: snapshots, calendar: calendar) else { return [] }
+        guard let model = cycleModel(from: snapshots, calendar: calendar, suppression: suppression) else { return [] }
 
         // Label every in-range snapshot day with its phase, then emit one descriptive insight per
         // (phase, symptom) with a logged co-occurrence.
@@ -65,22 +67,41 @@ enum CyclePhaseMapper {
     static let maxLengthDeviation = 9
 
     /// Derive the phase windows from the snapshots, or `nil` when no honest estimate exists:
-    ///   • any suppressed day            → nil (no phantom cycle)
-    ///   • fewer than 2 complete cycles  → nil
-    ///   • recent cycles too irregular   → nil (spread > 9, D-03)
+    ///   • fewer than 2 complete natural cycles → nil
+    ///   • recent cycles too irregular          → nil (spread > 9, D-03)
     ///   • no cycle long enough to split into four non-overlapping windows → nil
     ///
     /// COMPLETED cycles use their ACTUAL length (ovulation is anchored 14 days before the next recorded
     /// start); the CURRENT cycle uses the median length, as an estimate.
-    static func cycleModel(from snapshots: [DaySnapshot], calendar: Calendar) -> CycleModel? {
-        guard !snapshots.contains(where: { $0.suppressed }) else { return nil }
+    ///
+    /// SUPPRESSION (issue #28) is a set of periods, not one switch over all history:
+    ///   • bleeding on a suppressed day is not a period day (withdrawal or breakthrough bleeding is not a cycle);
+    ///   • a gap between two period starts that has a suppressed day in it is not a cycle: it gets no
+    ///     windows and does not count toward the cycle length or the regularity;
+    ///   • the current cycle is estimated only when no suppressed day lies on or after its start.
+    /// A history that is suppressed throughout therefore still yields `nil` (no phantom cycle), and the
+    /// natural cycles before or after a suppression period keep their phases.
+    static func cycleModel(
+        from snapshots: [DaySnapshot],
+        calendar: Calendar,
+        suppression explicit: Suppression? = nil
+    ) -> CycleModel? {
+        let suppression = Suppression.resolve(explicit, snapshots: snapshots, calendar: calendar)
+        let natural = suppression.isEmpty
+            ? snapshots
+            : snapshots.filter { !suppression.contains($0.day, calendar: calendar) }
 
-        let flowDays = snapshots.filter { $0.flow != nil && $0.flow != .spotting }.map(\.day)
-        let spottingDays = snapshots.filter { $0.flow == .spotting }.map(\.day)
+        let flowDays = natural.filter { $0.flow != nil && $0.flow != .spotting }.map(\.day)
+        let spottingDays = natural.filter { $0.flow == .spotting }.map(\.day)
         let runs = periods(flowDays: flowDays, spottingDays: spottingDays, calendar: calendar)
         let starts = runs.compactMap(\.first)
         let allGaps = consecutiveGaps(starts, calendar: calendar)
-        let gaps = Array(allGaps.suffix(recentCycleCount))
+        // A gap is a natural cycle only when no suppressed day lies between its two starts.
+        let isNaturalCycle: [Bool] = allGaps.indices.map { index in
+            !suppression.intersects(from: starts[index], through: starts[index + 1], calendar: calendar)
+        }
+        let naturalGaps = allGaps.indices.filter { isNaturalCycle[$0] }.map { allGaps[$0] }
+        let gaps = Array(naturalGaps.suffix(recentCycleCount))
 
         guard gaps.count >= 2, let lastStart = starts.last, let lastRun = runs.last else { return nil }
         let median = medianInt(gaps)
@@ -88,13 +109,16 @@ enum CyclePhaseMapper {
         guard let confidence = phaseConfidence(cycleCount: gaps.count, spread: spread) else { return nil }
 
         var windows: [PhaseWindow] = []
-        for index in allGaps.indices where abs(allGaps[index] - median) <= maxLengthDeviation {
+        for index in allGaps.indices where isNaturalCycle[index] && abs(allGaps[index] - median) <= maxLengthDeviation {
             windows += phaseWindows(
                 start: starts[index], run: runs[index], nextStart: starts[index + 1],
                 spread: spread, calendar: calendar)
         }
-        windows += phaseWindows(
-            lastStart: lastStart, lastRun: lastRun, median: median, spread: spread, calendar: calendar)
+        // No current-cycle estimate once suppression has begun on or after the last period start.
+        if !suppression.anyOnOrAfter(lastStart, calendar: calendar) {
+            windows += phaseWindows(
+                lastStart: lastStart, lastRun: lastRun, median: median, spread: spread, calendar: calendar)
+        }
 
         guard !windows.isEmpty else { return nil }
         return CycleModel(windows: windows, confidence: confidence)
@@ -305,43 +329,64 @@ enum CyclePhaseMapper {
                 symptomCount[phase, default: [:]][symptom, default: 0] += 1
             }
         }
+        let labelledDays = dayCount.values.reduce(0, +)
 
         var out: [Insight] = []
         for phase in CyclePhase.allCases {                       // deterministic phase order
             let totalDays = dayCount[phase] ?? 0
             guard totalDays > 0, let counts = symptomCount[phase] else { continue }
+            let otherDays = labelledDays - totalDays
             // Deterministic symptom order.
             for type in counts.keys.sorted(by: { $0.rawValue < $1.rawValue }) {
                 let logged = counts[type] ?? 0
-                // Emit the candidate at its REAL evidence count; the HonestyGate enforces
-                // `sampleSize >= minSample(.cyclePhase) == 2` and WITHHOLDS a single-day (n=1) coincidental
-                // association (CR-01/WR-02). This producer no longer relies on a non-existent gate self-gate.
-                guard logged >= 1 else { continue }     // skip zero-count entries; the n>=2 floor is the GATE's job (now LIVE).
+                // Issue #27: a symptom logged on most days "co-occurred" with EVERY phase. The phase is
+                // now compared with the user's other estimated cycle days: it is named only when the
+                // symptom was logged clearly MORE often in it than on those other days, and both sides
+                // rest on enough days.
+                let loggedElsewhere = CyclePhase.allCases
+                    .filter { $0 != phase }
+                    .reduce(0) { $0 + (symptomCount[$1]?[type] ?? 0) }
+                guard logged >= minLoggedInPhase,
+                      totalDays >= minPhaseDays, otherDays >= minPhaseDays else { continue }
+                let inRate = Double(logged) / Double(totalDays)
+                let outRate = Double(loggedElsewhere) / Double(otherDays)
+                guard inRate - outRate >= minRateDifference else { continue }
+
                 let label = displayName(type)
                 let phaseLabel = phaseName(phase)
                 out.append(Insight.derived(
                     kind: .cyclePhase,
                     window: .allTime,
                     signalKey: "cyclePhase.\(phase.rawValue).symptom.\(type.rawValue)",
-                    // Descriptive + non-causal: a logged co-occurrence count only. NOTE the copy itself must
-                    // avoid the forbidden substrings (RESEARCH Pitfall 2: "cause" ⊂ "because") — phrase as a
-                    // plain co-occurrence; the honesty-gate term scan (Plan 02) scans headline + detail.
+                    // Descriptive + non-causal: logged counts only. NOTE the copy itself must avoid the
+                    // forbidden substrings (RESEARCH Pitfall 2: "cause" ⊂ "because") — phrase as a plain
+                    // co-occurrence; the honesty-gate term scan scans headline + detail.
                     headline: loc(
                         "\(label) tended to co-occur with your \(phaseLabel) phase",
                         de: "\(label) trat häufig zusammen mit deiner \(phaseLabel) auf"),
                     detail: loc(
-                        "\(label) was logged on \(logged) of \(totalDays) of your estimated \(phaseLabel)-phase days — a descriptive co-occurrence only.",
-                        de: "\(label) wurde an \(logged) von \(totalDays) Tagen deiner geschätzten \(phaseLabel) eingetragen \u{2013} eine reine Beschreibung des gemeinsamen Auftretens."),
+                        "\(label) was logged on \(logged) of \(totalDays) of your estimated \(phaseLabel)-phase days, compared with \(loggedElsewhere) of \(otherDays) other estimated cycle days — a descriptive co-occurrence only.",
+                        de: "\(label) wurde an \(logged) von \(totalDays) Tagen deiner geschätzten \(phaseLabel) eingetragen, im Vergleich zu \(loggedElsewhere) von \(otherDays) anderen geschätzten Zyklustagen \u{2013} eine reine Beschreibung des gemeinsamen Auftretens."),
                     confidence: confidence,
                     points: [],
-                    // sampleSize = the per-association logged-occurrence count — the REAL evidence count for
-                    // this (phase, symptom) association. The gate drops it when < minSample(.cyclePhase).
+                    // sampleSize = the in-phase days the symptom was logged on (>= minLoggedInPhase, the
+                    // same floor `HonestyGate.minSample(.cyclePhase)` re-checks).
                     sampleSize: logged
                 ))
             }
         }
         return out
     }
+
+    // MARK: - The gate of a phase association (GitHub issue #27).
+
+    /// The symptom has to be logged on at least this many days of the phase.
+    static let minLoggedInPhase = 3
+    /// The phase, and the user's other estimated cycle days, each need at least this many logged days.
+    static let minPhaseDays = 5
+    /// The share of in-phase days with the symptom has to exceed the share on the other estimated cycle
+    /// days by at least this much (the same size the correlation engine calls a medium difference).
+    static let minRateDifference = 0.20
 
     // MARK: - Labels (package-local; mirrors TrendsEngine.displayName).
 
