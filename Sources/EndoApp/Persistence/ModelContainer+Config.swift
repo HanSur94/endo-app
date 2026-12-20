@@ -25,6 +25,14 @@ enum SyncMode {
     static func resolve(_ availability: AccountAvailability) -> SyncMode {
         availability.isICloudAvailable ? .cloudKit : .localOnly
     }
+
+    /// Account- AND consent-aware resolution (issue #34): the entries are mirrored to iCloud only
+    /// while the user has given consent. `eraseUploadPending` keeps sync on for the short time a
+    /// "withdraw and erase" needs to upload its deletions (see `SyncConsent`).
+    static func resolve(_ availability: AccountAvailability, consented: Bool, eraseUploadPending: Bool = false) -> SyncMode {
+        guard consented || eraseUploadPending else { return .localOnly }
+        return resolve(availability)
+    }
 }
 
 /// The CloudKit container identifier for the private database (D-02/D-21). MUST match the

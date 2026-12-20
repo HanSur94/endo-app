@@ -55,11 +55,18 @@ final class AppDependencies {
     /// normal launch and in every Release build — injected via `\.uiTestScrubDay` so `InsightTrendChart`
     /// can set a deterministic selection without any gesture coordinates.
     let uiTestScrubDay: Date?
-
+    /// How the store was opened: mirrored to iCloud, or local-only (no account, or no consent — #34).
+    let syncMode: SyncMode
+    /// What the launch arguments asked for (always the defaults in a Release build).
+    let options: LaunchOptions
 
     /// - Parameter options: what the launch arguments ask for. Release builds always get the defaults
     ///   (`LaunchOptions.current()` ignores the arguments there), so the UI-test seams are Debug-only.
-    init(options: LaunchOptions = .current()) {
+    /// - Parameter previous: the dependencies being replaced when consent changes whether the store
+    ///   is synced (issue #34). The consent store, the routers, the scheduler and the local store are
+    ///   taken over, so the screens and the notification delegate keep talking to the same objects.
+    init(options: LaunchOptions = .current(), replacing previous: AppDependencies? = nil) {
+        self.options = options
         let uiTestReset = options.uiTestReset
         if uiTestReset {
             // Every UI run starts at the consent gate…
@@ -86,22 +93,27 @@ final class AppDependencies {
         let availability: any AccountAvailability =
             uiTestReset ? StubAccountAvailability(isICloudAvailable: false) : SystemAccountAvailability()
         self.accountAvailability = availability
-        let syncMode = SyncMode.resolve(availability)
+        // Consent decides too (issue #34): without it the store is local-only, so nothing is uploaded
+        // or downloaded before consent is given or after it is withdrawn.
+        let consentStore = previous?.consentStore ?? UserDefaultsConsentStore()
+        self.consentStore = consentStore
+        let syncMode = SyncConsent.syncMode(availability: availability, consent: consentStore.state)
+        self.syncMode = syncMode
 
         let store = Self.openStore(syncMode: syncMode, inMemory: uiTestReset)
         self.modelContainer = store.container
         // The LOCAL store beside it (issue #41): insight cache and imported Health days, never synced.
         // When the main store is only in memory this launch, so is this one.
         LocalStore.register(
-            LocalStore.open(inMemory: uiTestReset || store.health == .memoryOnly),
+            previous.map { LocalStore.container(for: $0.modelContainer) }
+                ?? LocalStore.open(inMemory: uiTestReset || store.health == .memoryOnly),
             for: store.container)
         // UI-test / preview hook: show the store-health banner without having to corrupt a store.
         self.storeHealth = options.storeHealthOverride ?? store.health
-        self.consentStore = UserDefaultsConsentStore()
-        self.terminologyStore = TerminologyStore()
-        self.notificationScheduler = SystemNotificationScheduler()
-        self.checkInRouter = CheckInRouter()
-        self.exploreScatterRouter = ExploreScatterRouter()
+        self.terminologyStore = previous?.terminologyStore ?? TerminologyStore()
+        self.notificationScheduler = previous?.notificationScheduler ?? SystemNotificationScheduler()
+        self.checkInRouter = previous?.checkInRouter ?? CheckInRouter()
+        self.exploreScatterRouter = previous?.exploreScatterRouter ?? ExploreScatterRouter()
 
         // Test-only deterministic SCATTER-AXES seam (Phase 16): presets `pendingScatter` so
         // `ExploreView.consumePendingScatter()` switches to Scatter mode + prefills X/Y — the SAME
@@ -192,6 +204,20 @@ final class AppDependencies {
                 // fire-and-forget Task (the recompute is async by contract — no synchronous wait needed).
                 Task { @MainActor in coordinator.dataChanged() }
             })
+    }
+
+    // MARK: - Consent and sync (issue #34)
+
+    /// The sync mode the store should have now that consent (or the pending upload of an erase) may
+    /// have changed.
+    var wantedSyncMode: SyncMode {
+        SyncConsent.syncMode(availability: accountAvailability, consent: consentStore.state)
+    }
+
+    /// Whether the store has to be reopened to follow `wantedSyncMode`. Never for a UI-test launch or
+    /// an in-memory fallback store: reopening those would discard what they hold.
+    var needsStoreReopen: Bool {
+        !options.uiTestReset && storeHealth != .memoryOnly && wantedSyncMode != syncMode
     }
 
     /// A box that lets a non-`Sendable` `SwiftDataRepository` cross into the import service's `@Sendable`

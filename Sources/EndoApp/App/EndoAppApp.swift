@@ -1,4 +1,5 @@
 // Requirement: D-22 composition root + ONBD-01 consent gate as the app root + D-16 deep-link wiring.
+import CoreData
 import EndoInsights
 import SwiftUI
 import UserNotifications
@@ -18,6 +19,8 @@ import UserNotifications
 @main
 struct EndoAppApp: App {
     @State private var dependencies: AppDependencies
+    /// Counts store reopenings (issue #34): the screens are rebuilt on the new store.
+    @State private var storeGeneration = 0
     /// The notification delegate — retained for the app's lifetime; set as the UN center delegate at
     /// init so a tap-to-launch deep-link is captured.
     private let notificationDelegate: CheckInNotificationDelegate
@@ -48,7 +51,29 @@ struct EndoAppApp: App {
                 .environment(\.uiTestScrubDay, dependencies.uiTestScrubDay)
                 .environment(\.storeHealth, dependencies.storeHealth)
                 .modelContainer(dependencies.modelContainer)
+                .id(storeGeneration)
+                // Consent decides whether the store is mirrored to iCloud (issue #34): giving or
+                // withdrawing it reopens the store in the matching mode.
+                .onChange(of: dependencies.consentStore.state) { _, _ in followConsent() }
+                .onReceive(
+                    NotificationCenter.default.publisher(for: NSPersistentCloudKitContainer.eventChangedNotification)
+                        .receive(on: RunLoop.main)
+                ) { notification in
+                    // "Withdraw and erase": once iCloud has taken the deletions, sync is switched off.
+                    guard let since = SyncConsent.eraseUploadPendingSince(),
+                          SyncConsent.isFinishedUpload(notification, startedAfter: since) else { return }
+                    SyncConsent.clearEraseUpload()
+                    followConsent()
+                }
         }
+    }
+
+    /// Reopen the store when consent changed whether it is synced. The consent store, the routers and
+    /// the local store carry over; everything built on the store is created again.
+    private func followConsent() {
+        guard dependencies.needsStoreReopen else { return }
+        dependencies = AppDependencies(options: dependencies.options, replacing: dependencies)
+        storeGeneration += 1
     }
 }
 
