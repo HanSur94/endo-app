@@ -16,7 +16,7 @@ import EndoInsights
 @Suite("German string catalog")
 struct L10nCatalogTests {
 
-    private static let catalogNames = ["Localizable", "InfoPlist"]
+    private static let catalogNames = ["Localizable", "InfoPlist", "AppShortcuts"]
 
     private static func url(_ name: String) throws -> URL {
         try L10nSourceRegistry.repoRoot().appendingPathComponent("Sources/EndoApp/Resources/\(name).xcstrings")

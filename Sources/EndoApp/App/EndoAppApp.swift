@@ -35,6 +35,8 @@ struct EndoAppApp: App {
         self.notificationDelegate = delegate
         // Set the delegate EARLY (composition root) so a notification that launched the app is routed.
         UNUserNotificationCenter.current().delegate = delegate
+        // The daily reminder's "Log now" action (issue #46).
+        UNUserNotificationCenter.current().setNotificationCategories([ReminderCategory.make()])
     }
 
     var body: some Scene {
@@ -106,7 +108,8 @@ final class CheckInNotificationDelegate: NSObject, UNUserNotificationCenterDeleg
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
         let deepLink = response.notification.request.content.userInfo["deepLink"] as? String
-        if deepLink == "checkin" {
+        // A tap on the reminder or on its "Log now" action (issue #46); a swipe-away opens nothing.
+        if ReminderCategory.opensCheckIn(actionIdentifier: response.actionIdentifier, deepLink: deepLink) {
             // Hop to the main actor: the router is `@MainActor`-isolated and drives SwiftUI state.
             // Capture the router into a local so the task closure does NOT capture task-isolated `self`
             // (Swift 6 sending-self data-race guard) — the `@MainActor` reference crosses safely.

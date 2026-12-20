@@ -115,11 +115,12 @@ extension L10nAuditTests {
     @Test func candidatesAreNotVacuous() throws {
         let root = try L10nSourceRegistry.repoRoot()
         let candidates = try L10nSourceRegistry.localizedCandidates(root: root).sorted()
-        #expect(candidates == ["Sources/EndoApp/Resources/InfoPlist.xcstrings",
+        #expect(candidates == ["Sources/EndoApp/Resources/AppShortcuts.xcstrings",
+                               "Sources/EndoApp/Resources/InfoPlist.xcstrings",
                                "Sources/EndoApp/Resources/Localizable.xcstrings",
                                "l10n/README.md", "l10n/claims-policy.de.json", "l10n/claims-policy.es.json",
                                "l10n/claims-policy.fr.json", "l10n/glossary.json"],
-                "the real iOS tree should yield the two string catalogs and the five l10n/ files, got \(candidates)")
+                "the real iOS tree should yield the three string catalogs and the five l10n/ files, got \(candidates)")
         #expect(candidates.allSatisfy { L10nSourceRegistry.claim($0) != nil })
     }
 

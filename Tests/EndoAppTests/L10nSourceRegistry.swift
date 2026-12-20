@@ -84,7 +84,7 @@ enum L10nSourceRegistry {
     ]
 
     /// The iOS string catalogs: UI copy and the Info.plist usage texts.
-    static let stringCatalog = #"Sources/EndoApp/Resources/(Localizable|InfoPlist)\.xcstrings"#
+    static let stringCatalog = #"Sources/EndoApp/Resources/(Localizable|InfoPlist|AppShortcuts)\.xcstrings"#
 
     /// The comment prefix that takes a catalog entry out of the claims scan.
     static let legalExemptMark = "l10n:legal-exempt"

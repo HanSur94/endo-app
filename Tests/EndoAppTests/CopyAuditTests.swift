@@ -104,6 +104,10 @@ struct CopyAuditTests {
         out += SleepQuality.allCases.map(\.plainLabel)
         out += ReminderCopy.auditableStrings
         out += CheckInCopy.auditableStrings
+        // App lock (#42), feedback (#47), quick logging (#46).
+        out += AppLockCopy.auditableStrings
+        out += FeedbackCopy.auditableStrings
+        out += QuickLogCopy.auditableStrings
         return out
     }
 

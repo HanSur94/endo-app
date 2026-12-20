@@ -291,6 +291,40 @@
         }
       }
     },
+    "0" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0"
+          }
+        }
+      }
+    },
+    "1" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1"
+          }
+        }
+      }
+    },
     "1 day in a row" : {
       "localizations" : {
         "de" : {
@@ -341,12 +375,63 @@
         }
       }
     },
+    "10" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10"
+          }
+        }
+      }
+    },
+    "2" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2"
+          }
+        }
+      }
+    },
     "2. Coverage" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "2. Datengrundlage"
+          }
+        }
+      }
+    },
+    "3" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3"
           }
         }
       }
@@ -361,12 +446,46 @@
         }
       }
     },
+    "4" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4"
+          }
+        }
+      }
+    },
     "4. Cycle & bleeding" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "4. Zyklus & Blutung"
+          }
+        }
+      }
+    },
+    "5" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5"
           }
         }
       }
@@ -381,6 +500,23 @@
         }
       }
     },
+    "6" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6"
+          }
+        }
+      }
+    },
     "6. Patterns" : {
       "localizations" : {
         "de" : {
@@ -391,12 +527,63 @@
         }
       }
     },
+    "7" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7"
+          }
+        }
+      }
+    },
     "7. Source labels" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "7. Quellenangaben"
+          }
+        }
+      }
+    },
+    "8" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8"
+          }
+        }
+      }
+    },
+    "9" : {
+      "comment" : "A pain level, as the Shortcuts app shows it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "9"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "9"
           }
         }
       }
@@ -2385,6 +2572,36 @@
         }
       }
     },
+    "Log now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt eintragen"
+          }
+        }
+      }
+    },
+    "Log pain level" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schmerzstärke eintragen"
+          }
+        }
+      }
+    },
+    "Log pain level ${level}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schmerzstärke ${level} eintragen"
+          }
+        }
+      }
+    },
     "Log stress" : {
       "localizations" : {
         "de" : {
@@ -3096,6 +3313,16 @@
         }
       }
     },
+    "OpenEndo is not set up yet. Open the app and agree to keeping your log first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenEndo ist noch nicht eingerichtet. Öffne die App und stimme zuerst dem Speichern deiner Einträge zu."
+          }
+        }
+      }
+    },
     "OpenEndo only reads from Apple Health. It never changes or adds anything." : {
       "localizations" : {
         "de" : {
@@ -3142,6 +3369,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Datei wird geöffnet …"
+          }
+        }
+      }
+    },
+    "Opens today's check-in in OpenEndo." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet den heutigen Check-in in OpenEndo."
           }
         }
       }
@@ -3238,6 +3475,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schmerzen bei Intimität"
+          }
+        }
+      }
+    },
+    "Pain level" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schmerzstärke"
           }
         }
       }
@@ -3894,6 +4141,26 @@
         }
       }
     },
+    "Saved for today: %@, %lld of 10." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für heute gespeichert: %1$@, %2$lld von 10."
+          }
+        }
+      }
+    },
+    "Saves today's pain level from 0 to 10 in your OpenEndo log. Saying it again changes today's value." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speichert die heutige Schmerzstärke von 0 bis 10 in deinen OpenEndo-Einträgen. Wenn du es noch einmal sagst, ändert sich der heutige Wert."
+          }
+        }
+      }
+    },
     "Saying no is one way I care for myself." : {
       "localizations" : {
         "de" : {
@@ -4301,6 +4568,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Danke – das zeigen wir nicht mehr an."
+          }
+        }
+      }
+    },
+    "That could not be saved. Open OpenEndo and try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das konnte nicht gespeichert werden. Öffne OpenEndo und versuch es noch einmal."
           }
         }
       }

@@ -61,6 +61,9 @@ final class AppDependencies {
     /// switcher. Both carry over when the store is reopened, so a reopen never opens a locked app.
     let appLock: AppLock
     let privacyShield: PrivacyShield
+    /// The dependencies of this process, for code that the system calls outside the view tree (the App
+    /// Intents of issue #46). Set by the newest instance.
+    private(set) static weak var current: AppDependencies?
     /// What the launch arguments asked for (always the defaults in a Release build).
     let options: LaunchOptions
 
@@ -227,6 +230,7 @@ final class AppDependencies {
                 // fire-and-forget Task (the recompute is async by contract — no synchronous wait needed).
                 Task { @MainActor in coordinator.dataChanged() }
             })
+        Self.current = self
     }
 
     // MARK: - Consent and sync (issue #34)
