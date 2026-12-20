@@ -106,7 +106,12 @@ internal object HonestyGate {
      *  contains a forbidden term, in EVERY build. When [throwOnViolation] is true (production [apply]),
      *  make the copy bug LOUD first (the JVM analogue of Swift's debug `assertionFailure`); otherwise drop
      *  silently so a test can verify the release drop. `ForbiddenTerms.violation` short-circuits on the
-     *  first match, so this is cheap. */
+     *  first match, so this is cheap.
+     *
+     *  LANGUAGE: `ForbiddenTerms.violation` reads [InsightLanguage.current], as its Swift twin does. German
+     *  copy is checked by the shared German policy (`l10n/claims-policy.de.json`,
+     *  `ForbiddenTerms.forLanguage(PolicyLanguage.DE)`); the English substring lists never run on German
+     *  text. The gate is fail-closed in both languages: a policy that cannot be loaded throws. */
     private fun causalTermFilter(insights: List<Insight>, throwOnViolation: Boolean): List<Insight> =
         insights.filter { insight ->
             val term = ForbiddenTerms.violation(insight.headline)

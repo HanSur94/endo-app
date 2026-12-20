@@ -482,44 +482,75 @@ object FlareEngine {
 internal object FlareCopyText {
 
     /** The "Flare early-warning" section title (the ONLY sanctioned use of "warning", D-07). */
-    const val sectionFlare: String = "Flare early-warning"
+    val sectionFlare: String get() = loc("Flare early-warning", "Hinweis auf einen möglichen Schub")
 
     /** The calm, uncertainty-first headline ("more difficult days", NOT "higher-symptom days"). */
-    const val headline: String = "Your recent pattern looks similar to times before more difficult days."
+    val headline: String
+        get() = loc(
+            "Your recent pattern looks similar to times before more difficult days.",
+            "Dein Muster der letzten Tage ähnelt Zeiten vor schwierigeren Tagen.",
+        )
 
     /** The honest "your own data, keep an eye on it, discuss with your clinician" detail line. */
-    const val detail: String =
-        "This is a pattern in your own data — something to keep an eye on and discuss with your clinician."
+    val detail: String
+        get() = loc(
+            "This is a pattern in your own data — something to keep an eye on and discuss with your clinician.",
+            "Das ist ein Muster in deinen eigenen Daten \u2013 etwas, das du im Blick behalten und mit deinem Behandlungsteam besprechen kannst.",
+        )
 
     /** The optional "what's contributing" line, appended ONLY when a secondary signal fired (from the TYPED
      *  engine signals, never parsed copy). */
-    const val contributing: String =
-        "Based on a recent rising pattern and a factor you have logged recently."
+    val contributing: String
+        get() = loc(
+            "Based on a recent rising pattern and a factor you have logged recently.",
+            "Grundlage: ein zuletzt ansteigendes Muster und ein Faktor, den du kürzlich eingetragen hast.",
+        )
 
     /** What a harder stretch means for this user, in their own numbers. */
-    fun definition(symptom: String, above: Int): String =
+    fun definition(symptom: String, above: Int): String = loc(
         "$symptom: a harder stretch here means two or more days within a week above $above, a level you stayed " +
-            "at or below on at least four of five logged days."
+            "at or below on at least four of five logged days.",
+        "$symptom: Eine schwierigere Phase bedeutet hier zwei oder mehr Tage innerhalb einer Woche über $above \u2013 ein Wert, den du an mindestens vier von fünf eingetragenen Tagen nicht überschritten hast.",
+    )
 
     /** How often the same pattern was followed by a harder stretch in the user's own past year. */
     fun trackRecord(signals: Int, held: Int): String = when (signals) {
-        0 -> "This pattern has not shown in your earlier entries, so there is no record yet of how often a " +
-            "harder stretch followed."
-        1 -> if (held == 1) "The one earlier time this pattern showed, a harder stretch followed within a week."
-        else "The one earlier time this pattern showed, no harder stretch followed within a week."
-        else -> "Looking back over the past year, a harder stretch followed within a week on $held of the " +
-            "$signals earlier occasions this pattern showed."
+        0 -> loc(
+            "This pattern has not shown in your earlier entries, so there is no record yet of how often a " +
+                "harder stretch followed.",
+            "In deinen früheren Einträgen war dieses Muster noch nicht zu sehen. Wie oft danach eine schwierigere Phase folgte, lässt sich deshalb noch nicht sagen.",
+        )
+        1 -> if (held == 1) {
+            loc(
+                "The one earlier time this pattern showed, a harder stretch followed within a week.",
+                "Das eine Mal, als dieses Muster früher zu sehen war, folgte innerhalb einer Woche eine schwierigere Phase.",
+            )
+        } else {
+            loc(
+                "The one earlier time this pattern showed, no harder stretch followed within a week.",
+                "Das eine Mal, als dieses Muster früher zu sehen war, folgte innerhalb einer Woche keine schwierigere Phase.",
+            )
+        }
+        else -> loc(
+            "Looking back over the past year, a harder stretch followed within a week on $held of the " +
+                "$signals earlier occasions this pattern showed.",
+            "Im Rückblick auf das letzte Jahr folgte in $held von $signals früheren Fällen, in denen dieses Muster zu sehen war, innerhalb einer Woche eine schwierigere Phase.",
+        )
     }
 
     /** Added when the card is shown although the pattern mostly was not followed by a harder stretch. */
-    const val largerThanMisses: String =
-        "This time the rise is larger than on each of the earlier occasions that no harder stretch followed."
+    val largerThanMisses: String
+        get() = loc(
+            "This time the rise is larger than on each of the earlier occasions that no harder stretch followed.",
+            "Diesmal ist der Anstieg größer als in jedem der früheren Fälle, auf die keine schwierigere Phase folgte.",
+        )
 
     /** The insufficiency-notice title (reuses the sparse-title wording for parity). */
-    const val insufficientTitle: String = "Not enough data yet."
+    val insufficientTitle: String get() = loc("Not enough data yet.", "Noch nicht genug Daten.")
 
     /** The insufficiency-notice subtitle — the honest "keep logging" framing. */
-    const val insufficientSubtitle: String = "Keep logging and this fills in over time."
+    val insufficientSubtitle: String
+        get() = loc("Keep logging and this fills in over time.", "Mit jedem weiteren Eintrag füllt sich das nach und nach.")
 }
 
 // MARK: - Cross-boundary drift-guard surface — the ONLY public window onto the copy mirror.

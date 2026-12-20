@@ -26,6 +26,24 @@ enum class SymptomType(val raw: String) {
     BACK_LEG_PAIN("backLegPain"),
     OTHER("other");
 
+    /** Human label for UI surfaces, in the current [InsightLanguage]. Mirrors the Swift
+     *  `SymptomType.displayName` verbatim (both languages). Computed on every read: never cache it across
+     *  a language change. */
+    val displayName: String
+        get() = when (this) {
+            PELVIC_PAIN -> loc("Pelvic / abdominal pain", "Unterleibs- / Bauchschmerzen")
+            DYSMENORRHEA -> loc("Pain during bleeding", "Schmerzen während der Blutung")
+            DYSPAREUNIA -> loc("Pain during intimacy", "Schmerzen bei Intimität")
+            GI_ENDO_BELLY -> loc("Bloating / nausea / gut", "Blähbauch / Übelkeit / Darm")
+            URINARY -> loc("Urinary discomfort", "Beschwerden beim Wasserlassen")
+            FATIGUE -> loc("Fatigue", "Erschöpfung")
+            BRAIN_FOG -> loc("Brain fog", "Gehirnnebel")
+            LOW_MOOD -> loc("Low mood", "Gedrückte Stimmung")
+            HEADACHE -> loc("Headache", "Kopfschmerzen")
+            BACK_LEG_PAIN -> loc("Back / leg pain", "Rücken- / Beinschmerzen")
+            OTHER -> loc("Something else", "Etwas anderes")
+        }
+
     companion object {
         /** Defensive decode: an unknown or `null` raw maps to `OTHER` (the free-text sink), never throws. */
         fun fromRaw(raw: String?): SymptomType =
@@ -74,6 +92,49 @@ enum class BodyRegion(val raw: String) {
     BACK_THIGH_RIGHT("backThighRight"),
     LOWER_LEG_LEFT("lowerLegLeft"),
     LOWER_LEG_RIGHT("lowerLegRight");
+
+    /** Human label for UI surfaces, in the current [InsightLanguage]. Mirrors the Swift
+     *  `BodyRegion.displayName` verbatim (both languages). Computed on every read: never cache it across a
+     *  language change. */
+    val displayName: String
+        get() = when (this) {
+            LOWER_ABDOMEN_PELVIS -> loc("Lower abdomen / pelvis", "Unterbauch / Becken")
+            LOWER_QUADRANT_LEFT -> loc("Lower left side", "Linker Unterbauch")
+            LOWER_QUADRANT_RIGHT -> loc("Lower right side", "Rechter Unterbauch")
+            LOWER_BACK -> loc("Lower back", "Unterer Rücken")
+            HIPS -> loc("Hips", "Hüften")
+            UPPER_THIGHS -> loc("Upper thighs", "Oberschenkel")
+            RECTAL_BOWEL -> loc("Rectal / bowel", "Enddarm / Darm")
+            BLADDER -> loc("Bladder", "Blase")
+            CHEST_DIAPHRAGM -> loc("Chest / diaphragm", "Brustkorb / Zwerchfell")
+            SHOULDER -> loc("Shoulder", "Schulter")
+            HEAD -> loc("Head", "Kopf")
+            NECK -> loc("Neck", "Nacken")
+            SHOULDER_LEFT -> loc("Left shoulder", "Linke Schulter")
+            SHOULDER_RIGHT -> loc("Right shoulder", "Rechte Schulter")
+            UPPER_BACK -> loc("Upper back", "Oberer Rücken")
+            MID_BACK -> loc("Mid back", "Mittlerer Rücken")
+            RIBS_LEFT -> loc("Left ribs", "Linke Rippen")
+            RIBS_RIGHT -> loc("Right ribs", "Rechte Rippen")
+            UPPER_ABDOMEN -> loc("Upper abdomen / stomach", "Oberbauch / Magen")
+            MID_ABDOMEN -> loc("Around the navel", "Rund um den Nabel")
+            FLANK_LEFT -> loc("Left flank", "Linke Flanke")
+            FLANK_RIGHT -> loc("Right flank", "Rechte Flanke")
+            GROIN_LEFT -> loc("Left groin", "Linke Leiste")
+            GROIN_RIGHT -> loc("Right groin", "Rechte Leiste")
+            PELVIC_FLOOR -> loc("Pelvic floor / genital area", "Beckenboden / Intimbereich")
+            SACRUM_TAILBONE -> loc("Sacrum / tailbone", "Kreuzbein / Steißbein")
+            HIP_LEFT -> loc("Left hip", "Linke Hüfte")
+            HIP_RIGHT -> loc("Right hip", "Rechte Hüfte")
+            BUTTOCK_LEFT -> loc("Left buttock", "Linke Gesäßhälfte")
+            BUTTOCK_RIGHT -> loc("Right buttock", "Rechte Gesäßhälfte")
+            THIGH_LEFT -> loc("Left thigh (front)", "Linker Oberschenkel (vorn)")
+            THIGH_RIGHT -> loc("Right thigh (front)", "Rechter Oberschenkel (vorn)")
+            BACK_THIGH_LEFT -> loc("Left thigh (back)", "Linker Oberschenkel (hinten)")
+            BACK_THIGH_RIGHT -> loc("Right thigh (back)", "Rechter Oberschenkel (hinten)")
+            LOWER_LEG_LEFT -> loc("Left lower leg", "Linker Unterschenkel")
+            LOWER_LEG_RIGHT -> loc("Right lower leg", "Rechter Unterschenkel")
+        }
 
     companion object {
         /** Defensive decode: an unknown or `null` raw returns `null` (caller: "not marked"), never throws. */

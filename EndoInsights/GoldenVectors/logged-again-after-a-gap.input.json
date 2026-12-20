@@ -1,0 +1,82 @@
+{
+  "days": [
+    {
+      "day": "2025-01-01",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "type": "dyspareunia"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-02",
+      "mood": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "dyspareunia"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-03",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "type": "dyspareunia"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-04",
+      "mood": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "type": "dyspareunia"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-10",
+      "mood": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "type": "dyspareunia"
+        }
+      ]
+    }
+  ],
+  "description": "Four logged days, a gap of five days, and today: the last 7 days hold one logged day, too few to describe.",
+  "dismissed": [
+
+  ],
+  "name": "logged-again-after-a-gap",
+  "today": "2025-01-10"
+}

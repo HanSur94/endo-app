@@ -1,0 +1,271 @@
+{
+  "insights": [
+    {
+      "confidence": "high",
+      "detail": "Kopfschmerzen: Stärke im Schnitt 2,9, vorher 3,9.",
+      "headline": "Was sich in den letzten 30 Tagen verändert hat",
+      "id": "ac8bc35e-6554-5579-ae19-2f2b7ff9c508",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "summary.changes",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Über 150 eingetragene Tage lag die Hälfte deiner Werte zwischen 2 und 5; der niedrigste war 1, der höchste 7.",
+      "headline": "Kopfschmerzen: deine übliche Stärke liegt bei etwa 2",
+      "id": "b907dc4d-db97-5bbd-8bbb-43d3e16928d5",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 150,
+        "first": "2025-01-01",
+        "last": "2025-05-30",
+        "sum": "456.000000"
+      },
+      "sampleSize": 150,
+      "signalKey": "symptom.headache.baseline",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Die Stärke lag im Schnitt bei 3,7 an 22 Freitagen und bei 2,5 an 22 Mittwochen. Bei so wenigen Tagen je Wochentag kann sich die Reihenfolge noch ändern.",
+      "headline": "Kopfschmerzen: bisher freitags am stärksten, mittwochs am schwächsten",
+      "id": "60af39f8-6200-564d-8c47-b5a029f267e2",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 150,
+      "signalKey": "symptom.headache.weekday",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "In den letzten 7 Tagen hast du Kopfschmerzen an 7 von 7 Tagen mit Einträgen eingetragen.",
+      "headline": "Kopfschmerzen: an 7 von 7 Tagen mit Einträgen eingetragen",
+      "id": "ad6411a1-3e30-55e2-b3d4-17a88cdaf1fa",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-05-24",
+        "last": "2025-05-30",
+        "sum": "7.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.headache.frequency",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Kopfschmerzen: Die eingetragene Stärke lag im Schnitt bei 2,4, niedriger als im Zeitraum davor.",
+      "headline": "Kopfschmerzen: Stärke im Schnitt 2,4 in den letzten 7 Tagen",
+      "id": "3ed7d9d4-3361-5de0-8cd9-0bc846220d9c",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-05-24",
+        "last": "2025-05-30",
+        "sum": "17.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.headache.severity",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Stress: Der eingetragene Durchschnitt lag bei 5,3, etwa so wie im Zeitraum davor.",
+      "headline": "Stress im Schnitt 5,3 in den letzten 7 Tagen",
+      "id": "012ad92c-f635-5e5e-bd8f-fc0fe7dcc231",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-05-30",
+        "last": "2025-05-30",
+        "sum": "5.285714"
+      },
+      "sampleSize": 7,
+      "signalKey": "factor.stress.mean",
+      "window": "last7"
+    },
+    {
+      "confidence": "high",
+      "detail": "In den letzten 30 Tagen hast du Kopfschmerzen an 30 von 30 Tagen mit Einträgen eingetragen.",
+      "headline": "Kopfschmerzen: an 30 von 30 Tagen mit Einträgen eingetragen",
+      "id": "930df2fa-330c-550f-b958-eb8746ad72a1",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-05-01",
+        "last": "2025-05-30",
+        "sum": "30.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.headache.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Kopfschmerzen: Die eingetragene Stärke lag im Schnitt bei 2,9, niedriger als im Zeitraum davor.",
+      "headline": "Kopfschmerzen: Stärke im Schnitt 2,9 in den letzten 30 Tagen",
+      "id": "3cb4d013-7569-5ad3-aec6-476666fbde7e",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-05-01",
+        "last": "2025-05-30",
+        "sum": "86.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.headache.severity",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Stress: Der eingetragene Durchschnitt lag bei 4,7, etwa so wie im Zeitraum davor.",
+      "headline": "Stress im Schnitt 4,7 in den letzten 30 Tagen",
+      "id": "9f44f239-6fa9-59fa-83ee-7f57172c0e98",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-05-30",
+        "last": "2025-05-30",
+        "sum": "4.666667"
+      },
+      "sampleSize": 30,
+      "signalKey": "factor.stress.mean",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "In den letzten 90 Tagen hast du Kopfschmerzen an 90 von 90 Tagen mit Einträgen eingetragen.",
+      "headline": "Kopfschmerzen: an 90 von 90 Tagen mit Einträgen eingetragen",
+      "id": "b94f9300-4251-5733-8b29-904fb7904149",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-03-02",
+        "last": "2025-05-30",
+        "sum": "90.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.headache.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Kopfschmerzen: Die eingetragene Stärke lag im Schnitt bei 3,4, höher als im Zeitraum davor.",
+      "headline": "Kopfschmerzen: Stärke im Schnitt 3,4 in den letzten 90 Tagen",
+      "id": "7a0d3f08-ea53-58ba-94b4-737533176587",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-03-02",
+        "last": "2025-05-30",
+        "sum": "308.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.headache.severity",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Stress: Der eingetragene Durchschnitt lag bei 4,4, etwa so wie im Zeitraum davor.",
+      "headline": "Stress im Schnitt 4,4 in den letzten 90 Tagen",
+      "id": "8dd92115-653c-519a-95b1-0d5dd599f6d0",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-05-30",
+        "last": "2025-05-30",
+        "sum": "4.411111"
+      },
+      "sampleSize": 90,
+      "signalKey": "factor.stress.mean",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Über alle deine Einträge hinweg hast du Kopfschmerzen an 150 von 150 Tagen mit Einträgen eingetragen.",
+      "headline": "Kopfschmerzen: an 150 von 150 Tagen mit Einträgen eingetragen",
+      "id": "20ae6f97-8f3e-5f26-a02d-15c5f96c7652",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 150,
+        "first": "2025-01-01",
+        "last": "2025-05-30",
+        "sum": "150.000000"
+      },
+      "sampleSize": 150,
+      "signalKey": "symptom.headache.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Kopfschmerzen: Die eingetragene Stärke lag im Schnitt bei 3,0.",
+      "headline": "Kopfschmerzen: Stärke im Schnitt 3,0 über alle deine Einträge hinweg",
+      "id": "790051c7-4f70-564d-ab25-a0a36f3cd14e",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 150,
+        "first": "2025-01-01",
+        "last": "2025-05-30",
+        "sum": "456.000000"
+      },
+      "sampleSize": 150,
+      "signalKey": "symptom.headache.severity",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Stress: Der eingetragene Durchschnitt lag bei 4,6.",
+      "headline": "Stress im Schnitt 4,6 über alle deine Einträge hinweg",
+      "id": "f852468d-0572-5230-8a84-4262cad95867",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-05-30",
+        "last": "2025-05-30",
+        "sum": "4.560000"
+      },
+      "sampleSize": 150,
+      "signalKey": "factor.stress.mean",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "An den Tagen, an denen du Kopfschmerzen eingetragen hast, lag die Stärke im Schnitt etwa 4 Punkte höher, wenn am Vortag „Alkohol“ eingetragen war – eine reine Beschreibung des gemeinsamen Auftretens.",
+      "headline": "Kopfschmerzen: höhere Stärke – möglicher Zusammenhang mit dem Eintrag „Alkohol“ am Vortag",
+      "id": "e685f8ad-d607-5737-bc96-cc117e7d0db4",
+      "isInsufficiencyNotice": false,
+      "kind": "correlation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 149,
+      "signalKey": "correlation.food.alcohol.lag1.symptom.headache",
+      "window": "allTime"
+    }
+  ],
+  "name": "next-day-food"
+}

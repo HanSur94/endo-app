@@ -1,10 +1,12 @@
 // EndoInsights (:insights) — tests for the December 2026 engine changes (GitHub issues #26, #27, #28, #30).
 //
 // The Kotlin mirror of `EndoInsights/Tests/EndoInsightsTests/EngineHonestyDecember2026Tests.swift`: the same
-// fixtures and the same expectations. The German checks exist on the Swift side only (this engine is
-// English only). The exact output of both engines on whole histories is compared by `GoldenVectorTests`.
+// fixtures and the same expectations, German checks included. The exact output of both engines on whole
+// histories, in both languages, is compared by `GoldenVectorTests`.
 package com.endoapp.insights
 
+import com.endoapp.insights.l10n.PolicyLanguage
+import com.endoapp.insights.l10n.forLanguage
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotNull
@@ -26,8 +28,16 @@ private fun flagged(snap: DaySnapshot, suppressed: Boolean): DaySnapshot = DaySn
     hasNote = snap.hasNote, suppressed = suppressed,
 )
 
+/** No forbidden term in either field, by the rules of the current language (`ForbiddenTerms.violation`
+ *  hands German text to the German policy, as the gate does). */
 private fun violation(insight: Insight): String? =
     ForbiddenTerms.violation(insight.headline) ?: ForbiddenTerms.violation(insight.detail)
+
+/** The same, by the German policy itself (the Swift tests call `GermanForbiddenTerms.violation(in:)`). */
+private fun germanViolation(insight: Insight): String? {
+    val policy = ForbiddenTerms.forLanguage(PolicyLanguage.DE)
+    return (policy.violation(insight.headline) ?: policy.violation(insight.detail))?.term
+}
 
 /** Regular 28-day cycles with a 3-day period: the offsets of the period days. */
 private fun periodOffsets(first: Int, cycles: Int): Set<Int> {
@@ -373,7 +383,7 @@ class ConfoundingTests {
     }
 
     @Test
-    fun aFindingComparedWithinPhases_saysSo() {
+    fun aFindingComparedWithinPhases_saysSo_inBothLanguages() {
         val periodDays = periodOffsets(first = -167, cycles = 6)
         val days = (-167..0).map { offset ->
             val dairy = (offset + 167) % 3 == 0
@@ -384,10 +394,19 @@ class ConfoundingTests {
                 foodTags = listOf(if (dairy) FoodTag.DAIRY else FoodTag.OTHER),
             )
         }
-        val card = CorrelationEngine.insights(days, today).first { it.signalKey == "correlation.food.dairy.symptom.pelvicPain" }
-        assertTrue(card.detail.contains("within the same estimated cycle phase"), card.detail)
-        assertTrue(card.detail.contains("Among the days you logged"), card.detail)
-        assertNull(violation(card))
+        for (language in InsightLanguage.entries) {
+            InsightLanguage.withLanguage(language) {
+                val german = language == InsightLanguage.DE
+                val card = CorrelationEngine.insights(days, today).first { it.signalKey == "correlation.food.dairy.symptom.pelvicPain" }
+                assertTrue(
+                    card.detail.contains(if (german) "innerhalb derselben geschätzten Zyklusphase" else "within the same estimated cycle phase"),
+                    card.detail,
+                )
+                assertTrue(card.detail.contains(if (german) "An den Tagen, an denen du" else "Among the days you logged"), card.detail)
+                assertNull(violation(card), "$language: ${card.detail}")
+                if (german) assertNull(germanViolation(card), card.detail)
+            }
+        }
     }
 
     @Test
@@ -434,6 +453,11 @@ class ConfoundingTests {
         assertTrue(headache[0].detail.contains("compared with 0 of"), headache[0].detail)
         assertTrue(headache[0].sampleSize >= CyclePhaseMapper.minLoggedInPhase)
         assertEquals(CyclePhaseMapper.minLoggedInPhase, HonestyGate.minSample(InsightKind.CYCLE_PHASE))
+        InsightLanguage.withLanguage(InsightLanguage.DE) {
+            val german = CyclePhaseMapper.insights(days, today)
+            assertEquals(cards.map { it.signalKey }, german.map { it.signalKey })
+            for (card in german) assertNull(germanViolation(card), card.detail)
+        }
     }
 
     @Test
@@ -494,6 +518,29 @@ class LaggedAssociationTests {
             }
         }
         assertEquals(setOf(0, 1, 2), lagsSeen)
+    }
+
+    @Test
+    fun germanWording_ofEveryLag_passesTheGermanRules() {
+        InsightLanguage.withLanguage(InsightLanguage.DE) {
+            val lagsSeen = HashSet<Int>()
+            for (shift in 0..2) {
+                // The pain follows dairy by `shift` days.
+                val days = (0 until 90).map { i ->
+                    Fixtures.snapshot(
+                        offset = i - 89,
+                        symptoms = listOf(SymptomPoint(SymptomType.PELVIC_PAIN, if (i % 3 == shift) 7 else 2)),
+                        foodTags = listOf(if (i % 3 == 0) FoodTag.DAIRY else FoodTag.OTHER),
+                    )
+                }
+                for (card in CorrelationEngine.insights(days, today)) {
+                    assertNull(germanViolation(card), "${card.headline} / ${card.detail}")
+                    assertNull(violation(card), "${card.headline} / ${card.detail}")
+                    lagsSeen.add(if (card.signalKey.contains(".lag1.")) 1 else if (card.signalKey.contains(".lag2.")) 2 else 0)
+                }
+            }
+            assertEquals(setOf(0, 1, 2), lagsSeen)
+        }
     }
 
     @Test
@@ -640,16 +687,23 @@ class LoggedDataEngineTests {
     }
 
     @Test
-    fun everyRegionName_survivesTheGate_andIsPutInAfterIt() {
-        for (region in BodyRegion.entries) {
-            val days = (-40..0).map { Fixtures.snapshot(offset = it, pain = listOf(PainPoint(region, 4))) }
-            val cards = LoggedDataEngine.regionCards(days, today)
-            assertEquals(1, cards.size)
-            // "Shoulder" contains "should": the name is not in the scanned sentence.
-            assertNull(violation(cards[0]), "$region: ${cards[0].headline}")
-            assertEquals(1, HonestyGate.apply(cards, emptySet()).size, "$region must not be dropped by the gate")
-            val shown = LoggedDataEngine.resolveNames(cards, emptyMap())[0]
-            assertTrue(shown.headline.startsWith(ExploreSeriesCatalog.regionLabel(region) + ":"), shown.headline)
+    fun everyRegionName_passesTheClaimsRules_inBothLanguages() {
+        for (language in InsightLanguage.entries) {
+            InsightLanguage.withLanguage(language) {
+                for (region in BodyRegion.entries) {
+                    val days = (-40..0).map { Fixtures.snapshot(offset = it, pain = listOf(PainPoint(region, 4))) }
+                    val cards = LoggedDataEngine.regionCards(days, today)
+                    assertEquals(1, cards.size)
+                    // The sentence around the name passes the rules; the name itself is put in after the
+                    // gate ("Shoulder" contains "should", which the scan forbids in engine sentences).
+                    assertNull(violation(cards[0]), "$language $region: ${cards[0].headline} / ${cards[0].detail}")
+                    if (language == InsightLanguage.DE) assertNull(germanViolation(cards[0]), "$region: ${cards[0].headline}")
+                    assertEquals(1, HonestyGate.apply(cards, emptySet()).size, "$language $region must not be dropped by the gate")
+                    val shown = LoggedDataEngine.resolveNames(cards, emptyMap())[0]
+                    assertTrue(shown.headline.startsWith(region.displayName + ":"), shown.headline)
+                    assertTrue(shown.headline.startsWith(ExploreSeriesCatalog.regionLabel(region) + ":"), shown.headline)
+                }
+            }
         }
     }
 
@@ -706,31 +760,41 @@ class LoggedDataEngineTests {
     }
 
     @Test
-    fun everySentence_passesTheGate() {
+    fun everySentence_passesTheGate_inEnglishAndGerman() {
         var seen = 0
-        for (symptom in SymptomType.entries) {
-            val days = (-79..0).map { offset ->
-                val i = offset + 79
-                val hours = listOf(5.0, 7.0, 9.0)[i % 3]
-                Fixtures.snapshot(
-                    offset = offset,
-                    symptoms = listOf(SymptomPoint(symptom, if (hours < 6) 7 else if (i % 2 == 0) 4 else 2)),
-                    pain = if (i % 2 == 0) listOf(PainPoint(BodyRegion.LOWER_ABDOMEN_PELVIS, 5)) else emptyList(),
-                    activityType = ActivityType.WALKING, activityMinutes = if (i % 2 == 0) 20.0 else 75.0, sleepHours = hours,
-                    medicationsTaken = if (offset >= -39) listOf(medication) else emptyList(),
-                )
-            }
-            val raw = LoggedDataEngine.insights(days, today)
-            assertEquals(setOf("medication", "pain", "sleep", "activity"), raw.map { it.signalKey.substringBefore(".") }.toSet(), "$symptom")
-            assertEquals(raw.size, HonestyGate.apply(raw, emptySet()).size)
-            for (card in raw) {
-                assertNull(violation(card), "${card.headline} / ${card.detail}")
-                seen += 1
-            }
-            for (card in LoggedDataEngine.resolveNames(raw, emptyMap())) {
-                assertFalse(card.detail.contains(LoggedDataEngine.placeholderOpen) || card.headline.contains(LoggedDataEngine.placeholderOpen))
+        for (language in InsightLanguage.entries) {
+            InsightLanguage.withLanguage(language) {
+                for (symptom in SymptomType.entries) {
+                    // One history that produces all four cards for this symptom.
+                    val days = (-79..0).map { offset ->
+                        val i = offset + 79
+                        val hours = listOf(5.0, 7.0, 9.0)[i % 3]
+                        Fixtures.snapshot(
+                            offset = offset,
+                            symptoms = listOf(SymptomPoint(symptom, if (hours < 6) 7 else if (i % 2 == 0) 4 else 2)),
+                            pain = if (i % 2 == 0) listOf(PainPoint(BodyRegion.LOWER_ABDOMEN_PELVIS, 5)) else emptyList(),
+                            activityType = ActivityType.WALKING, activityMinutes = if (i % 2 == 0) 20.0 else 75.0, sleepHours = hours,
+                            medicationsTaken = if (offset >= -39) listOf(medication) else emptyList(),
+                        )
+                    }
+                    val raw = LoggedDataEngine.insights(days, today)
+                    assertEquals(
+                        setOf("medication", "pain", "sleep", "activity"), raw.map { it.signalKey.substringBefore(".") }.toSet(),
+                        "$language $symptom",
+                    )
+                    // The gate keeps every one of them (it would drop a card with a forbidden term).
+                    assertEquals(raw.size, HonestyGate.apply(raw, emptySet()).size)
+                    for (card in raw) {
+                        assertNull(violation(card), "$language: ${card.headline} / ${card.detail}")
+                        if (language == InsightLanguage.DE) assertNull(germanViolation(card), "${card.headline} / ${card.detail}")
+                        seen += 1
+                    }
+                    for (card in LoggedDataEngine.resolveNames(raw, emptyMap())) {
+                        assertFalse(card.detail.contains(LoggedDataEngine.placeholderOpen) || card.headline.contains(LoggedDataEngine.placeholderOpen))
+                    }
+                }
             }
         }
-        assertTrue(seen >= SymptomType.entries.size * 4)
+        assertTrue(seen >= 2 * SymptomType.entries.size * 4)
     }
 }

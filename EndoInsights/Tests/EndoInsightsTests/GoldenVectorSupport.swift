@@ -3,8 +3,9 @@
 // The vectors live in `EndoInsights/GoldenVectors/` and are read by BOTH test suites:
 //   • Swift:  `GoldenVectorTests` (this package)
 //   • Kotlin: `android/insights/src/test/kotlin/com/endoapp/insights/GoldenVectorTests.kt`
-// Each scenario is two files: `<name>.input.json` (the day snapshots, the reference day, the optional
-// run context) and `<name>.expected.json` (the insights the engine returns for it, in English).
+// Each scenario is three files: `<name>.input.json` (the day snapshots, the reference day, the optional
+// run context), `<name>.expected.json` (the insights the engine returns for it, in English) and
+// `<name>.expected.de.json` (the same run in German).
 // See `EndoInsights/GoldenVectors/README.md` for the format and for how to regenerate.
 import Foundation
 @testable import EndoInsights
@@ -18,7 +19,13 @@ enum GoldenFiles {
     static let directory: URL = packageRoot.appendingPathComponent("GoldenVectors", isDirectory: true)
 
     static func input(_ name: String) -> URL { directory.appendingPathComponent("\(name).input.json") }
-    static func expected(_ name: String) -> URL { directory.appendingPathComponent("\(name).expected.json") }
+    /// `<name>.expected.json` for English (the source language), `<name>.expected.de.json` for German.
+    static func expected(_ name: String, language: InsightLanguage = .en) -> URL {
+        switch language {
+        case .en: return directory.appendingPathComponent("\(name).expected.json")
+        case .de: return directory.appendingPathComponent("\(name).expected.de.json")
+        }
+    }
 
     /// `true` when the suite is asked to REWRITE the vectors instead of checking them:
     /// `ENDO_WRITE_GOLDEN=1 swift test --filter Golden`.

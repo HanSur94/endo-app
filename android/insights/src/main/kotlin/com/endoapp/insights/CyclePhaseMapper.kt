@@ -302,8 +302,14 @@ object CyclePhaseMapper {
                         signalKey = "cyclePhase.${phase.raw}.symptom.${type.raw}",
                         // Descriptive + non-causal: a logged co-occurrence count only. The copy avoids the
                         // forbidden causal substrings ("cause" ⊂ "because") — a plain co-occurrence.
-                        headline = "$label tended to co-occur with your $phaseLabel phase",
-                        detail = "$label was logged on $logged of $totalDays of your estimated $phaseLabel-phase days, compared with $loggedElsewhere of $otherDays other estimated cycle days — a descriptive co-occurrence only.",
+                        headline = loc(
+                            "$label tended to co-occur with your $phaseLabel phase",
+                            "$label trat häufig zusammen mit deiner $phaseLabel auf",
+                        ),
+                        detail = loc(
+                            "$label was logged on $logged of $totalDays of your estimated $phaseLabel-phase days, compared with $loggedElsewhere of $otherDays other estimated cycle days — a descriptive co-occurrence only.",
+                            "$label wurde an $logged von $totalDays Tagen deiner geschätzten $phaseLabel eingetragen, im Vergleich zu $loggedElsewhere von $otherDays anderen geschätzten Zyklustagen \u2013 eine reine Beschreibung des gemeinsamen Auftretens.",
+                        ),
                         confidence = confidence,
                         points = emptyList(),
                         sampleSize = logged,
@@ -329,23 +335,23 @@ object CyclePhaseMapper {
     // MARK: - Labels (package-local; mirrors TrendsEngine.displayName).
 
     fun displayName(type: SymptomType): String = when (type) {
-        SymptomType.PELVIC_PAIN -> "Pelvic pain"
-        SymptomType.DYSMENORRHEA -> "Period pain"
-        SymptomType.DYSPAREUNIA -> "Painful sex"
-        SymptomType.GI_ENDO_BELLY -> "Endo belly / GI"
-        SymptomType.URINARY -> "Urinary symptoms"
-        SymptomType.FATIGUE -> "Fatigue"
-        SymptomType.BRAIN_FOG -> "Brain fog"
-        SymptomType.LOW_MOOD -> "Low mood"
-        SymptomType.HEADACHE -> "Headache"
-        SymptomType.BACK_LEG_PAIN -> "Back / leg pain"
-        SymptomType.OTHER -> "Other symptom"
+        SymptomType.PELVIC_PAIN -> loc("Pelvic pain", "Unterleibsschmerzen")
+        SymptomType.DYSMENORRHEA -> loc("Period pain", "Periodenschmerzen")
+        SymptomType.DYSPAREUNIA -> loc("Painful sex", "Schmerzen beim Sex")
+        SymptomType.GI_ENDO_BELLY -> loc("Endo belly / GI", "Endo-Bauch / Verdauung")
+        SymptomType.URINARY -> loc("Urinary symptoms", "Blasenbeschwerden")
+        SymptomType.FATIGUE -> loc("Fatigue", "Erschöpfung")
+        SymptomType.BRAIN_FOG -> loc("Brain fog", "Gehirnnebel")
+        SymptomType.LOW_MOOD -> loc("Low mood", "Gedrückte Stimmung")
+        SymptomType.HEADACHE -> loc("Headache", "Kopfschmerzen")
+        SymptomType.BACK_LEG_PAIN -> loc("Back / leg pain", "Rücken- / Beinschmerzen")
+        SymptomType.OTHER -> loc("Other symptom", "Anderes Symptom")
     }
 
     fun phaseName(phase: CyclePhase): String = when (phase) {
-        CyclePhase.MENSTRUAL -> "menstrual"
-        CyclePhase.FOLLICULAR -> "follicular"
-        CyclePhase.OVULATORY -> "ovulatory"
-        CyclePhase.LUTEAL -> "luteal"
+        CyclePhase.MENSTRUAL -> loc("menstrual", "Menstruationsphase")
+        CyclePhase.FOLLICULAR -> loc("follicular", "Follikelphase")
+        CyclePhase.OVULATORY -> loc("ovulatory", "Ovulationsphase")
+        CyclePhase.LUTEAL -> loc("luteal", "Lutealphase")
     }
 }

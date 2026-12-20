@@ -71,7 +71,8 @@ object SeriesNormalization {
         val valueString = if (value == floor(value)) {
             value.toInt().toString() // whole number → no trailing ".0"
         } else {
-            value.toString() // genuine fractional → keep decimals (e.g. "6.5")
+            // genuine fractional → keep decimals ("6.5", German "6,5")
+            loc(value.toString(), value.toString().replace(".", ","))
         }
         return if (unit.isEmpty()) valueString else "$valueString $unit"
     }

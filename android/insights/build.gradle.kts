@@ -53,6 +53,11 @@ tasks.test {
     inputs.dir(rootDir.parentFile.resolve("EndoInsights/GoldenVectors"))
         .withPathSensitivity(PathSensitivity.RELATIVE)
         .withPropertyName("goldenVectors")
+    // The German label tables of the Swift engine are read from its source by `GermanLabelDriftTests`,
+    // so that folder is a declared input as well: a label changed in Swift re-runs the Kotlin tests.
+    inputs.dir(rootDir.parentFile.resolve("EndoInsights/Sources/EndoInsights"))
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+        .withPropertyName("swiftEngineSources")
     // SAFE-01 (Pitfall 6): tests resolve the repo root from this property, never by walking up
     // `user.dir` (this worktree is nested inside the main checkout, which may have its own `l10n/`).
     systemProperty("endo.repoRoot", rootDir.parentFile.absolutePath)

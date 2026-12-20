@@ -118,14 +118,15 @@ They are standing structural / cross-platform-drift guards.
 | `EarlyPatternsTests.swift` | 11 | `EarlyPatternsTests.kt` | 11 | ✅ done |
 | `FlareTrackRecordTests.swift` | 8 | `FlareTrackRecordTests.kt` | 8 | ✅ done |
 
-One Swift case has no Kotlin mirror on purpose: `beneficialSeverityFinding_german_saysNiedriger` (the Kotlin
-engine is English only). The behaviour covered on both sides: severity copy follows the sign of the
+(The counts in this table are the ones of that time. `beneficialSeverityFinding_german_saysNiedriger` had no
+Kotlin mirror while the Kotlin engine was English only; it has one now, see "German" at the end.) The
+behaviour covered on both sides: severity copy follows the sign of the
 difference, "never logged on those days" is not worded "more often", definitional and backwards pairs are
 never tested, phase windows exist for every recorded cycle, and period detection tolerates spotting, a
 skipped day, bleeding between periods and one odd old cycle.
 
-The 157-case table above is the Phase 17 snapshot and has not been recounted since; `GermanCopyTests.swift`
-(Swift only) and later Kotlin guard tests are not in it.
+The 157-case table above is the Phase 17 snapshot and has not been recounted since; `GermanCopyTests`
+(both sides, see "German" at the end) and later Kotlin guard tests are not in it.
 
 `FlareFalseAlarmTests` (issue #23) runs the same seeded simulation on both sides and the two engines
 report the same rates to the last digit: a warning in 4–5% of weeks on steady data, a sustained 3-point
@@ -140,7 +141,7 @@ and a real 3-point rise after a steady year shown for 20 of 20 simulated people.
 withhold a rise that is clearly larger than every earlier occasion no harder stretch followed (same
 seeded case on both sides: record 1 of 6, largest earlier miss 2.35 points, the shown rise 5.97); the
 card then says so in one more sentence. The Swift copy test
-runs once per language (EN, DE); the Kotlin one covers English.
+is parameterised over the language (EN, DE); the Kotlin one loops over both.
 
 `EarlyPatternsTests` (issue #25) covers the overview cards (usual level, highest and lowest weekday, what
 changed) and the early patterns of the correlation engine. Both sides run the same seeded simulation and
@@ -150,8 +151,8 @@ shown (early or gated) for 2% at day 14, 28.5% at day 21 and 64.5% at day 30, ag
 46.5% for the gated finding alone. (Before issues #26 and #27 these were 16.5% / 64.5% / 94.5% and 0.5% /
 42% / 84.5%: every factor is now also tested one and two days earlier in the same false-discovery family,
 and a day without any food tag no longer counts as a day without caffeine. A real pattern is seen later;
-the test bars are 1%, 20% and 55%.) The Swift copy test also checks German; the Kotlin engine is English
-only. The Swift simulation cases are parameterised; the Kotlin cases loop over the same arguments.
+the test bars are 1%, 20% and 55%.) The copy test checks English and German on both sides. The Swift
+simulation cases are parameterised; the Kotlin cases loop over the same arguments.
 
 ## December 2026 — issues #26–#30 and #54
 
@@ -167,7 +168,7 @@ Totals at this point: `swift test` runs 261 tests in 30 suites; `:insights:test`
 classes. The two numbers are not comparable one to one (parameterised Swift tests, Kotlin-only guards).
 
 **What holds the two engines together now is `EndoInsights/GoldenVectors/`** (issue #54): eight seeded
-histories with the insights the Swift engine returns for them. `GoldenVectorTests.kt` reads the same files,
+histories (twelve since the German port, see the end of this file) with the insights the Swift engine returns for them. `GoldenVectorTests.kt` reads the same files,
 runs the Kotlin engine with the same run context (suppression periods, medication names) and compares every
 field of every insight, in order. The four extra Swift cases write and guard the files (generator and
 committed input agree, the write mode, the codec round trip); the Kotlin side only reads.
@@ -188,8 +189,8 @@ committed input agree, the write mode, the codec round trip); the Kotlin side on
 - **#30** logged-data cards: medication before and after, numbering and name handling, both windows
   complete, the cap, pain regions, every region name through the gate, sleep and activity bands.
 
-Swift cases without a Kotlin mirror, on purpose: the three German copy cases (this engine is English
-only), `strongPair_isShownOnce_notOncePerArm` (folded into `atMostOneCardPerFactorAndTarget`), and
+Swift cases without a Kotlin mirror, on purpose: `strongPair_isShownOnce_notOncePerArm` (folded into
+`atMostOneCardPerFactorAndTarget`), and
 `SinglePassCorrelationTests` (issue #29: the Swift suite proves that the single-pass pipeline returns what
 the separately composed engines return; the Kotlin pipeline has the same shape and is held to the same
 output by the golden vectors). `lags_areNotTestedForThePhaseOrForMedication` runs over the golden scenarios
@@ -199,6 +200,123 @@ Earlier rows that changed meaning: a suppressed user now keeps symptom recommend
 (the 17-06 / 17-07 notes above say "suppressed → ZERO"; that was the rule until issue #28), and
 `HonestyGate.minSample(CYCLE_PHASE)` is 3, not 2.
 
-Not equal between the platforms: the Swift engine also writes every sentence in German. The Android app does
-not yet pass suppression periods or medication names to the engine (neither does the iOS app; see the
-pull request of these issues).
+Not equal between the platforms at that point: the Swift engine also wrote every sentence in German (closed
+since, see "German" below). The Android app does not yet pass suppression periods or medication names to
+the engine (neither does the iOS app; see the pull request of these issues).
+
+The counts in the table above are the ones of that time; the current ones are in the next section.
+
+## German: the engine writes English and German (December 2026)
+
+The Kotlin engine is no longer English only. `InsightLanguage.kt` mirrors `InsightLanguage.swift`:
+`InsightLanguage.EN` / `DE`, a process-wide `appDefault` (default English), a scoped override for tests
+(`InsightLanguage.withLanguage(DE) { … }`, a thread-local standing in for Swift's task-local) and `current`.
+Every Swift `loc(…)` / `locDecimal` / `quoted` site has its Kotlin site: `SnapshotEnums`, `Factor`,
+`CorrelationEngine`, `TrendsEngine`, `ExploreSeries`, `CyclePhaseMapper`, `FlareEngine`,
+`EarlyPatternsEngine`, `LoggedDataEngine`, `RecommendationsEngine`, `SeriesNormalization`. The language
+changes words only: which insights exist, their ids, signal keys, order, confidence, sample sizes and
+points are the same in both languages.
+
+**The German gate.** `ForbiddenTerms.violation` reads the current language, as in Swift. German copy is
+checked by the shared policy `l10n/claims-policy.de.json` (`ForbiddenTerms.forLanguage(PolicyLanguage.DE)`),
+which `:insights` already ships on its main classpath (`syncL10nPolicy` in `build.gradle.kts`); the English
+substring lists never run on German text. The Swift package cannot read that file and carries a mirror
+(`GermanForbiddenTerms.swift`). The two are not the same code, so "the same insights pass the gate" is a
+tested fact for the cases below, not something that holds by construction.
+
+**How German parity is enforced**
+
+1. `EndoInsights/GoldenVectors/<name>.expected.de.json`: the golden scenarios run in German by the Swift
+   engine. There are twelve scenarios now (347 insights per language): the eight from issue #54, whose
+   English files are byte for byte unchanged, and four new ones (`logged-more-often-and-two-days-later`,
+   `recurring-harder-stretches`, `early-food-pattern`, `logged-again-after-a-gap`) for sentence kinds the
+   eight did not produce: findings about how often something was logged, "never on those days", two days
+   later, activity minutes, the flare card with its track record and a logged factor, early patterns,
+   "not enough data yet", and the matching recommendation headlines. `GoldenVectorTests.kt` runs the same scenarios through the public
+   `InsightsEngine` in German and compares every field of every insight, in order. A German word, quote,
+   decimal comma or plural that differs fails; so does an insight that the German gate lets through on one
+   side only. (Checked once by hand: one changed German word in `TrendsEngine.kt` fails exactly
+   `engineOutputMatchesTheStoredGermanVectors`.)
+2. `GermanLabelDriftTests.kt` (no Swift mirror) reads the per-case label tables from the Swift source
+   (`SnapshotEnums.swift`, `Factor.swift`, `TrendsEngine.swift`, `CyclePhaseMapper.swift`,
+   `ExploreSeries.swift`) and compares the English and the German string of every case with what the Kotlin
+   engine returns: symptom and region display names, factor labels (food, activity, phase), trend display
+   names, window phrases and leads, direction phrases, phase names, the German Explore catalog. The golden
+   scenarios do not name every region, activity and food tag; this does.
+3. The ported and extended tests in the table below.
+
+What is NOT covered by a test: a German sentence of the Swift engine that none of the twelve golden
+scenarios produces and that is not a label table. Those sentences were compared once, by a script over the
+string literals of both source trees (every German fragment of the Swift sources is present in the Kotlin
+sources); that comparison is not part of either suite. Known sentences without golden coverage (found by
+searching the golden files for the literals of the Kotlin sources):
+
+- early patterns about how often something was logged ("Frühes Muster: … öfter / seltener eingetragen")
+  and the "one more observed day" ending;
+- "slightly higher / lower" ("etwas höher / niedriger"), "far less often" ("deutlich seltener"), and
+  "never on those days" at a lag of one or two days;
+- the flare card after exactly one earlier occasion, the "this time the rise is larger" sentence and the
+  flare "not enough data yet" notice;
+- the logged-data card for a second unnamed medication ("Medikament 2") and the pain-region card when
+  there is no earlier window to compare with.
+
+For these the Kotlin tests check that the sentence passes the German policy (and some check a fragment),
+not that it equals the Swift text.
+
+| Swift file | Swift @Test | Kotlin file | Kotlin count | Status |
+|------------|------------:|-------------|-------------:|--------|
+| `GermanCopyTests.swift` | 6 | `GermanCopyTests.kt` | 9 | ✅ done (6 mirrors + 3 Kotlin-only) |
+| `GoldenVectorTests.swift` | 7 | `GoldenVectorTests.kt` | 5 | ✅ done |
+| `DirectionAndCycleRegressionTests.swift` | 23 | `DirectionAndCycleRegressionTests.kt` | 23 | ✅ done |
+| `EngineHonestyDecember2026Tests.swift` | 36 | `EngineHonestyDecember2026Tests.kt` | 36 | ✅ done |
+| `FlareTrackRecordTests.swift` | 9 | `FlareTrackRecordTests.kt` | 9 | ✅ done |
+| `EarlyPatternsTests.swift` | 11 | `EarlyPatternsTests.kt` | 11 | ✅ done |
+| `RecommendationsEngineTests.swift` | 11 | `RecommendationsEngineTests.kt` | 11 | ✅ done |
+| — | — | `GermanLabelDriftTests.kt` | 5 | Kotlin only (guard) |
+
+Both columns are `grep -c "@Test" <file>`; the Kotlin numbers equal the JUnit XML `testcase` counts of the
+same classes (`EngineHonestyDecember2026Tests.kt` holds four test classes: 9 + 12 + 6 + 9 = 36).
+
+- `GermanCopyTests`: the six Swift cases one to one (default language, German changes words only over
+  the 17 fixtures, German copy passes the German gate and survives it, the German gate withholds a German
+  claim while the English lists stay off German text, sentences read as written, the Explore catalog has
+  the same series in both languages). Kotlin only: the override hands back the previous language also when
+  the block throws and when scopes nest; a scope does not reach another thread; display names follow the
+  language at the moment they are read.
+- `GoldenVectorTests`: Swift gained `germanVectorsDifferFromEnglishInWordsOnly` (7 cases, of which four
+  write and guard the files). Kotlin: the English run, the German run, the same words-only check on the
+  files, the decimal comma on exact ties, and the context check from before.
+- `DirectionAndCycleRegressionTests`: `beneficialSeverityFinding_german_saysNiedriger` is mirrored (same
+  names on both sides now); the "~0 points", "never on those days" and gate cases also run in German.
+- `EngineHonestyDecember2026Tests`: `germanWording_ofEveryLag_passesTheGermanRules` is mirrored; the
+  within-phase sentence, the phase associations, every region name and every logged-data sentence are
+  checked in German too. Same number of cases, not the same list: Swift has
+  `strongPair_isShownOnce_notOncePerArm` (folded on the Kotlin side, as before), Kotlin has
+  `everyLag_isWorded_andPassesTheClaimsRules` (the English lag wording, which Swift checks inside its
+  day-after case).
+- `FlareTrackRecordTests`: the copy case runs in both languages on both sides (9 cases each; the Swift copy
+  case is parameterised over the language and counted once, the Kotlin one loops).
+- `EarlyPatternsTests`: `everySentence_passesTheGate_inEnglishAndGerman` on both sides.
+- `RecommendationsEngineTests`: Kotlin gained `everyProductionLabel_rendersCleanOftenCopy_inGerman` (the
+  German half of the Swift `…_inBothLanguages`; its English half was already part of
+  `everyProductionLabel_rendersCleanRecommendationCopy`).
+
+Totals now: `swift test` runs 262 tests in 30 suites; `:insights:test` runs 346 test cases in 37 classes
+(0 failures, 0 errors, 0 skipped). The two numbers are not comparable one to one.
+
+**Not equal between the platforms (known, older than this change, left as it is)**
+
+- The English names of the Explore catalog. Swift: `"<SymptomType.displayName> severity"`
+  ("Pelvic / abdominal pain severity"), `"<BodyRegion.displayName> pain severity"`, the raw food tag
+  ("dairy"). Kotlin: the short symptom name ("Pelvic pain"), the bare region name ("Lower back"), a curated
+  food name ("Dairy"). The German names ARE equal (the Swift ones). The catalog is not part of the golden
+  vectors.
+- `SymptomType.displayName` and `BodyRegion.displayName` exist on the Kotlin enums now (added with the
+  German port, both languages, compared with the Swift tables by `GermanLabelDriftTests`). The Android app
+  has its own label copy for its screens and does not have to use them.
+
+**For the app.** Set `InsightLanguage.appDefault` before asking for insights and again when the app
+language changes. Everything the engine returns as text is written in the language current at the moment
+of the call; nothing is re-translated afterwards. So an `Insight` list, an `ExploreSeries` (its
+`displayName` and `unit`) or a label string that was read before a language change keeps its old
+language: read them again (`ExploreSeriesCatalog.all` returns the list of the current language).

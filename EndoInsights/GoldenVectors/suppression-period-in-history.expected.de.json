@@ -1,0 +1,484 @@
+{
+  "insights": [
+    {
+      "confidence": "high",
+      "detail": "Bei den 2 Symptomen, die du in beiden Zeiträumen eingetragen hast, blieb die Stärke im Schnitt innerhalb eines halben Punkts.",
+      "headline": "Die letzten 30 Tage waren ähnlich wie die 30 Tage davor",
+      "id": "ac8bc35e-6554-5579-ae19-2f2b7ff9c508",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "summary.changes",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Über 280 eingetragene Tage lag die Hälfte deiner Werte zwischen 4 und 6; der niedrigste war 3, der höchste 6.",
+      "headline": "Unterleibsschmerzen: deine übliche Stärke liegt bei etwa 5",
+      "id": "a9ddf8dd-d831-5d6e-837a-c60bbfa515d7",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 280,
+        "first": "2025-01-01",
+        "last": "2025-10-07",
+        "sum": "1273.000000"
+      },
+      "sampleSize": 280,
+      "signalKey": "symptom.pelvicPain.baseline",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Über 121 eingetragene Tage lag die Hälfte deiner Werte zwischen 3 und 7; der niedrigste war 2, der höchste 8.",
+      "headline": "Erschöpfung: deine übliche Stärke liegt bei etwa 6",
+      "id": "a3696dcf-589a-5e56-85f1-c4ef88e85910",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 121,
+        "first": "2025-01-01",
+        "last": "2025-10-07",
+        "sum": "600.000000"
+      },
+      "sampleSize": 121,
+      "signalKey": "symptom.fatigue.baseline",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "In den letzten 7 Tagen hast du Unterleibsschmerzen an 7 von 7 Tagen mit Einträgen eingetragen.",
+      "headline": "Unterleibsschmerzen: an 7 von 7 Tagen mit Einträgen eingetragen",
+      "id": "856d60f6-ae79-5e86-9358-b2cfb7810a69",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-10-01",
+        "last": "2025-10-07",
+        "sum": "7.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Unterleibsschmerzen: Die eingetragene Stärke lag im Schnitt bei 4,4, niedriger als im Zeitraum davor.",
+      "headline": "Unterleibsschmerzen: Stärke im Schnitt 4,4 in den letzten 7 Tagen",
+      "id": "e6ae926e-97cb-5dd9-ac37-a599e4fb209d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-10-01",
+        "last": "2025-10-07",
+        "sum": "31.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Stress: Der eingetragene Durchschnitt lag bei 5,6, höher als im Zeitraum davor.",
+      "headline": "Stress im Schnitt 5,6 in den letzten 7 Tagen",
+      "id": "012ad92c-f635-5e5e-bd8f-fc0fe7dcc231",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-10-07",
+        "last": "2025-10-07",
+        "sum": "5.571429"
+      },
+      "sampleSize": 7,
+      "signalKey": "factor.stress.mean",
+      "window": "last7"
+    },
+    {
+      "confidence": "high",
+      "detail": "In den letzten 30 Tagen hast du Erschöpfung an 16 von 30 Tagen mit Einträgen eingetragen.",
+      "headline": "Erschöpfung: an 16 von 30 Tagen mit Einträgen eingetragen",
+      "id": "8ff1dd92-1f0d-54b3-b1cc-4cf7e51bd598",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-09-08",
+        "last": "2025-10-07",
+        "sum": "16.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.fatigue.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Erschöpfung: Die eingetragene Stärke lag im Schnitt bei 5,4, etwa so wie im Zeitraum davor.",
+      "headline": "Erschöpfung: Stärke im Schnitt 5,4 in den letzten 30 Tagen",
+      "id": "2809e2ca-5f68-50cc-9619-9f9f30516976",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 16,
+        "first": "2025-09-10",
+        "last": "2025-10-07",
+        "sum": "86.000000"
+      },
+      "sampleSize": 16,
+      "signalKey": "symptom.fatigue.severity",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "In den letzten 30 Tagen hast du Unterleibsschmerzen an 30 von 30 Tagen mit Einträgen eingetragen.",
+      "headline": "Unterleibsschmerzen: an 30 von 30 Tagen mit Einträgen eingetragen",
+      "id": "fb327c02-1c5e-5121-89cf-af3e9c36a7c6",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-09-08",
+        "last": "2025-10-07",
+        "sum": "30.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Unterleibsschmerzen: Die eingetragene Stärke lag im Schnitt bei 4,6, etwa so wie im Zeitraum davor.",
+      "headline": "Unterleibsschmerzen: Stärke im Schnitt 4,6 in den letzten 30 Tagen",
+      "id": "9422cc53-ddfa-54cb-9e8d-0eeebb138b5d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-09-08",
+        "last": "2025-10-07",
+        "sum": "137.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Stress: Der eingetragene Durchschnitt lag bei 4,6, etwa so wie im Zeitraum davor.",
+      "headline": "Stress im Schnitt 4,6 in den letzten 30 Tagen",
+      "id": "9f44f239-6fa9-59fa-83ee-7f57172c0e98",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-10-07",
+        "last": "2025-10-07",
+        "sum": "4.633333"
+      },
+      "sampleSize": 30,
+      "signalKey": "factor.stress.mean",
+      "window": "last30"
+    },
+    {
+      "confidence": "low",
+      "detail": "In den letzten 30 Tagen hast du an 5 von 30 Tagen mit Einträgen eine Blutung eingetragen.",
+      "headline": "Blutung an 5 von 30 Tagen eingetragen",
+      "id": "61f533ed-ca4f-5e98-8511-144d11004581",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-09-08",
+        "last": "2025-10-07",
+        "sum": "5.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "bleeding.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "In den letzten 90 Tagen hast du Erschöpfung an 47 von 90 Tagen mit Einträgen eingetragen.",
+      "headline": "Erschöpfung: an 47 von 90 Tagen mit Einträgen eingetragen",
+      "id": "3516e19d-46e5-52d2-97b9-7806b3375ba1",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-07-10",
+        "last": "2025-10-07",
+        "sum": "47.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.fatigue.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Erschöpfung: Die eingetragene Stärke lag im Schnitt bei 5,5, höher als im Zeitraum davor.",
+      "headline": "Erschöpfung: Stärke im Schnitt 5,5 in den letzten 90 Tagen",
+      "id": "d60dfca3-1a74-5dac-98e5-8f52a045e836",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 47,
+        "first": "2025-07-13",
+        "last": "2025-10-07",
+        "sum": "260.000000"
+      },
+      "sampleSize": 47,
+      "signalKey": "symptom.fatigue.severity",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "In den letzten 90 Tagen hast du Unterleibsschmerzen an 90 von 90 Tagen mit Einträgen eingetragen.",
+      "headline": "Unterleibsschmerzen: an 90 von 90 Tagen mit Einträgen eingetragen",
+      "id": "09afa025-8f24-513f-ab41-9cfffc5fdbff",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-07-10",
+        "last": "2025-10-07",
+        "sum": "90.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Unterleibsschmerzen: Die eingetragene Stärke lag im Schnitt bei 4,5, etwa so wie im Zeitraum davor.",
+      "headline": "Unterleibsschmerzen: Stärke im Schnitt 4,5 in den letzten 90 Tagen",
+      "id": "8aeb2442-d100-55db-b4cf-1d2b5f9ee826",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-07-10",
+        "last": "2025-10-07",
+        "sum": "402.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Stress: Der eingetragene Durchschnitt lag bei 4,3, etwa so wie im Zeitraum davor.",
+      "headline": "Stress im Schnitt 4,3 in den letzten 90 Tagen",
+      "id": "8dd92115-653c-519a-95b1-0d5dd599f6d0",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-10-07",
+        "last": "2025-10-07",
+        "sum": "4.277778"
+      },
+      "sampleSize": 90,
+      "signalKey": "factor.stress.mean",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "In den letzten 90 Tagen hast du an 15 von 90 Tagen mit Einträgen eine Blutung eingetragen.",
+      "headline": "Blutung an 15 von 90 Tagen eingetragen",
+      "id": "9367c9b4-a55f-59a1-97d4-a152cf6d2dba",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-07-10",
+        "last": "2025-10-07",
+        "sum": "15.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "bleeding.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Über alle deine Einträge hinweg hast du Erschöpfung an 121 von 280 Tagen mit Einträgen eingetragen.",
+      "headline": "Erschöpfung: an 121 von 280 Tagen mit Einträgen eingetragen",
+      "id": "5af63862-1a1e-5481-ae2b-a534ef5cc768",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 280,
+        "first": "2025-01-01",
+        "last": "2025-10-07",
+        "sum": "121.000000"
+      },
+      "sampleSize": 280,
+      "signalKey": "symptom.fatigue.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Erschöpfung: Die eingetragene Stärke lag im Schnitt bei 5,0.",
+      "headline": "Erschöpfung: Stärke im Schnitt 5,0 über alle deine Einträge hinweg",
+      "id": "736b85ad-9f16-56b1-a55c-21c016bb028a",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 121,
+        "first": "2025-01-01",
+        "last": "2025-10-07",
+        "sum": "600.000000"
+      },
+      "sampleSize": 121,
+      "signalKey": "symptom.fatigue.severity",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Über alle deine Einträge hinweg hast du Unterleibsschmerzen an 280 von 280 Tagen mit Einträgen eingetragen.",
+      "headline": "Unterleibsschmerzen: an 280 von 280 Tagen mit Einträgen eingetragen",
+      "id": "d0c9fe9d-c05e-5acc-88f3-40cbe0dd521b",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 280,
+        "first": "2025-01-01",
+        "last": "2025-10-07",
+        "sum": "280.000000"
+      },
+      "sampleSize": 280,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Unterleibsschmerzen: Die eingetragene Stärke lag im Schnitt bei 4,5.",
+      "headline": "Unterleibsschmerzen: Stärke im Schnitt 4,5 über alle deine Einträge hinweg",
+      "id": "69d98d51-f9f6-5dbf-a3e5-22dc4c78be50",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 280,
+        "first": "2025-01-01",
+        "last": "2025-10-07",
+        "sum": "1273.000000"
+      },
+      "sampleSize": 280,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Stress: Der eingetragene Durchschnitt lag bei 4,6.",
+      "headline": "Stress im Schnitt 4,6 über alle deine Einträge hinweg",
+      "id": "f852468d-0572-5230-8a84-4262cad95867",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-10-07",
+        "last": "2025-10-07",
+        "sum": "4.585714"
+      },
+      "sampleSize": 280,
+      "signalKey": "factor.stress.mean",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Erschöpfung wurde an 62 von 66 Tagen deiner geschätzten Lutealphase eingetragen, im Vergleich zu 34 von 118 anderen geschätzten Zyklustagen – eine reine Beschreibung des gemeinsamen Auftretens.",
+      "headline": "Erschöpfung trat häufig zusammen mit deiner Lutealphase auf",
+      "id": "185043d4-0bfc-5193-ba85-b39007e3067c",
+      "isInsufficiencyNotice": false,
+      "kind": "cyclePhase",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 62,
+      "signalKey": "cyclePhase.luteal.symptom.fatigue",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "An den Tagen, an denen du Erschöpfung eingetragen hast, lag die Stärke im Schnitt etwa 4 Punkte höher, wenn am selben Tag auch „Lutealphase“ eingetragen war – eine reine Beschreibung des gemeinsamen Auftretens.",
+      "headline": "Erschöpfung: höhere Stärke – möglicher Zusammenhang mit dem Eintrag „Lutealphase“",
+      "id": "b58a98e3-549a-5c49-abc7-ae5f01ec77fc",
+      "isInsufficiencyNotice": false,
+      "kind": "correlation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 96,
+      "signalKey": "correlation.cyclePhase.luteal.symptom.fatigue",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "An den Tagen, an denen du Erschöpfung eingetragen hast, lag die Stärke im Schnitt etwa 3 Punkte niedriger, wenn am selben Tag auch „Ovulationsphase“ eingetragen war – eine reine Beschreibung des gemeinsamen Auftretens.",
+      "headline": "Erschöpfung: niedrigere Stärke – möglicher Zusammenhang mit dem Eintrag „Ovulationsphase“",
+      "id": "db3b4cfe-b254-51ea-97af-8acd332ce432",
+      "isInsufficiencyNotice": false,
+      "kind": "correlation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 96,
+      "signalKey": "correlation.cyclePhase.ovulatory.symptom.fatigue",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "An den Tagen, an denen du Erschöpfung eingetragen hast, lag die Stärke im Schnitt etwa 3 Punkte niedriger, wenn am selben Tag auch „Follikelphase“ eingetragen war – eine reine Beschreibung des gemeinsamen Auftretens.",
+      "headline": "Erschöpfung: niedrigere Stärke – möglicher Zusammenhang mit dem Eintrag „Follikelphase“",
+      "id": "91939eb7-e6c4-599d-9dd8-e671927d0a6a",
+      "isInsufficiencyNotice": false,
+      "kind": "correlation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 96,
+      "signalKey": "correlation.cyclePhase.follicular.symptom.fatigue",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "An den Tagen, an denen du Erschöpfung eingetragen hast, lag die Stärke im Schnitt etwa 3 Punkte niedriger, wenn am selben Tag auch „Menstruationsphase“ eingetragen war – eine reine Beschreibung des gemeinsamen Auftretens.",
+      "headline": "Erschöpfung: niedrigere Stärke – möglicher Zusammenhang mit dem Eintrag „Menstruationsphase“",
+      "id": "eb90b452-95aa-54ac-bbff-2716eeb438d1",
+      "isInsufficiencyNotice": false,
+      "kind": "correlation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 96,
+      "signalKey": "correlation.cyclePhase.menstrual.symptom.fatigue",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Das ist ein Muster in deinen eigenen Daten, kein Ratschlag – etwas, das du mit deinem Behandlungsteam besprechen kannst.",
+      "headline": "An Tagen mit dem Eintrag „Ovulationsphase“ geht es dir tendenziell besser – ein Muster in deinen eigenen Daten.",
+      "id": "b1f6c966-3a1d-5f95-ab57-04043482b28d",
+      "isInsufficiencyNotice": false,
+      "kind": "recommendation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 96,
+      "signalKey": "recommendation.cyclePhase.ovulatory.symptom.fatigue",
+      "window": "allTime"
+    }
+  ],
+  "name": "suppression-period-in-history"
+}

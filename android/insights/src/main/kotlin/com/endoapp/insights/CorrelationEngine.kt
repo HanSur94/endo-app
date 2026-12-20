@@ -423,7 +423,7 @@ object CorrelationEngine {
 
         val targetLabel = when (target) {
             is PresenceTarget.Symptom -> CyclePhaseMapper.displayName(target.type)
-            is PresenceTarget.Bleeding -> "bleeding"
+            is PresenceTarget.Bleeding -> loc("bleeding", "Blutungen")
         }
 
         return Candidate(
@@ -571,19 +571,50 @@ object CorrelationEngine {
          *  the early card does not hide a later gated finding. */
         fun makeEmergingInsight(): Insight {
             val target = targetLabel.lowercase()
+            // Already in the current language (as `factorLabel` is), so it serves both sides of `loc`.
             val whenLogged = LagCopy.whenLogged(lag, factorLabel)
             val headline = when (val a = arm) {
                 is Arm.Severity ->
-                    if (a.meanDiff.isFinite() && a.meanDiff < 0) "Early pattern: lower $target severity $whenLogged"
-                    else "Early pattern: higher $target severity $whenLogged"
+                    if (a.meanDiff.isFinite() && a.meanDiff < 0) {
+                        loc(
+                            "Early pattern: lower $target severity $whenLogged",
+                            "Frühes Muster: $targetLabel \u2013 niedrigere Stärke $whenLogged",
+                        )
+                    } else {
+                        loc(
+                            "Early pattern: higher $target severity $whenLogged",
+                            "Frühes Muster: $targetLabel \u2013 höhere Stärke $whenLogged",
+                        )
+                    }
                 is Arm.Presence ->
-                    if (a.direction == RecommendationDirection.BENEFICIAL) "Early pattern: $target logged less often $whenLogged"
-                    else "Early pattern: $target logged more often $whenLogged"
+                    if (a.direction == RecommendationDirection.BENEFICIAL) {
+                        loc(
+                            "Early pattern: $target logged less often $whenLogged",
+                            "Frühes Muster: $targetLabel seltener eingetragen $whenLogged",
+                        )
+                    } else {
+                        loc(
+                            "Early pattern: $target logged more often $whenLogged",
+                            "Frühes Muster: $targetLabel öfter eingetragen $whenLogged",
+                        )
+                    }
             }
             val remaining = firmerPictureDays - pairedDays
-            var detail = "Based on $pairedDays observed days so far \u2014 too few to be sure, and it may fade as you log more."
-            if (remaining == 1) detail += " One more observed day gives a firmer picture."
-            else if (remaining > 1) detail += " About $remaining more observed days give a firmer picture."
+            var detail = loc(
+                "Based on $pairedDays observed days so far \u2014 too few to be sure, and it may fade as you log more.",
+                "Bisher $pairedDays beobachtete Tage \u2013 zu wenige für ein sicheres Bild; das Muster kann sich mit weiteren Einträgen wieder auflösen.",
+            )
+            if (remaining == 1) {
+                detail += loc(
+                    " One more observed day gives a firmer picture.",
+                    " Mit einem weiteren beobachteten Tag wird das Bild klarer.",
+                )
+            } else if (remaining > 1) {
+                detail += loc(
+                    " About $remaining more observed days give a firmer picture.",
+                    " Mit etwa $remaining weiteren beobachteten Tagen wird das Bild klarer.",
+                )
+            }
             return Insight.derived(
                 kind = InsightKind.CORRELATION,
                 window = TrendWindow.ALL_TIME,
@@ -598,24 +629,27 @@ object CorrelationEngine {
     }
 
     /** The words for WHEN the factor was logged, relative to the target day (issue #26). Descriptive only:
-     *  "the day after you logged …" says what the log shows, not what the factor did. English only for
-     *  now; every sentence part is built here so a translation has one place to go. */
+     *  "the day after you logged …" says what the log shows, not what the factor did. */
     private object LagCopy {
         fun whenLogged(lag: Int, factor: String): String = when (lag) {
-            0 -> "on days you logged $factor"
-            1 -> "the day after you logged $factor"
-            else -> "two days after you logged $factor"
+            0 -> loc("on days you logged $factor", "an Tagen mit dem Eintrag ${quoted(factor)}")
+            1 -> loc("the day after you logged $factor", "am Tag nach dem Eintrag ${quoted(factor)}")
+            else -> loc("two days after you logged $factor", "zwei Tage nach dem Eintrag ${quoted(factor)}")
         }
 
         /** Appended to a headline that ends in the factor. */
         fun headlineSuffix(lag: Int): String = when (lag) {
             0 -> ""
-            1 -> " the day before"
-            else -> " two days before"
+            1 -> loc(" the day before", " am Vortag")
+            else -> loc(" two days before", " zwei Tage zuvor")
         }
 
         /** The sentence added when the comparison was made within the estimated cycle phase (#27). */
-        const val withinPhase: String = " Compared within the same estimated cycle phase."
+        val withinPhase: String
+            get() = loc(
+                " Compared within the same estimated cycle phase.",
+                " Verglichen wurde jeweils innerhalb derselben geschätzten Zyklusphase.",
+            )
     }
 
     /** A candidate with its computed `InsightConfidence` (`NONE` ⇒ withheld, never emitted). */
@@ -637,59 +671,104 @@ object CorrelationEngine {
                     // The sentence follows the SIGN of the difference: the gate passes on the size of the
                     // effect, so a finding can just as well be "lower on those days".
                     val lower = arm.meanDiff.isFinite() && arm.meanDiff < 0
-                    val word = if (lower) "lower" else "higher"
                     val points = abs(arm.meanDiff).roundedAwayFromZero()
                     val amount = if (points >= 1) {
                         val pointWord = if (points == 1.0) "point" else "points"
-                        "~${points.toInt()} $pointWord $word"
+                        val dePointWord = if (points == 1.0) "Punkt" else "Punkte"
+                        if (lower) loc("~${points.toInt()} $pointWord lower", "etwa ${points.toInt()} $dePointWord niedriger")
+                        else loc("~${points.toInt()} $pointWord higher", "etwa ${points.toInt()} $dePointWord höher")
                     } else {
-                        "slightly $word" // a consistent but small difference: never print "~0 points"
+                        // A consistent but small difference: never print "~0 points".
+                        if (lower) loc("slightly lower", "etwas niedriger")
+                        else loc("slightly higher", "etwas höher")
                     }
-                    headline = "${if (lower) "Lower" else "Higher"} ${targetLabel.lowercase()} severity possibly associated with logging $factorLabel$suffix"
+                    headline = if (lower) {
+                        loc(
+                            "Lower ${targetLabel.lowercase()} severity possibly associated with logging $factorLabel$suffix",
+                            "$targetLabel: niedrigere Stärke \u2013 möglicher Zusammenhang mit dem Eintrag ${quoted(factorLabel)}$suffix",
+                        )
+                    } else {
+                        loc(
+                            "Higher ${targetLabel.lowercase()} severity possibly associated with logging $factorLabel$suffix",
+                            "$targetLabel: höhere Stärke \u2013 möglicher Zusammenhang mit dem Eintrag ${quoted(factorLabel)}$suffix",
+                        )
+                    }
                     // Issue #27: this arm only knows the days the symptom was logged with a severity, and
                     // the sentence says so instead of comparing with "other observed days".
-                    val whenLogged = when (lag) {
-                        0 -> "on the days you also logged $factorLabel"
-                        1 -> "the day after you logged $factorLabel"
-                        else -> "two days after you logged $factorLabel"
+                    val whenEN: String
+                    val whenDE: String
+                    when (lag) {
+                        0 -> {
+                            whenEN = "on the days you also logged $factorLabel"
+                            whenDE = "wenn am selben Tag auch ${quoted(factorLabel)} eingetragen war"
+                        }
+                        1 -> {
+                            whenEN = "the day after you logged $factorLabel"
+                            whenDE = "wenn am Vortag ${quoted(factorLabel)} eingetragen war"
+                        }
+                        else -> {
+                            whenEN = "two days after you logged $factorLabel"
+                            whenDE = "wenn zwei Tage zuvor ${quoted(factorLabel)} eingetragen war"
+                        }
                     }
-                    detail = "Among the days you logged ${targetLabel.lowercase()}, its severity averaged " +
-                        "$amount $whenLogged — a descriptive co-occurrence only."
+                    detail = loc(
+                        "Among the days you logged ${targetLabel.lowercase()}, its severity averaged " +
+                            "$amount $whenEN — a descriptive co-occurrence only.",
+                        "An den Tagen, an denen du $targetLabel eingetragen hast, lag die Stärke im Schnitt " +
+                            "$amount, $whenDE \u2013 eine reine Beschreibung des gemeinsamen Auftretens.",
+                    )
                 }
 
                 is Arm.Presence -> {
                     val rr = arm.riskRatio
-                    headline = "${targetLabel.capitalizedLikeSwift()} possibly associated with logging $factorLabel$suffix"
+                    headline = loc(
+                        "${targetLabel.capitalizedLikeSwift()} possibly associated with logging $factorLabel$suffix",
+                        "$targetLabel \u2013 möglicher Zusammenhang mit dem Eintrag ${quoted(factorLabel)}$suffix",
+                    )
                     // Where the sentence places the factor: same day, the day after, two days after.
-                    val whenLogged: String
-                    val never: String
+                    val whenEN: String
+                    val neverEN: String
+                    val leadDE: String
                     when (lag) {
                         0 -> {
-                            whenLogged = "on the days you logged $factorLabel"
-                            never = "on any of the days you logged $factorLabel"
+                            whenEN = "on the days you logged $factorLabel"
+                            neverEN = "on any of the days you logged $factorLabel"
+                            leadDE = "An Tagen mit dem Eintrag ${quoted(factorLabel)}"
                         }
                         1 -> {
-                            whenLogged = "the day after you logged $factorLabel"
-                            never = "on any of the days right after you logged $factorLabel"
+                            whenEN = "the day after you logged $factorLabel"
+                            neverEN = "on any of the days right after you logged $factorLabel"
+                            leadDE = "Am Tag nach dem Eintrag ${quoted(factorLabel)}"
                         }
                         else -> {
-                            whenLogged = "two days after you logged $factorLabel"
-                            never = "on any of the days two days after you logged $factorLabel"
+                            whenEN = "two days after you logged $factorLabel"
+                            neverEN = "on any of the days two days after you logged $factorLabel"
+                            leadDE = "Zwei Tage nach dem Eintrag ${quoted(factorLabel)}"
                         }
                     }
                     if (rr != null && rr.isFinite() && rr == 0.0) {
                         // Never logged on the factor days: say exactly that.
-                        detail = "You did not log ${targetLabel.lowercase()} $never, " +
-                            "across ${candidate.pairedDays} observed days — a descriptive co-occurrence only."
+                        detail = loc(
+                            "You did not log ${targetLabel.lowercase()} $neverEN, " +
+                                "across ${candidate.pairedDays} observed days — a descriptive co-occurrence only.",
+                            "$leadDE hast du $targetLabel an keinem Tag eingetragen, " +
+                                "über ${candidate.pairedDays} beobachtete Tage hinweg \u2013 eine reine Beschreibung des gemeinsamen Auftretens.",
+                        )
                     } else {
                         val liftPhrase: String = if (rr != null && rr.isFinite()) {
                             val times = (rr * 10).roundedAwayFromZero() / 10
-                            if (times > 0) "about ${formatLift(times)}× as often" else "far less often"
+                            if (times > 0) loc("about ${formatLift(times)}× as often", "etwa ${formatLift(times)}-mal so oft")
+                            else loc("far less often", "deutlich seltener")
                         } else {
-                            "more often" // no finite ratio: not logged at all on the other observed days
+                            // No finite ratio: it was not logged at all on the other observed days.
+                            loc("more often", "öfter")
                         }
-                        detail = "You logged ${targetLabel.lowercase()} $liftPhrase $whenLogged, " +
-                            "across ${candidate.pairedDays} observed days — a descriptive co-occurrence only."
+                        detail = loc(
+                            "You logged ${targetLabel.lowercase()} $liftPhrase $whenEN, " +
+                                "across ${candidate.pairedDays} observed days — a descriptive co-occurrence only.",
+                            "$leadDE hast du $targetLabel $liftPhrase eingetragen, " +
+                                "über ${candidate.pairedDays} beobachtete Tage hinweg \u2013 eine reine Beschreibung des gemeinsamen Auftretens.",
+                        )
                     }
                 }
             }
