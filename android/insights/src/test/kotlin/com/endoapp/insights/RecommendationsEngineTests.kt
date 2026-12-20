@@ -103,13 +103,17 @@ class RecommendationsEngineTests {
     // MARK: - Withheld: suppressed / sparse / multiple-comparison-flood → ZERO recommendations (SC3, Pitfall 5).
 
     @Test
-    fun suppressedUser_yieldsZeroRecommendations() {
-        // A suppressed user with a real non-cyclic co-occurrence: the engine must NEVER fabricate a
-        // recommendation outside of real surviving correlation candidates.
-        assertTrue(
-            recommendationInsights(Fixtures.suppressedUserCorrelationFixture()).isEmpty(),
-            "A suppressed user yields ZERO recommendations (never fabricated).",
-        )
+    fun suppressedUser_keepsSymptomRecommendations_butNoneAboutCycleOrBleeding() {
+        // Issue #28: suppression gates cycle and bleeding outputs only. A suppressed user with a real
+        // non-cyclic co-occurrence (dairy and pelvic pain) keeps the recommendation built on it.
+        val recs = recommendationInsights(Fixtures.suppressedUserCorrelationFixture())
+        assertTrue(recs.any { it.signalKey.endsWith("symptom.pelvicPain") }, "${recs.map { it.signalKey }}")
+        assertTrue(recs.none { it.signalKey.contains("cyclePhase") || it.signalKey.endsWith(".bleeding") })
+        // The findings are exactly the ones the correlation engine shows: nothing is made up.
+        val correlationKeys = CorrelationEngine.insights(Fixtures.suppressedUserCorrelationFixture(), Fixtures.day(0)).map { it.signalKey }.toSet()
+        for (rec in recs) {
+            assertTrue("correlation.${rec.signalKey.removePrefix("recommendation.")}" in correlationKeys, rec.signalKey)
+        }
         // A multiple-comparison flood of pure noise: BH-FDR crushes all candidates → ZERO recommendations.
         assertTrue(
             recommendationInsights(Fixtures.multipleComparisonFloodFixture()).isEmpty(),
@@ -199,8 +203,15 @@ class RecommendationsEngineTests {
     fun presenceFinding_saysLessOften_notFeelBetter() {
         val days = mutableListOf<DaySnapshot>()
         for (i in 0 until 20) days.add(Fixtures.snapshot(offset = -i, foodTags = listOf(FoodTag.DAIRY)))
+        // The other days carry another food tag: without one, dairy would be unobserved there (issue #27).
+        // The other tags take turns, so none of them is logged often enough to be a finding of its own.
+        val others = FoodTag.entries.filter { it != FoodTag.DAIRY }
         for (i in 20 until 40) {
-            days.add(Fixtures.snapshot(offset = -i, flow = FlowIntensity.MEDIUM, sleepQuality = SleepQuality.GOOD))
+            days.add(
+                Fixtures.snapshot(
+                    offset = -i, flow = FlowIntensity.MEDIUM, foodTags = listOf(others[i % others.size]), sleepQuality = SleepQuality.GOOD,
+                ),
+            )
         }
         val rec = recommendationInsights(days).first { it.signalKey.contains("dairy") }
         val headline = rec.headline.lowercase()

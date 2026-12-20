@@ -8,7 +8,8 @@
 // + same injected `today` → an equal `List<Insight>`.
 //
 // HONESTY — the deliverable IS the omission (the #1 endo pitfall, SC1):
-//   • suppressed   → return [] (mirrors `CycleMath`'s `if isSuppressed { return .suppressed }`).
+//   • suppressed   → a suppressed day is never a period day and lies in no phase window; a history that is
+//                    suppressed throughout returns [] (issue #28: periods, not one global switch).
 //   • < 2 cycles   → return [] (no phantom phase from a single bleed).
 //   • spread > 9   → return [] (irregular: the cycle is too unstable to estimate phases, D-03).
 //   • confidence   → caps at MEDIUM, NEVER HIGH — a phase window is an estimate even at best (D-02).
@@ -22,9 +23,11 @@ import java.time.temporal.ChronoUnit
 object CyclePhaseMapper {
 
     /** The single public entry point (mirrors `CycleMath.summarize` / `TrendsEngine.trends`). */
-    fun insights(from: List<DaySnapshot>, asOf: LocalDate): List<Insight> {
+    fun insights(from: List<DaySnapshot>, asOf: LocalDate): List<Insight> = insights(from, asOf, null)
+
+    internal fun insights(from: List<DaySnapshot>, asOf: LocalDate, suppression: Suppression?): List<Insight> {
         // Suppressed / under-sampled / irregular → no model → emit NOTHING (SC1, D-03).
-        val model = cycleModel(from) ?: return emptyList()
+        val model = cycleModel(from, suppression) ?: return emptyList()
 
         // Label every in-range snapshot day with its phase, then emit one descriptive insight per
         // (phase, symptom) with a logged co-occurrence.
@@ -51,21 +54,35 @@ object CyclePhaseMapper {
      *  often a period that was never logged). Same bound as the regularity gate in `phaseConfidence`. */
     const val maxLengthDeviation = 9
 
-    /** Derive the phase windows from the snapshots, or `null` when no honest estimate exists: any
-     *  suppressed day, fewer than 2 complete cycles, recent cycles too irregular (spread > 9, D-03), or no
-     *  cycle long enough to split into four non-overlapping windows.
+    /** Derive the phase windows from the snapshots, or `null` when no honest estimate exists: fewer than
+     *  2 complete natural cycles, recent cycles too irregular (spread > 9, D-03), or no cycle long enough
+     *  to split into four non-overlapping windows.
      *
      *  COMPLETED cycles use their ACTUAL length (ovulation is anchored 14 days before the next recorded
-     *  start); the CURRENT cycle uses the median length, as an estimate. */
-    fun cycleModel(snapshots: List<DaySnapshot>): CycleModel? {
-        if (snapshots.any { it.suppressed }) return null
+     *  start); the CURRENT cycle uses the median length, as an estimate.
+     *
+     *  SUPPRESSION (issue #28) is a set of periods, not one switch over all history:
+     *    - bleeding on a suppressed day is not a period day (withdrawal or breakthrough bleeding is not a cycle);
+     *    - a gap between two period starts that has a suppressed day in it is not a cycle: it gets no
+     *      windows and does not count toward the cycle length or the regularity;
+     *    - the current cycle is estimated only when no suppressed day lies on or after its start.
+     *  A history that is suppressed throughout therefore still yields `null`, and the natural cycles before
+     *  or after a suppression period keep their phases. */
+    fun cycleModel(snapshots: List<DaySnapshot>): CycleModel? = cycleModel(snapshots, null)
 
-        val flowDays = snapshots.filter { it.flow != null && it.flow != FlowIntensity.SPOTTING }.map { it.day }
-        val spottingDays = snapshots.filter { it.flow == FlowIntensity.SPOTTING }.map { it.day }
+    internal fun cycleModel(snapshots: List<DaySnapshot>, explicit: Suppression?): CycleModel? {
+        val suppression = Suppression.resolve(explicit, snapshots)
+        val natural = if (suppression.isEmpty) snapshots else snapshots.filter { !suppression.contains(it.day) }
+
+        val flowDays = natural.filter { it.flow != null && it.flow != FlowIntensity.SPOTTING }.map { it.day }
+        val spottingDays = natural.filter { it.flow == FlowIntensity.SPOTTING }.map { it.day }
         val runs = periods(flowDays = flowDays, spottingDays = spottingDays)
         val starts = runs.mapNotNull { it.firstOrNull() }
         val allGaps = consecutiveGaps(starts)
-        val gaps = allGaps.takeLast(recentCycleCount)
+        // A gap is a natural cycle only when no suppressed day lies between its two starts.
+        val isNaturalCycle = allGaps.indices.map { index -> !suppression.intersects(starts[index], starts[index + 1]) }
+        val naturalGaps = allGaps.indices.filter { isNaturalCycle[it] }.map { allGaps[it] }
+        val gaps = naturalGaps.takeLast(recentCycleCount)
 
         val lastStart = starts.lastOrNull()
         val lastRun = runs.lastOrNull()
@@ -76,10 +93,14 @@ object CyclePhaseMapper {
 
         val windows = mutableListOf<PhaseWindow>()
         for (index in allGaps.indices) {
+            if (!isNaturalCycle[index]) continue
             if (kotlin.math.abs(allGaps[index] - median) > maxLengthDeviation) continue
             windows += phaseWindows(start = starts[index], run = runs[index], nextStart = starts[index + 1], spread = spread)
         }
-        windows += phaseWindows(lastStart = lastStart, lastRun = lastRun, median = median, spread = spread)
+        // No current-cycle estimate once suppression has begun on or after the last period start.
+        if (!suppression.anyOnOrAfter(lastStart)) {
+            windows += phaseWindows(lastStart = lastStart, lastRun = lastRun, median = median, spread = spread)
+        }
 
         if (windows.isEmpty()) return null
         return CycleModel(windows = windows, confidence = confidence)
@@ -252,16 +273,26 @@ object CyclePhaseMapper {
             }
         }
 
+        val labelledDays = dayCount.values.sum()
+
         val out = mutableListOf<Insight>()
         for (phase in CyclePhase.entries) { // deterministic phase order
             val totalDays = dayCount[phase] ?: 0
             val counts = symptomCount[phase]
             if (totalDays <= 0 || counts == null) continue
+            val otherDays = labelledDays - totalDays
             // Deterministic symptom order.
             for (type in counts.keys.sortedBy { it.raw }) {
                 val logged = counts[type] ?: 0
-                // Emit the candidate at its REAL evidence count; the HonestyGate enforces the n>=2 floor.
-                if (logged < 1) continue
+                // Issue #27: a symptom logged on most days "co-occurred" with EVERY phase. The phase is now
+                // compared with the user's other estimated cycle days: it is named only when the symptom
+                // was logged clearly MORE often in it than on those other days, and both sides rest on
+                // enough days.
+                val loggedElsewhere = CyclePhase.entries.filter { it != phase }.sumOf { symptomCount[it]?.get(type) ?: 0 }
+                if (logged < minLoggedInPhase || totalDays < minPhaseDays || otherDays < minPhaseDays) continue
+                val inRate = logged.toDouble() / totalDays.toDouble()
+                val outRate = loggedElsewhere.toDouble() / otherDays.toDouble()
+                if (inRate - outRate < minRateDifference) continue
                 val label = displayName(type)
                 val phaseLabel = phaseName(phase)
                 out.add(
@@ -272,7 +303,7 @@ object CyclePhaseMapper {
                         // Descriptive + non-causal: a logged co-occurrence count only. The copy avoids the
                         // forbidden causal substrings ("cause" ⊂ "because") — a plain co-occurrence.
                         headline = "$label tended to co-occur with your $phaseLabel phase",
-                        detail = "$label was logged on $logged of $totalDays of your estimated $phaseLabel-phase days — a descriptive co-occurrence only.",
+                        detail = "$label was logged on $logged of $totalDays of your estimated $phaseLabel-phase days, compared with $loggedElsewhere of $otherDays other estimated cycle days — a descriptive co-occurrence only.",
                         confidence = confidence,
                         points = emptyList(),
                         sampleSize = logged,
@@ -282,6 +313,18 @@ object CyclePhaseMapper {
         }
         return out
     }
+
+    // MARK: - The gate of a phase association (GitHub issue #27).
+
+    /** The symptom has to be logged on at least this many days of the phase. */
+    const val minLoggedInPhase = 3
+
+    /** The phase, and the user's other estimated cycle days, each need at least this many logged days. */
+    const val minPhaseDays = 5
+
+    /** The share of in-phase days with the symptom has to exceed the share on the other estimated cycle
+     *  days by at least this much (the same size the correlation engine calls a medium difference). */
+    const val minRateDifference = 0.20
 
     // MARK: - Labels (package-local; mirrors TrendsEngine.displayName).
 

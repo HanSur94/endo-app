@@ -87,25 +87,33 @@ internal sealed interface Factor {
 
         // MARK: - Three-state binarization (nil is NEVER coerced to 0).
 
-        /** The factor's state on a day. `UNOBSERVED` for a null context scale / null sleepQuality / a truly
-         *  empty day for the "any-log" factors; `ABSENT` for a day-with-any-log that simply lacks the signal.
-         *  The cycle-phase factor needs the engine-supplied per-day label (see [stateOf] with `phase`). */
+        /** The factor's state on a day.
+         *
+         *  ABSENT NEEDS EVIDENCE (GitHub issue #27). A factor used to count as absent on any day with any
+         *  log at all. A day on which the user only ticked a symptom then counted as "no dairy", and days
+         *  of thorough logging carried both more tags and more symptoms: an association made by logging
+         *  effort. Now a factor is `ABSENT` only when its own part of the log was used that day:
+         *    - a food tag: some OTHER food tag was logged (the food list was filled in);
+         *    - activity / a specific activity: a different activity was logged, or no activity but at
+         *      least one other lifestyle entry (food, sleep, stress, mood, medication);
+         *    - medication / as-needed pain relief: not logged, but another lifestyle entry was;
+         *    - sleep, stress, mood: unchanged — they were always judged on their own reading only.
+         *  Everything else is `UNOBSERVED` and leaves both groups (absence ≠ 0). */
         fun stateOf(factor: Factor, day: DaySnapshot): FactorState = when (factor) {
             is Food -> {
-                // Empty foodTags on a day-with-any-log → absent; a truly empty day → unobserved.
                 if (day.foodTags.contains(factor.tag)) FactorState.PRESENT
-                else if (hasAnyLog(day)) FactorState.ABSENT else FactorState.UNOBSERVED
+                else if (day.foodTags.isEmpty()) FactorState.UNOBSERVED else FactorState.ABSENT
             }
 
             is ActivityPresent -> {
                 if (day.activityType != null) FactorState.PRESENT
-                else if (hasAnyLog(day)) FactorState.ABSENT else FactorState.UNOBSERVED
+                else if (lifestyleLogged(day)) FactorState.ABSENT else FactorState.UNOBSERVED
             }
 
             is Activity -> {
                 if (day.activityType == factor.type) FactorState.PRESENT
                 else if (day.activityType != null) FactorState.ABSENT // a different activity logged → absent
-                else if (hasAnyLog(day)) FactorState.ABSENT else FactorState.UNOBSERVED
+                else if (lifestyleLogged(day)) FactorState.ABSENT else FactorState.UNOBSERVED
             }
 
             is SleepPoor -> {
@@ -128,12 +136,12 @@ internal sealed interface Factor {
 
             is MedicationTaken -> {
                 if (day.medicationsTaken.isNotEmpty()) FactorState.PRESENT
-                else if (hasAnyLog(day)) FactorState.ABSENT else FactorState.UNOBSERVED
+                else if (lifestyleLogged(day)) FactorState.ABSENT else FactorState.UNOBSERVED
             }
 
             is PrnTaken -> {
                 if (day.tookPRN) FactorState.PRESENT
-                else if (hasAnyLog(day)) FactorState.ABSENT else FactorState.UNOBSERVED
+                else if (lifestyleLogged(day)) FactorState.ABSENT else FactorState.UNOBSERVED
             }
 
             is CyclePhaseFactor -> {
@@ -141,6 +149,21 @@ internal sealed interface Factor {
                 FactorState.UNOBSERVED
             }
         }
+
+        /** True if the day carries at least one LIFESTYLE entry: food, activity, sleep, medication,
+         *  as-needed pain relief, stress or mood. Symptoms, pain, bleeding and notes do not count: they say
+         *  nothing about whether the lifestyle part of the day was filled in. */
+        fun lifestyleLogged(day: DaySnapshot): Boolean =
+            day.foodTags.isNotEmpty() ||
+                day.activityType != null ||
+                day.activityMinutes != null ||
+                day.activityIntensity != null ||
+                day.sleepHours != null ||
+                day.sleepQuality != null ||
+                day.medicationsTaken.isNotEmpty() ||
+                day.tookPRN ||
+                day.stress != null ||
+                day.mood != null
 
         /** Cycle-phase-aware state. `phase` is the engine-supplied `CyclePhaseMapper` label for this day (or
          *  null if the day is outside any estimated window / the user is suppressed → no windows). For a
@@ -152,10 +175,10 @@ internal sealed interface Factor {
             return if (phase == factor.phase) FactorState.PRESENT else FactorState.ABSENT
         }
 
-        // MARK: - "Day has any log" — the absent-vs-unobserved decision.
+        // MARK: - "Day has any log".
 
-        /** True if the day carries ANY logged signal (so an empty food/med/activity is honestly `ABSENT`,
-         *  not `UNOBSERVED`). Mirrors how `TrendsEngine` decides a day exists in the stream. */
+        /** True if the day carries ANY logged signal. No longer decides absent-vs-unobserved (issue #27:
+         *  see [stateOf]); kept for callers that ask whether a day exists in the stream. */
         fun hasAnyLog(day: DaySnapshot): Boolean =
             day.symptoms.isNotEmpty() ||
                 day.pain.isNotEmpty() ||

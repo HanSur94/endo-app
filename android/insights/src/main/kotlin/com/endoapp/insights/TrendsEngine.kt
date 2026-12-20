@@ -31,12 +31,27 @@ object TrendsEngine {
      *  avoiding false precision on tiny movements. */
     const val directionBand: Double = 0.5
 
+    /** The band as a share of the scale (GitHub issue #27): 5% of the range, so the 0…10 scales keep 0.5
+     *  and the 1…5 mood scale gets 0.2. */
+    const val directionBandShare: Double = 0.05
+
+    /** The range of a symptom severity and of stress (0…10). */
+    const val tenPointScaleRange: Double = 10.0
+
+    /** The range of the mood scale (1…5). */
+    const val moodScaleRange: Double = 4.0
+
+    fun directionBand(forScaleRange: Double): Double = forScaleRange * directionBandShare
+
     // MARK: - The single public entry point (mirrors CycleMath.summarize).
 
     /** Descriptive trends over the 7/30/90-day + all-time windows anchored on absolute calendar dates
      *  ending at the injected `today` (NOT cycle phase). */
-    fun trends(from: List<DaySnapshot>, asOf: LocalDate): List<Insight> {
+    fun trends(from: List<DaySnapshot>, asOf: LocalDate): List<Insight> = trends(from, asOf, null)
+
+    internal fun trends(from: List<DaySnapshot>, asOf: LocalDate, explicit: Suppression?): List<Insight> {
         val today0 = asOf // LocalDate is already day-identity — startOfDay is a no-op.
+        val suppression = Suppression.resolve(explicit, from)
         val out = mutableListOf<Insight>()
 
         for (window in TrendWindow.entries) {
@@ -46,7 +61,12 @@ object TrendsEngine {
 
             out += symptomTrends(recent = recent, prior = prior, window = window)
             out += factorTrends(recent = recent, prior = prior, window = window)
-            out += bleedingTrend(recent = recent, window = window)
+            // Issue #28: a window that touches a suppression period shows no bleeding trend; a window that
+            // lies entirely outside every period does.
+            val windowStart = windowLength(window)?.let { today0.minusDays((it - 1).toLong()) }
+                ?: recent.minOfOrNull { it.day }
+            val touchesSuppression = windowStart?.let { suppression.intersects(minOf(it, today0), today0) } ?: false
+            out += bleedingTrend(recent = recent, window = window, touchesSuppression = touchesSuppression)
         }
         return out
     }
@@ -147,10 +167,10 @@ object TrendsEngine {
         val out = mutableListOf<Insight>()
 
         // Stress mean (null excluded).
-        scaleMeanTrend(recent, prior, window, value = { it.stress?.toDouble() }, label = "stress", signal = "factor.stress.mean")
+        scaleMeanTrend(recent, prior, window, value = { it.stress?.toDouble() }, label = "stress", signal = "factor.stress.mean", scaleRange = tenPointScaleRange)
             ?.let { out.add(it) }
         // Mood mean (null excluded).
-        scaleMeanTrend(recent, prior, window, value = { it.mood?.toDouble() }, label = "mood", signal = "factor.mood.mean")
+        scaleMeanTrend(recent, prior, window, value = { it.mood?.toDouble() }, label = "mood", signal = "factor.mood.mean", scaleRange = moodScaleRange)
             ?.let { out.add(it) }
 
         // Poor-sleep-day frequency (denominator = days sleep quality was logged).
@@ -180,12 +200,13 @@ object TrendsEngine {
         value: (DaySnapshot) -> Double?,
         label: String,
         signal: String,
+        scaleRange: Double = tenPointScaleRange,
     ): Insight? {
         val readings = recent.mapNotNull(value)
         if (readings.size < minLoggedDays) return null
         val mean = average(readings)!!
         val priorMean = prior?.mapNotNull(value)?.let { if (it.isEmpty()) null else average(it) }
-        val dir = direction(recentMean = mean, priorMean = priorMean, window = window)
+        val dir = direction(recentMean = mean, priorMean = priorMean, window = window, band = directionBand(scaleRange))
         return Insight.derived(
             kind = InsightKind.TREND,
             window = window,
@@ -200,10 +221,11 @@ object TrendsEngine {
 
     // MARK: - Bleeding-day frequency, GATED on !suppressed && bleedingDayCount >= 1 (SC3).
 
-    fun bleedingTrend(recent: List<DaySnapshot>, window: TrendWindow): List<Insight> {
-        // The suppressed short-circuit, mirroring CycleMath's `if isSuppressed`. If ANY in-window day is
-        // suppressed, OR there is no bleeding logged, emit NO bleeding/cycle trend (the no-phantom proof).
-        val anySuppressed = recent.any { it.suppressed }
+    fun bleedingTrend(recent: List<DaySnapshot>, window: TrendWindow, touchesSuppression: Boolean? = null): List<Insight> {
+        // The suppressed short-circuit, mirroring CycleMath's `if isSuppressed`. If the window touches a
+        // suppression period, OR there is no bleeding logged, emit NO bleeding/cycle trend (the no-phantom
+        // proof). Called without `touchesSuppression`, the per-day flags decide.
+        val anySuppressed = touchesSuppression ?: recent.any { it.suppressed }
         val bleedingDayCount = recent.count { it.flow != null }
         if (!(!anySuppressed && bleedingDayCount >= 1)) return emptyList()
 
@@ -254,11 +276,11 @@ object TrendsEngine {
      *  `null` prior (allTime) → `NONE`. */
     enum class Direction { UP, DOWN, STEADY, NONE }
 
-    fun direction(recentMean: Double, priorMean: Double?, window: TrendWindow): Direction {
+    fun direction(recentMean: Double, priorMean: Double?, window: TrendWindow, band: Double = directionBand): Direction {
         if (windowLength(window) == null || priorMean == null) return Direction.NONE
         val delta = recentMean - priorMean
-        if (delta > directionBand) return Direction.UP
-        if (delta < -directionBand) return Direction.DOWN
+        if (delta > band) return Direction.UP
+        if (delta < -band) return Direction.DOWN
         return Direction.STEADY
     }
 

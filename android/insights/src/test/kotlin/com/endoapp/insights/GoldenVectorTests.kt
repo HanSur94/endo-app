@@ -66,11 +66,32 @@ class GoldenVectorTests {
     )
 
     /** How a scenario is run. Mirrors the Swift `GoldenRunner`. */
-    private fun run(input: JsonObject): List<Insight> = InsightsEngine.insights(
-        from = input["days"]!!.jsonArray.map { snapshot(it.jsonObject) },
-        asOf = LocalDate.parse(input.string("today")!!),
-        dismissed = input["dismissed"]?.jsonArray.orEmpty().map { it.jsonPrimitive.content }.toSet(),
-    )
+    private fun run(input: JsonObject): List<Insight> {
+        val contextJson = input["context"]?.jsonObject
+        val context = InsightsContext(
+            suppression = contextJson?.get("suppression")?.jsonArray?.map { el ->
+                val o = el.jsonObject
+                SuppressionPeriod(LocalDate.parse(o.string("start")!!), o.string("end")?.let { LocalDate.parse(it) })
+            },
+            medicationNames = contextJson?.get("medicationNames")?.jsonObject.orEmpty()
+                .map { (id, name) -> UUID.fromString(id) to name.jsonPrimitive.content }.toMap(),
+        )
+        return InsightsEngine.insights(
+            from = input["days"]!!.jsonArray.map { snapshot(it.jsonObject) },
+            asOf = LocalDate.parse(input.string("today")!!),
+            dismissed = input["dismissed"]?.jsonArray.orEmpty().map { it.jsonPrimitive.content }.toSet(),
+            context = context,
+        )
+    }
+
+    /** The context of a scenario is really read: without it the two suppression scenarios would differ. */
+    @Test
+    fun theSuppressionScenariosCarryTheirPeriods() {
+        val withPeriods = directory().listFiles { f -> f.name.endsWith(".input.json") }!!.count { file ->
+            Json.parseToJsonElement(file.readText()).jsonObject["context"]?.jsonObject?.containsKey("suppression") == true
+        }
+        assertTrue(withPeriods >= 2, "expected the two suppression-period scenarios, found $withPeriods")
+    }
 
     /** One insight in the stored shape, as an ordered list of "field=value" lines. */
     private fun describe(insight: Insight): List<String> {

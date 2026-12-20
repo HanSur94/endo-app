@@ -111,10 +111,14 @@ class InsightsEngineTests {
 
     @Test
     fun gate_withholdsRecommendation_forSuppressedAndFlood() {
+        // Issue #28: a suppressed user keeps symptom recommendations; none is about the cycle or bleeding.
         val suppressed = engine(Fixtures.suppressedUserCorrelationFixture())
+        assertTrue(suppressed.any { it.kind == InsightKind.RECOMMENDATION })
         assertFalse(
-            suppressed.any { it.kind == InsightKind.RECOMMENDATION },
-            "A suppressed user must yield ZERO recommendations through the public engine (SC3).",
+            suppressed.any {
+                it.kind == InsightKind.RECOMMENDATION && (it.signalKey.contains("cyclePhase") || it.signalKey.endsWith(".bleeding"))
+            },
+            "A suppressed user must yield no cycle or bleeding recommendation through the public engine.",
         )
         val flood = engine(Fixtures.multipleComparisonFloodFixture())
         assertFalse(
