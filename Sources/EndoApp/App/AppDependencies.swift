@@ -78,6 +78,10 @@ final class AppDependencies {
             UserDefaults.standard.removeObject(forKey: "insights.seenSignalKeys")
         }
         self.uiTestScrubDay = options.scrubDay
+        // A report PDF left in the temporary directory by an app that was closed while the preview was
+        // open (issue #42). Only at a real launch: a store reopen must not pull the file from under an
+        // open preview.
+        if previous == nil { ReportTempFiles.removeAll() }
 
         #if DEBUG
         // Developer-only: `-initialize-cloudkit-schema` creates the CloudKit Development schema

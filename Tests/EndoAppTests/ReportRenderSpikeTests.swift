@@ -11,22 +11,12 @@
 // hardcoded points — the pure `ReportModel` assembly is NOT involved here.
 //
 // ============================================================================================
-// RESOLVED A3 TRANSFORM (for Plan 02 — reuse verbatim):
-//
-//   `UIGraphicsPDFRenderer` already installs a UIKit-flipped CTM on its `cgContext` (origin top-left,
-//   y growing DOWN), which is the SAME convention `ImageRenderer.render`'s `renderInContext` closure
-//   expects. Therefore the chart lands UPRIGHT with ONLY a translate to the desired top-left origin —
-//   NO extra `scaleBy(y: -1)` / y-flip is needed:
-//
-//       ctx.saveGState()
-//       ctx.translateBy(x: originX, y: originY)   // top-left origin of the chart box
-//       renderInContext(ctx)                      // draws VECTOR chart content into the PDF page
-//       ctx.restoreGState()
-//
-//   (If a future iOS/toolchain regression mirrors the chart, the fix is the documented y-flip:
-//   `ctx.translateBy(x: 0, y: boxHeight); ctx.scaleBy(x: 1, y: -1)` BEFORE `renderInContext`. The
-//   spike below proves the no-flip path is correct on the current toolchain by asserting a non-empty,
-//   single-page, US-Letter-width PDF is produced.)
+// CORRECTED (issue #48). This spike concluded that a plain translate was enough, and checked only that
+// a non-empty one-page PDF came out, not where the chart landed. That was wrong: `ImageRenderer`
+// draws with y growing UP, `UIGraphicsPDFRenderer` hands out a context with y growing DOWN, so the
+// chart came out upside down above its origin. The transform in use is `ReportPDFRenderer.drawFlipped`
+// (translate to the box's bottom-left corner, mirror y); `ReportRenderTests` reads the chart's text
+// position back from the PDF to prove it. This file keeps the smoke test only.
 // ============================================================================================
 import Testing
 import Foundation
@@ -69,18 +59,16 @@ struct ReportRenderSpikeTests {
 
         let data = renderer.pdfData { ctx in
             ctx.beginPage()
-            // The RESOLVED A3 transform (no y-flip needed on UIGraphicsPDFRenderer's UIKit-flipped CTM):
-            // construct the ImageRenderer over the chart in a FIXED frame, then translate to the chart's
-            // top-left origin and draw its VECTOR content directly into the live PDF CGContext.
+            // Construct the ImageRenderer over the chart in a FIXED frame and draw its VECTOR content into
+            // the live PDF CGContext, flipped into the page's top-left coordinates.
             let chartBox = CGSize(width: 500, height: 200)
             let imageRenderer = ImageRenderer(
                 content: chart.frame(width: chartBox.width, height: chartBox.height))
             imageRenderer.render { _, renderInContext in
                 let cg = ctx.cgContext
-                cg.saveGState()
-                cg.translateBy(x: 56, y: 80)   // page margin (x) + below the (future) header band (y)
-                renderInContext(cg)            // ← VECTOR chart into the PDF page (Pattern 3)
-                cg.restoreGState()
+                ReportPDFRenderer.drawFlipped(
+                    in: CGRect(x: 56, y: 80, width: chartBox.width, height: chartBox.height),
+                    context: cg, renderInContext)
             }
         }
 

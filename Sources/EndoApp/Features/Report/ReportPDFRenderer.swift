@@ -3,10 +3,15 @@
 //
 // This is the RENDER layer ONLY: it re-derives NO cycle/insight/honesty logic (that lives in the pure
 // `ReportModel` it is handed). Its job is purely typographic — lay the 8 D-04 sections out as selectable
-// CoreText vector text on auto-paginated US-Letter pages, repeat a footer + page numbers, draw a PROMINENT
-// disclaimer band (`Disclaimer.text` verbatim) atop page 1, and embed the existing `InsightTrendChart` as
-// VECTOR via `ImageRenderer.render` using the A3 transform RESOLVED in Plan 01's spike (translate-only,
-// no y-flip).
+// CoreText vector text on auto-paginated pages (A4 or US Letter, `ReportPageSize` — issue #48), repeat a
+// footer + page numbers, draw a PROMINENT disclaimer band (`Disclaimer.text` verbatim) atop page 1, and
+// embed the existing `InsightTrendChart` as VECTOR via `ImageRenderer.render`.
+//
+// CHART TRANSFORM (issue #48): `ImageRenderer` draws in Core Graphics' own convention, y growing UP from
+// the origin. `UIGraphicsPDFRenderer` hands out a UIKit context, y growing DOWN. The chart is therefore
+// drawn through a flip: move to the BOTTOM-left corner of the chart box, then mirror y. The earlier
+// translate-only transform drew the chart upside down and upwards from its origin, over the symptom
+// table above it. `ReportRenderTests` now checks where the chart's text really lands on the page.
 //
 // HONESTY (inherited from the model, never re-derived here):
 //   • the three-state `CycleSection` renders verbatim — suppressed off-state / not-enough-data / a derived
@@ -36,10 +41,11 @@ import EndoInsights
 @MainActor
 enum ReportPDFRenderer {
 
-    // MARK: - Page geometry (US-Letter; UI-SPEC §PDF Document Layout)
+    // MARK: - Page geometry (UI-SPEC §PDF Document Layout)
 
-    /// US-Letter at 72pt = 1in (RESEARCH §Pattern 2 PDF tokens).
-    private static let pageSize = CGSize(width: 612, height: 792)
+    /// The page being laid out, at 72pt = 1in. Set by `renderWithLayout` for the duration of one render;
+    /// the renderer is `@MainActor`, so two renders never overlap.
+    private static var pageSize = ReportPageSize.letter.size
     /// Outer margin on all four sides of every page (UI-SPEC: 56pt ≈ 0.78in).
     private static let margin: CGFloat = 56
     /// Vertical space before each major numbered section heading (UI-SPEC: section-gap 24pt).
@@ -69,29 +75,57 @@ enum ReportPDFRenderer {
 
     // MARK: - Public API
 
+    /// A rectangle on one page of the report, in points from the page's TOP-left corner.
+    struct PlacedFrame: Equatable {
+        let page: Int        // 1-based
+        let rect: CGRect
+    }
+
+    /// Where the renderer put the parts a test has to check (issue #48).
+    struct Layout: Equatable {
+        var pageSize: CGSize = .zero
+        var pageCount = 0
+        /// The symptom table (header and rows), one frame per page it runs over.
+        var symptomTable: [PlacedFrame] = []
+        /// The trend chart's box, when a chart was drawn.
+        var chart: PlacedFrame?
+    }
+
     /// Render the pure `model` into selectable, multi-page, vector PDF `Data`.
-    static func render(model: ReportModel) -> Data {
+    static func render(model: ReportModel, pageSize: ReportPageSize = .systemDefault()) -> Data {
+        renderWithLayout(model: model, pageSize: pageSize).data
+    }
+
+    /// `render`, plus where the table and the chart were placed.
+    static func renderWithLayout(model: ReportModel, pageSize size: ReportPageSize) -> (data: Data, layout: Layout) {
+        pageSize = size.size
         let renderer = UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: pageSize))
 
         // A two-pass layout: pass 1 lays everything out to discover the TOTAL page count (so the footer can
         // print "Page n of m"); pass 2 redraws with that total. CoreText draws are cheap and deterministic,
         // so a dry run is the simplest way to know `m` before the first footer is stamped.
-        let totalPages = layoutPass(model: model, context: nil, totalPages: 0)
-        return renderer.pdfData { ctx in
-            _ = layoutPass(model: model, context: ctx, totalPages: totalPages)
+        let measured = layoutPass(model: model, context: nil, totalPages: 0)
+        var layout = measured
+        let data = renderer.pdfData { ctx in
+            layout = layoutPass(model: model, context: ctx, totalPages: measured.pageCount)
         }
+        return (data, layout)
     }
 
     /// Render the model and write it to a temp-file URL (Plan 03's preview + ShareLink bind to this URL;
     /// the builder owns deletion). Returns `nil` on a write failure (WR-05) so the caller routes to its
     /// honest `.failed` error state instead of pushing a blank preview / sharing a missing file. Logs only
     /// the error TYPE on a write failure (never health content).
-    static func renderToTempFile(model: ReportModel) -> URL? {
-        let data = render(model: model)
-        let name = "EndoReport-\(fileStamp(model.range)).pdf"
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+    ///
+    /// FILE PROTECTION (issue #42): the file is written with `.completeFileProtection`, so it is
+    /// unreadable while the device is locked. It is written while the app is in front, and read by the
+    /// preview and the share sheet while the device is unlocked.
+    static func renderToTempFile(model: ReportModel, pageSize: ReportPageSize = .systemDefault()) -> URL? {
+        let data = render(model: model, pageSize: pageSize)
+        let name = "\(ReportTempFiles.prefix)\(fileStamp(model.range)).pdf"
+        let url = ReportTempFiles.directory.appendingPathComponent(name)
         do {
-            try data.write(to: url, options: .atomic)
+            try data.write(to: url, options: [.atomic, .completeFileProtection])
         } catch {
             // Privacy (T-10-07): never log the data/content — only the error TYPE. WR-05: surface the
             // failure as nil so the builder shows its honest error state, not a blank/zero-byte preview.
@@ -109,6 +143,7 @@ enum ReportPDFRenderer {
         var page: Int = 1
         let context: UIGraphicsPDFRendererContext?
         let totalPages: Int
+        var layout = Layout()
         init(y: CGFloat, context: UIGraphicsPDFRendererContext?, totalPages: Int) {
             self.y = y
             self.context = context
@@ -116,12 +151,13 @@ enum ReportPDFRenderer {
         }
     }
 
-    /// Lay every section out, paginating on a running Y cursor. Returns the page count produced.
-    /// When `context` is non-nil it actually draws; when nil it only measures (to discover `totalPages`).
+    /// Lay every section out, paginating on a running Y cursor. Returns the layout produced (page count
+    /// and the placed frames). When `context` is non-nil it actually draws; when nil it only measures
+    /// (to discover `totalPages`).
     @discardableResult
     private static func layoutPass(
         model: ReportModel, context: UIGraphicsPDFRendererContext?, totalPages: Int
-    ) -> Int {
+    ) -> Layout {
         let cursor = Cursor(y: margin, context: context, totalPages: totalPages)
         beginPage(cursor)
 
@@ -158,7 +194,9 @@ enum ReportPDFRenderer {
 
         // SECTION 8 — Footer on EVERY page (stamped here for the final page; earlier pages stamped on flip).
         drawFooter(cursor)
-        return cursor.page
+        cursor.layout.pageSize = pageSize
+        cursor.layout.pageCount = cursor.page
+        return cursor.layout
     }
 
     // MARK: - Sections
@@ -198,15 +236,33 @@ enum ReportPDFRenderer {
 
         // Table header row + each symptom row (absolute severity range + days logged).
         let cols: [CGFloat] = [contentWidth * 0.5, contentWidth * 0.27, contentWidth * 0.23]
-        drawTableHeader(
-            [ReportCopy.symptomsColSymptom, ReportCopy.symptomsColRange, ReportCopy.symptomsColDays],
-            widths: cols, cursor: cursor)
+        // Each table line is recorded as it is placed, so a test can check the chart keeps clear of it.
+        func recordingTableFrame(_ drawLine: () -> Void) {
+            let pageBefore = cursor.page, top = cursor.y
+            drawLine()
+            // A line that did not fit moved to the top of the next page before it was drawn.
+            let start = cursor.page == pageBefore ? top : margin
+            let line = CGRect(x: margin, y: start, width: contentWidth, height: cursor.y - start)
+            if let last = cursor.layout.symptomTable.last, last.page == cursor.page {
+                cursor.layout.symptomTable[cursor.layout.symptomTable.count - 1] =
+                    PlacedFrame(page: cursor.page, rect: last.rect.union(line))
+            } else {
+                cursor.layout.symptomTable.append(PlacedFrame(page: cursor.page, rect: line))
+            }
+        }
+        recordingTableFrame {
+            drawTableHeader(
+                [ReportCopy.symptomsColSymptom, ReportCopy.symptomsColRange, ReportCopy.symptomsColDays],
+                widths: cols, cursor: cursor)
+        }
         for row in section.rows {
-            drawTableRow([
-                appSymptomLabel(row.type),
-                ReportCopy.severityRange(min: row.minSeverity, max: row.maxSeverity),
-                "\(row.daysLogged)",
-            ], widths: cols, cursor: cursor)
+            recordingTableFrame {
+                drawTableRow([
+                    appSymptomLabel(row.type),
+                    ReportCopy.severityRange(min: row.minSeverity, max: row.maxSeverity),
+                    "\(row.daysLogged)",
+                ], widths: cols, cursor: cursor)
+            }
         }
 
         // The embedded chart (D-02): a FRESH InsightTrendChart in single-ink black drawn as VECTOR,
@@ -285,8 +341,8 @@ enum ReportPDFRenderer {
     // MARK: - Chart embed (D-02, RESEARCH §Pattern 3 — VECTOR via ImageRenderer.render)
 
     /// Construct a FRESH `InsightTrendChart` (off any live view tree, Pitfall 4) in single-ink BLACK and
-    /// draw it as VECTOR into the PDF CGContext using the A3 transform RESOLVED in Plan 01 (translate-only,
-    /// no y-flip). Always paired with the symptoms table above so the chart is never the sole meaning.
+    /// draw it as VECTOR into the PDF CGContext, flipped into the page's top-left coordinates (see the
+    /// file header). Always paired with the symptoms table above so the chart is never the sole meaning.
     private static func drawChart(for model: ReportModel, cursor: Cursor) {
         let section = model.symptoms
         guard let row = section.rows.max(by: { $0.daysLogged < $1.daysLogged }) else { return }
@@ -314,22 +370,26 @@ enum ReportPDFRenderer {
             asOf: model.range.end,
             inkColor: .black)   // single print-ink black (D-02)
 
+        let chartFrame = CGRect(x: margin, y: cursor.y, width: chartBox.width, height: chartBox.height)
+        cursor.layout.chart = PlacedFrame(page: cursor.page, rect: chartFrame)
         if let ctx = cursor.context {
-            let originX = margin
-            let originY = cursor.y
             let imageRenderer = ImageRenderer(
                 content: chart.frame(width: chartBox.width, height: chartBox.height))
-            // A3 (Plan 01, verbatim): UIGraphicsPDFRenderer's UIKit-flipped CTM matches what
-            // renderInContext expects → ONLY a translate, NO y-flip.
             imageRenderer.render { _, renderInContext in
-                let cg = ctx.cgContext
-                cg.saveGState()
-                cg.translateBy(x: originX, y: originY)
-                renderInContext(cg)
-                cg.restoreGState()
+                drawFlipped(in: chartFrame, context: ctx.cgContext, renderInContext)
             }
         }
         cursor.y += chartBox.height + sectionGap / 2
+    }
+
+    /// Draw content that uses Core Graphics' y-up convention (what `ImageRenderer` produces) into `frame`
+    /// of a UIKit context, whose y grows down: start at the frame's BOTTOM-left corner and mirror y.
+    static func drawFlipped(in frame: CGRect, context cg: CGContext, _ draw: (CGContext) -> Void) {
+        cg.saveGState()
+        cg.translateBy(x: frame.minX, y: frame.maxY)
+        cg.scaleBy(x: 1, y: -1)
+        draw(cg)
+        cg.restoreGState()
     }
 
     /// The descriptive direction word from first→last point (words only — never "higher"/"lower").
@@ -553,5 +613,24 @@ enum ReportPDFRenderer {
             parts.append(String(localized: "\(minutesText) min"))
         }
         return parts.joined(separator: " \u{00B7} ")
+    }
+}
+
+/// The report PDFs in the temporary directory (issue #42). They hold health data, so they are removed
+/// when the report screen is left, before the next one is written, and at launch (which covers an app
+/// that was closed while the preview was open).
+enum ReportTempFiles {
+    static let prefix = "EndoReport-"
+    static var directory: URL { FileManager.default.temporaryDirectory }
+
+    /// Delete every report PDF in `directory`. Returns how many were removed. Other files are left alone.
+    @discardableResult
+    static func removeAll(in directory: URL = ReportTempFiles.directory) -> Int {
+        let files = (try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)) ?? []
+        var removed = 0
+        for file in files where file.lastPathComponent.hasPrefix(prefix) && file.pathExtension == "pdf" {
+            if (try? FileManager.default.removeItem(at: file)) != nil { removed += 1 }
+        }
+        return removed
     }
 }

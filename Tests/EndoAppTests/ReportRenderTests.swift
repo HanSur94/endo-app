@@ -8,6 +8,7 @@
 // `PDFDocument.string` and assert STABLE substrings. `ImageRenderer` (the chart embed) is `@MainActor`,
 // so the whole suite is `@MainActor`. The fixtures are assembled over an in-memory `SwiftDataRepository`
 // (mirrors `ReportModelTests` / `HealthImportMergeTests`) — no CloudKit / network / UI.
+import SwiftUI
 import Testing
 import Foundation
 import PDFKit
@@ -139,5 +140,165 @@ struct ReportRenderTests {
                 "No fabricated cycle-day is rendered for a suppressed user (T-10-06).")
         #expect(!text.contains(ReportCopy.cycleNextWindowLabel),
                 "No fabricated next-window is rendered for a suppressed user.")
+    }
+
+    // MARK: - Issue #48: paper size, and where the chart really lands
+
+    /// A frame the PDF reports (origin bottom-left) in the renderer's top-left page coordinates.
+    private func topLeft(_ rect: CGRect, pageHeight: CGFloat) -> CGRect {
+        CGRect(x: rect.minX, y: pageHeight - rect.maxY, width: rect.width, height: rect.height)
+    }
+
+    /// Where `needle` is drawn on `page` (top-left coordinates), from the PDF's own text layer.
+    private func drawnFrames(of needle: String, in doc: PDFDocument, page: PDFPage) -> [CGRect] {
+        let height = page.bounds(for: .mediaBox).height
+        return doc.findString(needle, withOptions: [])
+            .filter { $0.pages.contains(page) }
+            .map { topLeft($0.bounds(for: page), pageHeight: height) }
+    }
+
+    @Test(arguments: ReportPageSize.allCases)
+    func pageBoundsMatchTheChosenSize(size: ReportPageSize) throws {
+        let (data, layout) = ReportPDFRenderer.renderWithLayout(model: try populatedModel(), pageSize: size)
+        let doc = try #require(PDFDocument(data: data))
+        #expect(layout.pageSize == size.size)
+        #expect(layout.pageCount == doc.pageCount)
+        for index in 0..<doc.pageCount {
+            let box = try #require(doc.page(at: index)).bounds(for: .mediaBox)
+            #expect(abs(box.width - size.size.width) < 0.01 && abs(box.height - size.size.height) < 0.01,
+                    "Every page is \(size) (\(size.size)), got \(box.size).")
+        }
+        // Still a text PDF, not a picture of one.
+        #expect(doc.string?.contains(ReportCopy.pdfTitle) == true)
+    }
+
+    @Test(arguments: ReportPageSize.allCases)
+    func chartIsUprightAndClearOfTheSymptomTable(size: ReportPageSize) throws {
+        let model = try populatedModel()
+        let (data, layout) = ReportPDFRenderer.renderWithLayout(model: model, pageSize: size)
+        let doc = try #require(PDFDocument(data: data))
+        let chart = try #require(layout.chart, "The populated fixture draws a chart.")
+        #expect(!layout.symptomTable.isEmpty, "The populated fixture draws the symptom table.")
+
+        // 1. The boxes the renderer reserved: the chart is on the page, inside the margins, and shares
+        //    no point with the table.
+        let page = CGRect(origin: .zero, size: size.size).insetBy(dx: 55.9, dy: 55.9)
+        #expect(page.contains(chart.rect), "The chart box \(chart.rect) lies inside the margins.")
+        for table in layout.symptomTable {
+            #expect(page.contains(table.rect))
+            if table.page == chart.page {
+                #expect(!table.rect.intersects(chart.rect),
+                        "Chart \(chart.rect) and table \(table.rect) overlap on page \(table.page).")
+            }
+        }
+
+        // 2. What was really DRAWN, read back from the PDF's text layer. The chart's caption ("…, last 30
+        //    days — …") is the first line inside the chart box: it has to be found inside the box, in its
+        //    upper half (an upside-down chart has it at the bottom, or outside the box altogether), and
+        //    clear of the table.
+        let pdfPage = try #require(doc.page(at: chart.page - 1))
+        let captions = drawnFrames(of: InsightsCopy.windowLabel(.last30), in: doc, page: pdfPage)
+        #expect(captions.count == 1, "The chart's caption is selectable text, drawn once (found \(captions.count)).")
+        for caption in captions {
+            #expect(chart.rect.insetBy(dx: -1, dy: -1).contains(caption),
+                    "The chart caption at \(caption) is outside the chart box \(chart.rect).")
+            #expect(caption.midY < chart.rect.midY, "The caption is at the TOP of the chart: it is upright.")
+            for table in layout.symptomTable where table.page == chart.page {
+                #expect(!table.rect.intersects(caption), "The chart is drawn over the symptom table.")
+            }
+        }
+        // The table's own text is where the table was placed (the two coordinate systems agree).
+        let firstTable = try #require(layout.symptomTable.first)
+        let tablePage = try #require(doc.page(at: firstTable.page - 1))
+        let header = drawnFrames(of: ReportCopy.symptomsColRange, in: doc, page: tablePage)
+        #expect(header.contains { firstTable.rect.insetBy(dx: -1, dy: -1).contains($0) })
+    }
+
+    /// The defect of issue #48, reproduced: `ImageRenderer` draws with y growing up, so a plain translate
+    /// into the UIKit PDF context puts the chart upside down ABOVE its origin. `drawFlipped` puts it in
+    /// its box. If a future OS changes the convention, this test says so before a user sees it.
+    @Test func translateOnlyDrawsTheChartAboveItsBox_theFlipDoesNot() throws {
+        let cal = Calendar.current
+        let points = [-20, -10, 0].map { InsightPoint(date: cal.date(byAdding: .day, value: $0, to: day0)!, value: 4) }
+        let chart = InsightTrendChart(points: points, window: .last30, directionWord: InsightsCopy.directionSteady,
+                                      headline: "Demo", asOf: day0, inkColor: .black)
+        let pageSize = ReportPageSize.a4.size
+        let box = CGRect(x: 56, y: 400, width: 480, height: 180)
+
+        func captionFrame(_ place: @escaping (CGContext, (CGContext) -> Void) -> Void) throws -> CGRect {
+            let data = UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: pageSize)).pdfData { ctx in
+                ctx.beginPage()
+                ImageRenderer(content: chart.frame(width: box.width, height: box.height)).render { _, draw in
+                    place(ctx.cgContext, draw)
+                }
+            }
+            let doc = try #require(PDFDocument(data: data))
+            let page = try #require(doc.page(at: 0))
+            return try #require(drawnFrames(of: InsightsCopy.windowLabel(.last30), in: doc, page: page).first)
+        }
+
+        let translateOnly = try captionFrame { cg, draw in
+            cg.saveGState(); cg.translateBy(x: box.minX, y: box.minY); draw(cg); cg.restoreGState()
+        }
+        #expect(!box.contains(translateOnly), "The old transform: the chart leaves its box…")
+        #expect(translateOnly.maxY <= box.minY + 1, "…upwards, onto whatever is above it (the table).")
+
+        let flipped = try captionFrame { cg, draw in ReportPDFRenderer.drawFlipped(in: box, context: cg, draw) }
+        #expect(box.contains(flipped))
+        #expect(flipped.midY < box.midY)
+    }
+
+    // MARK: - Issue #42: the PDF on disk
+
+    @Test func tempFileIsProtectedAndRemovedWithTheOthers() throws {
+        let url = try #require(ReportPDFRenderer.renderToTempFile(model: try populatedModel(), pageSize: .a4))
+        #expect(url.lastPathComponent.hasPrefix(ReportTempFiles.prefix))
+        // The Simulator's file system does not enforce protection classes, and may not report them.
+        if let protection = try FileManager.default.attributesOfItem(atPath: url.path)[.protectionKey] as? FileProtectionType {
+            #expect(protection == .complete)
+        }
+
+        let other = ReportTempFiles.directory.appendingPathComponent("keep-\(UUID().uuidString).txt")
+        try Data("x".utf8).write(to: other)
+        defer { try? FileManager.default.removeItem(at: other) }
+        #expect(ReportTempFiles.removeAll() >= 1)
+        #expect(!FileManager.default.fileExists(atPath: url.path), "The report PDF is gone.")
+        #expect(FileManager.default.fileExists(atPath: other.path), "Nothing else in the folder is touched.")
+        #expect(ReportTempFiles.removeAll() == 0)
+    }
+}
+
+@Suite("Report paper size from the region (#48)")
+struct ReportPageSizeTests {
+    @Test(arguments: ["en_US", "en_CA", "fr_CA", "es_MX", "es_CO", "es_CL", "en_PH", "es_VE"])
+    func letterRegions(identifier: String) {
+        #expect(ReportPageSize.systemDefault(for: Locale(identifier: identifier)) == .letter)
+    }
+
+    @Test(arguments: ["de_DE", "en_GB", "en_AU", "fr_FR", "es_ES", "ja_JP", "pt_BR", "en_IN", "de_CH", "en_DE"])
+    func everywhereElseIsA4(identifier: String) {
+        #expect(ReportPageSize.systemDefault(for: Locale(identifier: identifier)) == .a4)
+    }
+
+    /// The REGION decides, not the language: English in Germany prints on A4, German in the US on Letter.
+    @Test func theRegionDecidesNotTheLanguage() {
+        #expect(ReportPageSize.systemDefault(for: Locale(identifier: "en_DE")) == .a4)
+        #expect(ReportPageSize.systemDefault(for: Locale(identifier: "de_US")) == .letter)
+    }
+
+    @Test func theUsersChoiceWinsOverTheRegion() {
+        let germany = Locale(identifier: "de_DE"), usa = Locale(identifier: "en_US")
+        #expect(ReportPageSize.resolved(storedRaw: "letter", locale: germany) == .letter)
+        #expect(ReportPageSize.resolved(storedRaw: "a4", locale: usa) == .a4)
+        // Never chosen, or something unreadable: the region's size.
+        #expect(ReportPageSize.resolved(storedRaw: nil, locale: germany) == .a4)
+        #expect(ReportPageSize.resolved(storedRaw: "", locale: usa) == .letter)
+        #expect(ReportPageSize.resolved(storedRaw: "tabloid", locale: germany) == .a4)
+    }
+
+    @Test func sizesAreTheStandardOnes() {
+        #expect(ReportPageSize.letter.size == CGSize(width: 612, height: 792))            // 8.5 × 11 in
+        #expect(abs(ReportPageSize.a4.size.width - 210 / 25.4 * 72) < 0.01)               // 210 mm
+        #expect(abs(ReportPageSize.a4.size.height - 297 / 25.4 * 72) < 0.01)              // 297 mm
     }
 }

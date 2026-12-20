@@ -448,6 +448,16 @@
         }
       }
     },
+    "A4" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A4"
+          }
+        }
+      }
+    },
     "Activity" : {
       "localizations" : {
         "de" : {
@@ -3122,6 +3132,16 @@
         }
       }
     },
+    "Paper size" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papierformat"
+          }
+        }
+      }
+    },
     "Passphrase of this backup" : {
       "localizations" : {
         "de" : {
@@ -3875,6 +3895,16 @@
         }
       }
     },
+    "Set from your region. Change it if your printer uses a different size." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach deiner Region eingestellt. Ändere es, wenn dein Drucker ein anderes Format nutzt."
+          }
+        }
+      }
+    },
     "Settings" : {
       "localizations" : {
         "de" : {
@@ -4462,6 +4492,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beschwerden beim Wasserlassen"
+          }
+        }
+      }
+    },
+    "US Letter" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "US Letter"
           }
         }
       }
