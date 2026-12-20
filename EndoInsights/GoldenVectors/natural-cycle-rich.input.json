@@ -1,0 +1,5015 @@
+{
+  "days": [
+    {
+      "day": "2025-01-01",
+      "foodTags": [
+        "dairy",
+        "highSugar"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-01-02",
+      "foodTags": [
+        "dairy",
+        "highSugar"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 8
+        },
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-01-03",
+      "foodTags": [
+        "other"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "clots": true,
+      "day": "2025-01-05",
+      "flow": "heavy",
+      "foodTags": [
+        "other"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 9,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "dysmenorrhea"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-01-06",
+      "flow": "medium",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 80,
+      "activityType": "yogaStretching",
+      "day": "2025-01-07",
+      "flow": "light",
+      "foodTags": [
+        "dairy",
+        "caffeine"
+      ],
+      "mood": 5,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 9
+        },
+        {
+          "region": "lowerBack",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 1,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "dysmenorrhea"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-01-08",
+      "flow": "light",
+      "foodTags": [
+        "caffeine",
+        "highSugar"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 1,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-09",
+      "flow": "spotting",
+      "foodTags": [
+        "other"
+      ],
+      "mood": 4,
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-10",
+      "foodTags": [
+        "other"
+      ],
+      "mood": 5,
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-11",
+      "foodTags": [
+        "other"
+      ],
+      "mood": 3,
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 9
+    },
+    {
+      "day": "2025-01-12",
+      "foodTags": [
+        "dairy"
+      ],
+      "mood": 5,
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 1,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-13",
+      "foodTags": [
+        "dairy",
+        "caffeine"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        },
+        {
+          "region": "lowerBack",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-14",
+      "foodTags": [
+        "other"
+      ],
+      "mood": 5,
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-15",
+      "foodTags": [
+        "dairy",
+        "alcohol"
+      ],
+      "hasNote": true,
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 20,
+      "activityType": "walking",
+      "day": "2025-01-16",
+      "foodTags": [
+        "dairy",
+        "caffeine",
+        "highSugar"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        },
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "poor",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        },
+        {
+          "severity": 2,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-17",
+      "foodTags": [
+        "caffeine",
+        "alcohol",
+        "highSugar"
+      ],
+      "mood": 4,
+      "stress": 1,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-18",
+      "mood": 4,
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-19",
+      "foodTags": [
+        "dairy",
+        "caffeine"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 20,
+      "activityType": "walking",
+      "day": "2025-01-22",
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        },
+        {
+          "region": "lowerBack",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 1,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 70,
+      "activityType": "walking",
+      "day": "2025-01-23",
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-25",
+      "foodTags": [
+        "dairy",
+        "caffeine",
+        "highSugar"
+      ],
+      "mood": 5,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 1,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-26",
+      "foodTags": [
+        "dairy"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 7
+        },
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "poor",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "headache"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-01-27",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 5,
+      "sleepHours": 5,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 40,
+      "activityType": "yogaStretching",
+      "day": "2025-01-28",
+      "foodTags": [
+        "dairy",
+        "highSugar"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 8
+        },
+        {
+          "region": "lowerBack",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-01-29",
+      "foodTags": [
+        "dairy",
+        "caffeine",
+        "alcohol"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 1,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "headache"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 20,
+      "activityType": "running",
+      "day": "2025-01-30",
+      "foodTags": [
+        "dairy",
+        "highSugar"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        },
+        {
+          "severity": 4,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 50,
+      "activityType": "running",
+      "day": "2025-01-31",
+      "foodTags": [
+        "other"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        },
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-01",
+      "flow": "heavy",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "clots": true,
+      "day": "2025-02-02",
+      "flow": "heavy",
+      "foodTags": [
+        "dairy"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "dysmenorrhea"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 20,
+      "activityType": "yogaStretching",
+      "day": "2025-02-03",
+      "flow": "medium",
+      "foodTags": [
+        "alcohol"
+      ],
+      "mood": 1,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 9,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 70,
+      "activityType": "walking",
+      "day": "2025-02-04",
+      "flow": "light",
+      "foodTags": [
+        "dairy",
+        "caffeine"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 7
+        },
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 9,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-02-05",
+      "flow": "light",
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        },
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-08",
+      "foodTags": [
+        "dairy",
+        "highSugar"
+      ],
+      "mood": 4,
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-09",
+      "foodTags": [
+        "dairy",
+        "caffeine",
+        "highSugar"
+      ],
+      "hasNote": true,
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-10",
+      "foodTags": [
+        "other"
+      ],
+      "mood": 2,
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 30,
+      "activityType": "walking",
+      "day": "2025-02-11",
+      "foodTags": [
+        "other"
+      ],
+      "mood": 1,
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 90,
+      "activityType": "yogaStretching",
+      "day": "2025-02-12",
+      "foodTags": [
+        "other"
+      ],
+      "mood": 5,
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 1,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-13",
+      "mood": 2,
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-14",
+      "foodTags": [
+        "dairy",
+        "caffeine"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-15",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 5,
+      "sleepHours": 6,
+      "sleepQuality": "poor",
+      "stress": 1,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-16",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 2
+        }
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        },
+        {
+          "severity": 3,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 70,
+      "activityType": "walking",
+      "day": "2025-02-17",
+      "foodTags": [
+        "other"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        },
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-18",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-19",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "good",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-20",
+      "foodTags": [
+        "dairy",
+        "caffeine"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 90,
+      "activityType": "yogaStretching",
+      "day": "2025-02-21",
+      "foodTags": [
+        "other"
+      ],
+      "mood": 1,
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-22",
+      "foodTags": [
+        "dairy"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 7
+        },
+        {
+          "region": "lowerBack",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-02-23",
+      "foodTags": [
+        "other"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 6.5,
+      "sleepQuality": "poor",
+      "stress": 1,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        },
+        {
+          "severity": 4,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 20,
+      "activityType": "running",
+      "day": "2025-02-24",
+      "foodTags": [
+        "caffeine",
+        "highSugar"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        },
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "good",
+      "stress": 7
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 80,
+      "activityType": "running",
+      "day": "2025-02-25",
+      "foodTags": [
+        "dairy",
+        "caffeine",
+        "alcohol",
+        "highSugar"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 7
+        },
+        {
+          "region": "lowerBack",
+          "severity": 5
+        },
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        },
+        {
+          "type": "headache"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-02-26",
+      "foodTags": [
+        "other"
+      ],
+      "hasNote": true,
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        },
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-27",
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 50,
+      "activityType": "walking",
+      "clots": true,
+      "day": "2025-02-28",
+      "flow": "heavy",
+      "foodTags": [
+        "dairy",
+        "alcohol"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 2,
+          "type": "headache"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-03-01",
+      "flow": "heavy",
+      "foodTags": [
+        "dairy",
+        "caffeine",
+        "highSugar"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 7
+        },
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-03-02",
+      "flow": "medium",
+      "foodTags": [
+        "dairy",
+        "caffeine"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 9
+        },
+        {
+          "region": "lowerBack",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 9,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 6,
+          "type": "headache"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-03-03",
+      "flow": "light",
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-03-04",
+      "flow": "light",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        },
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 70,
+      "activityType": "yogaStretching",
+      "day": "2025-03-05",
+      "flow": "spotting",
+      "foodTags": [
+        "dairy"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "poor",
+      "stress": 1,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        },
+        {
+          "severity": 6,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-06",
+      "foodTags": [
+        "highSugar"
+      ],
+      "mood": 4,
+      "sleepHours": 5,
+      "sleepQuality": "good",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 90,
+      "activityType": "walking",
+      "day": "2025-03-07",
+      "foodTags": [
+        "dairy"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        },
+        {
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 40,
+      "activityType": "walking",
+      "day": "2025-03-08",
+      "foodTags": [
+        "dairy",
+        "caffeine"
+      ],
+      "mood": 5,
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-09",
+      "foodTags": [
+        "dairy",
+        "caffeine",
+        "alcohol",
+        "highSugar"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 30,
+      "activityType": "walking",
+      "day": "2025-03-10",
+      "foodTags": [
+        "other"
+      ],
+      "hasNote": true,
+      "mood": 2,
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-11",
+      "foodTags": [
+        "dairy"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        },
+        {
+          "region": "lowerBack",
+          "severity": 4
+        },
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-12",
+      "foodTags": [
+        "dairy",
+        "caffeine",
+        "highSugar"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 6.5,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 40,
+      "activityType": "yogaStretching",
+      "day": "2025-03-13",
+      "mood": 2,
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-14",
+      "foodTags": [
+        "dairy"
+      ],
+      "mood": 5,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 1,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-15",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 3,
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-16",
+      "hasNote": true,
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-17",
+      "foodTags": [
+        "dairy",
+        "caffeine"
+      ],
+      "mood": 3,
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 60,
+      "activityType": "walking",
+      "day": "2025-03-18",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        },
+        {
+          "severity": 4,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-19",
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 6.5,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-21",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        },
+        {
+          "region": "lowerBack",
+          "severity": 6
+        },
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-22",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 4,
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 1,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-23",
+      "foodTags": [
+        "other"
+      ],
+      "mood": 4,
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 30,
+      "activityType": "walking",
+      "day": "2025-03-25",
+      "foodTags": [
+        "dairy",
+        "alcohol"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 8
+        },
+        {
+          "region": "lowerBack",
+          "severity": 3
+        },
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 1,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-03-26",
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "poor",
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        },
+        {
+          "severity": 2,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-27",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "good",
+      "stress": 1,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        },
+        {
+          "severity": 2,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 80,
+      "activityType": "running",
+      "day": "2025-03-28",
+      "foodTags": [
+        "caffeine"
+      ],
+      "hasNote": true,
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-29",
+      "flow": "heavy",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        },
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 6.5,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 40,
+      "activityType": "walking",
+      "clots": true,
+      "day": "2025-03-30",
+      "flow": "heavy",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 60,
+      "activityType": "running",
+      "day": "2025-03-31",
+      "flow": "medium",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        },
+        {
+          "region": "lowerBack",
+          "severity": 2
+        }
+      ],
+      "sleepHours": 6.5,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        },
+        {
+          "severity": 6,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 50,
+      "activityType": "running",
+      "day": "2025-04-01",
+      "flow": "light",
+      "foodTags": [
+        "dairy"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 9
+        },
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "dysmenorrhea"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 30,
+      "activityType": "yogaStretching",
+      "day": "2025-04-02",
+      "flow": "light",
+      "mood": 5,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 1,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "dysmenorrhea"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-03",
+      "foodTags": [
+        "alcohol"
+      ],
+      "mood": 2,
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 20,
+      "activityType": "running",
+      "day": "2025-04-04",
+      "foodTags": [
+        "other"
+      ],
+      "mood": 2,
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-05",
+      "foodTags": [
+        "alcohol"
+      ],
+      "mood": 5,
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 2
+        }
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        },
+        {
+          "severity": 3,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 20,
+      "activityType": "walking",
+      "day": "2025-04-06",
+      "foodTags": [
+        "alcohol"
+      ],
+      "mood": 2,
+      "sleepHours": 6,
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-08",
+      "mood": 3,
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 9,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-09",
+      "foodTags": [
+        "other"
+      ],
+      "hasNote": true,
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 3
+        },
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-10",
+      "foodTags": [
+        "caffeine",
+        "alcohol"
+      ],
+      "mood": 4,
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-11",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 1,
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 30,
+      "activityType": "running",
+      "day": "2025-04-12",
+      "foodTags": [
+        "caffeine"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-13",
+      "foodTags": [
+        "dairy",
+        "caffeine"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-14",
+      "foodTags": [
+        "caffeine"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-15",
+      "foodTags": [
+        "alcohol"
+      ],
+      "hasNote": true,
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        },
+        {
+          "region": "lowerBack",
+          "severity": 2
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-16",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 30,
+      "activityType": "yogaStretching",
+      "day": "2025-04-17",
+      "foodTags": [
+        "alcohol"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        },
+        {
+          "severity": 4,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-18",
+      "foodTags": [
+        "other"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 40,
+      "activityType": "running",
+      "day": "2025-04-19",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-20",
+      "foodTags": [
+        "caffeine"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 70,
+      "activityType": "running",
+      "day": "2025-04-21",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-22",
+      "foodTags": [
+        "other"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 6.5,
+      "sleepQuality": "good",
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        },
+        {
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-23",
+      "foodTags": [
+        "dairy",
+        "alcohol"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 7
+        },
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-04-24",
+      "foodTags": [
+        "caffeine",
+        "alcohol"
+      ],
+      "hasNote": true,
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-25",
+      "foodTags": [
+        "dairy"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 60,
+      "activityType": "walking",
+      "day": "2025-04-26",
+      "flow": "heavy",
+      "foodTags": [
+        "other"
+      ],
+      "hasNote": true,
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 7
+        },
+        {
+          "region": "lowerBack",
+          "severity": 2
+        }
+      ],
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "clots": true,
+      "day": "2025-04-27",
+      "flow": "heavy",
+      "foodTags": [
+        "dairy",
+        "caffeine"
+      ],
+      "hasNote": true,
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 9
+        },
+        {
+          "region": "lowerBack",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 9,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "dysmenorrhea"
+        },
+        {
+          "type": "headache"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-04-28",
+      "flow": "medium",
+      "foodTags": [
+        "other"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 1,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "poor",
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 80,
+      "activityType": "walking",
+      "day": "2025-04-29",
+      "flow": "light",
+      "foodTags": [
+        "caffeine"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 5,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 7
+        },
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "dysmenorrhea"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-05-01",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        },
+        {
+          "severity": 5,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-02",
+      "foodTags": [
+        "highSugar"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 5,
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-03",
+      "foodTags": [
+        "other"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-04",
+      "foodTags": [
+        "other"
+      ],
+      "hasNote": true,
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 4,
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-05",
+      "foodTags": [
+        "other"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 4,
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-06",
+      "foodTags": [
+        "caffeine",
+        "highSugar"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 6
+        },
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 80,
+      "activityType": "running",
+      "day": "2025-05-08",
+      "foodTags": [
+        "other"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "poor",
+      "stress": 1,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-09",
+      "foodTags": [
+        "dairy"
+      ],
+      "hasNote": true,
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 5,
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-11",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "sleepHours": 8,
+      "sleepQuality": "poor",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-12",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 5,
+      "sleepHours": 6,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 40,
+      "activityType": "running",
+      "day": "2025-05-13",
+      "foodTags": [
+        "dairy",
+        "caffeine"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 1,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 60,
+      "activityType": "yogaStretching",
+      "day": "2025-05-14",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-15",
+      "foodTags": [
+        "other"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 6.5,
+      "sleepQuality": "good",
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        },
+        {
+          "severity": 2,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-16",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-17",
+      "foodTags": [
+        "caffeine",
+        "highSugar"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "sleepHours": 7.5,
+      "sleepQuality": "poor",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-19",
+      "foodTags": [
+        "other"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 80,
+      "activityType": "walking",
+      "day": "2025-05-20",
+      "foodTags": [
+        "other"
+      ],
+      "hasNote": true,
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 5,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 1
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 20,
+      "activityType": "walking",
+      "day": "2025-05-21",
+      "foodTags": [
+        "dairy",
+        "alcohol",
+        "highSugar"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 1,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 8
+    },
+    {
+      "day": "2025-05-22",
+      "foodTags": [
+        "highSugar"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 6.5,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 70,
+      "activityType": "yogaStretching",
+      "day": "2025-05-23",
+      "foodTags": [
+        "dairy",
+        "caffeine"
+      ],
+      "hasNote": true,
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 7
+        },
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-05-24",
+      "foodTags": [
+        "caffeine",
+        "alcohol"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        },
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-25",
+      "foodTags": [
+        "other"
+      ],
+      "hasNote": true,
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        },
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-26",
+      "flow": "heavy",
+      "foodTags": [
+        "dairy",
+        "caffeine",
+        "highSugar"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 9
+        }
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "good",
+      "stress": 1,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "clots": true,
+      "day": "2025-05-27",
+      "flow": "heavy",
+      "foodTags": [
+        "caffeine",
+        "highSugar"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 4,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-28",
+      "flow": "medium",
+      "foodTags": [
+        "other"
+      ],
+      "hasNote": true,
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "dysmenorrhea"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 60,
+      "activityType": "running",
+      "day": "2025-05-29",
+      "flow": "light",
+      "foodTags": [
+        "dairy"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 9
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 9,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "dysmenorrhea"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 90,
+      "activityType": "yogaStretching",
+      "day": "2025-05-30",
+      "flow": "light",
+      "foodTags": [
+        "dairy",
+        "caffeine",
+        "highSugar"
+      ],
+      "hasNote": true,
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 9
+        }
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 9,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 80,
+      "activityType": "walking",
+      "day": "2025-05-31",
+      "foodTags": [
+        "caffeine",
+        "alcohol"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 4,
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-01",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 4,
+      "sleepHours": 6,
+      "sleepQuality": "poor",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        },
+        {
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-02",
+      "foodTags": [
+        "dairy",
+        "caffeine"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 1,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 6.5,
+      "sleepQuality": "good",
+      "stress": 9
+    },
+    {
+      "day": "2025-06-03",
+      "foodTags": [
+        "dairy",
+        "caffeine",
+        "highSugar"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-04",
+      "foodTags": [
+        "alcohol",
+        "highSugar"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 4,
+      "sleepHours": 6,
+      "sleepQuality": "poor",
+      "stress": 1,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-05",
+      "foodTags": [
+        "other"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "poor",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 60,
+      "activityType": "running",
+      "day": "2025-06-06",
+      "foodTags": [
+        "caffeine",
+        "highSugar"
+      ],
+      "hasNote": true,
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-07",
+      "foodTags": [
+        "dairy",
+        "caffeine"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        },
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-08",
+      "foodTags": [
+        "caffeine",
+        "alcohol"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-09",
+      "foodTags": [
+        "other"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 1,
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-10",
+      "foodTags": [
+        "caffeine",
+        "alcohol"
+      ],
+      "hasNote": true,
+      "mood": 4,
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-11",
+      "foodTags": [
+        "dairy",
+        "caffeine",
+        "highSugar"
+      ],
+      "hasNote": true,
+      "mood": 1,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        }
+      ],
+      "stress": 9,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        },
+        {
+          "severity": 5,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 20,
+      "activityType": "running",
+      "day": "2025-06-12",
+      "foodTags": [
+        "dairy"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 8
+        },
+        {
+          "region": "lowerBack",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "poor",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-06-13",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-14",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        },
+        {
+          "region": "lowerBack",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-15",
+      "foodTags": [
+        "dairy",
+        "caffeine"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "headache"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 70,
+      "activityType": "running",
+      "day": "2025-06-16",
+      "foodTags": [
+        "dairy"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 8
+        }
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 80,
+      "activityType": "running",
+      "day": "2025-06-17",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 3
+        }
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-18",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 50,
+      "activityType": "yogaStretching",
+      "day": "2025-06-19",
+      "foodTags": [
+        "caffeine",
+        "alcohol"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-21",
+      "foodTags": [
+        "dairy"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        }
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-22",
+      "foodTags": [
+        "dairy"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 1,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "poor",
+      "stress": 9,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 60,
+      "activityType": "running",
+      "day": "2025-06-23",
+      "flow": "heavy",
+      "foodTags": [
+        "dairy",
+        "highSugar"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 9
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 3,
+          "type": "headache"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "clots": true,
+      "day": "2025-06-24",
+      "flow": "heavy",
+      "foodTags": [
+        "other"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 5,
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-25",
+      "flow": "medium",
+      "foodTags": [
+        "dairy",
+        "caffeine",
+        "alcohol"
+      ],
+      "hasNote": true,
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 8
+        },
+        {
+          "region": "lowerBack",
+          "severity": 6
+        }
+      ],
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-06-26",
+      "flow": "light",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 30,
+      "activityType": "running",
+      "day": "2025-06-27",
+      "flow": "light",
+      "foodTags": [
+        "dairy"
+      ],
+      "hasNote": true,
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 8
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "dysmenorrhea"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-06-28",
+      "flow": "spotting",
+      "foodTags": [
+        "dairy",
+        "caffeine"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "poor",
+      "stress": 9,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-29",
+      "foodTags": [
+        "other"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 4
+        }
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "poor",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-30",
+      "foodTags": [
+        "caffeine"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "sleepHours": 6.5,
+      "sleepQuality": "good",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-01",
+      "foodTags": [
+        "dairy",
+        "caffeine"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerBack",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "poor",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-02",
+      "foodTags": [
+        "other"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-03",
+      "foodTags": [
+        "dairy",
+        "caffeine"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 9,
+      "sleepQuality": "good",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "medium",
+      "activityMinutes": 50,
+      "activityType": "running",
+      "day": "2025-07-04",
+      "foodTags": [
+        "other"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "sleepHours": 5.5,
+      "sleepQuality": "good",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 80,
+      "activityType": "walking",
+      "day": "2025-07-05",
+      "foodTags": [
+        "caffeine"
+      ],
+      "hasNote": true,
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-06",
+      "foodTags": [
+        "caffeine"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "sleepHours": 5.5,
+      "sleepQuality": "good",
+      "stress": 2
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 90,
+      "activityType": "running",
+      "day": "2025-07-07",
+      "foodTags": [
+        "caffeine"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "sleepHours": 7.5,
+      "sleepQuality": "poor",
+      "stress": 9,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-08",
+      "foodTags": [
+        "highSugar"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 60,
+      "activityType": "yogaStretching",
+      "day": "2025-07-09",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 5,
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        },
+        {
+          "type": "headache"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-10",
+      "foodTags": [
+        "caffeine"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 1,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        },
+        {
+          "region": "lowerBack",
+          "severity": 2
+        },
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 8,
+      "sleepQuality": "good",
+      "stress": 9,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-11",
+      "hasNote": true,
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerQuadrantLeft"
+        }
+      ],
+      "sleepHours": 7,
+      "sleepQuality": "good",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-12",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 4,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        }
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-13",
+      "foodTags": [
+        "other"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "poor",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-14",
+      "foodTags": [
+        "caffeine",
+        "highSugar"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        },
+        {
+          "region": "lowerBack",
+          "severity": 2
+        }
+      ],
+      "sleepHours": 7.5,
+      "sleepQuality": "good",
+      "stress": 9,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-15",
+      "foodTags": [
+        "dairy",
+        "caffeine"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 7
+        }
+      ],
+      "sleepHours": 6,
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "activityIntensity": "high",
+      "activityMinutes": 70,
+      "activityType": "yogaStretching",
+      "day": "2025-07-16",
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 2,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 5
+        }
+      ],
+      "sleepHours": 8.5,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-17",
+      "foodTags": [
+        "dairy",
+        "caffeine"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 8
+        }
+      ],
+      "sleepHours": 5.5,
+      "sleepQuality": "good",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ],
+      "tookPRN": true
+    },
+    {
+      "day": "2025-07-18",
+      "foodTags": [
+        "caffeine"
+      ],
+      "medicationsTaken": [
+        "0a0a0a0a-0000-4000-8000-00000000000a"
+      ],
+      "mood": 1,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        }
+      ],
+      "stress": 9,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-19",
+      "foodTags": [
+        "other"
+      ],
+      "mood": 3,
+      "pain": [
+        {
+          "region": "lowerAbdomenPelvis",
+          "severity": 6
+        }
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    }
+  ],
+  "description": "200 days, regular cycles of 27 to 30 days, pelvic pain higher in the luteal and menstrual days and on dairy days, fatigue higher after poor sleep, one medication logged from day 100.",
+  "dismissed": [
+
+  ],
+  "name": "natural-cycle-rich",
+  "today": "2025-07-19"
+}

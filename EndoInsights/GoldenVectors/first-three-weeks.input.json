@@ -1,0 +1,207 @@
+{
+  "days": [
+    {
+      "day": "2025-01-01",
+      "foodTags": [
+        "caffeine"
+      ],
+      "sleepQuality": "poor",
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-03",
+      "mood": 5,
+      "sleepQuality": "poor",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-04",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 1,
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-05",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 1,
+      "sleepQuality": "poor",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-06",
+      "mood": 1,
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-07",
+      "mood": 1,
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-08",
+      "mood": 1,
+      "sleepQuality": "good",
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-10",
+      "foodTags": [
+        "caffeine"
+      ],
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-12",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 3,
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-13",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 4,
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-14",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-15",
+      "foodTags": [
+        "caffeine"
+      ],
+      "mood": 5,
+      "sleepQuality": "good",
+      "stress": 8,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-16",
+      "mood": 4,
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-18",
+      "sleepQuality": "good",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    }
+  ],
+  "description": "18 days of sparse logging: too little for any tested finding, enough for the early overview cards.",
+  "dismissed": [
+
+  ],
+  "name": "first-three-weeks",
+  "today": "2025-01-18"
+}

@@ -1,0 +1,1085 @@
+{
+  "insights": [
+    {
+      "confidence": "low",
+      "detail": "Average severity for the 4 symptoms you logged in both periods stayed within half a point.",
+      "headline": "The last 30 days looked much like the 30 days before",
+      "id": "ac8bc35e-6554-5579-ae19-2f2b7ff9c508",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 29,
+      "signalKey": "summary.changes",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Across 161 logged days, half of your readings were between 4 and 6; the lowest was 2 and the highest 9.",
+      "headline": "Pelvic pain: your usual severity is around 5",
+      "id": "a9ddf8dd-d831-5d6e-837a-c60bbfa515d7",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 161,
+        "first": "2025-01-01",
+        "last": "2025-07-19",
+        "sum": "796.000000"
+      },
+      "sampleSize": 161,
+      "signalKey": "symptom.pelvicPain.baseline",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Across 109 logged days, half of your readings were between 3 and 4; the lowest was 2 and the highest 7.",
+      "headline": "Fatigue: your usual severity is around 4",
+      "id": "a3696dcf-589a-5e56-85f1-c4ef88e85910",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 109,
+        "first": "2025-01-02",
+        "last": "2025-07-19",
+        "sum": "412.000000"
+      },
+      "sampleSize": 109,
+      "signalKey": "symptom.fatigue.baseline",
+      "window": "allTime"
+    },
+    {
+      "confidence": "low",
+      "detail": "You logged fatigue on 6 of the 7 days you tracked anything in the last 7 days.",
+      "headline": "Fatigue logged on 6 of 7 days you tracked anything",
+      "id": "51fb717a-71c9-5ae7-8fdf-1059c64203b6",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-07-13",
+        "last": "2025-07-19",
+        "sum": "6.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.fatigue.frequency",
+      "window": "last7"
+    },
+    {
+      "confidence": "low",
+      "detail": "Average logged fatigue severity was 4.0, about the same as the prior period.",
+      "headline": "Fatigue severity averaged 4.0 in the last 7 days",
+      "id": "420ff2bd-5d0b-5c70-80be-c8989472d9ed",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 6,
+        "first": "2025-07-13",
+        "last": "2025-07-19",
+        "sum": "24.000000"
+      },
+      "sampleSize": 6,
+      "signalKey": "symptom.fatigue.severity",
+      "window": "last7"
+    },
+    {
+      "confidence": "low",
+      "detail": "You logged pelvic pain on 6 of the 7 days you tracked anything in the last 7 days.",
+      "headline": "Pelvic pain logged on 6 of 7 days you tracked anything",
+      "id": "856d60f6-ae79-5e86-9358-b2cfb7810a69",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-07-13",
+        "last": "2025-07-19",
+        "sum": "6.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last7"
+    },
+    {
+      "confidence": "low",
+      "detail": "Average logged pelvic pain severity was 6.2, higher than the prior period.",
+      "headline": "Pelvic pain severity averaged 6.2 in the last 7 days",
+      "id": "e6ae926e-97cb-5dd9-ac37-a599e4fb209d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 6,
+        "first": "2025-07-13",
+        "last": "2025-07-19",
+        "sum": "37.000000"
+      },
+      "sampleSize": 6,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Average logged stress was 6.0, higher than the prior period.",
+      "headline": "Stress averaged 6.0 in the last 7 days",
+      "id": "012ad92c-f635-5e5e-bd8f-fc0fe7dcc231",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-07-19",
+        "last": "2025-07-19",
+        "sum": "6.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "factor.stress.mean",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Average logged mood was 2.4, lower than the prior period.",
+      "headline": "Mood averaged 2.4 in the last 7 days",
+      "id": "00aaffb6-666e-5c13-a09f-dbc3046a507f",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-07-19",
+        "last": "2025-07-19",
+        "sum": "2.428571"
+      },
+      "sampleSize": 7,
+      "signalKey": "factor.mood.mean",
+      "window": "last7"
+    },
+    {
+      "confidence": "low",
+      "detail": "You rated sleep poor on 2 of the 5 days you logged sleep in the last 7 days.",
+      "headline": "Poor sleep on 2 of 5 logged sleep days",
+      "id": "a15972a3-dbc3-5781-851a-3f922b21549a",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 5,
+        "first": "2025-07-13",
+        "last": "2025-07-17",
+        "sum": "2.000000"
+      },
+      "sampleSize": 5,
+      "signalKey": "factor.sleep.poor.frequency",
+      "window": "last7"
+    },
+    {
+      "confidence": "low",
+      "detail": "You logged period pain on 5 of the 29 days you tracked anything in the last 30 days.",
+      "headline": "Period pain logged on 5 of 29 days you tracked anything",
+      "id": "8fbe57d5-712a-5316-abba-c80927337ac3",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 29,
+        "first": "2025-06-21",
+        "last": "2025-07-19",
+        "sum": "5.000000"
+      },
+      "sampleSize": 29,
+      "signalKey": "symptom.dysmenorrhea.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "low",
+      "detail": "Average logged period pain severity was 6.4, about the same as the prior period.",
+      "headline": "Period pain severity averaged 6.4 in the last 30 days",
+      "id": "2888b89d-c42e-565f-b40e-d92fb519236e",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 5,
+        "first": "2025-06-23",
+        "last": "2025-06-27",
+        "sum": "32.000000"
+      },
+      "sampleSize": 5,
+      "signalKey": "symptom.dysmenorrhea.severity",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged fatigue on 17 of the 29 days you tracked anything in the last 30 days.",
+      "headline": "Fatigue logged on 17 of 29 days you tracked anything",
+      "id": "8ff1dd92-1f0d-54b3-b1cc-4cf7e51bd598",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 29,
+        "first": "2025-06-21",
+        "last": "2025-07-19",
+        "sum": "17.000000"
+      },
+      "sampleSize": 29,
+      "signalKey": "symptom.fatigue.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged fatigue severity was 4.0, about the same as the prior period.",
+      "headline": "Fatigue severity averaged 4.0 in the last 30 days",
+      "id": "2809e2ca-5f68-50cc-9619-9f9f30516976",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 17,
+        "first": "2025-06-24",
+        "last": "2025-07-19",
+        "sum": "68.000000"
+      },
+      "sampleSize": 17,
+      "signalKey": "symptom.fatigue.severity",
+      "window": "last30"
+    },
+    {
+      "confidence": "low",
+      "detail": "You logged headache on 6 of the 29 days you tracked anything in the last 30 days.",
+      "headline": "Headache logged on 6 of 29 days you tracked anything",
+      "id": "930df2fa-330c-550f-b958-eb8746ad72a1",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 29,
+        "first": "2025-06-21",
+        "last": "2025-07-19",
+        "sum": "6.000000"
+      },
+      "sampleSize": 29,
+      "signalKey": "symptom.headache.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "low",
+      "detail": "Average logged headache severity was 3.8, about the same as the prior period.",
+      "headline": "Headache severity averaged 3.8 in the last 30 days",
+      "id": "3cb4d013-7569-5ad3-aec6-476666fbde7e",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 5,
+        "first": "2025-06-21",
+        "last": "2025-07-05",
+        "sum": "19.000000"
+      },
+      "sampleSize": 5,
+      "signalKey": "symptom.headache.severity",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged pelvic pain on 20 of the 29 days you tracked anything in the last 30 days.",
+      "headline": "Pelvic pain logged on 20 of 29 days you tracked anything",
+      "id": "fb327c02-1c5e-5121-89cf-af3e9c36a7c6",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 29,
+        "first": "2025-06-21",
+        "last": "2025-07-19",
+        "sum": "20.000000"
+      },
+      "sampleSize": 29,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged pelvic pain severity was 5.2, about the same as the prior period.",
+      "headline": "Pelvic pain severity averaged 5.2 in the last 30 days",
+      "id": "9422cc53-ddfa-54cb-9e8d-0eeebb138b5d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 20,
+        "first": "2025-06-21",
+        "last": "2025-07-19",
+        "sum": "105.000000"
+      },
+      "sampleSize": 20,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged stress was 5.4, about the same as the prior period.",
+      "headline": "Stress averaged 5.4 in the last 30 days",
+      "id": "9f44f239-6fa9-59fa-83ee-7f57172c0e98",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-07-19",
+        "last": "2025-07-19",
+        "sum": "5.379310"
+      },
+      "sampleSize": 29,
+      "signalKey": "factor.stress.mean",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged mood was 2.8, about the same as the prior period.",
+      "headline": "Mood averaged 2.8 in the last 30 days",
+      "id": "ce338cf4-1663-5818-b6a2-cb9ac4d506cb",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-07-19",
+        "last": "2025-07-19",
+        "sum": "2.827586"
+      },
+      "sampleSize": 29,
+      "signalKey": "factor.mood.mean",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "You rated sleep poor on 8 of the 23 days you logged sleep in the last 30 days.",
+      "headline": "Poor sleep on 8 of 23 logged sleep days",
+      "id": "cb391f33-c073-5022-b770-a8e60239be5a",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 23,
+        "first": "2025-06-22",
+        "last": "2025-07-17",
+        "sum": "8.000000"
+      },
+      "sampleSize": 23,
+      "signalKey": "factor.sleep.poor.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "low",
+      "detail": "You logged bleeding on 6 of the 29 days you tracked in the last 30 days.",
+      "headline": "Bleeding logged on 6 of 29 days",
+      "id": "61f533ed-ca4f-5e98-8511-144d11004581",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 29,
+        "first": "2025-06-21",
+        "last": "2025-07-19",
+        "sum": "6.000000"
+      },
+      "sampleSize": 29,
+      "signalKey": "bleeding.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged period pain on 14 of the 85 days you tracked anything in the last 90 days.",
+      "headline": "Period pain logged on 14 of 85 days you tracked anything",
+      "id": "3519a30b-6df0-5dc2-9d5e-667c902c4d0b",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 85,
+        "first": "2025-04-21",
+        "last": "2025-07-19",
+        "sum": "14.000000"
+      },
+      "sampleSize": 85,
+      "signalKey": "symptom.dysmenorrhea.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged period pain severity was 6.3, about the same as the prior period.",
+      "headline": "Period pain severity averaged 6.3 in the last 90 days",
+      "id": "d67ef22d-ef4a-5dbc-ba91-9e011d4b378e",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 14,
+        "first": "2025-04-26",
+        "last": "2025-06-27",
+        "sum": "88.000000"
+      },
+      "sampleSize": 14,
+      "signalKey": "symptom.dysmenorrhea.severity",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged fatigue on 47 of the 85 days you tracked anything in the last 90 days.",
+      "headline": "Fatigue logged on 47 of 85 days you tracked anything",
+      "id": "3516e19d-46e5-52d2-97b9-7806b3375ba1",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 85,
+        "first": "2025-04-21",
+        "last": "2025-07-19",
+        "sum": "47.000000"
+      },
+      "sampleSize": 85,
+      "signalKey": "symptom.fatigue.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged fatigue severity was 3.7, about the same as the prior period.",
+      "headline": "Fatigue severity averaged 3.7 in the last 90 days",
+      "id": "d60dfca3-1a74-5dac-98e5-8f52a045e836",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 47,
+        "first": "2025-04-22",
+        "last": "2025-07-19",
+        "sum": "175.000000"
+      },
+      "sampleSize": 47,
+      "signalKey": "symptom.fatigue.severity",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged headache on 14 of the 85 days you tracked anything in the last 90 days.",
+      "headline": "Headache logged on 14 of 85 days you tracked anything",
+      "id": "b94f9300-4251-5733-8b29-904fb7904149",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 85,
+        "first": "2025-04-21",
+        "last": "2025-07-19",
+        "sum": "14.000000"
+      },
+      "sampleSize": 85,
+      "signalKey": "symptom.headache.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Average logged headache severity was 3.7, about the same as the prior period.",
+      "headline": "Headache severity averaged 3.7 in the last 90 days",
+      "id": "7a0d3f08-ea53-58ba-94b4-737533176587",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 10,
+        "first": "2025-05-01",
+        "last": "2025-07-05",
+        "sum": "37.000000"
+      },
+      "sampleSize": 10,
+      "signalKey": "symptom.headache.severity",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged pelvic pain on 70 of the 85 days you tracked anything in the last 90 days.",
+      "headline": "Pelvic pain logged on 70 of 85 days you tracked anything",
+      "id": "09afa025-8f24-513f-ab41-9cfffc5fdbff",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 85,
+        "first": "2025-04-21",
+        "last": "2025-07-19",
+        "sum": "70.000000"
+      },
+      "sampleSize": 85,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged pelvic pain severity was 5.0, about the same as the prior period.",
+      "headline": "Pelvic pain severity averaged 5.0 in the last 90 days",
+      "id": "8aeb2442-d100-55db-b4cf-1d2b5f9ee826",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 70,
+        "first": "2025-04-21",
+        "last": "2025-07-19",
+        "sum": "348.000000"
+      },
+      "sampleSize": 70,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged stress was 5.3, higher than the prior period.",
+      "headline": "Stress averaged 5.3 in the last 90 days",
+      "id": "8dd92115-653c-519a-95b1-0d5dd599f6d0",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-07-19",
+        "last": "2025-07-19",
+        "sum": "5.329412"
+      },
+      "sampleSize": 85,
+      "signalKey": "factor.stress.mean",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged mood was 2.9, about the same as the prior period.",
+      "headline": "Mood averaged 2.9 in the last 90 days",
+      "id": "ece0b6a5-4401-5d90-b8cb-a311b6df67bb",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-07-19",
+        "last": "2025-07-19",
+        "sum": "2.882353"
+      },
+      "sampleSize": 85,
+      "signalKey": "factor.mood.mean",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "You rated sleep poor on 28 of the 64 days you logged sleep in the last 90 days.",
+      "headline": "Poor sleep on 28 of 64 logged sleep days",
+      "id": "152580f4-fcb5-5063-8db1-b723a6c31b24",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 64,
+        "first": "2025-04-21",
+        "last": "2025-07-17",
+        "sum": "28.000000"
+      },
+      "sampleSize": 64,
+      "signalKey": "factor.sleep.poor.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged bleeding on 15 of the 85 days you tracked in the last 90 days.",
+      "headline": "Bleeding logged on 15 of 85 days",
+      "id": "9367c9b4-a55f-59a1-97d4-a152cf6d2dba",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 85,
+        "first": "2025-04-21",
+        "last": "2025-07-19",
+        "sum": "15.000000"
+      },
+      "sampleSize": 85,
+      "signalKey": "bleeding.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged period pain on 33 of the 186 days you tracked anything across all your logs.",
+      "headline": "Period pain logged on 33 of 186 days you tracked anything",
+      "id": "809effd0-2946-5a7e-82d1-3787e8f84d16",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 186,
+        "first": "2025-01-01",
+        "last": "2025-07-19",
+        "sum": "33.000000"
+      },
+      "sampleSize": 186,
+      "signalKey": "symptom.dysmenorrhea.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged period pain severity was 6.5.",
+      "headline": "Period pain severity averaged 6.5 across all your logs",
+      "id": "59f606f5-f183-506f-81cc-780a3012f4de",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 33,
+        "first": "2025-01-05",
+        "last": "2025-06-27",
+        "sum": "213.000000"
+      },
+      "sampleSize": 33,
+      "signalKey": "symptom.dysmenorrhea.severity",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged fatigue on 109 of the 186 days you tracked anything across all your logs.",
+      "headline": "Fatigue logged on 109 of 186 days you tracked anything",
+      "id": "5af63862-1a1e-5481-ae2b-a534ef5cc768",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 186,
+        "first": "2025-01-01",
+        "last": "2025-07-19",
+        "sum": "109.000000"
+      },
+      "sampleSize": 186,
+      "signalKey": "symptom.fatigue.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged fatigue severity was 3.8.",
+      "headline": "Fatigue severity averaged 3.8 across all your logs",
+      "id": "736b85ad-9f16-56b1-a55c-21c016bb028a",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 109,
+        "first": "2025-01-02",
+        "last": "2025-07-19",
+        "sum": "412.000000"
+      },
+      "sampleSize": 109,
+      "signalKey": "symptom.fatigue.severity",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged headache on 39 of the 186 days you tracked anything across all your logs.",
+      "headline": "Headache logged on 39 of 186 days you tracked anything",
+      "id": "20ae6f97-8f3e-5f26-a02d-15c5f96c7652",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 186,
+        "first": "2025-01-01",
+        "last": "2025-07-19",
+        "sum": "39.000000"
+      },
+      "sampleSize": 186,
+      "signalKey": "symptom.headache.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged headache severity was 3.7.",
+      "headline": "Headache severity averaged 3.7 across all your logs",
+      "id": "790051c7-4f70-564d-ab25-a0a36f3cd14e",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 31,
+        "first": "2025-01-03",
+        "last": "2025-07-05",
+        "sum": "114.000000"
+      },
+      "sampleSize": 31,
+      "signalKey": "symptom.headache.severity",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged pelvic pain on 161 of the 186 days you tracked anything across all your logs.",
+      "headline": "Pelvic pain logged on 161 of 186 days you tracked anything",
+      "id": "d0c9fe9d-c05e-5acc-88f3-40cbe0dd521b",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 186,
+        "first": "2025-01-01",
+        "last": "2025-07-19",
+        "sum": "161.000000"
+      },
+      "sampleSize": 186,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged pelvic pain severity was 4.9.",
+      "headline": "Pelvic pain severity averaged 4.9 across all your logs",
+      "id": "69d98d51-f9f6-5dbf-a3e5-22dc4c78be50",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 161,
+        "first": "2025-01-01",
+        "last": "2025-07-19",
+        "sum": "796.000000"
+      },
+      "sampleSize": 161,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged stress was 4.9.",
+      "headline": "Stress averaged 4.9 across all your logs",
+      "id": "f852468d-0572-5230-8a84-4262cad95867",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-07-19",
+        "last": "2025-07-19",
+        "sum": "4.887097"
+      },
+      "sampleSize": 186,
+      "signalKey": "factor.stress.mean",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged mood was 3.1.",
+      "headline": "Mood averaged 3.1 across all your logs",
+      "id": "319ea81a-aacf-5137-a5e2-ee579d2553e2",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-07-19",
+        "last": "2025-07-19",
+        "sum": "3.112903"
+      },
+      "sampleSize": 186,
+      "signalKey": "factor.mood.mean",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "You rated sleep poor on 56 of the 153 days you logged sleep across all your logs.",
+      "headline": "Poor sleep on 56 of 153 logged sleep days",
+      "id": "2a9962dd-b526-5160-bcc7-bcd4939df14d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 153,
+        "first": "2025-01-01",
+        "last": "2025-07-17",
+        "sum": "56.000000"
+      },
+      "sampleSize": 153,
+      "signalKey": "factor.sleep.poor.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged bleeding on 36 of the 186 days you tracked across all your logs.",
+      "headline": "Bleeding logged on 36 of 186 days",
+      "id": "ba14d494-9d08-5b52-8ca7-d657c4ad8f50",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 186,
+        "first": "2025-01-01",
+        "last": "2025-07-19",
+        "sum": "36.000000"
+      },
+      "sampleSize": 186,
+      "signalKey": "bleeding.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Period pain was logged on 33 of 36 of your estimated menstrual-phase days — a descriptive co-occurrence only.",
+      "headline": "Period pain tended to co-occur with your menstrual phase",
+      "id": "7a643095-f039-52ac-8427-30e83dd5434e",
+      "isInsufficiencyNotice": false,
+      "kind": "cyclePhase",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 33,
+      "signalKey": "cyclePhase.menstrual.symptom.dysmenorrhea",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Fatigue was logged on 23 of 36 of your estimated menstrual-phase days — a descriptive co-occurrence only.",
+      "headline": "Fatigue tended to co-occur with your menstrual phase",
+      "id": "18977678-4f3c-5ba9-802b-6eb8f5dd1f6a",
+      "isInsufficiencyNotice": false,
+      "kind": "cyclePhase",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 23,
+      "signalKey": "cyclePhase.menstrual.symptom.fatigue",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Headache was logged on 7 of 36 of your estimated menstrual-phase days — a descriptive co-occurrence only.",
+      "headline": "Headache tended to co-occur with your menstrual phase",
+      "id": "8a4bfa62-f0e8-50c8-b294-5947f5ed3c1b",
+      "isInsufficiencyNotice": false,
+      "kind": "cyclePhase",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "cyclePhase.menstrual.symptom.headache",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Pelvic pain was logged on 29 of 36 of your estimated menstrual-phase days — a descriptive co-occurrence only.",
+      "headline": "Pelvic pain tended to co-occur with your menstrual phase",
+      "id": "32167ffd-82a0-5d20-9af6-11a248338a6d",
+      "isInsufficiencyNotice": false,
+      "kind": "cyclePhase",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 29,
+      "signalKey": "cyclePhase.menstrual.symptom.pelvicPain",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Fatigue was logged on 23 of 44 of your estimated follicular-phase days — a descriptive co-occurrence only.",
+      "headline": "Fatigue tended to co-occur with your follicular phase",
+      "id": "c0855c65-8361-5c22-9ccb-222f8bba0081",
+      "isInsufficiencyNotice": false,
+      "kind": "cyclePhase",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 23,
+      "signalKey": "cyclePhase.follicular.symptom.fatigue",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Headache was logged on 9 of 44 of your estimated follicular-phase days — a descriptive co-occurrence only.",
+      "headline": "Headache tended to co-occur with your follicular phase",
+      "id": "72f7ed4e-da70-5617-86a4-45fceddbf3af",
+      "isInsufficiencyNotice": false,
+      "kind": "cyclePhase",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 9,
+      "signalKey": "cyclePhase.follicular.symptom.headache",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Pelvic pain was logged on 36 of 44 of your estimated follicular-phase days — a descriptive co-occurrence only.",
+      "headline": "Pelvic pain tended to co-occur with your follicular phase",
+      "id": "5a20d8ac-2fc4-5b1e-8eb0-d80c633abc8c",
+      "isInsufficiencyNotice": false,
+      "kind": "cyclePhase",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 36,
+      "signalKey": "cyclePhase.follicular.symptom.pelvicPain",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Fatigue was logged on 23 of 33 of your estimated ovulatory-phase days — a descriptive co-occurrence only.",
+      "headline": "Fatigue tended to co-occur with your ovulatory phase",
+      "id": "1c7b13d9-45e8-59fa-9cda-d06f3b55cbcb",
+      "isInsufficiencyNotice": false,
+      "kind": "cyclePhase",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 23,
+      "signalKey": "cyclePhase.ovulatory.symptom.fatigue",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Headache was logged on 7 of 33 of your estimated ovulatory-phase days — a descriptive co-occurrence only.",
+      "headline": "Headache tended to co-occur with your ovulatory phase",
+      "id": "56bcdde7-e4c4-5c09-868e-09e46bf54774",
+      "isInsufficiencyNotice": false,
+      "kind": "cyclePhase",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "cyclePhase.ovulatory.symptom.headache",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Pelvic pain was logged on 30 of 33 of your estimated ovulatory-phase days — a descriptive co-occurrence only.",
+      "headline": "Pelvic pain tended to co-occur with your ovulatory phase",
+      "id": "5636ea6e-742d-5316-8e60-feb697432d90",
+      "isInsufficiencyNotice": false,
+      "kind": "cyclePhase",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "cyclePhase.ovulatory.symptom.pelvicPain",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Fatigue was logged on 39 of 70 of your estimated luteal-phase days — a descriptive co-occurrence only.",
+      "headline": "Fatigue tended to co-occur with your luteal phase",
+      "id": "185043d4-0bfc-5193-ba85-b39007e3067c",
+      "isInsufficiencyNotice": false,
+      "kind": "cyclePhase",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 39,
+      "signalKey": "cyclePhase.luteal.symptom.fatigue",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Headache was logged on 15 of 70 of your estimated luteal-phase days — a descriptive co-occurrence only.",
+      "headline": "Headache tended to co-occur with your luteal phase",
+      "id": "8aa6d85f-00b6-51c6-80bf-32c5474525cc",
+      "isInsufficiencyNotice": false,
+      "kind": "cyclePhase",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 15,
+      "signalKey": "cyclePhase.luteal.symptom.headache",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Pelvic pain was logged on 63 of 70 of your estimated luteal-phase days — a descriptive co-occurrence only.",
+      "headline": "Pelvic pain tended to co-occur with your luteal phase",
+      "id": "32a9cc5d-089f-552c-981c-40aec8e4be7b",
+      "isInsufficiencyNotice": false,
+      "kind": "cyclePhase",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 63,
+      "signalKey": "cyclePhase.luteal.symptom.pelvicPain",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "On the days you logged poor sleep, fatigue severity averaged ~3 points higher than on other observed days — a descriptive co-occurrence only.",
+      "headline": "Higher fatigue severity possibly associated with logging poor sleep",
+      "id": "5ca45468-e6a4-5e4a-9a36-252b592657b8",
+      "isInsufficiencyNotice": false,
+      "kind": "correlation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 88,
+      "signalKey": "correlation.sleep.poor.symptom.fatigue",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "On the days you logged dairy, pelvic pain severity averaged ~2 points higher than on other observed days — a descriptive co-occurrence only.",
+      "headline": "Higher pelvic pain severity possibly associated with logging dairy",
+      "id": "70890ff0-0bf8-5fcd-8ece-9a64124bb694",
+      "isInsufficiencyNotice": false,
+      "kind": "correlation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 161,
+      "signalKey": "correlation.food.dairy.symptom.pelvicPain",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "On the days you logged follicular phase, pelvic pain severity averaged ~2 points lower than on other observed days — a descriptive co-occurrence only.",
+      "headline": "Lower pelvic pain severity possibly associated with logging follicular phase",
+      "id": "15332aef-05d3-588e-b95e-9bea967e43ce",
+      "isInsufficiencyNotice": false,
+      "kind": "correlation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 158,
+      "signalKey": "correlation.cyclePhase.follicular.symptom.pelvicPain",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "On the days you logged menstrual phase, pelvic pain severity averaged ~2 points higher than on other observed days — a descriptive co-occurrence only.",
+      "headline": "Higher pelvic pain severity possibly associated with logging menstrual phase",
+      "id": "f7b4e10d-d0ca-5c85-83ee-01452ecb4932",
+      "isInsufficiencyNotice": false,
+      "kind": "correlation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 158,
+      "signalKey": "correlation.cyclePhase.menstrual.symptom.pelvicPain",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "On the days you logged ovulatory phase, pelvic pain severity averaged ~1 point lower than on other observed days — a descriptive co-occurrence only.",
+      "headline": "Lower pelvic pain severity possibly associated with logging ovulatory phase",
+      "id": "e7beb763-5844-588a-b758-ee597ddbec54",
+      "isInsufficiencyNotice": false,
+      "kind": "correlation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 158,
+      "signalKey": "correlation.cyclePhase.ovulatory.symptom.pelvicPain",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "This is a pattern in your own data, not advice — something to discuss with your clinician.",
+      "headline": "Your fatigue tends to be more intense on days with poor sleep — something you might explore.",
+      "id": "0e5b61b7-1718-5a0f-8e5e-8e140700e0d2",
+      "isInsufficiencyNotice": false,
+      "kind": "recommendation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 88,
+      "signalKey": "recommendation.sleep.poor.symptom.fatigue",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "This is a pattern in your own data, not advice — something to discuss with your clinician.",
+      "headline": "Your pelvic pain tends to be more intense on days with dairy — something you might explore.",
+      "id": "1ae51656-3a6a-5945-8a41-a90c543e366b",
+      "isInsufficiencyNotice": false,
+      "kind": "recommendation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 161,
+      "signalKey": "recommendation.food.dairy.symptom.pelvicPain",
+      "window": "allTime"
+    }
+  ],
+  "name": "natural-cycle-rich"
+}
