@@ -375,7 +375,11 @@ enum ReportPDFRenderer {
         // view that is taller (caption + a 200 pt plot), so the view stuck out above and below its box.
         let imageRenderer = chartRenderer(chart, width: contentWidth)
         let chartBox = chartSize(of: imageRenderer, width: contentWidth)
-        ensureRoom(chartBox.height + sectionGap / 2, cursor: cursor)
+        // Half a section gap between the table's last row and the chart's caption line, which otherwise
+        // starts exactly where the table ends.
+        let gapAbove = sectionGap / 2
+        ensureRoom(gapAbove + chartBox.height + sectionGap / 2, cursor: cursor)
+        cursor.y += gapAbove
 
         let chartFrame = CGRect(x: margin, y: cursor.y, width: chartBox.width, height: chartBox.height)
         cursor.layout.chart = PlacedFrame(page: cursor.page, rect: chartFrame)
