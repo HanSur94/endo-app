@@ -24,7 +24,7 @@ One of six work streams on the findings of the December 2026 code review. Branch
 
 - **Privacy page:** `scripts/sync-privacy.sh` renders both in-app texts into `docs/privacy.md`, one
   section each. The legal wording is copied, not edited.
-- **German page:** generated. `scripts/build-site-de.sh` builds `docs/de/index.html` from
+- **German page:** generated. `scripts/build-german-site.sh` builds `docs/de/index.html` from
   `docs/index.html` and `docs/_i18n/de.json`; a missing or unused German entry stops it. The
   client-side language swap is gone; the language buttons are links.
 - **Changelog:** GitHub Pages cannot include a file from outside `docs/`, so

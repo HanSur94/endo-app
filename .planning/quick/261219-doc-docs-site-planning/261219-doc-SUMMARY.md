@@ -25,7 +25,7 @@ key-files:
     - docs/_i18n/de.json
     - docs/changelog.md
     - docs/roadmap.md
-    - scripts/build-site-de.sh
+    - scripts/build-german-site.sh
     - scripts/sync-changelog.sh
     - .planning/legal/german-legal-review.md
 ---
@@ -70,7 +70,7 @@ and the placement of the review findings are written as proposals for the owner 
 
 ## Verified
 
-- `./scripts/sync-privacy.sh --check`, `./scripts/build-site-de.sh --check`,
+- `./scripts/sync-privacy.sh --check`, `./scripts/build-german-site.sh --check`,
   `./scripts/sync-changelog.sh --check`: pass. The changelog script was also run against a
   temporary `CHANGELOG.md` (check fails before the sync, passes after).
 - Android unit tests: see the pull request for the count.
