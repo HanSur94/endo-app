@@ -60,6 +60,7 @@ struct OnboardingView: View {
                     ConsentView()
                 }
                 .padding()
+                .readableContentWidth()
             }
             .background(Color.canvas)
             .scrollContentBackground(.hidden)

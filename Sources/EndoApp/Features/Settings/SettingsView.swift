@@ -193,6 +193,7 @@ struct SettingsView: View {
             .scrollContentBackground(.hidden)
             .background(Color.canvas)
             .tint(Color.plum)
+            .readableFormWidth()
             .navigationTitle("Settings")
             .onAppear {
                 displayName = terminologyStore.preference.displayName ?? ""

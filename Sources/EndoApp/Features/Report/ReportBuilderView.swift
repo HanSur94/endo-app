@@ -72,6 +72,7 @@ struct ReportBuilderView: View {
             pageSizeSection
             generateSection
         }
+        .readableFormWidth(beside: Color(.systemGroupedBackground))
         .navigationTitle(ReportCopy.builderTitle)
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("report.builder")

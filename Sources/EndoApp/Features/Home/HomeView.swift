@@ -93,6 +93,8 @@ struct HomeView: View {
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
                 .padding(.bottom, 32)
+                // iPad: one readable column instead of cards stretched across the screen (#49).
+                .readableContentWidth()
             }
             .background(Color.canvas)
             .scrollContentBackground(.hidden)

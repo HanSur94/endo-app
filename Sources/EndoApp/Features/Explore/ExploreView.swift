@@ -74,6 +74,11 @@ struct ExploreView: View {
     /// `ScatterPairing.pairs` per render. EPHEMERAL `@State`, never persisted (T-16-06).
     @State private var scatterPrepared = PreparedScatter()
 
+    /// The width of the content area: wide enough (an iPad at regular width) and the controls sit in a
+    /// column of their own beside the charts (issue #49). An iPhone stays below the limit.
+    @State private var contentWidth: CGFloat = 0
+    private var columns: Int { BloomLayout.columns(forContentWidth: contentWidth) }
+
     /// Calendar for day-boundary math + the window span. `.current` for display (the user's local dates).
     private var calendar: Calendar { .current }
 
@@ -86,6 +91,32 @@ struct ExploreView: View {
     var body: some View {
         NavigationStack {
             ScrollView {   // NOT a List — the lanes are a fixed free-scrub surface (Pitfall 7 / UI-SPEC §A)
+                if columns > 1 {
+                    // Wide screen (issue #49): what to show on the left, the charts beside it.
+                    HStack(alignment: .top, spacing: 24) {
+                        VStack(alignment: .leading, spacing: 24) {
+                            Text("Explore").bloomTitle()
+                            DisclaimerBanner()
+                                .accessibilityIdentifier("explore.disclaimer")
+                            modePicker
+                            if hasLoaded {
+                                if mode == .lanes { lanesControls } else { scatterControls }
+                            }
+                        }
+                        .frame(width: BloomLayout.controlsColumnWidth)
+                        VStack(alignment: .leading, spacing: 24) {
+                            if !hasLoaded {
+                                loadingIndicator
+                            } else if mode == .lanes {
+                                lanesResults
+                            } else {
+                                scatterResults
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .topLeading)
+                    }
+                    .padding()
+                } else {
                 VStack(alignment: .leading, spacing: 24) {   // lg inter-block gaps
                     // In-content Bloom serif title (mirrors InsightsView's `.bloomTitle()` header) — the
                     // system nav title is cleared below so this is the screen's heading. The word "Explore"
@@ -99,33 +130,24 @@ struct ExploreView: View {
                     // The `Lanes | Scatter` mode toggle, pinned at the TOP of the content column (above the
                     // picker block). Default `.lanes` so the shipped Explore behavior is unchanged until the
                     // user opts into Scatter. Mode is EPHEMERAL view `@State`, never persisted (T-16-06).
-                    Picker("Mode", selection: $mode) {
-                        Label(ExploreCopy.modeLanes, systemImage: "square.stack.3d.up")
-                            .tag(ExploreMode.lanes)
-                            .accessibilityIdentifier("explore.mode.lanes")
-                        Label(ExploreCopy.modeScatter, systemImage: "chart.dots.scatter")
-                            .tag(ExploreMode.scatter)
-                            .accessibilityIdentifier("explore.mode.scatter")
-                    }
-                    .pickerStyle(.segmented)
-                    .tint(Color.plum)   // Bloom: active segment reads plum
-                    .accessibilityIdentifier("explore.mode")
+                    modePicker
 
                     if !hasLoaded {
-                        ProgressView()
-                            .frame(maxWidth: .infinity)
-                            .padding(.top, 24)
-                            .accessibilityIdentifier("explore.loading")
+                        loadingIndicator
                     } else if mode == .lanes {
-                        lanesContent
+                        lanesControls
+                        lanesResults
                     } else {
-                        scatterContent
+                        scatterControls
+                        scatterResults
                     }
                 }
                 .padding()
+                }
             }
             .scrollContentBackground(.hidden)   // forward-compat parity with the sibling Bloom screens
             .background(Color.canvas)            // warm Bloom canvas behind the content column
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { contentWidth = $0 }
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
             .accessibilityIdentifier("explore.screen")
@@ -163,6 +185,31 @@ struct ExploreView: View {
         }
     }
 
+    // MARK: - Shared pieces of the one- and two-column layouts
+
+    /// The `Lanes | Scatter` mode toggle. Default `.lanes`; the mode is EPHEMERAL view `@State`, never
+    /// persisted (T-16-06).
+    private var modePicker: some View {
+        Picker("Mode", selection: $mode) {
+            Label(ExploreCopy.modeLanes, systemImage: "square.stack.3d.up")
+                .tag(ExploreMode.lanes)
+                .accessibilityIdentifier("explore.mode.lanes")
+            Label(ExploreCopy.modeScatter, systemImage: "chart.dots.scatter")
+                .tag(ExploreMode.scatter)
+                .accessibilityIdentifier("explore.mode.scatter")
+        }
+        .pickerStyle(.segmented)
+        .tint(Color.plum)   // Bloom: active segment reads plum
+        .accessibilityIdentifier("explore.mode")
+    }
+
+    private var loadingIndicator: some View {
+        ProgressView()
+            .frame(maxWidth: .infinity)
+            .padding(.top, 24)
+            .accessibilityIdentifier("explore.loading")
+    }
+
     // MARK: - Scatter deep-link consume (SCAT-04 — prefill + switch to scatter, then clear)
 
     /// Consume a pending scatter deep-link (SCAT-04): if the router carries a non-`nil` `PendingScatter`,
@@ -184,11 +231,13 @@ struct ExploreView: View {
     /// honest state. EMPTY keys off what actually RENDERS (the prepared lanes), NOT the raw selection — so a
     /// suppressed user who carries only a (filtered) bleeding id sees the "pick a series" invitation, never
     /// an empty lane (WR-01). This is the Phase-15 block verbatim — the scatter mode does not touch it.
-    @ViewBuilder
-    private var lanesContent: some View {
+    private var lanesControls: some View {
         // The control surface: the suppression-filtered chip picker + the range presets.
         SeriesPickerView(selection: $selection, suppressed: suppressed)
+    }
 
+    @ViewBuilder
+    private var lanesResults: some View {
         if prepared.quantitativeLanes.isEmpty && prepared.eventLanes.isEmpty {
             emptyState
         } else if isTooSparse {
@@ -214,10 +263,12 @@ struct ExploreView: View {
     /// The Scatter-mode body: the two quantitative-only axis selectors, then the empty / sparse / plot
     /// split. The both-logged cells are recomputed from `snapshots` + X/Y ONLY (no scrub coupling — the
     /// scatter has no scrub) — never per scrub frame.
-    @ViewBuilder
-    private var scatterContent: some View {
+    private var scatterControls: some View {
         ScatterAxisPicker(xSeries: $scatterX, ySeries: $scatterY, suppressed: suppressed)
+    }
 
+    @ViewBuilder
+    private var scatterResults: some View {
         // The both-logged cells are read from the CACHED `scatterPrepared` (recomputed ONCE per
         // scatterX/scatterY/snapshots change via `recomputeScatter()`) — NOT recomputed in `body`
         // (Pitfall 4). The sparse check and the plot both read the same cached value + count-sum.
