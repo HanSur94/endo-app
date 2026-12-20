@@ -1,0 +1,48 @@
+name: docs
+
+# Cheap consistency checks for generated site pages (ubuntu, no build): the hosted privacy policy,
+# the German homepage and the changelog page are each generated from a single source by a script
+# with a --check mode. A script that does not exist yet on this branch is skipped, not failed.
+on:
+  push:
+    paths:
+      - 'docs/**'
+      - 'scripts/**'
+      - 'CHANGELOG.md'
+      - 'Sources/EndoApp/Content/PrivacyPolicyText.swift'
+      - 'Sources/EndoApp/Resources/Localizable.xcstrings'
+      - 'android/app/src/main/kotlin/com/endoapp/app/content/PrivacyPolicyText.kt'
+      - '.github/workflows/docs.yml'
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'scripts/**'
+      - 'CHANGELOG.md'
+      - 'Sources/EndoApp/Content/PrivacyPolicyText.swift'
+      - 'Sources/EndoApp/Resources/Localizable.xcstrings'
+      - 'android/app/src/main/kotlin/com/endoapp/app/content/PrivacyPolicyText.kt'
+      - '.github/workflows/docs.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  generated-pages:
+    name: generated pages are in sync
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Run every sync script in check mode
+        run: |
+          set -uo pipefail
+          status=0
+          for script in sync-privacy.sh build-german-site.sh sync-changelog.sh; do
+            if [ -x "scripts/$script" ]; then
+              echo "::group::$script --check"
+              "./scripts/$script" --check || { echo "::error::scripts/$script --check failed: run scripts/$script and commit the result"; status=1; }
+              echo "::endgroup::"
+            else
+              echo "scripts/$script not present, skipped"
+            fi
+          done
+          exit $status

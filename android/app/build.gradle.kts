@@ -28,6 +28,35 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Release signing (issues #55 and #53). The keystore is NEVER in the repo: the release workflow
+    // decodes it from repository secrets into a temp file and passes these four environment variables.
+    // The same key must sign every sideload APK, otherwise Android refuses the update and the user has
+    // to uninstall (losing the health database, which is excluded from backup on purpose).
+    // Without the variables (local builds, pull requests) the release build stays UNSIGNED, so nothing
+    // can be published by accident with a throwaway key. Setup steps: docs/release/SIGNING.md.
+    val releaseKeystorePath = providers.environmentVariable("OPENENDO_KEYSTORE_FILE").orNull
+    signingConfigs {
+        if (!releaseKeystorePath.isNullOrBlank()) {
+            create("release") {
+                storeFile = file(releaseKeystorePath)
+                storePassword = providers.environmentVariable("OPENENDO_KEYSTORE_PASSWORD").get()
+                keyAlias = providers.environmentVariable("OPENENDO_KEY_ALIAS").get()
+                keyPassword = providers.environmentVariable("OPENENDO_KEY_PASSWORD").get()
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            // R8: shrink and optimise code, drop unused resources. Never debuggable
+            // (TargetSdkComplianceTest pins that no build type sets the debuggable flag).
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.findByName("release")
+        }
+    }
+
     // Compose UI (Phase 19 shell). The compiler is wired by the kotlin.compose plugin above;
     // this flag turns on the Compose build features (composable compilation, previews).
     buildFeatures {
@@ -46,6 +75,13 @@ android {
             all { test ->
                 val repoRoot = rootDir.parentFile
                 test.systemProperty("endo.repoRoot", repoRoot.absolutePath)
+                // ReleaseSigningConfigTest reads these two files by path (issue #55).
+                test.inputs.file(repoRoot.resolve(".github/workflows/release.yml"))
+                    .withPathSensitivity(PathSensitivity.RELATIVE)
+                    .withPropertyName("releaseWorkflow")
+                test.inputs.file(projectDir.resolve("build.gradle.kts"))
+                    .withPathSensitivity(PathSensitivity.RELATIVE)
+                    .withPropertyName("appBuildScript")
                 test.inputs.dir(repoRoot.resolve("l10n"))
                     .withPathSensitivity(PathSensitivity.RELATIVE)
                     .withPropertyName("l10nData")

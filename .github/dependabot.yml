@@ -1,0 +1,19 @@
+# Dependency updates (issue #58). The iOS app has no third-party packages, so there is no Swift entry.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /android
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      androidx:
+        patterns: ["androidx.*"]
+      kotlin:
+        patterns: ["org.jetbrains.*", "com.google.devtools.ksp*"]
+  # Actions are pinned by commit SHA; Dependabot moves the SHA and the version comment together.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5

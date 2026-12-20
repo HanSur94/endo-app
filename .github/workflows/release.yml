@@ -2,71 +2,219 @@ name: release
 
 # Builds the two sideloadable artifacts and attaches them to a GitHub release.
 # Runs on GitHub's machines on purpose: the release is reproducible and does not depend on a laptop.
+#
+# Order: test lanes first, then the builds, then the publish job. Nothing is published when a test
+# lane is red or when the Android signing key is missing.
+#
+# Android signing (issue #55): every APK must carry the SAME certificate, otherwise Android refuses to
+# install an update over the previous build. The key lives only in repository secrets; this workflow
+# never generates one. One-time setup: docs/release/SIGNING.md.
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag (e.g. v1.0.0)'
+        description: 'Release tag, e.g. v1.2.0 (no default on purpose: type the version you are releasing)'
         required: true
-        default: 'v1.0.0'
+        type: string
+      ui_tests:
+        description: 'Run the iOS UI suite and the Android emulator suite before building (slow)'
+        type: boolean
+        default: true
 
+# Least privilege: only the publish job may write (it creates the release).
 permissions:
-  contents: write
+  contents: read
 
-env:
-  # Throwaway signing key for the APK: generated inside the job, never stored anywhere.
-  # Consequence, documented in the release notes: an update must be installed over this one with the
-  # same key, so sideloaders reinstall rather than upgrade. Play uploads use Play App Signing anyway.
-  KS_PASS: openendo-preview-keystore
+concurrency:
+  group: release-${{ inputs.tag }}
+  cancel-in-progress: false
 
 jobs:
-  android:
-    name: build android apk
+  preflight:
+    name: check inputs and signing secrets
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag }}
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' && secrets.ANDROID_KEY_ALIAS != '' && secrets.ANDROID_KEY_PASSWORD != '' }}
+    steps:
+      - name: Tag looks like a version
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?$'; then
+            echo "::error::Tag '$TAG' is not of the form v1.2.3"; exit 1
+          fi
+      - name: Signing secrets are present
+        run: |
+          set -euo pipefail
+          if [ "$HAS_KEYSTORE" != "true" ]; then
+            echo "::error::Android signing secrets are missing. A release must be signed with the one persistent key (see docs/release/SIGNING.md); this workflow never falls back to a throwaway key."
+            exit 1
+          fi
+
+  test-android:
+    name: android tests + lint
+    needs: preflight
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: android
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: JVM tests and lint
+        run: ./gradlew :insights:test :app:testDebugUnitTest :app:lintDebug --console=plain --stacktrace
 
-      - uses: actions/setup-java@v4
+  test-android-emulator:
+    name: android instrumentation (emulator)
+    needs: preflight
+    if: inputs.ui_tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run :app connected androidTest
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 34
+          arch: x86_64
+          working-directory: android
+          script: ./gradlew :app:connectedDebugAndroidTest --console=plain --stacktrace
+
+  test-ios:
+    name: ios tests (simulator)
+    needs: preflight
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Privacy policy parity
+        run: ./scripts/sync-privacy.sh --check
+      - name: Insights package tests
+        run: swift test --package-path EndoInsights
+      - name: Pick an available iPhone simulator
+        id: sim
+        run: |
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['name'] for rt in sorted(d) for x in d[rt] if x['name'].startswith('iPhone')))")
+          echo "device=$DEVICE" >> "$GITHUB_OUTPUT"
+      - name: Run tests
+        env:
+          UI_TESTS: ${{ inputs.ui_tests }}
+          DEVICE: ${{ steps.sim.outputs.device }}
+        run: |
+          set -euo pipefail
+          EXTRA=""
+          if [ "$UI_TESTS" != "true" ]; then EXTRA="-skip-testing:EndoAppUITests"; fi
+          xcodebuild test \
+            -scheme EndoApp \
+            -destination "platform=iOS Simulator,name=$DEVICE" \
+            CODE_SIGNING_ALLOWED=NO \
+            $EXTRA \
+            -quiet
+
+  android:
+    name: build android apk (signed)
+    # always() so a skipped emulator lane (ui_tests off) does not skip the build; a FAILED lane still blocks it.
+    needs: [test-android, test-android-emulator, test-ios]
+    if: ${{ always() && needs.test-android.result == 'success' && needs.test-ios.result == 'success' && (needs.test-android-emulator.result == 'success' || needs.test-android-emulator.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with:
           distribution: temurin
           java-version: '21'
           cache: gradle
 
-      - name: Assemble release
-        run: ./gradlew :app:assembleRelease --console=plain --stacktrace
+      - name: Restore the signing key from secrets
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/openendo-release.jks"
+          test -s "$RUNNER_TEMP/openendo-release.jks" || { echo "::error::ANDROID_KEYSTORE_BASE64 did not decode to a keystore"; exit 1; }
 
-      - name: Sign the APK
+      - name: Assemble and sign the release
+        env:
+          OPENENDO_KEYSTORE_FILE: ${{ runner.temp }}/openendo-release.jks
+          OPENENDO_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          OPENENDO_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          OPENENDO_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew :app:assembleRelease :app:bundleRelease --console=plain --stacktrace
+
+      - name: Verify the signature and the certificate
+        env:
+          # Optional repository VARIABLE (not a secret): the SHA-256 fingerprint of the release certificate.
+          # When set, a build signed with any other key fails here instead of reaching users.
+          EXPECTED_CERT_SHA256: ${{ vars.ANDROID_SIGNING_CERT_SHA256 }}
         run: |
           set -euo pipefail
           BT="$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
-          mkdir -p ../dist
-          keytool -genkeypair -v -keystore "$RUNNER_TEMP/openendo.jks" -alias openendo \
-            -keyalg RSA -keysize 4096 -validity 10000 \
-            -storepass "$KS_PASS" -keypass "$KS_PASS" \
-            -dname "CN=OpenEndo sideload, O=OpenEndo" >/dev/null
-          "$ANDROID_HOME/build-tools/$BT/zipalign" -p -f 4 \
-            app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
-          "$ANDROID_HOME/build-tools/$BT/apksigner" sign \
-            --ks "$RUNNER_TEMP/openendo.jks" --ks-pass "pass:$KS_PASS" \
-            --out ../dist/OpenEndo-${{ inputs.tag }}-android.apk "$RUNNER_TEMP/aligned.apk"
-          "$ANDROID_HOME/build-tools/$BT/apksigner" verify --print-certs \
-            ../dist/OpenEndo-${{ inputs.tag }}-android.apk
-          ls -la ../dist
+          APK=app/build/outputs/apk/release/app-release.apk
+          test -f "$APK" || { echo "::error::no signed APK at $APK (was the signing config applied?)"; exit 1; }
+          "$ANDROID_HOME/build-tools/$BT/apksigner" verify --print-certs "$APK" | tee "$RUNNER_TEMP/certs.txt"
+          ACTUAL="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/certs.txt" | tr 'A-F' 'a-f')"
+          WANT="$(printf '%s' "$EXPECTED_CERT_SHA256" | tr -d ': ' | tr 'A-F' 'a-f')"
+          if [ -n "$WANT" ] && [ "$ACTUAL" != "$WANT" ]; then
+            echo "::error::APK certificate $ACTUAL does not match ANDROID_SIGNING_CERT_SHA256. Refusing to publish a build users could not update to."
+            exit 1
+          fi
+          if [ -z "$WANT" ]; then
+            echo "::warning::Repository variable ANDROID_SIGNING_CERT_SHA256 is not set; the certificate is not pinned. Set it to $ACTUAL (docs/release/SIGNING.md)."
+          fi
+          mkdir -p ../dist ../dist-play
+          cp "$APK" "../dist/OpenEndo-$TAG-android.apk"
+          cp app/build/outputs/bundle/release/app-release.aab "../dist-play/OpenEndo-$TAG-android.aab"
+          ls -la ../dist ../dist-play
 
-      - uses: actions/upload-artifact@v4
+      - name: Remove the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/openendo-release.jks"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: android
           path: dist/*.apk
           if-no-files-found: error
 
+      # The app bundle is for a Play Console upload only; it is not attached to the GitHub release.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: android-play-bundle
+          path: dist-play/*.aab
+          if-no-files-found: error
+
   ios:
     name: build ios app (unsigned)
+    needs: [test-android, test-android-emulator, test-ios]
+    if: ${{ always() && needs.test-android.result == 'success' && needs.test-ios.result == 'success' && (needs.test-android-emulator.result == 'success' || needs.test-android-emulator.result == 'skipped') }}
     runs-on: macos-latest
+    env:
+      TAG: ${{ inputs.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Install XcodeGen
         run: brew install xcodegen
@@ -87,12 +235,12 @@ jobs:
           mkdir -p dist
           APP="$(find "$RUNNER_TEMP/OpenEndo.xcarchive/Products/Applications" -maxdepth 1 -name '*.app' | head -1)"
           test -n "$APP" || { echo "no .app in archive"; exit 1; }
-          /usr/bin/ditto -c -k --sequesterRsrc --keepParent "$APP" "dist/OpenEndo-${{ inputs.tag }}-ios-unsigned.zip"
+          /usr/bin/ditto -c -k --sequesterRsrc --keepParent "$APP" "dist/OpenEndo-$TAG-ios-unsigned.zip"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
           ls -la dist
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ios
           path: dist/*.zip
@@ -101,12 +249,25 @@ jobs:
   publish:
     name: publish release
     needs: [android, ios]
+    if: ${{ always() && needs.android.result == 'success' && needs.ios.result == 'success' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          sparse-checkout: docs/release/SIDELOAD-NOTES.md
+          sparse-checkout-cone-mode: false
+
+      # Only the two sideload artifacts; the Play bundle stays a workflow artifact.
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: android
           path: dist
-          merge-multiple: true
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ios
+          path: dist
 
       - name: Create the release
         env:
@@ -115,19 +276,7 @@ jobs:
         run: |
           set -euo pipefail
           ls -la dist
-          cat > notes.md <<'MD'
-          **OpenEndo — sideload builds.** These are not store builds: nothing here is notarised, reviewed
-          or signed by Apple, and the Android APK carries a throwaway signing key.
-
-          **Android** — install with the file manager or `adb install`. The key is generated per build, so a
-          future build installs *alongside* rather than over this one.
-
-          **iOS** — the archive is unsigned and will not install as-is. Resign it with your own Apple ID
-          (Sideloadly, AltStore, or Xcode's "Sign to Run Locally") before putting it on a device.
-
-          The store releases will come from App Store Connect and Play Console, once both accounts exist.
-          MD
           gh release create "$TAG" dist/* \
             --repo "$GITHUB_REPOSITORY" \
             --title "OpenEndo $TAG" \
-            --notes-file notes.md
+            --notes-file docs/release/SIDELOAD-NOTES.md
