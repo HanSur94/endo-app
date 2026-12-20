@@ -532,7 +532,7 @@ object CorrelationEngine {
 
         private fun formatLift(value: Double): String =
             if (value == value.roundedAwayFromZero()) value.toInt().toString()
-            else String.format(Locale.ROOT, "%.1f", value)
+            else TrendsEngine.format(value)
     }
 }
 

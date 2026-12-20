@@ -277,7 +277,14 @@ object TrendsEngine {
         else -> InsightConfidence.HIGH
     }
 
-    fun format(v: Double): String = String.format(Locale.ROOT, "%.1f", v)
+    /**
+     * One decimal, written the way the Swift engine writes it (`String(format: "%.1f")`): the EXACT
+     * binary value, rounded half-to-even. `String.format` on the JVM rounds half-up, so a mean of exactly
+     * 5.25 read "5.3" here and "5.2" on iOS (found by the shared golden vectors, issue #54).
+     */
+    fun format(v: Double): String =
+        if (!v.isFinite()) v.toString()
+        else java.math.BigDecimal(v).setScale(1, java.math.RoundingMode.HALF_EVEN).toPlainString()
 
     fun windowPhrase(window: TrendWindow): String = when (window) {
         TrendWindow.LAST7 -> "in the last 7 days"

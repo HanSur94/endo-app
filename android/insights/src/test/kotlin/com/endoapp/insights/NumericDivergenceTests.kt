@@ -186,4 +186,22 @@ class NumericDivergenceTests {
             }
         }
     }
+
+    /**
+     * Issue #54: a mean that sits exactly on a tie (5.25, 0.25, 0.125 → one decimal) is written the way
+     * Swift's `String(format: "%.1f")` writes it: the exact binary value, half-to-even. The JVM's
+     * `String.format` rounds half-up and read "5.3" where iOS reads "5.2".
+     */
+    @Test
+    fun oneDecimalFormat_matchesSwiftOnExactTies() {
+        assertEquals("5.2", TrendsEngine.format(5.25))
+        assertEquals("5.8", TrendsEngine.format(5.75))
+        assertEquals("0.2", TrendsEngine.format(0.25))
+        assertEquals("0.1", TrendsEngine.format(0.125))
+        assertEquals("4.0", TrendsEngine.format(4.0))
+        assertEquals("5.3", TrendsEngine.format(5.3))
+        // 0.35 is not exactly representable (it is slightly BELOW 0.35), so it rounds down in both engines.
+        assertEquals("0.3", TrendsEngine.format(0.35))
+        assertEquals("10.0", TrendsEngine.format(9.96))
+    }
 }
