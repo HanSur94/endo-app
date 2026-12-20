@@ -8,6 +8,12 @@ The Android app is behind the iOS app: an entry applies to iOS unless it says An
 ## Unreleased
 
 ### Added
+- iOS: an encrypted backup file you can create and restore yourself, in the same file format the
+  Android version uses.
+- iOS: export of your entries as CSV, and "erase all data" in Settings.
+- iOS: the Insights screen opens with the strongest patterns and folds the rest.
+- Insights: early patterns and overview cards for the first weeks of logging.
+- Android: feelings in the check-in and the day editor.
 - iOS: optional app lock with Face ID, Touch ID or the device passcode (Settings). The app's content is
   covered in the app switcher, lock or not.
 - iOS: the PDF report comes in A4 or US Letter. The size follows the region and can be switched in the
@@ -19,6 +25,10 @@ The Android app is behind the iOS app: an entry applies to iOS unless it says An
   a comfortable reading width.
 
 ### Changed
+- Insights: the note about a harder stretch says what it compares with and how often the pattern
+  held in your own entries, and needs a rise above your own weekly range before it shows.
+- Insights: wording follows the direction of a pattern; pairs that say nothing are left out.
+- iOS: faster day editor, check-in and history with long logs.
 - iOS: Home has one main action, "Log today", a greeting for the time of day, and a menu on each day in the
   history to edit or delete it. With very irregular cycles it says that there is no estimated window yet
   instead of showing one that spans several weeks.
@@ -30,6 +40,11 @@ The Android app is behind the iOS app: an entry applies to iOS unless it says An
 - The Android release build is shrunk with R8.
 
 ### Fixed
+- iOS: Home refreshes after a change that arrived through iCloud.
+- iOS: insights are recomputed after an edit to an existing day and when the date changes.
+- iOS: no reminder on a day that is already logged; withdrawing consent turns reminders off.
+- iOS: duplicate rows created by two devices are folded into one.
+- iOS: a store that cannot be read is kept and reported instead of being replaced.
 - iOS: the trend chart in the PDF report was drawn upside down and reached into the symptom table.
 
 ## 1.1.0 (2026-12-12)
