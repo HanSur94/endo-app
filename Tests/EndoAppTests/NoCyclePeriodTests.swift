@@ -2,6 +2,7 @@
 import Testing
 import Foundation
 import SwiftData
+import EndoInsights
 @testable import EndoApp
 
 @Suite("No-cycle periods: derived from the mode history, per day")
@@ -140,5 +141,62 @@ struct NoCyclePeriodTests {
         let state = try #require(try context.fetch(FetchDescriptor<CurrentSchema.TreatmentState>()).first)
         #expect(state.dayKey == DayKey.key(for: state.startedAt, calendar: Self.berlin))
         #expect(state.modeRaw == "suppressed")   // what a device on 1.1.0 reads
+    }
+
+    // MARK: - What the engine gets (issues #28, #30)
+
+    @Test func theEngineContextCarriesThePeriodsAndTheMedicationNames() throws {
+        let (repo, context) = try makeRepo()
+        change("2026-02-10", suppressed: true, in: context)
+        change("2026-05-01", suppressed: false, in: context)
+        try context.save()
+        let kept = try repo.addMedication(name: "Ibuprofen", note: nil)
+        let archived = try repo.addMedication(name: "  Naproxen ", note: nil)
+        try repo.archiveMedication(archived)
+
+        let engineContext = try repo.insightsContext()
+        #expect(engineContext.suppression?.count == 1)
+        #expect(engineContext.suppression?.first?.start == DayKey.date(for: "2026-02-10", calendar: Self.berlin))
+        #expect(engineContext.suppression?.first?.end == DayKey.date(for: "2026-04-30", calendar: Self.berlin))
+        // Archived medications keep their name: past days can still refer to them.
+        #expect(engineContext.medicationNames == [kept: "Ibuprofen", archived: "Naproxen"])
+    }
+
+    @Test func aUserWhoNeverUsedTheModeIsNeverSuppressed() throws {
+        let (repo, _) = try makeRepo()
+        // An empty list, not nil: the periods are the source of truth even when there are none.
+        #expect(try repo.insightsContext().suppression == [])
+    }
+
+    @Test func theFingerprintFollowsThePeriodsAndTheNames() throws {
+        let (repo, context) = try makeRepo()
+        try repo.setStress(3, on: Self.noon("2026-01-05"))
+        let snapshots = try repo.daySnapshots()
+        let id = try repo.addMedication(name: "Ibuprofen", note: nil)
+        func fingerprint() throws -> String {
+            InsightFingerprint.make(snapshots: snapshots, dismissed: [], asOf: Self.noon("2026-12-01"),
+                                    context: try repo.insightsContext(), calendar: Self.berlin, language: .en)
+        }
+        let before = try fingerprint()
+        #expect(try fingerprint() == before)
+
+        // A period that touches no logged day still changes what the engine may conclude.
+        change("2026-02-10", suppressed: true, in: context)
+        change("2026-05-01", suppressed: false, in: context)
+        try context.save()
+        let withPeriod = try fingerprint()
+        #expect(withPeriod != before)
+
+        // Renaming a medication changes the card text.
+        let medication = try #require(try context.fetch(FetchDescriptor<CurrentSchema.Medication>()).first { $0.id == id })
+        medication.name = "Ibuprofen 400"
+        try context.save()
+        let renamed = try fingerprint()
+        #expect(renamed != withPeriod)
+        // The name itself is not in the stored fingerprint.
+        #expect(!renamed.contains("Ibuprofen"))
+        // Without a context the fingerprint is what it was before this change.
+        #expect(InsightFingerprint.make(snapshots: snapshots, dismissed: [], asOf: Self.noon("2026-12-01"), calendar: Self.berlin, language: .en)
+                == String(before[..<before.lastIndex(of: "|")!]))
     }
 }

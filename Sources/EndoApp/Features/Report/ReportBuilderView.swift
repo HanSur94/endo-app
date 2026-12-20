@@ -187,7 +187,9 @@ struct ReportBuilderView: View {
                             InsightsEngine.insights(
                                 from: snapshots,
                                 asOf: asOf,
-                                dismissed: (try? repo.repo.dismissedSignalKeys()) ?? [])
+                                dismissed: (try? repo.repo.dismissedSignalKeys()) ?? [],
+                                // No-cycle periods and medication names, as on the dashboard (#28, #30).
+                                context: (try? repo.repo.insightsContext()) ?? InsightsContext())
                         },
                         asOf: range.end)
                 }.value

@@ -221,3 +221,28 @@ extension SwiftDataRepository {
             day.medicationsTaken, day.tookPRN, day.stress, day.mood)
     }
 }
+
+// MARK: - What the engine needs besides the days (issues #28, #30)
+
+extension SwiftDataRepository {
+
+    /// The no-cycle periods and the saved medications' names, in the shape `InsightsEngine` takes.
+    ///
+    /// The periods come from the day keys of the mode history (`noCyclePeriods()`), as days in the
+    /// current time zone — the same days the snapshots carry. With them the engine judges each day by
+    /// the period it lies in; the per-day `suppressed` flags on the snapshots say the same thing and
+    /// are what the Explore series read.
+    func insightsContext() throws -> InsightsContext {
+        assertConsented()
+        let periods = try noCyclePeriods().map { SuppressionPeriod(start: $0.start, end: $0.end) }
+        // Every saved medication, archived ones too: past days can still name them. The engine only
+        // puts the name into a card's text; it is never analysed.
+        var names: [UUID: String] = [:]
+        for medication in try context.fetch(FetchDescriptor<CurrentSchema.Medication>()) {
+            if let name = medication.name?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty {
+                names[medication.id] = name
+            }
+        }
+        return InsightsContext(suppression: periods, medicationNames: names)
+    }
+}

@@ -144,6 +144,12 @@ final class AppDependencies {
                 }.value
             },
             loadDismissed: { try insightsRepo.dismissedSignalKeys() },
+            // The no-cycle periods and the medication names (issues #28, #30), read the same way.
+            loadContext: { [container = self.modelContainer] in
+                try await Task.detached(priority: .userInitiated) {
+                    try SwiftDataRepository(context: ModelContext(container)).insightsContext()
+                }.value
+            },
             persist: { insights, computedAt, fingerprint in
                 // Best-effort persist: a cache write failure must never crash the app; the next recompute
                 // simply rewrites it. No health content is logged on failure (T-08-05).
