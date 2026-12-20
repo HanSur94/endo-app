@@ -35,7 +35,7 @@ enum HonestyGate {
     static func minSample(for kind: InsightKind) -> Int {
         switch kind {
         case .trend:          return 3
-        case .cyclePhase:     return 2
+        case .cyclePhase:     return 3   // issue #27: the same floor as `CyclePhaseMapper.minLoggedInPhase`
         case .correlation:    return 10
         case .recommendation: return 10
         case .flare:          return 21

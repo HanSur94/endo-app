@@ -356,66 +356,6 @@
       "window": "allTime"
     },
     {
-      "confidence": "medium",
-      "detail": "Pelvic pain was logged on 24 of 24 of your estimated menstrual-phase days — a descriptive co-occurrence only.",
-      "headline": "Pelvic pain tended to co-occur with your menstrual phase",
-      "id": "32167ffd-82a0-5d20-9af6-11a248338a6d",
-      "isInsufficiencyNotice": false,
-      "kind": "cyclePhase",
-      "points": {
-        "count": 0,
-        "sum": "0.000000"
-      },
-      "sampleSize": 24,
-      "signalKey": "cyclePhase.menstrual.symptom.pelvicPain",
-      "window": "allTime"
-    },
-    {
-      "confidence": "medium",
-      "detail": "Pelvic pain was logged on 49 of 49 of your estimated follicular-phase days — a descriptive co-occurrence only.",
-      "headline": "Pelvic pain tended to co-occur with your follicular phase",
-      "id": "5a20d8ac-2fc4-5b1e-8eb0-d80c633abc8c",
-      "isInsufficiencyNotice": false,
-      "kind": "cyclePhase",
-      "points": {
-        "count": 0,
-        "sum": "0.000000"
-      },
-      "sampleSize": 49,
-      "signalKey": "cyclePhase.follicular.symptom.pelvicPain",
-      "window": "allTime"
-    },
-    {
-      "confidence": "medium",
-      "detail": "Pelvic pain was logged on 30 of 30 of your estimated ovulatory-phase days — a descriptive co-occurrence only.",
-      "headline": "Pelvic pain tended to co-occur with your ovulatory phase",
-      "id": "5636ea6e-742d-5316-8e60-feb697432d90",
-      "isInsufficiencyNotice": false,
-      "kind": "cyclePhase",
-      "points": {
-        "count": 0,
-        "sum": "0.000000"
-      },
-      "sampleSize": 30,
-      "signalKey": "cyclePhase.ovulatory.symptom.pelvicPain",
-      "window": "allTime"
-    },
-    {
-      "confidence": "medium",
-      "detail": "Pelvic pain was logged on 55 of 55 of your estimated luteal-phase days — a descriptive co-occurrence only.",
-      "headline": "Pelvic pain tended to co-occur with your luteal phase",
-      "id": "32a9cc5d-089f-552c-981c-40aec8e4be7b",
-      "isInsufficiencyNotice": false,
-      "kind": "cyclePhase",
-      "points": {
-        "count": 0,
-        "sum": "0.000000"
-      },
-      "sampleSize": 55,
-      "signalKey": "cyclePhase.luteal.symptom.pelvicPain",
-      "window": "allTime"
-    },
-    {
       "confidence": "low",
       "detail": "This is a pattern in your own data — something to keep an eye on and discuss with your clinician. Pelvic pain: a harder stretch here means two or more days within a week above 5, a level you stayed at or below on at least four of five logged days. This pattern has not shown in your earlier entries, so there is no record yet of how often a harder stretch followed.",
       "headline": "Your recent pattern looks similar to times before more difficult days.",

@@ -250,6 +250,21 @@
       "sampleSize": 150,
       "signalKey": "factor.stress.mean",
       "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Among the days you logged headache, its severity averaged ~4 points higher the day after you logged alcohol — a descriptive co-occurrence only.",
+      "headline": "Higher headache severity possibly associated with logging alcohol the day before",
+      "id": "e685f8ad-d607-5737-bc96-cc117e7d0db4",
+      "isInsufficiencyNotice": false,
+      "kind": "correlation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 149,
+      "signalKey": "correlation.food.alcohol.lag1.symptom.headache",
+      "window": "allTime"
     }
   ],
   "name": "next-day-food"

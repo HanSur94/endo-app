@@ -36,6 +36,17 @@ enum TrendsEngine {
     /// avoiding false precision on tiny movements.
     public static let directionBand = 0.5
 
+    /// The band as a share of the scale (GitHub issue #27): 5% of the range, so the 0…10 scales keep
+    /// 0.5 and the 1…5 mood scale gets 0.2. The same ±0.5 on a scale of four points hid every change
+    /// smaller than an eighth of the whole scale.
+    static let directionBandShare = 0.05
+    /// The range of a symptom severity and of stress (0…10).
+    static let tenPointScaleRange = 10.0
+    /// The range of the mood scale (1…5).
+    static let moodScaleRange = 4.0
+
+    static func directionBand(forScaleRange range: Double) -> Double { range * directionBandShare }
+
     // MARK: - The single public entry point (mirrors CycleMath.summarize).
 
     /// Descriptive trends over the 7/30/90-day + all-time windows anchored on absolute calendar dates
@@ -48,9 +59,11 @@ enum TrendsEngine {
     public static func trends(
         from snapshots: [DaySnapshot],
         asOf today: Date,
-        calendar: Calendar = .current
+        calendar: Calendar = .current,
+        suppression explicit: Suppression? = nil
     ) -> [Insight] {
         let today0 = calendar.startOfDay(for: today)
+        let suppression = Suppression.resolve(explicit, snapshots: snapshots, calendar: calendar)
         var out: [Insight] = []
 
         for window in TrendWindow.allCases {
@@ -60,7 +73,15 @@ enum TrendsEngine {
 
             out += symptomTrends(recent: recent, prior: prior, window: window)
             out += factorTrends(recent: recent, prior: prior, window: window)
-            out += bleedingTrend(recent: recent, window: window)
+            // Issue #28: a window that touches a suppression period shows no bleeding trend; a window
+            // that lies entirely outside every period does.
+            let windowStart = windowLength(window)
+                .flatMap { calendar.date(byAdding: .day, value: -($0 - 1), to: today0) }
+                ?? recent.map { calendar.startOfDay(for: $0.day) }.min()
+            let touchesSuppression = windowStart.map {
+                suppression.intersects(from: min($0, today0), through: today0, calendar: calendar)
+            } ?? false
+            out += bleedingTrend(recent: recent, window: window, touchesSuppression: touchesSuppression)
         }
         return out
     }
@@ -188,13 +209,15 @@ enum TrendsEngine {
         // Stress mean (nil excluded).
         if let stressInsight = scaleMeanTrend(
             recent: recent, prior: prior, window: window,
-            value: { $0.stress.map(Double.init) }, label: loc("stress", de: "Stress"), signal: "factor.stress.mean") {
+            value: { $0.stress.map(Double.init) }, label: loc("stress", de: "Stress"), signal: "factor.stress.mean",
+            scaleRange: tenPointScaleRange) {
             out.append(stressInsight)
         }
         // Mood mean (nil excluded).
         if let moodInsight = scaleMeanTrend(
             recent: recent, prior: prior, window: window,
-            value: { $0.mood.map(Double.init) }, label: loc("mood", de: "Stimmung"), signal: "factor.mood.mean") {
+            value: { $0.mood.map(Double.init) }, label: loc("mood", de: "Stimmung"), signal: "factor.mood.mean",
+            scaleRange: moodScaleRange) {
             out.append(moodInsight)
         }
         // Poor-sleep-day frequency (denominator = days sleep quality was logged).
@@ -219,13 +242,15 @@ enum TrendsEngine {
 
     static func scaleMeanTrend(
         recent: [DaySnapshot], prior: [DaySnapshot]?, window: TrendWindow,
-        value: (DaySnapshot) -> Double?, label: String, signal: String
+        value: (DaySnapshot) -> Double?, label: String, signal: String,
+        scaleRange: Double = tenPointScaleRange
     ) -> Insight? {
         let readings = recent.compactMap(value)
         guard readings.count >= minLoggedDays else { return nil }
         let mean = average(readings)!
         let priorMean = prior.map { $0.compactMap(value) }.flatMap { $0.isEmpty ? nil : average($0) }
-        let dir = direction(recentMean: mean, priorMean: priorMean, window: window)
+        let dir = direction(
+            recentMean: mean, priorMean: priorMean, window: window, band: directionBand(forScaleRange: scaleRange))
         return Insight.derived(
             kind: .trend, window: window, signalKey: signal,
             headline: loc(
@@ -242,10 +267,11 @@ enum TrendsEngine {
 
     // MARK: - Bleeding-day frequency, GATED on !suppressed && bleedingDayCount >= 1 (SC3).
 
-    static func bleedingTrend(recent: [DaySnapshot], window: TrendWindow) -> [Insight] {
-        // The suppressed short-circuit, mirroring CycleMath's `if isSuppressed`. If ANY in-window day is
-        // suppressed, OR there is no bleeding logged, emit NO bleeding/cycle trend (the no-phantom proof).
-        let anySuppressed = recent.contains { $0.suppressed }
+    static func bleedingTrend(recent: [DaySnapshot], window: TrendWindow, touchesSuppression: Bool? = nil) -> [Insight] {
+        // The suppressed short-circuit, mirroring CycleMath's `if isSuppressed`. If the window touches a
+        // suppression period, OR there is no bleeding logged, emit NO bleeding/cycle trend (the
+        // no-phantom proof). Called without `touchesSuppression`, the per-day flags decide.
+        let anySuppressed = touchesSuppression ?? recent.contains { $0.suppressed }
         let bleedingDayCount = recent.filter { $0.flow != nil }.count
         guard !anySuppressed && bleedingDayCount >= 1 else { return [] }
 
@@ -303,11 +329,13 @@ enum TrendsEngine {
     /// `nil` prior (allTime) → `.none`.
     enum Direction { case up, down, steady, none }
 
-    static func direction(recentMean: Double, priorMean: Double?, window: TrendWindow) -> Direction {
+    static func direction(
+        recentMean: Double, priorMean: Double?, window: TrendWindow, band: Double = directionBand
+    ) -> Direction {
         guard windowLength(window) != nil, let prior = priorMean else { return .none }
         let delta = recentMean - prior
-        if delta > directionBand { return .up }
-        if delta < -directionBand { return .down }
+        if delta > band { return .up }
+        if delta < -band { return .down }
         return .steady
     }
 

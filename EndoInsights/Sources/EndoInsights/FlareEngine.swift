@@ -51,14 +51,15 @@ enum FlareEngine {
         from snapshots: [DaySnapshot],
         asOf today: Date,
         calendar: Calendar = .current,
-        findings precomputed: [CorrelationEngine.CorrelationFinding]? = nil
+        findings precomputed: [CorrelationEngine.CorrelationFinding]? = nil,
+        suppression explicit: Suppression? = nil
     ) -> [Insight] {
-        // 1. SUPPRESSED SHORT-CIRCUIT FIRST (D-08/SC3, Pitfall 2): a user who has turned insight derivation
-        //    OFF gets ZERO flare warning — the most caution-sensitive surface is the MOST conservative.
-        //    Mirrors RecommendationsEngine line 59 / CyclePhaseMapper line 41. Never a phantom warning.
-        guard !snapshots.contains(where: { $0.suppressed }) else { return [] }
-
+        // 1. SUPPRESSION (issue #28) no longer removes the card. The rising-severity spine and the active
+        //    factors are symptom signals and stay. Only the cycle signal is gated: a suppressed day lies
+        //    in no phase window, so while the user is suppressed there is no "near a higher-symptom
+        //    phase" notch (`cyclePhaseProximity` → false).
         let today0 = calendar.startOfDay(for: today)
+        let suppression = Suppression.resolve(explicit, snapshots: snapshots, calendar: calendar)
 
         // 2. SIGNAL A — the rising-severity spine (REQUIRED). Compose TrendsEngine helpers (never
         //    re-derive). No rising symptom → return [] (silence is honest, NOT an insufficiency notice).
@@ -93,10 +94,11 @@ enum FlareEngine {
         }
 
         let activeTriggerCount = activeAggravatingTriggers(
-            snapshots, today0: today0, calendar: calendar, findings: precomputed)
+            snapshots, today0: today0, calendar: calendar, findings: precomputed, suppression: suppression)
 
         // 4. SIGNAL C — cycle-phase proximity (boolean). Reuse CyclePhaseMapper.phaseWindows.
-        let nearHigherPhase = cyclePhaseProximity(rising: rising, snapshots: snapshots, today0: today0, calendar: calendar)
+        let nearHigherPhase = cyclePhaseProximity(
+            rising: rising, snapshots: snapshots, today0: today0, calendar: calendar, suppression: suppression)
 
         // 6. BOUNDED COMBINE (D-03): start at .low (the rising spine exists), +1 notch per secondary signal,
         //    CAP at .medium (NEVER .high), floor .low (bias to withhold). Emit EXACTLY one .flare Insight.
@@ -343,11 +345,15 @@ enum FlareEngine {
         _ snapshots: [DaySnapshot],
         today0: Date,
         calendar: Calendar,
-        findings precomputed: [CorrelationEngine.CorrelationFinding]? = nil
+        findings precomputed: [CorrelationEngine.CorrelationFinding]? = nil,
+        suppression: Suppression? = nil
     ) -> Int {
         // Issue #29: the findings of the ONE correlation run when `InsightsEngine` supplies them.
-        let findings = precomputed
-            ?? CorrelationEngine.scoredCandidates(from: snapshots, asOf: today0, calendar: calendar)
+        // Issue #26: "a factor you have logged recently" is about the same day, so only same-day
+        // findings count here.
+        let findings = (precomputed
+            ?? CorrelationEngine.scoredCandidates(from: snapshots, asOf: today0, calendar: calendar, suppression: suppression))
+            .filter { $0.lagDays == 0 }
         guard !findings.isEmpty else { return 0 }
 
         let recent30 = TrendsEngine.bucket(snapshots, window: .last30, endingAt: today0, calendar: calendar)
@@ -412,9 +418,10 @@ enum FlareEngine {
         rising: RisingSignal,
         snapshots: [DaySnapshot],
         today0: Date,
-        calendar: Calendar
+        calendar: Calendar,
+        suppression: Suppression? = nil
     ) -> Bool {
-        let windows = estimatedPhaseWindows(snapshots, today0: today0, calendar: calendar)
+        let windows = estimatedPhaseWindows(snapshots, today0: today0, calendar: calendar, suppression: suppression)
         guard !windows.isEmpty else { return false }
 
         // Which phase is today in? (nil → not near any phase window.)
@@ -451,9 +458,10 @@ enum FlareEngine {
     private static func estimatedPhaseWindows(
         _ snapshots: [DaySnapshot],
         today0: Date,
-        calendar: Calendar
+        calendar: Calendar,
+        suppression: Suppression? = nil
     ) -> [CyclePhaseMapper.PhaseWindow] {
-        CyclePhaseMapper.cycleModel(from: snapshots, calendar: calendar)?.windows ?? []
+        CyclePhaseMapper.cycleModel(from: snapshots, calendar: calendar, suppression: suppression)?.windows ?? []
     }
 
     // MARK: - Bounded combine (D-03 — start .low, +1 notch each, CAP .medium, NEVER .high).

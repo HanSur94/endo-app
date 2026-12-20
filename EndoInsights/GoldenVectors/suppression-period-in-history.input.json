@@ -1,0 +1,3347 @@
+{
+  "context": {
+    "suppression": [
+      {
+        "end": "2025-06-20",
+        "start": "2025-04-11"
+      }
+    ]
+  },
+  "days": [
+    {
+      "day": "2025-01-01",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-02",
+      "flow": "medium",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-03",
+      "flow": "medium",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-04",
+      "flow": "medium",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-05",
+      "flow": "medium",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-06",
+      "flow": "medium",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-07",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-08",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-09",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-10",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-11",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-12",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-13",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-14",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-15",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-16",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-17",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-18",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-19",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-20",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-21",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-22",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-23",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-24",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-25",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-26",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-27",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-28",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-29",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-30",
+      "flow": "medium",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-31",
+      "flow": "medium",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-01",
+      "flow": "medium",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-02",
+      "flow": "medium",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-03",
+      "flow": "medium",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-04",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-05",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-06",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-07",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-08",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-09",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-10",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-11",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-12",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-13",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-14",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-15",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-16",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-17",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-18",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-19",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-20",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-21",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-22",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-23",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-24",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-25",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-26",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-27",
+      "flow": "medium",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-28",
+      "flow": "medium",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-01",
+      "flow": "medium",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-02",
+      "flow": "medium",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-03",
+      "flow": "medium",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-04",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-05",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-06",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-07",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-08",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-09",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-10",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-11",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-12",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-13",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-14",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-15",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-16",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-17",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-18",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-19",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-20",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-21",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-22",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-23",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-24",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-25",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-26",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-27",
+      "flow": "medium",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-28",
+      "flow": "medium",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-29",
+      "flow": "medium",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-30",
+      "flow": "medium",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-31",
+      "flow": "medium",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-01",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-02",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-03",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-04",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-05",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-06",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-07",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-08",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-09",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-10",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-11",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-12",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-13",
+      "flow": "light",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-14",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-15",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-16",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-17",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-18",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-19",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-20",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-21",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-22",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-23",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-24",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-25",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-26",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-27",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-28",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-29",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-30",
+      "flow": "light",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-01",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-02",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-03",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-04",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-05",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-06",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-07",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-08",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-09",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-10",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-11",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-12",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-13",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-14",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-15",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-16",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-17",
+      "flow": "light",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-18",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-19",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-20",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-21",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-22",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-23",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-24",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-25",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-26",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-27",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-28",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-29",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-30",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-31",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-01",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-02",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-03",
+      "flow": "light",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-04",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-05",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-06",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-07",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-08",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-09",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-10",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-11",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-12",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-13",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-14",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-15",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-16",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-17",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-18",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-19",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-20",
+      "flow": "light",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-21",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-22",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-23",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-24",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-25",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-26",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-27",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-28",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-29",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-30",
+      "flow": "medium",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-01",
+      "flow": "medium",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-02",
+      "flow": "medium",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-03",
+      "flow": "medium",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-04",
+      "flow": "medium",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-05",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-06",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-07",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-08",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-09",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-10",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-11",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-12",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-13",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-14",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-15",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-16",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-17",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-18",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-19",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-20",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-21",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-22",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-23",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-24",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-25",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-26",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-27",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-28",
+      "flow": "medium",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-29",
+      "flow": "medium",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-30",
+      "flow": "medium",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-31",
+      "flow": "medium",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-01",
+      "flow": "medium",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-02",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-03",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-04",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-05",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-06",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-07",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-08",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-09",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-10",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-11",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-12",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-13",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-14",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-15",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-16",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-17",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-18",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-19",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-20",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-21",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-22",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-23",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-24",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-25",
+      "flow": "medium",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-26",
+      "flow": "medium",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-27",
+      "flow": "medium",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-28",
+      "flow": "medium",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-29",
+      "flow": "medium",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-30",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-31",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-01",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-02",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-03",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-04",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-05",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-06",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-07",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-08",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-09",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-10",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-11",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-12",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-13",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-14",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-15",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-16",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-17",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-18",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-19",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-20",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-21",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-22",
+      "flow": "medium",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-23",
+      "flow": "medium",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-24",
+      "flow": "medium",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-25",
+      "flow": "medium",
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-26",
+      "flow": "medium",
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-27",
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-28",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-29",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-30",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-01",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-02",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-03",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-04",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-05",
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-06",
+      "stress": 7,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-07",
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    }
+  ],
+  "description": "280 days: four natural cycles, a suppression period from day 100 to day 170 passed as a period (with breakthrough bleeding), then four natural cycles; fatigue mostly in the luteal days.",
+  "dismissed": [
+
+  ],
+  "name": "suppression-period-in-history",
+  "today": "2025-10-07"
+}

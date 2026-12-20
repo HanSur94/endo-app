@@ -32,8 +32,8 @@ enum GoldenScenarios {
     static func clamp(_ value: Int, _ lower: Int, _ upper: Int) -> Int { min(upper, max(lower, value)) }
 
     static var all: [GoldenScenario] {
-        // The two suppression-period scenarios join the list with the per-period API (issue #28).
-        [naturalCycleRich, firstThreeWeeks, allDaysSuppressedFlag, risingWeek, nextDayFood, medicationRegionsSleep]
+        [naturalCycleRich, firstThreeWeeks, allDaysSuppressedFlag, risingWeek, nextDayFood, medicationRegionsSleep,
+         suppressionPeriodInHistory, suppressedNowAfterNaturalCycles]
     }
 
     // MARK: - A: a rich, regular-cycle history

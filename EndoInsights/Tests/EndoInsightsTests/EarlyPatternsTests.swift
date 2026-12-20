@@ -199,7 +199,13 @@ struct EarlyPatternsTests {
 
     /// Pelvic pain 3 points higher on caffeine days. The share of loggers who see that pair at all
     /// (early or gated) has to reach `atLeast`, and is never below the gated share alone.
-    @Test(arguments: [(14, 0.10), (21, 0.50), (30, 0.85)])
+    ///
+    /// The bars were 0.10 / 0.50 / 0.85 before December 2026. Since then every factor is also tested the
+    /// day before and two days before, in the SAME false-discovery family (issue #26: three times the
+    /// tests), a day without any food tag no longer counts as "no caffeine" (issue #27: fewer comparison
+    /// days), and small samples get the exact test. Fewer chance findings, at the price of a later first
+    /// sighting: measured 0.02 / 0.285 / 0.645.
+    @Test(arguments: [(14, 0.01), (21, 0.20), (30, 0.55)])
     func aRealDifference_showsSoonerAsAnEarlyPattern(days: Int, atLeast: Double) {
         let result = shares(days: days, effect: 3)
         print("EARLY-REAL days=\(days) pairShown=\(result.pairShown) pairFirm=\(result.pairFirm)")

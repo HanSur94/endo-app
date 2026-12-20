@@ -100,7 +100,7 @@ struct HonestyGateTests {
 
     @Test func underSampledCyclePhaseAssociation_isWithheldByGate() async throws {
         // A single-day (n=1) cyclePhase co-occurrence at sufficient confidence — sampleSize 1 <
-        // minSample(.cyclePhase) == 2. The gate MUST withhold it (the #1 under-sampled bypass, CR-01).
+        // minSample(.cyclePhase) == 3. The gate MUST withhold it (the #1 under-sampled bypass, CR-01).
         let n1 = candidate(
             kind: .cyclePhase, signalKey: "cyclePhase.luteal.symptom.pelvicPain",
             confidence: .medium, sampleSize: 1,
@@ -112,15 +112,20 @@ struct HonestyGateTests {
     }
 
     @Test func wellSampledCyclePhaseAssociation_survivesGate() async throws {
-        // The same association logged on >= 2 in-phase days at sufficient confidence survives.
-        let n2 = candidate(
-            kind: .cyclePhase, signalKey: "cyclePhase.luteal.symptom.pelvicPain",
-            confidence: .medium, sampleSize: 2,
-            headline: "Pelvic pain tended to co-occur with your luteal phase",
-            detail: "Pelvic pain was logged on 2 of 4 of your estimated luteal-phase days — a descriptive co-occurrence only."
-        )
-        let gated = HonestyGate.apply([n2], dismissed: [])
-        #expect(gated.count == 1, "A cyclePhase association at sampleSize >= minSample(.cyclePhase) must survive.")
+        // The same association logged on >= 3 in-phase days (issue #27 raised the floor from 2) survives.
+        func association(loggedDays: Int) -> Insight {
+            candidate(
+                kind: .cyclePhase, signalKey: "cyclePhase.luteal.symptom.pelvicPain",
+                confidence: .medium, sampleSize: loggedDays,
+                headline: "Pelvic pain tended to co-occur with your luteal phase",
+                detail: "Pelvic pain was logged on \(loggedDays) of 6 of your estimated luteal-phase days, compared with 1 of 12 other estimated cycle days — a descriptive co-occurrence only."
+            )
+        }
+        #expect(HonestyGate.minSample(for: .cyclePhase) == CyclePhaseMapper.minLoggedInPhase)
+        #expect(HonestyGate.apply([association(loggedDays: 3)], dismissed: []).count == 1,
+                "A cyclePhase association at sampleSize >= minSample(.cyclePhase) must survive.")
+        #expect(HonestyGate.apply([association(loggedDays: 2)], dismissed: []).isEmpty,
+                "Two in-phase days are below the floor.")
     }
 
     @Test func validTrend_atMinSample_isNotDroppedByGate() async throws {

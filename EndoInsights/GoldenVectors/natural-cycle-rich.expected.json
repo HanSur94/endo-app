@@ -527,7 +527,7 @@
     },
     {
       "confidence": "high",
-      "detail": "Average logged mood was 2.9, about the same as the prior period.",
+      "detail": "Average logged mood was 2.9, lower than the prior period.",
       "headline": "Mood averaged 2.9 in the last 90 days",
       "id": "ece0b6a5-4401-5d90-b8cb-a311b6df67bb",
       "isInsufficiencyNotice": false,
@@ -781,8 +781,68 @@
       "window": "allTime"
     },
     {
+      "confidence": "high",
+      "detail": "Pelvic pain severity averaged 4.3 across 24 logged days in the 30 days before you first logged Medication 1, and 4.6 across 27 logged days in the 30 days from that day on. Many things change over time, so this describes your log and says nothing about the medication itself.",
+      "headline": "Pelvic pain severity before and after you first logged Medication 1",
+      "id": "cb5cf2c5-58d5-5d46-ab23-a84ea08db0e6",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 51,
+      "signalKey": "medication.0a0a0a0a-0000-4000-8000-00000000000a.beforeAfter",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "You marked this area on 17 of the last 30 days and on 20 of the 30 days before. The marked severity averaged 6.4 across 17 days with a severity.",
+      "headline": "Lower abdomen / pelvis: pain logged on 17 of the last 30 days",
+      "id": "25dd2dcf-66ce-5af5-a144-3606e8a4ad9d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 17,
+      "signalKey": "pain.lowerAbdomenPelvis.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "low",
+      "detail": "You marked this area on 6 of the last 30 days and on 3 of the 30 days before.",
+      "headline": "Lower left side: pain logged on 6 of the last 30 days",
+      "id": "239d80d9-8071-50d7-a157-c0f3727c8c68",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 6,
+      "signalKey": "pain.lowerQuadrantLeft.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "low",
+      "detail": "You marked this area on 5 of the last 30 days and on 7 of the 30 days before. The marked severity averaged 3.8 across 5 days with a severity.",
+      "headline": "Lower back: pain logged on 5 of the last 30 days",
+      "id": "1156f43d-c2e5-5729-a1be-30059967eaaa",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 5,
+      "signalKey": "pain.lowerBack.frequency",
+      "window": "last30"
+    },
+    {
       "confidence": "medium",
-      "detail": "Period pain was logged on 33 of 36 of your estimated menstrual-phase days — a descriptive co-occurrence only.",
+      "detail": "Period pain was logged on 33 of 36 of your estimated menstrual-phase days, compared with 0 of 147 other estimated cycle days — a descriptive co-occurrence only.",
       "headline": "Period pain tended to co-occur with your menstrual phase",
       "id": "7a643095-f039-52ac-8427-30e83dd5434e",
       "isInsufficiencyNotice": false,
@@ -796,188 +856,8 @@
       "window": "allTime"
     },
     {
-      "confidence": "medium",
-      "detail": "Fatigue was logged on 23 of 36 of your estimated menstrual-phase days — a descriptive co-occurrence only.",
-      "headline": "Fatigue tended to co-occur with your menstrual phase",
-      "id": "18977678-4f3c-5ba9-802b-6eb8f5dd1f6a",
-      "isInsufficiencyNotice": false,
-      "kind": "cyclePhase",
-      "points": {
-        "count": 0,
-        "sum": "0.000000"
-      },
-      "sampleSize": 23,
-      "signalKey": "cyclePhase.menstrual.symptom.fatigue",
-      "window": "allTime"
-    },
-    {
-      "confidence": "medium",
-      "detail": "Headache was logged on 7 of 36 of your estimated menstrual-phase days — a descriptive co-occurrence only.",
-      "headline": "Headache tended to co-occur with your menstrual phase",
-      "id": "8a4bfa62-f0e8-50c8-b294-5947f5ed3c1b",
-      "isInsufficiencyNotice": false,
-      "kind": "cyclePhase",
-      "points": {
-        "count": 0,
-        "sum": "0.000000"
-      },
-      "sampleSize": 7,
-      "signalKey": "cyclePhase.menstrual.symptom.headache",
-      "window": "allTime"
-    },
-    {
-      "confidence": "medium",
-      "detail": "Pelvic pain was logged on 29 of 36 of your estimated menstrual-phase days — a descriptive co-occurrence only.",
-      "headline": "Pelvic pain tended to co-occur with your menstrual phase",
-      "id": "32167ffd-82a0-5d20-9af6-11a248338a6d",
-      "isInsufficiencyNotice": false,
-      "kind": "cyclePhase",
-      "points": {
-        "count": 0,
-        "sum": "0.000000"
-      },
-      "sampleSize": 29,
-      "signalKey": "cyclePhase.menstrual.symptom.pelvicPain",
-      "window": "allTime"
-    },
-    {
-      "confidence": "medium",
-      "detail": "Fatigue was logged on 23 of 44 of your estimated follicular-phase days — a descriptive co-occurrence only.",
-      "headline": "Fatigue tended to co-occur with your follicular phase",
-      "id": "c0855c65-8361-5c22-9ccb-222f8bba0081",
-      "isInsufficiencyNotice": false,
-      "kind": "cyclePhase",
-      "points": {
-        "count": 0,
-        "sum": "0.000000"
-      },
-      "sampleSize": 23,
-      "signalKey": "cyclePhase.follicular.symptom.fatigue",
-      "window": "allTime"
-    },
-    {
-      "confidence": "medium",
-      "detail": "Headache was logged on 9 of 44 of your estimated follicular-phase days — a descriptive co-occurrence only.",
-      "headline": "Headache tended to co-occur with your follicular phase",
-      "id": "72f7ed4e-da70-5617-86a4-45fceddbf3af",
-      "isInsufficiencyNotice": false,
-      "kind": "cyclePhase",
-      "points": {
-        "count": 0,
-        "sum": "0.000000"
-      },
-      "sampleSize": 9,
-      "signalKey": "cyclePhase.follicular.symptom.headache",
-      "window": "allTime"
-    },
-    {
-      "confidence": "medium",
-      "detail": "Pelvic pain was logged on 36 of 44 of your estimated follicular-phase days — a descriptive co-occurrence only.",
-      "headline": "Pelvic pain tended to co-occur with your follicular phase",
-      "id": "5a20d8ac-2fc4-5b1e-8eb0-d80c633abc8c",
-      "isInsufficiencyNotice": false,
-      "kind": "cyclePhase",
-      "points": {
-        "count": 0,
-        "sum": "0.000000"
-      },
-      "sampleSize": 36,
-      "signalKey": "cyclePhase.follicular.symptom.pelvicPain",
-      "window": "allTime"
-    },
-    {
-      "confidence": "medium",
-      "detail": "Fatigue was logged on 23 of 33 of your estimated ovulatory-phase days — a descriptive co-occurrence only.",
-      "headline": "Fatigue tended to co-occur with your ovulatory phase",
-      "id": "1c7b13d9-45e8-59fa-9cda-d06f3b55cbcb",
-      "isInsufficiencyNotice": false,
-      "kind": "cyclePhase",
-      "points": {
-        "count": 0,
-        "sum": "0.000000"
-      },
-      "sampleSize": 23,
-      "signalKey": "cyclePhase.ovulatory.symptom.fatigue",
-      "window": "allTime"
-    },
-    {
-      "confidence": "medium",
-      "detail": "Headache was logged on 7 of 33 of your estimated ovulatory-phase days — a descriptive co-occurrence only.",
-      "headline": "Headache tended to co-occur with your ovulatory phase",
-      "id": "56bcdde7-e4c4-5c09-868e-09e46bf54774",
-      "isInsufficiencyNotice": false,
-      "kind": "cyclePhase",
-      "points": {
-        "count": 0,
-        "sum": "0.000000"
-      },
-      "sampleSize": 7,
-      "signalKey": "cyclePhase.ovulatory.symptom.headache",
-      "window": "allTime"
-    },
-    {
-      "confidence": "medium",
-      "detail": "Pelvic pain was logged on 30 of 33 of your estimated ovulatory-phase days — a descriptive co-occurrence only.",
-      "headline": "Pelvic pain tended to co-occur with your ovulatory phase",
-      "id": "5636ea6e-742d-5316-8e60-feb697432d90",
-      "isInsufficiencyNotice": false,
-      "kind": "cyclePhase",
-      "points": {
-        "count": 0,
-        "sum": "0.000000"
-      },
-      "sampleSize": 30,
-      "signalKey": "cyclePhase.ovulatory.symptom.pelvicPain",
-      "window": "allTime"
-    },
-    {
-      "confidence": "medium",
-      "detail": "Fatigue was logged on 39 of 70 of your estimated luteal-phase days — a descriptive co-occurrence only.",
-      "headline": "Fatigue tended to co-occur with your luteal phase",
-      "id": "185043d4-0bfc-5193-ba85-b39007e3067c",
-      "isInsufficiencyNotice": false,
-      "kind": "cyclePhase",
-      "points": {
-        "count": 0,
-        "sum": "0.000000"
-      },
-      "sampleSize": 39,
-      "signalKey": "cyclePhase.luteal.symptom.fatigue",
-      "window": "allTime"
-    },
-    {
-      "confidence": "medium",
-      "detail": "Headache was logged on 15 of 70 of your estimated luteal-phase days — a descriptive co-occurrence only.",
-      "headline": "Headache tended to co-occur with your luteal phase",
-      "id": "8aa6d85f-00b6-51c6-80bf-32c5474525cc",
-      "isInsufficiencyNotice": false,
-      "kind": "cyclePhase",
-      "points": {
-        "count": 0,
-        "sum": "0.000000"
-      },
-      "sampleSize": 15,
-      "signalKey": "cyclePhase.luteal.symptom.headache",
-      "window": "allTime"
-    },
-    {
-      "confidence": "medium",
-      "detail": "Pelvic pain was logged on 63 of 70 of your estimated luteal-phase days — a descriptive co-occurrence only.",
-      "headline": "Pelvic pain tended to co-occur with your luteal phase",
-      "id": "32a9cc5d-089f-552c-981c-40aec8e4be7b",
-      "isInsufficiencyNotice": false,
-      "kind": "cyclePhase",
-      "points": {
-        "count": 0,
-        "sum": "0.000000"
-      },
-      "sampleSize": 63,
-      "signalKey": "cyclePhase.luteal.symptom.pelvicPain",
-      "window": "allTime"
-    },
-    {
       "confidence": "high",
-      "detail": "On the days you logged poor sleep, fatigue severity averaged ~3 points higher than on other observed days — a descriptive co-occurrence only.",
+      "detail": "Among the days you logged fatigue, its severity averaged ~3 points higher on the days you also logged poor sleep — a descriptive co-occurrence only. Compared within the same estimated cycle phase.",
       "headline": "Higher fatigue severity possibly associated with logging poor sleep",
       "id": "5ca45468-e6a4-5e4a-9a36-252b592657b8",
       "isInsufficiencyNotice": false,
@@ -986,13 +866,13 @@
         "count": 0,
         "sum": "0.000000"
       },
-      "sampleSize": 88,
+      "sampleSize": 87,
       "signalKey": "correlation.sleep.poor.symptom.fatigue",
       "window": "allTime"
     },
     {
       "confidence": "high",
-      "detail": "On the days you logged dairy, pelvic pain severity averaged ~2 points higher than on other observed days — a descriptive co-occurrence only.",
+      "detail": "Among the days you logged pelvic pain, its severity averaged ~2 points higher on the days you also logged dairy — a descriptive co-occurrence only. Compared within the same estimated cycle phase.",
       "headline": "Higher pelvic pain severity possibly associated with logging dairy",
       "id": "70890ff0-0bf8-5fcd-8ece-9a64124bb694",
       "isInsufficiencyNotice": false,
@@ -1001,13 +881,13 @@
         "count": 0,
         "sum": "0.000000"
       },
-      "sampleSize": 161,
+      "sampleSize": 132,
       "signalKey": "correlation.food.dairy.symptom.pelvicPain",
       "window": "allTime"
     },
     {
       "confidence": "high",
-      "detail": "On the days you logged follicular phase, pelvic pain severity averaged ~2 points lower than on other observed days — a descriptive co-occurrence only.",
+      "detail": "Among the days you logged pelvic pain, its severity averaged ~2 points lower on the days you also logged follicular phase — a descriptive co-occurrence only.",
       "headline": "Lower pelvic pain severity possibly associated with logging follicular phase",
       "id": "15332aef-05d3-588e-b95e-9bea967e43ce",
       "isInsufficiencyNotice": false,
@@ -1022,7 +902,7 @@
     },
     {
       "confidence": "high",
-      "detail": "On the days you logged menstrual phase, pelvic pain severity averaged ~2 points higher than on other observed days — a descriptive co-occurrence only.",
+      "detail": "Among the days you logged pelvic pain, its severity averaged ~2 points higher on the days you also logged menstrual phase — a descriptive co-occurrence only.",
       "headline": "Higher pelvic pain severity possibly associated with logging menstrual phase",
       "id": "f7b4e10d-d0ca-5c85-83ee-01452ecb4932",
       "isInsufficiencyNotice": false,
@@ -1037,7 +917,7 @@
     },
     {
       "confidence": "high",
-      "detail": "On the days you logged ovulatory phase, pelvic pain severity averaged ~1 point lower than on other observed days — a descriptive co-occurrence only.",
+      "detail": "Among the days you logged pelvic pain, its severity averaged ~1 point lower on the days you also logged ovulatory phase — a descriptive co-occurrence only.",
       "headline": "Lower pelvic pain severity possibly associated with logging ovulatory phase",
       "id": "e7beb763-5844-588a-b758-ee597ddbec54",
       "isInsufficiencyNotice": false,
@@ -1061,7 +941,7 @@
         "count": 0,
         "sum": "0.000000"
       },
-      "sampleSize": 88,
+      "sampleSize": 87,
       "signalKey": "recommendation.sleep.poor.symptom.fatigue",
       "window": "allTime"
     },
@@ -1076,7 +956,7 @@
         "count": 0,
         "sum": "0.000000"
       },
-      "sampleSize": 161,
+      "sampleSize": 132,
       "signalKey": "recommendation.food.dairy.symptom.pelvicPain",
       "window": "allTime"
     }

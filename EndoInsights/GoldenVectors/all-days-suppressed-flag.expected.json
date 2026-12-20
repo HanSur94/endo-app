@@ -406,7 +406,7 @@
     },
     {
       "confidence": "high",
-      "detail": "On the days you logged caffeine, headache severity averaged ~4 points higher than on other observed days — a descriptive co-occurrence only.",
+      "detail": "Among the days you logged headache, its severity averaged ~4 points higher on the days you also logged caffeine — a descriptive co-occurrence only.",
       "headline": "Higher headache severity possibly associated with logging caffeine",
       "id": "b6f225af-745e-540f-92b2-959d82265663",
       "isInsufficiencyNotice": false,
@@ -415,13 +415,13 @@
         "count": 0,
         "sum": "0.000000"
       },
-      "sampleSize": 120,
+      "sampleSize": 97,
       "signalKey": "correlation.food.caffeine.symptom.headache",
       "window": "allTime"
     },
     {
       "confidence": "high",
-      "detail": "On the days you logged other food, headache severity averaged ~3 points lower than on other observed days — a descriptive co-occurrence only.",
+      "detail": "Among the days you logged headache, its severity averaged ~4 points lower on the days you also logged other food — a descriptive co-occurrence only.",
       "headline": "Lower headache severity possibly associated with logging other food",
       "id": "639651dd-767b-56e3-b36e-1cb757a8e367",
       "isInsufficiencyNotice": false,
@@ -430,8 +430,23 @@
         "count": 0,
         "sum": "0.000000"
       },
-      "sampleSize": 120,
+      "sampleSize": 97,
       "signalKey": "correlation.food.other.symptom.headache",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "This is a pattern in your own data, not advice — something to discuss with your clinician.",
+      "headline": "Your headache tends to be more intense on days with caffeine — something you might explore.",
+      "id": "7819b05f-c0ec-5f93-863b-222e13fb32ed",
+      "isInsufficiencyNotice": false,
+      "kind": "recommendation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 97,
+      "signalKey": "recommendation.food.caffeine.symptom.headache",
       "window": "allTime"
     }
   ],

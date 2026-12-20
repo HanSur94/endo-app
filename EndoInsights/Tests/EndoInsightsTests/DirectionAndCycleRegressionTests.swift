@@ -284,9 +284,25 @@ struct DirectionAndCycleRegressionTests {
         #expect(model?.confidence == .medium)
     }
 
-    @Test func suppressedStream_stillHasNoModel() {
+    @Test func aStreamSuppressedThroughout_stillHasNoModel() {
+        let days = Self.periods(starts: [-84, -56, -28, 0]).map { snap in
+            Fixtures.snapshot(offset: Self.cal.dateComponents([.day], from: Fixtures.day(0), to: snap.day).day!,
+                              flow: snap.flow, suppressed: true)
+        }
+        #expect(CyclePhaseMapper.cycleModel(from: days, calendar: Self.cal) == nil)
+    }
+
+    /// Issue #28: suppression that begins after natural cycles ends the cycle estimate from then on,
+    /// and leaves the phases of the natural cycles before it in place.
+    @Test func suppressionBeginningLater_keepsEarlierPhases_andStopsTheCurrentEstimate() throws {
         var days = Self.periods(starts: [-84, -56, -28, 0])
         days.append(Fixtures.snapshot(offset: 5, suppressed: true))
-        #expect(CyclePhaseMapper.cycleModel(from: days, calendar: Self.cal) == nil)
+        let model = try #require(CyclePhaseMapper.cycleModel(from: days, calendar: Self.cal))
+        #expect(CyclePhaseMapper.phase(for: Fixtures.day(-40), in: model.windows, calendar: Self.cal) != nil)
+        // Nothing on or after the last period start: the current cycle is not estimated while suppressed.
+        for offset in 0...30 {
+            #expect(CyclePhaseMapper.phase(for: Fixtures.day(offset), in: model.windows, calendar: Self.cal) == nil,
+                    "day \(offset) must lie in no estimated phase")
+        }
     }
 }

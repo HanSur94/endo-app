@@ -77,6 +77,9 @@ struct SinglePassCorrelationTests {
             let analysis = CorrelationEngine.analyze(from: scenario.days, asOf: scenario.today, calendar: cal)
             #expect(analysis.insights == CorrelationEngine.insights(from: scenario.days, asOf: scenario.today, calendar: cal))
             #expect(analysis.findings == CorrelationEngine.scoredCandidates(from: scenario.days, asOf: scenario.today, calendar: cal))
+            // One finding per shown card that is not an early pattern, in the same order.
+            #expect(analysis.findings.map(\.signalKey)
+                == analysis.insights.map(\.signalKey).filter { !$0.hasPrefix("emerging.") })
         }
     }
 
@@ -87,14 +90,19 @@ struct SinglePassCorrelationTests {
         for scenario in GoldenScenarios.all {
             let cal = GoldenCodec.calendar
             let days = scenario.days, today = scenario.today
-            let separately = HonestyGate.apply(
+            // The periods of the scenario when it has any; else each engine reads the per-day flags itself.
+            let sup = scenario.suppression.map { periods in
+                Suppression(periods: periods.map { SuppressionPeriod(start: $0.start, end: $0.end) }, calendar: cal)
+            }
+            let separately = LoggedDataEngine.resolveMedicationNames(in: HonestyGate.apply(
                 EarlyPatternsEngine.insights(from: days, asOf: today, calendar: cal)
-                    + TrendsEngine.trends(from: days, asOf: today, calendar: cal)
-                    + CyclePhaseMapper.insights(from: days, asOf: today, calendar: cal)
-                    + CorrelationEngine.insights(from: days, asOf: today, calendar: cal)
-                    + RecommendationsEngine.recommendations(from: days, asOf: today, calendar: cal)
-                    + FlareEngine.flareWarning(from: days, asOf: today, calendar: cal),
-                dismissed: [])
+                    + TrendsEngine.trends(from: days, asOf: today, calendar: cal, suppression: sup)
+                    + LoggedDataEngine.insights(from: days, asOf: today, calendar: cal)
+                    + CyclePhaseMapper.insights(from: days, asOf: today, calendar: cal, suppression: sup)
+                    + CorrelationEngine.insights(from: days, asOf: today, calendar: cal, suppression: sup)
+                    + RecommendationsEngine.recommendations(from: days, asOf: today, calendar: cal, suppression: sup)
+                    + FlareEngine.flareWarning(from: days, asOf: today, calendar: cal, suppression: sup),
+                dismissed: []), names: scenario.medicationNames)
             let composed = GoldenRunner.insights(for: scenario)
             #expect(composed == separately, "\(scenario.name)")
             sawRecommendation = sawRecommendation || composed.contains { $0.kind == .recommendation }

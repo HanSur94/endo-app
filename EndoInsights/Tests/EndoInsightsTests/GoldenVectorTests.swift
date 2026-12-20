@@ -96,8 +96,11 @@ struct GoldenVectorTests {
 /// How a scenario is run. One place, so the write path and the check path cannot differ.
 enum GoldenRunner {
     static func insights(for scenario: GoldenScenario) -> [Insight] {
-        InsightsEngine.insights(
+        let context = InsightsContext(
+            suppression: scenario.suppression.map { $0.map { SuppressionPeriod(start: $0.start, end: $0.end) } },
+            medicationNames: scenario.medicationNames)
+        return InsightsEngine.insights(
             from: scenario.days, asOf: scenario.today,
-            dismissed: Set(scenario.dismissed), calendar: GoldenCodec.calendar)
+            dismissed: Set(scenario.dismissed), context: context, calendar: GoldenCodec.calendar)
     }
 }

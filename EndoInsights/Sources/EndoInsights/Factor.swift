@@ -79,24 +79,33 @@ enum Factor: Equatable {
 
     // MARK: - Three-state binarization (07-RESEARCH §1 table EXACTLY). nil is NEVER coerced to 0.
 
-    /// The factor's state on a day. `.unobserved` for a `nil` context scale / `nil` sleepQuality / a truly
-    /// empty day for the "any-log" factors; `.absent` for a day-with-any-log that simply lacks the signal
-    /// (A7). The cycle-phase factor needs the engine-supplied per-day label (see `state(of:on:phase:)`).
+    /// The factor's state on a day.
+    ///
+    /// ABSENT NEEDS EVIDENCE (GitHub issue #27). A factor used to count as absent on any day with any
+    /// log at all. A day on which the user only ticked a symptom then counted as "no dairy", and days of
+    /// thorough logging carried both more tags and more symptoms: an association made by logging effort.
+    /// Now a factor is `.absent` only when its own part of the log was used that day:
+    ///   • a food tag: some OTHER food tag was logged (the food list was filled in);
+    ///   • activity / a specific activity: a different activity was logged, or no activity but at least
+    ///     one other lifestyle entry (food, sleep, stress, mood, medication) — the day's lifestyle log
+    ///     was filled in and holds no activity;
+    ///   • medication / as-needed pain relief: not logged, but another lifestyle entry was;
+    ///   • sleep, stress, mood: unchanged — they were always judged on their own reading only.
+    /// Everything else is `.unobserved` and leaves both groups (absence ≠ 0).
     static func state(of factor: Factor, on day: DaySnapshot) -> FactorState {
         switch factor {
         case .food(let tag):
-            // Empty foodTags on a day-with-any-log → absent; a truly empty day → unobserved (A7).
             if day.foodTags.contains(tag) { return .present }
-            return hasAnyLog(day) ? .absent : .unobserved
+            return day.foodTags.isEmpty ? .unobserved : .absent
 
         case .activityPresent:
             if day.activityType != nil { return .present }
-            return hasAnyLog(day) ? .absent : .unobserved
+            return lifestyleLogged(day) ? .absent : .unobserved
 
         case .activity(let type):
             if day.activityType == type { return .present }
             if day.activityType != nil { return .absent }     // a different activity logged → absent
-            return hasAnyLog(day) ? .absent : .unobserved
+            return lifestyleLogged(day) ? .absent : .unobserved
 
         case .sleepPoor:
             guard let quality = day.sleepQuality else { return .unobserved }   // nil sleep → unobserved
@@ -112,17 +121,33 @@ enum Factor: Equatable {
 
         case .medicationTaken:
             if !day.medicationsTaken.isEmpty { return .present }
-            return hasAnyLog(day) ? .absent : .unobserved
+            return lifestyleLogged(day) ? .absent : .unobserved
 
         case .prnTaken:
             if day.tookPRN { return .present }
-            return hasAnyLog(day) ? .absent : .unobserved
+            return lifestyleLogged(day) ? .absent : .unobserved
 
         case .cyclePhase:
             // The cycle-phase factor cannot be evaluated without the engine-supplied label; the engine
             // calls `state(of:on:phase:)`. Without a phase context this factor is unobserved by default.
             return .unobserved
         }
+    }
+
+    /// True if the day carries at least one LIFESTYLE entry: food, activity, sleep, medication,
+    /// as-needed pain relief, stress or mood. Symptoms, pain, bleeding and notes do not count: they say
+    /// nothing about whether the lifestyle part of the day was filled in.
+    static func lifestyleLogged(_ day: DaySnapshot) -> Bool {
+        !day.foodTags.isEmpty
+            || day.activityType != nil
+            || day.activityMinutes != nil
+            || day.activityIntensity != nil
+            || day.sleepHours != nil
+            || day.sleepQuality != nil
+            || !day.medicationsTaken.isEmpty
+            || day.tookPRN
+            || day.stress != nil
+            || day.mood != nil
     }
 
     /// Cycle-phase-aware state. `phase` is the engine-supplied `CyclePhaseMapper` label for this day (or
@@ -138,10 +163,10 @@ enum Factor: Equatable {
         return phase == target ? .present : .absent
     }
 
-    // MARK: - "Day has any log" — the absent-vs-unobserved decision (mirror TrendsEngine's tracked-day).
+    // MARK: - "Day has any log" (mirror TrendsEngine's tracked-day).
 
-    /// True if the day carries ANY logged signal (so an empty food/med/activity is honestly `.absent`,
-    /// not `.unobserved`). Mirrors how `TrendsEngine` decides a day exists in the stream.
+    /// True if the day carries ANY logged signal. No longer decides absent-vs-unobserved (issue #27:
+    /// see `state(of:on:)`); kept for callers that ask whether a day exists in the stream.
     static func hasAnyLog(_ day: DaySnapshot) -> Bool {
         !day.symptoms.isEmpty
             || !day.pain.isEmpty

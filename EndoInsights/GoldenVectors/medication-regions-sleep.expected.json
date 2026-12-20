@@ -474,7 +474,82 @@
     },
     {
       "confidence": "high",
-      "detail": "On the days you logged poor sleep, fatigue severity averaged ~3 points higher than on other observed days — a descriptive co-occurrence only.",
+      "detail": "Fatigue severity averaged 4.8 across 30 logged days in the 30 days before you first logged Demo medication A, and 4.4 across 30 logged days in the 30 days from that day on. Many things change over time, so this describes your log and says nothing about the medication itself.",
+      "headline": "Fatigue severity before and after you first logged Demo medication A",
+      "id": "cb5cf2c5-58d5-5d46-ab23-a84ea08db0e6",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 60,
+      "signalKey": "medication.0a0a0a0a-0000-4000-8000-00000000000a.beforeAfter",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "You marked this area on 15 of the last 30 days and on 13 of the 30 days before. The marked severity averaged 4.8 across 15 days with a severity.",
+      "headline": "Lower left side: pain logged on 15 of the last 30 days",
+      "id": "239d80d9-8071-50d7-a157-c0f3727c8c68",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 15,
+      "signalKey": "pain.lowerQuadrantLeft.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "medium",
+      "detail": "You marked this area on 11 of the last 30 days and on 7 of the 30 days before. The marked severity averaged 3.5 across 11 days with a severity.",
+      "headline": "Lower back: pain logged on 11 of the last 30 days",
+      "id": "1156f43d-c2e5-5729-a1be-30059967eaaa",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 11,
+      "signalKey": "pain.lowerBack.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "low",
+      "detail": "You marked this area on 4 of the last 30 days and on 2 of the 30 days before.",
+      "headline": "Head: pain logged on 4 of the last 30 days",
+      "id": "9fbe8745-af04-5002-9fd3-d28f171ca3c2",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 4,
+      "signalKey": "pain.head.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Average severity was 7.1 across 43 days with under 6 hours of sleep, 4.2 across 59 days with 6 to 8 hours of sleep and 2.9 across 38 days with over 8 hours of sleep. This describes your log; with this few days per group, the order can change as you log more.",
+      "headline": "Fatigue severity by hours of sleep",
+      "id": "883d37ae-898b-55f2-aa4d-efd92e4b21ab",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 140,
+      "signalKey": "sleep.hours.bands.symptom.fatigue",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Among the days you logged fatigue, its severity averaged ~3 points higher on the days you also logged poor sleep — a descriptive co-occurrence only.",
       "headline": "Higher fatigue severity possibly associated with logging poor sleep",
       "id": "5ca45468-e6a4-5e4a-9a36-252b592657b8",
       "isInsufficiencyNotice": false,
