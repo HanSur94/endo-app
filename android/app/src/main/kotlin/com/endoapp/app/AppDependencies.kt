@@ -1,5 +1,7 @@
 package com.endoapp.app
 
+import com.endoapp.app.wellbeing.WellbeingSettings
+import com.endoapp.app.content.AppStrings
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
@@ -116,6 +118,8 @@ class AppDependencies(context: Context) {
         now = { LocalDate.now() },
         nowMillis = System::currentTimeMillis,
         scope = applicationScope,
+        loadContext = { repository.insightsContext() },
+        language = { AppStrings.languageTag },
     )
 
     // --- Daily check-in reminder (Phase-20 Plan 05) ---
@@ -145,6 +149,17 @@ class AppDependencies(context: Context) {
     /** The reminder facade the Settings reminders section drives (enable/disable/time/quiet hours). */
     val reminderController: ReminderController =
         ReminderController(reminderSettings, reminderScheduler, reminderNotifier)
+
+    // --- Home extras: companion + daily affirmation ---
+    //
+    // Three display preferences in their OWN Preferences DataStore (like the reminder preferences):
+    // not health data, not exported, untouched by consent withdrawal.
+    val wellbeingSettings: WellbeingSettings = WellbeingSettings(
+        PreferenceDataStoreFactory.create(
+            scope = applicationScope,
+            produceFile = { context.applicationContext.preferencesDataStoreFile(WellbeingSettings.FILE_NAME) },
+        ),
+    )
 
     // --- Health Connect import (Phase 21 Plan 05) ---
     //
@@ -238,5 +253,6 @@ class AppDependencies(context: Context) {
         loadSuppressed = { repository.latestTreatment()?.modeRaw == "suppressed" },
         loadDismissed = repository::dismissedSignalKeys,
         render = { model -> ReportPdfRenderer.render(model, appContext.cacheDir) },
+        loadContext = { repository.insightsContext() },
     )
 }

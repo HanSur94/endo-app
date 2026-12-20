@@ -1,12 +1,14 @@
-# PRIVACY-POLICY.md — the text to HOST publicly
+# PRIVACY-POLICY.md — the hosted privacy policy (Android view)
 
-> **This is the content the public privacy-policy page must mirror.** It is the
-> **verbatim** mirror of `PrivacyPolicyText.body` in
-> `android/app/src/main/kotlin/com/endoapp/app/content/PrivacyPolicyText.kt` — the same
-> text the in-app Health Connect permissions-rationale surface
-> (`PermissionsRationaleActivity`) renders. **Single source, no drift** (RESEARCH
-> Pitfall 3): if the in-app policy changes, change `PrivacyPolicyText.body` and re-sync
-> this doc. Do not edit the wording here independently.
+> **The policy is hosted.** One public page serves both apps:
+> **https://hansur94.github.io/endo-app/privacy**. Its source is `docs/privacy.md`, which is
+> **generated** by `scripts/sync-privacy.sh` and has a section "iPhone and iPad" and a section
+> "Android". The Android section is `PrivacyPolicyText.body` from
+> `android/app/src/main/kotlin/com/endoapp/app/content/PrivacyPolicyText.kt` word for word — the
+> same text the in-app Health Connect permissions-rationale surface
+> (`PermissionsRationaleActivity`) renders. **Single source, no hand-kept mirror:** to change the
+> policy, change `PrivacyPolicyText.body`, run `scripts/sync-privacy.sh`, and commit both.
+> `scripts/sync-privacy.sh --check` fails when the page and the in-app text differ.
 
 ## Hosting requirements (VERIFIED Play policy)
 
@@ -16,49 +18,22 @@ The hosted page must be at an **active, publicly accessible, non-geofenced HTTPS
 must appear in (a) Play Console (store listing + Data safety), (b) the in-app rationale
 surface, and (c) the hosted website.
 
-- **Privacy policy URL:** `https://replace-me.github.io/endo-app/privacy-policy`
-  — this is the current `PrivacyPolicyText.PRIVACY_POLICY_URL` value, a **PLACEHOLDER**
-  (`replace-me` host). The user must host the page below and replace this constant with
-  the real URL, entering the SAME URL in Console (see `RELEASE-CHECKLIST.md`, item 2).
-  The URL's shape is guarded by `PrivacyPolicyUrlConsistencyTest` (well-formed https,
-  non-PDF, the only https literal in the content package); only its hosted *value* is
-  user-supplied.
-- **Contact email:** `sannahrush@googlemail.com` (the `PrivacyPolicyText.contactEmail`
-  single source — the data controller's contact).
+- **Privacy policy URL:** `https://hansur94.github.io/endo-app/privacy`
+  — the value of `PrivacyPolicyText.PRIVACY_POLICY_URL` and the URL the App Store listing uses.
+  Enter exactly this URL in Play Console. `PrivacyPolicyUrlConsistencyTest` guards that the
+  constant is a well-formed https URL, not a PDF, not the old `replace-me` placeholder, and the
+  only https literal in the content package.
+- **Contact address:** the `PrivacyPolicyText.contactEmail` constant (the data controller's contact).
+- **Still a human check:** open the URL in a browser before submission and confirm the page is live
+  and shows the Android section. No test in this repo fetches a live URL.
 
----
+## Policy text
 
-## Privacy policy (mirror of `PrivacyPolicyText.body`, verbatim)
+Not repeated here, so it cannot drift: read the "Android" section of
+[`docs/privacy.md`](../privacy.md) or the hosted page.
 
-Your privacy is the whole point.
-
-### Where your data lives
-
-Everything you log in Endo-App is stored on this device only. There is no cloud copy
-and no backup to any server we run. Your health data does not leave your phone unless
-you export it yourself.
-
-### No servers, no accounts
-
-Endo-App has no servers of its own. There is no account to create and no login. Your
-health data never travels to any backend we operate, because we do not operate one.
-
-### No third-party sharing, no analytics
-
-There is no third-party sharing of your data and no third-party analytics or
-advertising. We do not embed tracking SDKs. We do not sell, rent, or share your
-information with anyone.
-
-### Who is responsible
-
-This app is built by an independent developer, who is the data controller for the
-purposes of data-protection law. You can get in touch at sannahrush@googlemail.com.
-
-### Your control
-
-You give explicit consent before any health data is processed, and you can withdraw
-that consent at any time in Settings. Because your data lives only on this device, you
-stay in control of it.
+Known open point, not changed here because it is legal wording: the Android policy text and the
+Play listing copy call the app "Endo-App", while the launcher label and the website say "OpenEndo".
 
 ---
 

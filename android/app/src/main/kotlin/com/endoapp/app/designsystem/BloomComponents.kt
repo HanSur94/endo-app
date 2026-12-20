@@ -86,8 +86,8 @@ fun BloomPrimaryButton(
         enabled = enabled,
         shape = BloomPillShape,
         colors = ButtonDefaults.buttonColors(
-            containerColor = colors.plum,
-            contentColor = colors.card,
+            containerColor = colors.plumFill,
+            contentColor = colors.onFill,
         ),
         interactionSource = interactionSource,
     ) {

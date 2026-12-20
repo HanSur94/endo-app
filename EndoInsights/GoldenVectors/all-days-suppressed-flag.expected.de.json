@@ -1,0 +1,454 @@
+{
+  "insights": [
+    {
+      "confidence": "high",
+      "detail": "Bei den 2 Symptomen, die du in beiden Zeiträumen eingetragen hast, blieb die Stärke im Schnitt innerhalb eines halben Punkts.",
+      "headline": "Die letzten 30 Tage waren ähnlich wie die 30 Tage davor",
+      "id": "ac8bc35e-6554-5579-ae19-2f2b7ff9c508",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "summary.changes",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Über 120 eingetragene Tage lag die Hälfte deiner Werte zwischen 2 und 6; der niedrigste war 1, der höchste 7.",
+      "headline": "Kopfschmerzen: deine übliche Stärke liegt bei etwa 3",
+      "id": "b907dc4d-db97-5bbd-8bbb-43d3e16928d5",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 120,
+        "first": "2025-01-01",
+        "last": "2025-04-30",
+        "sum": "458.000000"
+      },
+      "sampleSize": 120,
+      "signalKey": "symptom.headache.baseline",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Über 120 eingetragene Tage lag die Hälfte deiner Werte zwischen 2 und 4; der niedrigste war 2, der höchste 5.",
+      "headline": "Unterleibsschmerzen: deine übliche Stärke liegt bei etwa 3",
+      "id": "a9ddf8dd-d831-5d6e-837a-c60bbfa515d7",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 120,
+        "first": "2025-01-01",
+        "last": "2025-04-30",
+        "sum": "397.000000"
+      },
+      "sampleSize": 120,
+      "signalKey": "symptom.pelvicPain.baseline",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Die Stärke lag im Schnitt bei 4,4 an 17 Dienstagen und bei 2,9 an 17 Samstagen. Bei so wenigen Tagen je Wochentag kann sich die Reihenfolge noch ändern.",
+      "headline": "Kopfschmerzen: bisher dienstags am stärksten, samstags am schwächsten",
+      "id": "60af39f8-6200-564d-8c47-b5a029f267e2",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 120,
+      "signalKey": "symptom.headache.weekday",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "In den letzten 7 Tagen hast du Kopfschmerzen an 7 von 7 Tagen mit Einträgen eingetragen.",
+      "headline": "Kopfschmerzen: an 7 von 7 Tagen mit Einträgen eingetragen",
+      "id": "ad6411a1-3e30-55e2-b3d4-17a88cdaf1fa",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-04-24",
+        "last": "2025-04-30",
+        "sum": "7.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.headache.frequency",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Kopfschmerzen: Die eingetragene Stärke lag im Schnitt bei 3,9, höher als im Zeitraum davor.",
+      "headline": "Kopfschmerzen: Stärke im Schnitt 3,9 in den letzten 7 Tagen",
+      "id": "3ed7d9d4-3361-5de0-8cd9-0bc846220d9c",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-04-24",
+        "last": "2025-04-30",
+        "sum": "27.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.headache.severity",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "In den letzten 7 Tagen hast du Unterleibsschmerzen an 7 von 7 Tagen mit Einträgen eingetragen.",
+      "headline": "Unterleibsschmerzen: an 7 von 7 Tagen mit Einträgen eingetragen",
+      "id": "856d60f6-ae79-5e86-9358-b2cfb7810a69",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-04-24",
+        "last": "2025-04-30",
+        "sum": "7.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Unterleibsschmerzen: Die eingetragene Stärke lag im Schnitt bei 3,4, etwa so wie im Zeitraum davor.",
+      "headline": "Unterleibsschmerzen: Stärke im Schnitt 3,4 in den letzten 7 Tagen",
+      "id": "e6ae926e-97cb-5dd9-ac37-a599e4fb209d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-04-24",
+        "last": "2025-04-30",
+        "sum": "24.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Stress: Der eingetragene Durchschnitt lag bei 4,9, höher als im Zeitraum davor.",
+      "headline": "Stress im Schnitt 4,9 in den letzten 7 Tagen",
+      "id": "012ad92c-f635-5e5e-bd8f-fc0fe7dcc231",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-04-30",
+        "last": "2025-04-30",
+        "sum": "4.857143"
+      },
+      "sampleSize": 7,
+      "signalKey": "factor.stress.mean",
+      "window": "last7"
+    },
+    {
+      "confidence": "high",
+      "detail": "In den letzten 30 Tagen hast du Kopfschmerzen an 30 von 30 Tagen mit Einträgen eingetragen.",
+      "headline": "Kopfschmerzen: an 30 von 30 Tagen mit Einträgen eingetragen",
+      "id": "930df2fa-330c-550f-b958-eb8746ad72a1",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-04-01",
+        "last": "2025-04-30",
+        "sum": "30.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.headache.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Kopfschmerzen: Die eingetragene Stärke lag im Schnitt bei 3,7, etwa so wie im Zeitraum davor.",
+      "headline": "Kopfschmerzen: Stärke im Schnitt 3,7 in den letzten 30 Tagen",
+      "id": "3cb4d013-7569-5ad3-aec6-476666fbde7e",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-04-01",
+        "last": "2025-04-30",
+        "sum": "110.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.headache.severity",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "In den letzten 30 Tagen hast du Unterleibsschmerzen an 30 von 30 Tagen mit Einträgen eingetragen.",
+      "headline": "Unterleibsschmerzen: an 30 von 30 Tagen mit Einträgen eingetragen",
+      "id": "fb327c02-1c5e-5121-89cf-af3e9c36a7c6",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-04-01",
+        "last": "2025-04-30",
+        "sum": "30.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Unterleibsschmerzen: Die eingetragene Stärke lag im Schnitt bei 3,4, etwa so wie im Zeitraum davor.",
+      "headline": "Unterleibsschmerzen: Stärke im Schnitt 3,4 in den letzten 30 Tagen",
+      "id": "9422cc53-ddfa-54cb-9e8d-0eeebb138b5d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-04-01",
+        "last": "2025-04-30",
+        "sum": "103.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Stress: Der eingetragene Durchschnitt lag bei 4,8, höher als im Zeitraum davor.",
+      "headline": "Stress im Schnitt 4,8 in den letzten 30 Tagen",
+      "id": "9f44f239-6fa9-59fa-83ee-7f57172c0e98",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-04-30",
+        "last": "2025-04-30",
+        "sum": "4.766667"
+      },
+      "sampleSize": 30,
+      "signalKey": "factor.stress.mean",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "In den letzten 90 Tagen hast du Kopfschmerzen an 90 von 90 Tagen mit Einträgen eingetragen.",
+      "headline": "Kopfschmerzen: an 90 von 90 Tagen mit Einträgen eingetragen",
+      "id": "b94f9300-4251-5733-8b29-904fb7904149",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-01-31",
+        "last": "2025-04-30",
+        "sum": "90.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.headache.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Kopfschmerzen: Die eingetragene Stärke lag im Schnitt bei 3,8, etwa so wie im Zeitraum davor.",
+      "headline": "Kopfschmerzen: Stärke im Schnitt 3,8 in den letzten 90 Tagen",
+      "id": "7a0d3f08-ea53-58ba-94b4-737533176587",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-01-31",
+        "last": "2025-04-30",
+        "sum": "345.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.headache.severity",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "In den letzten 90 Tagen hast du Unterleibsschmerzen an 90 von 90 Tagen mit Einträgen eingetragen.",
+      "headline": "Unterleibsschmerzen: an 90 von 90 Tagen mit Einträgen eingetragen",
+      "id": "09afa025-8f24-513f-ab41-9cfffc5fdbff",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-01-31",
+        "last": "2025-04-30",
+        "sum": "90.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Unterleibsschmerzen: Die eingetragene Stärke lag im Schnitt bei 3,2, etwa so wie im Zeitraum davor.",
+      "headline": "Unterleibsschmerzen: Stärke im Schnitt 3,2 in den letzten 90 Tagen",
+      "id": "8aeb2442-d100-55db-b4cf-1d2b5f9ee826",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-01-31",
+        "last": "2025-04-30",
+        "sum": "290.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Stress: Der eingetragene Durchschnitt lag bei 4,5, etwa so wie im Zeitraum davor.",
+      "headline": "Stress im Schnitt 4,5 in den letzten 90 Tagen",
+      "id": "8dd92115-653c-519a-95b1-0d5dd599f6d0",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-04-30",
+        "last": "2025-04-30",
+        "sum": "4.500000"
+      },
+      "sampleSize": 90,
+      "signalKey": "factor.stress.mean",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Über alle deine Einträge hinweg hast du Kopfschmerzen an 120 von 120 Tagen mit Einträgen eingetragen.",
+      "headline": "Kopfschmerzen: an 120 von 120 Tagen mit Einträgen eingetragen",
+      "id": "20ae6f97-8f3e-5f26-a02d-15c5f96c7652",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 120,
+        "first": "2025-01-01",
+        "last": "2025-04-30",
+        "sum": "120.000000"
+      },
+      "sampleSize": 120,
+      "signalKey": "symptom.headache.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Kopfschmerzen: Die eingetragene Stärke lag im Schnitt bei 3,8.",
+      "headline": "Kopfschmerzen: Stärke im Schnitt 3,8 über alle deine Einträge hinweg",
+      "id": "790051c7-4f70-564d-ab25-a0a36f3cd14e",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 120,
+        "first": "2025-01-01",
+        "last": "2025-04-30",
+        "sum": "458.000000"
+      },
+      "sampleSize": 120,
+      "signalKey": "symptom.headache.severity",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Über alle deine Einträge hinweg hast du Unterleibsschmerzen an 120 von 120 Tagen mit Einträgen eingetragen.",
+      "headline": "Unterleibsschmerzen: an 120 von 120 Tagen mit Einträgen eingetragen",
+      "id": "d0c9fe9d-c05e-5acc-88f3-40cbe0dd521b",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 120,
+        "first": "2025-01-01",
+        "last": "2025-04-30",
+        "sum": "120.000000"
+      },
+      "sampleSize": 120,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Unterleibsschmerzen: Die eingetragene Stärke lag im Schnitt bei 3,3.",
+      "headline": "Unterleibsschmerzen: Stärke im Schnitt 3,3 über alle deine Einträge hinweg",
+      "id": "69d98d51-f9f6-5dbf-a3e5-22dc4c78be50",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 120,
+        "first": "2025-01-01",
+        "last": "2025-04-30",
+        "sum": "397.000000"
+      },
+      "sampleSize": 120,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Stress: Der eingetragene Durchschnitt lag bei 4,5.",
+      "headline": "Stress im Schnitt 4,5 über alle deine Einträge hinweg",
+      "id": "f852468d-0572-5230-8a84-4262cad95867",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-04-30",
+        "last": "2025-04-30",
+        "sum": "4.516667"
+      },
+      "sampleSize": 120,
+      "signalKey": "factor.stress.mean",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "An den Tagen, an denen du Kopfschmerzen eingetragen hast, lag die Stärke im Schnitt etwa 4 Punkte höher, wenn am selben Tag auch „Koffein“ eingetragen war – eine reine Beschreibung des gemeinsamen Auftretens.",
+      "headline": "Kopfschmerzen: höhere Stärke – möglicher Zusammenhang mit dem Eintrag „Koffein“",
+      "id": "b6f225af-745e-540f-92b2-959d82265663",
+      "isInsufficiencyNotice": false,
+      "kind": "correlation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 97,
+      "signalKey": "correlation.food.caffeine.symptom.headache",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "An den Tagen, an denen du Kopfschmerzen eingetragen hast, lag die Stärke im Schnitt etwa 4 Punkte niedriger, wenn am selben Tag auch „Anderes Essen“ eingetragen war – eine reine Beschreibung des gemeinsamen Auftretens.",
+      "headline": "Kopfschmerzen: niedrigere Stärke – möglicher Zusammenhang mit dem Eintrag „Anderes Essen“",
+      "id": "639651dd-767b-56e3-b36e-1cb757a8e367",
+      "isInsufficiencyNotice": false,
+      "kind": "correlation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 97,
+      "signalKey": "correlation.food.other.symptom.headache",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Das ist ein Muster in deinen eigenen Daten, kein Ratschlag – etwas, das du mit deinem Behandlungsteam besprechen kannst.",
+      "headline": "Kopfschmerzen: an Tagen mit dem Eintrag „Koffein“ tendenziell stärker – etwas, das du dir genauer ansehen könntest.",
+      "id": "7819b05f-c0ec-5f93-863b-222e13fb32ed",
+      "isInsufficiencyNotice": false,
+      "kind": "recommendation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 97,
+      "signalKey": "recommendation.food.caffeine.symptom.headache",
+      "window": "allTime"
+    }
+  ],
+  "name": "all-days-suppressed-flag"
+}

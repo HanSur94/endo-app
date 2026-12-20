@@ -1,5 +1,7 @@
 package com.endoapp.app
 
+import com.endoapp.app.wellbeing.WellbeingSettings
+import com.endoapp.app.content.ShellCopy
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -56,6 +58,7 @@ fun AppGate(
     insightsCoordinator: InsightsCoordinator? = null,
     exploreScatterRouter: ExploreScatterRouter = ExploreScatterRouter(),
     writeScope: CoroutineScope? = null,
+    wellbeing: WellbeingSettings? = null,
 ) {
     val state by consentStore.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
@@ -136,6 +139,9 @@ fun AppGate(
                 // carries only public catalog series ids, never persisted.
                 exploreScatterRouter = exploreScatterRouter,
                 today = today,
+                // The Home extras' display preferences (companion, affirmation switch). Not health data,
+                // but only the consented Home shows them, so they are bound in this arm like the rest.
+                wellbeing = wellbeing,
             )
         }
     }
@@ -153,7 +159,7 @@ private fun SplashScreen() {
             .fillMaxSize()
             .background(colors.canvas)
             .testTag("gate.splash")
-            .semantics { contentDescription = "Loading" },
+            .semantics { contentDescription = ShellCopy.LOADING },
     )
 }
 

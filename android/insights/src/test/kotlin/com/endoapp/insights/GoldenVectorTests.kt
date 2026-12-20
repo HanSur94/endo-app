@@ -1,8 +1,9 @@
 // EndoInsights (:insights) — shared golden vectors (GitHub issue #54): the Kotlin side.
 //
 // Reads the SAME files as the Swift `GoldenVectorTests`: `EndoInsights/GoldenVectors/<name>.input.json`
-// (day snapshots, the reference day, the optional run context) and `<name>.expected.json` (the insights
-// the Swift engine returns for it, in English). Every field of every insight has to match, in order.
+// (day snapshots, the reference day, the optional run context), `<name>.expected.json` (the insights
+// the Swift engine returns for it, in English) and `<name>.expected.de.json` (the same run in German).
+// Every field of every insight has to match, in order, in both languages.
 // The files are written by the Swift suite only (`ENDO_WRITE_GOLDEN=1 swift test --filter Golden`);
 // see `EndoInsights/GoldenVectors/README.md`.
 package com.endoapp.insights
@@ -132,23 +133,76 @@ class GoldenVectorTests {
         )
     }
 
-    @Test
-    fun engineOutputMatchesTheStoredVectors() {
+    private fun inputs(): List<File> {
         val inputs = directory().listFiles { f -> f.name.endsWith(".input.json") }!!.sortedBy { it.name }
         assertTrue(inputs.isNotEmpty(), "no golden inputs found")
-        for (file in inputs) {
-            val name = file.name.removeSuffix(".input.json")
+        return inputs
+    }
+
+    /** The stored insights of one scenario in one language, each as its "field=value" lines. */
+    private fun stored(input: File, language: InsightLanguage): List<List<String>> {
+        val name = input.name.removeSuffix(".input.json")
+        val suffix = when (language) {
+            InsightLanguage.EN -> "expected.json"
+            InsightLanguage.DE -> "expected.de.json"
+        }
+        val file = File(input.parentFile, "$name.$suffix")
+        assertTrue(file.isFile, "missing golden vector ${file.name}")
+        return Json.parseToJsonElement(file.readText()).jsonObject["insights"]!!.jsonArray.map { describe(it.jsonObject) }
+    }
+
+    /** Runs every scenario in [language] and compares every field of every insight with the Swift file. */
+    private fun assertEngineMatchesStoredVectors(language: InsightLanguage) {
+        for (file in inputs()) {
+            val label = "${file.name.removeSuffix(".input.json")} [$language]"
             val input = Json.parseToJsonElement(file.readText()).jsonObject
-            val expected = Json.parseToJsonElement(File(file.parentFile, "$name.expected.json").readText())
-                .jsonObject["insights"]!!.jsonArray.map { describe(it.jsonObject) }
-            val actual = run(input).map { describe(it) }
+            val expected = stored(file, language)
+            val actual = InsightLanguage.withLanguage(language) { run(input) }.map { describe(it) }
             assertEquals(
                 expected.map { it[3] }, actual.map { it[3] },
-                "$name: the signal keys (and their order) differ from the Swift engine",
+                "$label: the signal keys (and their order) differ from the Swift engine",
             )
             for (i in expected.indices) {
-                assertEquals(expected[i].joinToString("\n"), actual[i].joinToString("\n"), "$name insight $i differs")
+                assertEquals(expected[i].joinToString("\n"), actual[i].joinToString("\n"), "$label insight $i differs")
             }
+        }
+    }
+
+    @Test
+    fun engineOutputMatchesTheStoredVectors() = assertEngineMatchesStoredVectors(InsightLanguage.EN)
+
+    /** The same scenarios in German: the Kotlin engine has to write the Swift engine's German, byte for
+     *  byte (words, quotes „…“, decimal comma), and let the same insights through the German gate. */
+    @Test
+    fun engineOutputMatchesTheStoredGermanVectors() = assertEngineMatchesStoredVectors(InsightLanguage.DE)
+
+    /** The German files are real German runs: same insights as the English files, other words. */
+    @Test
+    fun germanVectorsDifferFromEnglishInWordsOnly() {
+        var compared = 0
+        for (file in inputs()) {
+            val en = stored(file, InsightLanguage.EN)
+            val de = stored(file, InsightLanguage.DE)
+            assertEquals(en.size, de.size, "${file.name}: German and English hold a different number of insights")
+            for ((a, b) in en.zip(de)) {
+                // Lines 4 and 5 are the headline and the detail; everything else has to be equal.
+                assertEquals(a.filterIndexed { i, _ -> i != 4 && i != 5 }, b.filterIndexed { i, _ -> i != 4 && i != 5 })
+                assertTrue(a[4] != b[4], "${file.name}: German headline equals the English one (${a[4]})")
+                compared += 1
+            }
+        }
+        assertTrue(compared > 0, "no insight compared")
+    }
+
+    /** German writes the same number with a decimal comma, rounded the same way. */
+    @Test
+    fun oneDecimalFormat_inGerman_matchesSwiftOnExactTies() {
+        InsightLanguage.withLanguage(InsightLanguage.DE) {
+            assertEquals("5,2", TrendsEngine.format(5.25))
+            assertEquals("5,8", TrendsEngine.format(5.75))
+            assertEquals("0,2", TrendsEngine.format(0.25))
+            assertEquals("4,0", TrendsEngine.format(4.0))
+            assertEquals("10,0", TrendsEngine.format(9.96))
         }
     }
 }

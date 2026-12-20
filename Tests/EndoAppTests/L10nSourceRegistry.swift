@@ -81,7 +81,32 @@ enum L10nSourceRegistry {
                 + "app does NOT do. `L10nCatalogTests` pins which entries may carry that mark.",
             extract: extractStringCatalog
         ),
+        L10nSource(
+            pathPattern: androidGermanStrings,
+            role: .copy,
+            reason: "The Android app's German strings (issue #52): every value is copy. Format specifiers are "
+                + "replaced by a digit before the scan. Keys starting with `legal_` are skipped: a disclaimer has "
+                + "to name what the app does NOT do. The Android `StringResourcesTest` pins which keys may use "
+                + "that prefix.",
+            extract: extractAndroidGermanStrings
+        ),
+        L10nSource(
+            pathPattern: goldenGerman,
+            role: .copy,
+            reason: "The German insight sentences both engines have to produce (issue #52): every `headline` "
+                + "and `detail` is copy a user reads.",
+            extract: extractGoldenGerman
+        ),
     ]
+
+    /// The Android app's German string resources.
+    static let androidGermanStrings = #"android/app/src/main/res/values-de/strings\.xml"#
+
+    /// The German expectation files of the shared golden vectors.
+    static let goldenGerman = #"EndoInsights/GoldenVectors/[a-z0-9-]+\.expected\.de\.json"#
+
+    /// Keys with this prefix are legal or disclaimer texts and are not scanned.
+    static let androidLegalPrefix = "legal_"
 
     /// The iOS string catalogs: UI copy and the Info.plist usage texts.
     static let stringCatalog = #"Sources/EndoApp/Resources/(Localizable|InfoPlist|AppShortcuts)\.xcstrings"#
@@ -292,6 +317,50 @@ enum L10nSourceRegistry {
         }
     }
 
+    /// `<string name="…">` entries of an Android `strings.xml`, in file order, Android escapes undone.
+    static func androidStrings(_ url: URL) throws -> [(name: String, value: String)] {
+        guard let data = FileManager.default.contents(atPath: url.path) else {
+            throw L10nRegistryError.message("\(url.lastPathComponent) is missing at \(url.path)")
+        }
+        let reader = AndroidStringsReader()
+        let parser = XMLParser(data: data)
+        parser.delegate = reader
+        guard parser.parse(), reader.unreadable.isEmpty else {
+            throw L10nRegistryError.message("\(url.lastPathComponent): not readable by the audit "
+                + "(\(reader.unreadable.joined(separator: ", ")) \(parser.parserError?.localizedDescription ?? ""))")
+        }
+        return reader.entries
+    }
+
+    /// `%1$d` and `%2$s` become "0", so a specifier is not read as a percent claim.
+    static func withoutAndroidFormatSpecifiers(_ text: String) -> String {
+        text.replacingOccurrences(of: #"%(\d+\$)?(\.\d+)?[ds]"#, with: "0", options: .regularExpression)
+    }
+
+    private static func extractAndroidGermanStrings(_ url: URL) throws -> [L10nString] {
+        try androidStrings(url).filter { !$0.name.hasPrefix(androidLegalPrefix) }.map { entry in
+            L10nString(lang: .de, text: withoutAndroidFormatSpecifiers(entry.value),
+                       origin: "values-de/strings.xml#\(entry.name)")
+        }
+    }
+
+    private static func extractGoldenGerman(_ url: URL) throws -> [L10nString] {
+        let name = url.lastPathComponent
+        guard let data = FileManager.default.contents(atPath: url.path),
+              let object = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let insights = object["insights"] as? [[String: Any]] else {
+            throw L10nRegistryError.message("\(name) has no insights array")
+        }
+        return try insights.enumerated().flatMap { index, insight -> [L10nString] in
+            try ["headline", "detail"].map { field in
+                guard let text = insight[field] as? String else {
+                    throw L10nRegistryError.message("\(name): insight \(index) has no \(field)")
+                }
+                return L10nString(lang: .de, text: text, origin: "\(name)#insights[\(index)].\(field)")
+            }
+        }
+    }
+
     private static func extractGlossaryApproved(_ url: URL) throws -> [L10nString] {
         guard let data = FileManager.default.contents(atPath: url.path) else {
             throw L10nRegistryError.message("glossary.json is missing at \(url.path)")
@@ -312,5 +381,57 @@ enum L10nRegistryError: Error, CustomStringConvertible {
     case message(String)
     var description: String {
         switch self { case .message(let text): return text }
+    }
+}
+
+/// Reads the `<string>` entries of an Android resource file. Any other element under `<resources>`
+/// (plurals, string-array) is reported as unreadable: its text would otherwise ship unscanned.
+private final class AndroidStringsReader: NSObject, XMLParserDelegate {
+    var entries: [(name: String, value: String)] = []
+    var unreadable: [String] = []
+    private var currentName: String?
+    private var buffer = ""
+    private var depth = 0
+
+    func parser(_ parser: XMLParser, didStartElement elementName: String, namespaceURI: String?,
+                qualifiedName qName: String?, attributes attributeDict: [String: String] = [:]) {
+        depth += 1
+        guard depth == 2 else { return }
+        if elementName == "string", let name = attributeDict["name"] {
+            currentName = name
+            buffer = ""
+        } else {
+            unreadable.append("<\(elementName)>")
+        }
+    }
+
+    func parser(_ parser: XMLParser, foundCharacters string: String) {
+        if currentName != nil { buffer += string }
+    }
+
+    func parser(_ parser: XMLParser, didEndElement elementName: String, namespaceURI: String?,
+                qualifiedName qName: String?) {
+        if depth == 2, let name = currentName {
+            entries.append((name: name, value: Self.unescape(buffer)))
+            currentName = nil
+        }
+        depth -= 1
+    }
+
+    /// Undo the Android resource escapes: `\'`, `\"`, `\n`, `\\`.
+    static func unescape(_ raw: String) -> String {
+        var out = ""
+        var escaped = false
+        for character in raw {
+            if escaped {
+                out.append(character == "n" ? "\n" : character)
+                escaped = false
+            } else if character == "\\" {
+                escaped = true
+            } else {
+                out.append(character)
+            }
+        }
+        return out
     }
 }

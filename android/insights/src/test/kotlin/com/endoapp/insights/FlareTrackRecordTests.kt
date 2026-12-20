@@ -3,6 +3,8 @@
 // their past year. A pattern that mostly was NOT followed by one is withheld.
 package com.endoapp.insights
 
+import com.endoapp.insights.l10n.PolicyLanguage
+import com.endoapp.insights.l10n.forLanguage
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
@@ -186,13 +188,27 @@ class FlareTrackRecordTests {
         assertTrue((-6..0).all { warning(small, it) == null }, "A rise no larger than the earlier misses stays withheld.")
     }
 
+    /** Once per language, as the Swift case (parameterised over `InsightLanguage.en` and `.de`). In German the
+     *  sentences are checked against the German policy itself, not only through `ForbiddenTerms`. */
     @Test
     fun copy_passesTheClaimsPolicy() {
-        val sentences = listOf(FlareCopyText.definition(TrendsEngine.displayName(SymptomType.PELVIC_PAIN), 6)) +
-            listOf(0 to 0, 1 to 1, 1 to 0, 5 to 3).map { FlareCopyText.trackRecord(it.first, it.second) } +
-            listOf(FlareCopyText.largerThanMisses)
-        for (sentence in sentences) {
-            assertNull(ForbiddenTerms.violation(sentence), "in: $sentence")
+        for (language in InsightLanguage.entries) {
+            InsightLanguage.withLanguage(language) {
+                val sentences = listOf(FlareCopyText.definition(TrendsEngine.displayName(SymptomType.PELVIC_PAIN), 6)) +
+                    listOf(0 to 0, 1 to 1, 1 to 0, 5 to 3).map { FlareCopyText.trackRecord(it.first, it.second) } +
+                    listOf(FlareCopyText.largerThanMisses)
+                assertEquals(6, sentences.toSet().size, "$language: six different sentences")
+                for (sentence in sentences) {
+                    val violation =
+                        if (language == InsightLanguage.DE) ForbiddenTerms.forLanguage(PolicyLanguage.DE).violation(sentence)?.term
+                        else ForbiddenTerms.violation(sentence)
+                    assertNull(violation, "$language: '$violation' in: $sentence")
+                    assertNull(ForbiddenTerms.violation(sentence), "$language (the gate's own call): in: $sentence")
+                }
+            }
         }
+        val english = FlareCopyText.largerThanMisses
+        val german = InsightLanguage.withLanguage(InsightLanguage.DE) { FlareCopyText.largerThanMisses }
+        assertTrue(english != german, "The German run must really be German.")
     }
 }

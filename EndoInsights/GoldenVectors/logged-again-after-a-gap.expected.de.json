@@ -1,0 +1,239 @@
+{
+  "insights": [
+    {
+      "confidence": "none",
+      "detail": "Noch nicht genug Daten, um Schmerzen beim Sex in den letzten 7 Tagen zu beschreiben. Mit jedem weiteren Eintrag füllt sich das nach und nach.",
+      "headline": "Schmerzen beim Sex: noch nicht genug Daten",
+      "id": "fcdf7296-4b07-5385-94ad-05eddf290453",
+      "isInsufficiencyNotice": true,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 2,
+      "signalKey": "symptom.dyspareunia.frequency.insufficient",
+      "window": "last7"
+    },
+    {
+      "confidence": "none",
+      "detail": "Noch nicht genug Daten, um Unterleibsschmerzen in den letzten 7 Tagen zu beschreiben. Mit jedem weiteren Eintrag füllt sich das nach und nach.",
+      "headline": "Unterleibsschmerzen: noch nicht genug Daten",
+      "id": "b6c6e707-7984-5774-8c6c-4b62f55d4028",
+      "isInsufficiencyNotice": true,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 2,
+      "signalKey": "symptom.pelvicPain.frequency.insufficient",
+      "window": "last7"
+    },
+    {
+      "confidence": "low",
+      "detail": "In den letzten 30 Tagen hast du Schmerzen beim Sex an 5 von 5 Tagen mit Einträgen eingetragen.",
+      "headline": "Schmerzen beim Sex: an 5 von 5 Tagen mit Einträgen eingetragen",
+      "id": "9de2faa2-0493-5746-ad0b-3929d2796f41",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 5,
+        "first": "2025-01-01",
+        "last": "2025-01-10",
+        "sum": "5.000000"
+      },
+      "sampleSize": 5,
+      "signalKey": "symptom.dyspareunia.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "low",
+      "detail": "In den letzten 30 Tagen hast du Unterleibsschmerzen an 5 von 5 Tagen mit Einträgen eingetragen.",
+      "headline": "Unterleibsschmerzen: an 5 von 5 Tagen mit Einträgen eingetragen",
+      "id": "fb327c02-1c5e-5121-89cf-af3e9c36a7c6",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 5,
+        "first": "2025-01-01",
+        "last": "2025-01-10",
+        "sum": "5.000000"
+      },
+      "sampleSize": 5,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "low",
+      "detail": "Unterleibsschmerzen: Die eingetragene Stärke lag im Schnitt bei 4,6.",
+      "headline": "Unterleibsschmerzen: Stärke im Schnitt 4,6 in den letzten 30 Tagen",
+      "id": "9422cc53-ddfa-54cb-9e8d-0eeebb138b5d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 5,
+        "first": "2025-01-01",
+        "last": "2025-01-10",
+        "sum": "23.000000"
+      },
+      "sampleSize": 5,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last30"
+    },
+    {
+      "confidence": "low",
+      "detail": "Stimmung: Der eingetragene Durchschnitt lag bei 3,0.",
+      "headline": "Stimmung im Schnitt 3,0 in den letzten 30 Tagen",
+      "id": "ce338cf4-1663-5818-b6a2-cb9ac4d506cb",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-01-10",
+        "last": "2025-01-10",
+        "sum": "3.000000"
+      },
+      "sampleSize": 5,
+      "signalKey": "factor.mood.mean",
+      "window": "last30"
+    },
+    {
+      "confidence": "low",
+      "detail": "In den letzten 90 Tagen hast du Schmerzen beim Sex an 5 von 5 Tagen mit Einträgen eingetragen.",
+      "headline": "Schmerzen beim Sex: an 5 von 5 Tagen mit Einträgen eingetragen",
+      "id": "7f0f6fed-0bcf-5edc-b38e-fefa39ab8361",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 5,
+        "first": "2025-01-01",
+        "last": "2025-01-10",
+        "sum": "5.000000"
+      },
+      "sampleSize": 5,
+      "signalKey": "symptom.dyspareunia.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "low",
+      "detail": "In den letzten 90 Tagen hast du Unterleibsschmerzen an 5 von 5 Tagen mit Einträgen eingetragen.",
+      "headline": "Unterleibsschmerzen: an 5 von 5 Tagen mit Einträgen eingetragen",
+      "id": "09afa025-8f24-513f-ab41-9cfffc5fdbff",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 5,
+        "first": "2025-01-01",
+        "last": "2025-01-10",
+        "sum": "5.000000"
+      },
+      "sampleSize": 5,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "low",
+      "detail": "Unterleibsschmerzen: Die eingetragene Stärke lag im Schnitt bei 4,6.",
+      "headline": "Unterleibsschmerzen: Stärke im Schnitt 4,6 in den letzten 90 Tagen",
+      "id": "8aeb2442-d100-55db-b4cf-1d2b5f9ee826",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 5,
+        "first": "2025-01-01",
+        "last": "2025-01-10",
+        "sum": "23.000000"
+      },
+      "sampleSize": 5,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last90"
+    },
+    {
+      "confidence": "low",
+      "detail": "Stimmung: Der eingetragene Durchschnitt lag bei 3,0.",
+      "headline": "Stimmung im Schnitt 3,0 in den letzten 90 Tagen",
+      "id": "ece0b6a5-4401-5d90-b8cb-a311b6df67bb",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-01-10",
+        "last": "2025-01-10",
+        "sum": "3.000000"
+      },
+      "sampleSize": 5,
+      "signalKey": "factor.mood.mean",
+      "window": "last90"
+    },
+    {
+      "confidence": "low",
+      "detail": "Über alle deine Einträge hinweg hast du Schmerzen beim Sex an 5 von 5 Tagen mit Einträgen eingetragen.",
+      "headline": "Schmerzen beim Sex: an 5 von 5 Tagen mit Einträgen eingetragen",
+      "id": "e0e42658-a2f6-524c-bac9-d8034d7240b2",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 5,
+        "first": "2025-01-01",
+        "last": "2025-01-10",
+        "sum": "5.000000"
+      },
+      "sampleSize": 5,
+      "signalKey": "symptom.dyspareunia.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "low",
+      "detail": "Über alle deine Einträge hinweg hast du Unterleibsschmerzen an 5 von 5 Tagen mit Einträgen eingetragen.",
+      "headline": "Unterleibsschmerzen: an 5 von 5 Tagen mit Einträgen eingetragen",
+      "id": "d0c9fe9d-c05e-5acc-88f3-40cbe0dd521b",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 5,
+        "first": "2025-01-01",
+        "last": "2025-01-10",
+        "sum": "5.000000"
+      },
+      "sampleSize": 5,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "low",
+      "detail": "Unterleibsschmerzen: Die eingetragene Stärke lag im Schnitt bei 4,6.",
+      "headline": "Unterleibsschmerzen: Stärke im Schnitt 4,6 über alle deine Einträge hinweg",
+      "id": "69d98d51-f9f6-5dbf-a3e5-22dc4c78be50",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 5,
+        "first": "2025-01-01",
+        "last": "2025-01-10",
+        "sum": "23.000000"
+      },
+      "sampleSize": 5,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "allTime"
+    },
+    {
+      "confidence": "low",
+      "detail": "Stimmung: Der eingetragene Durchschnitt lag bei 3,0.",
+      "headline": "Stimmung im Schnitt 3,0 über alle deine Einträge hinweg",
+      "id": "319ea81a-aacf-5137-a5e2-ee579d2553e2",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-01-10",
+        "last": "2025-01-10",
+        "sum": "3.000000"
+      },
+      "sampleSize": 5,
+      "signalKey": "factor.mood.mean",
+      "window": "allTime"
+    }
+  ],
+  "name": "logged-again-after-a-gap"
+}

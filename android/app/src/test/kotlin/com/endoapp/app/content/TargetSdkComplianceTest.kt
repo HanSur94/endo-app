@@ -17,8 +17,8 @@ import java.io.File
  * `targetSdk 36` satisfies ANY Play target-API floor ≤ 36 — it is NEVER lowered to "match" a documented
  * lower floor (ASSUMED A1). The exact 2026 floor is re-verified live in Console at submission.
  *
- * NON-DEBUGGABLE RELEASE: the script currently declares NO `buildTypes { release { ... } }` block, so
- * the release build inherits AGP's default `isDebuggable = false` (compliant). This test asserts the
+ * NON-DEBUGGABLE RELEASE: the `release` build type (R8 + env-based signing, see
+ * `ReleaseSigningConfigTest`) leaves the debuggable flag at its default, false. The guard asserts the
  * script never sets `isDebuggable = true` anywhere — adding a debuggable release turns it RED.
  *
  * The scan targets `build.gradle.kts` (a DIFFERENT file), so naming the pins in this test source is

@@ -1,0 +1,556 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  German (du form). Follows l10n/README.md and l10n/glossary.json; the wording is the iOS
+  German (Sources/EndoApp/Resources/Localizable.xcstrings) wherever the English is the same.
+  Status: draft-unreviewed, like everything under l10n/. No native-speaker or legal review yet.
+  The legal_ entries reuse the iOS German, which is an unreviewed draft: NEEDS LEGAL REVIEW (issue #57).
+  The consent text and the withdraw-consent text are English only until that review.
+-->
+<resources>
+
+    <!-- App shell and consent buttons -->
+    <string name="shell_tab_log">Tagebuch</string>
+    <string name="shell_tab_insights">Einblicke</string>
+    <string name="shell_tab_explore">Entdecken</string>
+    <string name="shell_consent_grant">Ich willige ein</string>
+    <string name="shell_consent_decline">Nicht jetzt</string>
+    <string name="shell_consent_declined_note">Kein Problem. Es wurde nichts gespeichert. Du kannst jederzeit zurückkommen und einwilligen, wenn du so weit bist.</string>
+    <string name="shell_withdraw">Einwilligung widerrufen</string>
+    <string name="shell_loading">Wird geladen</string>
+
+    <!-- Tab placeholders -->
+    <string name="placeholder_log_eyebrow">Tagebuch</string>
+    <string name="placeholder_log_heading">Dein Tagebuch</string>
+    <string name="placeholder_log_body">Das tägliche Eintragen kommt mit einem der nächsten Updates.</string>
+    <string name="placeholder_insights_eyebrow">Einblicke</string>
+    <string name="placeholder_insights_heading">Deine Muster</string>
+    <string name="placeholder_insights_body">Einblicke aus deinen eigenen Daten erscheinen, sobald du ein paar Tage eingetragen hast.</string>
+    <string name="placeholder_explore_eyebrow">Entdecken</string>
+    <string name="placeholder_explore_heading">Deine Daten entdecken</string>
+    <string name="placeholder_explore_body">Diagramme und Überlagerungen für deine eingetragenen Daten kommen mit einem der nächsten Updates.</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_hero_title">Willkommen bei Endo-App</string>
+    <string name="onboarding_welcome_body">Ein ruhiger, privater Ort, um deine Blutung, deine Symptome und deinen Zyklus festzuhalten – und nach und nach deine eigenen Muster zu verstehen, in deinem eigenen Tempo.</string>
+    <string name="onboarding_privacy_link">So bleiben deine Daten privat</string>
+    <string name="onboarding_consent_heading">Wenn du so weit bist</string>
+    <string name="onboarding_consent_write_error">Beim Speichern deiner Auswahl ist etwas schiefgegangen. Bitte noch einmal tippen.</string>
+
+    <!-- Tracking vocabulary, Log home, enum labels -->
+    <string name="tracking_not_logged">Nicht eingetragen</string>
+    <string name="tracking_severity">Stärke</string>
+    <string name="tracking_severity_preset_mild">Leicht</string>
+    <string name="tracking_severity_preset_moderate">Mittel</string>
+    <string name="tracking_severity_preset_severe">Stark</string>
+    <string name="tracking_duration">Dauer</string>
+    <string name="tracking_hours">Stunden</string>
+    <string name="tracking_quality">Qualität</string>
+    <string name="tracking_intensity">Intensität</string>
+    <string name="tracking_not_marked">nicht markiert</string>
+    <string name="tracking_greeting">Wie geht es dir heute?</string>
+    <string name="tracking_check_in_cta">Check-in</string>
+    <string name="tracking_log_today_cta">Heute eintragen</string>
+    <string name="tracking_cycle_eyebrow">Dein Zyklus</string>
+    <string name="tracking_cycle_not_enough_data">Noch nicht genug Daten, um deinen Zyklus einzuschätzen.</string>
+    <string name="tracking_cycle_basis">Auf Grundlage deiner Einträge.</string>
+    <string name="tracking_log_past_day">Einen früheren Tag eintragen</string>
+    <string name="tracking_empty_title">Noch nichts eingetragen</string>
+    <string name="tracking_empty_body">Nach deinem ersten Check-in erscheinen deine eingetragenen Tage in dieser Liste.</string>
+    <string name="tracking_section_emotions">Gefühle</string>
+    <string name="tracking_emotions_footer">Du kannst so viele auswählen, wie gerade passen. Gefühle werden so eingetragen, wie sie sind – ohne Bewertung.</string>
+    <string name="tracking_symptom_pelvic_pain">Unterleibs- / Bauchschmerzen</string>
+    <string name="tracking_symptom_dysmenorrhea">Schmerzen während der Blutung</string>
+    <string name="tracking_symptom_dyspareunia">Schmerzen bei Intimität</string>
+    <string name="tracking_symptom_gi_endo_belly">Blähbauch / Übelkeit / Darm</string>
+    <string name="tracking_symptom_urinary">Beschwerden beim Wasserlassen</string>
+    <string name="tracking_symptom_fatigue">Erschöpfung</string>
+    <string name="tracking_symptom_brain_fog">Gehirnnebel</string>
+    <string name="tracking_symptom_low_mood">Gedrückte Stimmung</string>
+    <string name="tracking_symptom_headache">Kopfschmerzen</string>
+    <string name="tracking_symptom_back_leg_pain">Rücken- / Beinschmerzen</string>
+    <string name="tracking_symptom_other">Etwas anderes</string>
+    <string name="tracking_body_region_lower_abdomen_pelvis">Unterbauch / Becken</string>
+    <string name="tracking_body_region_lower_quadrant_left">Linker Unterbauch</string>
+    <string name="tracking_body_region_lower_quadrant_right">Rechter Unterbauch</string>
+    <string name="tracking_body_region_lower_back">Unterer Rücken</string>
+    <string name="tracking_body_region_hips">Hüften</string>
+    <string name="tracking_body_region_upper_thighs">Oberschenkel</string>
+    <string name="tracking_body_region_rectal_bowel">Enddarm / Darm</string>
+    <string name="tracking_body_region_bladder">Blase</string>
+    <string name="tracking_body_region_chest_diaphragm">Brustkorb / Zwerchfell</string>
+    <string name="tracking_body_region_shoulder">Schulter</string>
+    <string name="tracking_body_region_head">Kopf</string>
+    <string name="tracking_body_region_neck">Nacken</string>
+    <string name="tracking_body_region_shoulder_left">Linke Schulter</string>
+    <string name="tracking_body_region_shoulder_right">Rechte Schulter</string>
+    <string name="tracking_body_region_upper_back">Oberer Rücken</string>
+    <string name="tracking_body_region_mid_back">Mittlerer Rücken</string>
+    <string name="tracking_body_region_ribs_left">Linke Rippen</string>
+    <string name="tracking_body_region_ribs_right">Rechte Rippen</string>
+    <string name="tracking_body_region_upper_abdomen">Oberbauch / Magen</string>
+    <string name="tracking_body_region_mid_abdomen">Rund um den Nabel</string>
+    <string name="tracking_body_region_flank_left">Linke Flanke</string>
+    <string name="tracking_body_region_flank_right">Rechte Flanke</string>
+    <string name="tracking_body_region_groin_left">Linke Leiste</string>
+    <string name="tracking_body_region_groin_right">Rechte Leiste</string>
+    <string name="tracking_body_region_pelvic_floor">Beckenboden / Intimbereich</string>
+    <string name="tracking_body_region_sacrum_tailbone">Kreuzbein / Steißbein</string>
+    <string name="tracking_body_region_hip_left">Linke Hüfte</string>
+    <string name="tracking_body_region_hip_right">Rechte Hüfte</string>
+    <string name="tracking_body_region_buttock_left">Linke Gesäßhälfte</string>
+    <string name="tracking_body_region_buttock_right">Rechte Gesäßhälfte</string>
+    <string name="tracking_body_region_thigh_left">Linker Oberschenkel (vorn)</string>
+    <string name="tracking_body_region_thigh_right">Rechter Oberschenkel (vorn)</string>
+    <string name="tracking_body_region_back_thigh_left">Linker Oberschenkel (hinten)</string>
+    <string name="tracking_body_region_back_thigh_right">Rechter Oberschenkel (hinten)</string>
+    <string name="tracking_body_region_lower_leg_left">Linker Unterschenkel</string>
+    <string name="tracking_body_region_lower_leg_right">Rechter Unterschenkel</string>
+    <string name="tracking_food_tag_dairy">Milchprodukte</string>
+    <string name="tracking_food_tag_gluten_wheat">Gluten / Weizen</string>
+    <string name="tracking_food_tag_caffeine">Koffein</string>
+    <string name="tracking_food_tag_alcohol">Alkohol</string>
+    <string name="tracking_food_tag_high_sugar">Viel Zucker</string>
+    <string name="tracking_food_tag_high_fodmap">FODMAP-reich</string>
+    <string name="tracking_food_tag_red_processed_meat">Rotes / verarbeitetes Fleisch</string>
+    <string name="tracking_food_tag_large_meal">Große Mahlzeit</string>
+    <string name="tracking_food_tag_other">Etwas anderes</string>
+    <string name="tracking_activity_type_walking">Gehen</string>
+    <string name="tracking_activity_type_cardio">Cardio</string>
+    <string name="tracking_activity_type_strength">Krafttraining</string>
+    <string name="tracking_activity_type_yoga_stretching">Yoga / Dehnen</string>
+    <string name="tracking_activity_type_other">Etwas anderes</string>
+    <string name="tracking_activity_type_climbing">Klettern / Bouldern</string>
+    <string name="tracking_activity_type_running">Laufen</string>
+    <string name="tracking_activity_type_cycling">Radfahren</string>
+    <string name="tracking_activity_type_swimming">Schwimmen</string>
+    <string name="tracking_activity_type_hiking">Wandern</string>
+    <string name="tracking_activity_type_pilates">Pilates</string>
+    <string name="tracking_activity_type_pelvic_floor">Beckenbodenübungen</string>
+    <string name="tracking_activity_type_dancing">Tanzen</string>
+    <string name="tracking_activity_type_team_sports">Mannschaftssport</string>
+    <string name="tracking_activity_type_racket_sports">Schlägersport</string>
+    <string name="tracking_activity_type_martial_arts">Kampfsport</string>
+    <string name="tracking_activity_type_horse_riding">Reiten</string>
+    <string name="tracking_activity_type_winter_sports">Skifahren / Snowboarden</string>
+    <string name="tracking_activity_type_water_sports">Rudern / Paddeln</string>
+    <string name="tracking_activity_intensity_low">Niedrig</string>
+    <string name="tracking_activity_intensity_medium">Mittel</string>
+    <string name="tracking_activity_intensity_high">Hoch</string>
+    <string name="tracking_sleep_quality_poor">Schlecht</string>
+    <string name="tracking_sleep_quality_okay">Okay</string>
+    <string name="tracking_sleep_quality_good">Gut</string>
+    <string name="tracking_flow_intensity_spotting">Schmierblutung</string>
+    <string name="tracking_flow_intensity_light">Leicht</string>
+    <string name="tracking_flow_intensity_medium">Mittel</string>
+    <string name="tracking_flow_intensity_heavy">Stark</string>
+    <string name="tracking_mood_1">Sehr niedrig</string>
+    <string name="tracking_mood_2">Niedrig</string>
+    <string name="tracking_mood_3">Okay</string>
+    <string name="tracking_mood_4">Gut</string>
+    <string name="tracking_mood_5">Sehr gut</string>
+    <string name="tracking_emotion_group_heavy">Was mich belastet</string>
+    <string name="tracking_emotion_group_light">Was mir guttut</string>
+    <string name="tracking_emotion_sad">Traurig</string>
+    <string name="tracking_emotion_tearful">Den Tränen nah</string>
+    <string name="tracking_emotion_anxious">Ängstlich</string>
+    <string name="tracking_emotion_worried">Besorgt</string>
+    <string name="tracking_emotion_irritable">Reizbar</string>
+    <string name="tracking_emotion_angry">Wütend</string>
+    <string name="tracking_emotion_frustrated">Frustriert</string>
+    <string name="tracking_emotion_overwhelmed">Überfordert</string>
+    <string name="tracking_emotion_lonely">Einsam</string>
+    <string name="tracking_emotion_hopeless">Hoffnungslos</string>
+    <string name="tracking_emotion_numb">Taub / leer</string>
+    <string name="tracking_emotion_drained">Emotional erschöpft</string>
+    <string name="tracking_emotion_self_conscious">Verunsichert</string>
+    <string name="tracking_emotion_calm">Ruhig</string>
+    <string name="tracking_emotion_content">Zufrieden</string>
+    <string name="tracking_emotion_happy">Glücklich</string>
+    <string name="tracking_emotion_grateful">Dankbar</string>
+    <string name="tracking_emotion_hopeful">Hoffnungsvoll</string>
+    <string name="tracking_emotion_proud">Stolz</string>
+    <string name="tracking_emotion_energetic">Voller Energie</string>
+    <string name="tracking_emotion_connected">Verbunden / unterstützt</string>
+    <string name="tracking_emotion_relieved">Erleichtert</string>
+    <string name="tracking_severity_readout">%1$d/10</string>
+    <string name="tracking_severity_state_description">Stärke %1$d von 10</string>
+    <string name="tracking_cycle_confidence_high">hohe Verlässlichkeit</string>
+    <string name="tracking_cycle_confidence_medium">mittlere Verlässlichkeit</string>
+    <string name="tracking_cycle_confidence_low">geringe Verlässlichkeit</string>
+
+    <!-- Daily check-in -->
+    <string name="checkin_done">Fertig für heute</string>
+    <string name="checkin_cancel">Abbrechen</string>
+    <string name="checkin_same_as_yesterday">Wie gestern</string>
+    <string name="checkin_same_as_yesterday_subtitle">Übernimmt deine üblichen Medikamente, deinen Schlaf und deine Aktivität. Symptome und Blutung werden nie übernommen.</string>
+    <string name="checkin_checked_in_note">Check-in für heute erledigt.</string>
+    <string name="checkin_section_symptoms">Symptome</string>
+    <string name="checkin_section_food">Essen &amp; Trinken</string>
+    <string name="checkin_section_activity">Aktivität</string>
+    <string name="checkin_section_sleep">Schlaf</string>
+    <string name="checkin_section_medication">Medikament</string>
+    <string name="checkin_section_stress">Stress</string>
+    <string name="checkin_section_mood">Stimmung des Tages insgesamt</string>
+    <string name="checkin_section_bleeding">Blutung</string>
+    <string name="checkin_clots">Blutklümpchen</string>
+    <string name="checkin_prn">Schmerzmittel bei Bedarf</string>
+    <string name="checkin_stress_log">Stress eintragen</string>
+    <string name="checkin_stress_clear">Stress-Eintrag entfernen</string>
+    <string name="checkin_food_note_placeholder">Sonst noch etwas?</string>
+
+    <!-- Day log editor -->
+    <string name="daylog_section_symptoms">Symptome</string>
+    <string name="daylog_section_pain">Schmerzbereiche</string>
+    <string name="daylog_section_bleeding">Blutung</string>
+    <string name="daylog_section_food">Essen &amp; Trinken</string>
+    <string name="daylog_section_activity">Aktivität</string>
+    <string name="daylog_section_sleep">Schlaf</string>
+    <string name="daylog_section_medication">Medikament</string>
+    <string name="daylog_section_stress">Stress</string>
+    <string name="daylog_section_mood">Stimmung des Tages insgesamt</string>
+    <string name="daylog_section_note">Notiz</string>
+    <string name="daylog_save">Speichern</string>
+    <string name="daylog_cancel">Abbrechen</string>
+    <string name="daylog_clots">Blutklümpchen</string>
+    <string name="daylog_prn">Schmerzmittel bei Bedarf</string>
+    <string name="daylog_stress_log">Stress eintragen</string>
+    <string name="daylog_stress_clear">Stress-Eintrag entfernen</string>
+    <string name="daylog_food_note_placeholder">Sonst noch etwas?</string>
+    <string name="daylog_food_footer">Optionale Tags, um Muster in deinen eigenen Daten zu sehen – kein Kalorientagebuch.</string>
+    <string name="daylog_note_placeholder">Wie war dein Tag?</string>
+    <string name="daylog_delete_day">Diesen Tag löschen</string>
+    <string name="daylog_delete_title">Eintrag dieses Tages löschen?</string>
+    <string name="daylog_delete_body">Damit werden die für diesen Tag eingetragenen Symptome, Schmerzbereiche, die Blutung und die Notiz entfernt. Das lässt sich nicht rückgängig machen.</string>
+    <string name="daylog_delete_confirm">Löschen</string>
+    <string name="daylog_body_side">Körperseite</string>
+    <string name="daylog_front">Vorne</string>
+    <string name="daylog_back">Hinten</string>
+    <string name="daylog_all_areas">Alle Bereiche (Liste)</string>
+    <string name="daylog_pain_area">Schmerzbereich</string>
+    <string name="daylog_clear_area">Markierung entfernen</string>
+    <string name="daylog_done">Fertig</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_manage_meds">Medikamente verwalten</string>
+    <string name="settings_add_med">Medikament hinzufügen</string>
+    <string name="settings_no_meds_title">Noch keine Medikamente gespeichert.</string>
+    <string name="settings_no_meds_body">Medikamente, die du im Blick behalten möchtest, kannst du hier hinzufügen. Dann erscheinen sie jeden Tag zum Abhaken.</string>
+    <string name="settings_med_name">Name</string>
+    <string name="settings_med_note">Art oder Notiz (optional)</string>
+    <string name="settings_save">Speichern</string>
+    <string name="settings_cancel">Abbrechen</string>
+    <string name="settings_remove_med_title">Dieses Medikament entfernen?</string>
+    <string name="settings_remove_med_body">Es erscheint dann nicht mehr in deinem täglichen Check-in. Tage, an denen du es bereits eingetragen hast, bleiben unverändert.</string>
+    <string name="settings_remove">Entfernen</string>
+    <string name="settings_no_meds_in_log">Noch keine Medikamente gespeichert. Sobald du eines in den Einstellungen hinzufügst, kannst du es hier jeden Tag eintragen.</string>
+    <string name="settings_cycle_off">Zyklus-Tracking ist aus</string>
+    <string name="settings_cycle_off_footer">Das kannst du einschalten, wenn du gerade keinen Zyklus hast – zum Beispiel, wenn du durchgehend hormonelle Medikamente nimmst. Endo-App zeigt dann keine Zyklusschätzung mehr an, und du kannst Symptome und Blutung weiter wie gewohnt eintragen.</string>
+    <string name="settings_privacy">Datenschutz</string>
+
+    <!-- Withdraw-consent dialog -->
+    <string name="withdraw_title">Einwilligung widerrufen?</string>
+    <string name="withdraw_keep">Einwilligung behalten</string>
+
+    <!-- Reminders -->
+    <string name="reminder_reminders">Erinnerungen</string>
+    <string name="reminder_daily_reminders">Tägliche Erinnerungen</string>
+    <string name="reminder_reminder_time">Erinnerungszeit</string>
+    <string name="reminder_add_a_time">Uhrzeit hinzufügen</string>
+    <string name="reminder_save_time">Speichern</string>
+    <string name="reminder_quiet_hours">Ruhezeit</string>
+    <string name="reminder_quiet_hours_from">Beginn der Ruhezeit</string>
+    <string name="reminder_quiet_hours_until">Ende der Ruhezeit</string>
+    <string name="reminder_reminders_on_footer">Erinnerungen sind an. Eine sanfte Erinnerung an deinen Check-in – deine Ruhezeit wird dabei immer eingehalten.</string>
+    <string name="reminder_reminders_off_footer">Erinnerungen sind aus. Wenn du sanft an deinen Check-in erinnert werden möchtest, kannst du sie oben einschalten – deine Ruhezeit wird dabei immer eingehalten.</string>
+    <string name="reminder_denied">Mitteilungen sind für Endo-App ausgeschaltet. Du kannst sie jederzeit in den Einstellungen einschalten.</string>
+    <string name="reminder_open_settings">Einstellungen öffnen</string>
+    <string name="reminder_notification_title">Check-in</string>
+    <string name="reminder_notification_body">Wann immer du einen Moment hast: Dein täglicher Check-in ist bereit.</string>
+    <string name="reminder_channel_name">Check-in</string>
+    <string name="reminder_channel_description">Eine sanfte tägliche Erinnerung, deinen Tag einzutragen.</string>
+    <string name="reminder_cancel">Abbrechen</string>
+
+    <!-- Health Connect -->
+    <string name="health_entry_label">Gesundheitsdaten verbinden</string>
+    <string name="health_entry_caption">Zyklus, Schlaf, Trainings und Mahlzeiten übernehmen – nur lesend, auf deinem Gerät.</string>
+    <string name="health_rationale_headline">Gesundheitsdaten verbinden</string>
+    <string name="health_rationale_read_only">Endo-App liest nur aus Health Connect. Dort wird nie etwas geändert oder hinzugefügt.</string>
+    <string name="health_rationale_private">Deine Daten bleiben auf deinem Gerät. Niemand sonst kann sie sehen.</string>
+    <string name="health_rationale_optional">Das ist freiwillig. Du kannst es überspringen und jederzeit wieder ausschalten.</string>
+    <string name="health_rationale_what_it_reads">So lassen sich dein Zyklus, dein Schlaf, deine Trainings und deine Tage mit Mahlzeiten übernehmen, damit du sie nicht doppelt einträgst.</string>
+    <string name="health_continue">Weiter</string>
+    <string name="health_not_now">Nicht jetzt</string>
+    <string name="health_import_in_progress">Deine Daten werden übernommen …</string>
+    <string name="health_window_label_history">Dein gesamter Verlauf wird aus Health Connect übernommen.</string>
+    <string name="health_window_label_30_day">Die letzten 30 Tage werden aus Health Connect übernommen.</string>
+    <string name="health_import_done">Verbunden. Importierte Daten sind mit „aus Health Connect“ gekennzeichnet.</string>
+    <string name="health_import_empty">Noch nichts zu übernehmen. Sobald eine App Zyklus, Schlaf, Trainings oder Mahlzeiten in Health Connect schreibt, kann es hier erscheinen.</string>
+    <string name="health_per_permission_status">Schlaf: verbunden · Ernährung: nicht verbunden</string>
+    <string name="health_refresh">Aus Health Connect aktualisieren</string>
+    <string name="health_provenance_badge">aus Health Connect</string>
+    <string name="health_denied_banner">Es wurden keine Daten verbunden. Das Eintragen von Hand funktioniert genauso wie bisher.</string>
+    <string name="health_denied_reopen_hint">Du kannst Gesundheitsdaten jederzeit in den Einstellungen verbinden.</string>
+    <string name="health_unavailable_not_installed">Health Connect ist auf diesem Gerät noch nicht vorhanden. Du kannst es über Google Play hinzufügen oder weiter von Hand eintragen.</string>
+    <string name="health_get_on_play">Health Connect bei Google Play holen</string>
+    <string name="health_unavailable_stale">Health Connect braucht ein Update. Du kannst es über Google Play aktualisieren oder weiter von Hand eintragen.</string>
+    <string name="health_update_on_play">Bei Google Play aktualisieren</string>
+    <string name="health_unavailable_impossible">Health Connect ist auf diesem Gerät nicht verfügbar. Das Eintragen von Hand funktioniert genauso wie bisher.</string>
+
+    <!-- Charts -->
+    <string name="charts_not_logged">Nicht eingetragen</string>
+    <string name="charts_severity">Stärke</string>
+    <string name="charts_of_ten_unit">von 10</string>
+
+    <!-- Insights -->
+    <string name="insights_subtitle">Muster in deinen eigenen Daten, die sich mit der Zeit zeigen.</string>
+    <string name="insights_section_flare">Hinweis auf einen möglichen Schub</string>
+    <string name="insights_section_trends">Verlauf</string>
+    <string name="insights_section_cycle_phase">Zyklusphase</string>
+    <string name="insights_section_associations">Mögliche Zusammenhänge</string>
+    <string name="insights_section_recommendations">Anregungen</string>
+    <string name="insights_confidence_low">Niedrig – möglicher Zusammenhang</string>
+    <string name="insights_confidence_medium">Mittel – möglicher Zusammenhang</string>
+    <string name="insights_confidence_high">Hoch – möglicher Zusammenhang</string>
+    <string name="insights_confidence_info_title">Was bedeutet diese Angabe?</string>
+    <string name="insights_confidence_info_body">Diese Angaben beschreiben, auf wie vielen deiner eigenen Einträge ein Muster beruht. Mehr eingetragene Tage ergeben eine festere Angabe. Es ist eine Orientierung in einfachen Worten für das Gespräch mit deinem Behandlungsteam, keine genaue Zahl.</string>
+    <string name="insights_basis_note">Auf Grundlage deiner Einträge.</string>
+    <string name="insights_window_last7">letzte 7 Tage</string>
+    <string name="insights_window_last30">letzte 30 Tage</string>
+    <string name="insights_window_last90">letzte 90 Tage</string>
+    <string name="insights_window_all_time">gesamte Zeit</string>
+    <string name="insights_direction_up">Verlauf steigend</string>
+    <string name="insights_direction_down">Verlauf fallend</string>
+    <string name="insights_direction_steady">gleichbleibend</string>
+    <string name="insights_dismiss_action">Das passt nicht</string>
+    <string name="insights_dismiss_confirmation">Danke – das zeigen wir nicht mehr an.</string>
+    <string name="insights_updating">Wird aktualisiert …</string>
+    <string name="insights_empty_heading">Einfach weiter eintragen – Einblicke erscheinen, sobald genug Daten da sind.</string>
+    <string name="insights_empty_body">Je mehr Tage du einträgst, desto mehr Muster kann Endo-App aus deinen eigenen Daten zeigen.</string>
+    <string name="insights_sparse_title">Noch nicht genug Daten.</string>
+    <string name="insights_sparse_subtitle">Mit jedem weiteren Eintrag füllt sich das nach und nach.</string>
+    <string name="insights_stat_total_label">gezeigte Muster</string>
+    <string name="insights_stat_kinds_label">Arten von Einblicken</string>
+    <string name="insights_seen_across">An %1$d eingetragenen Tagen zu sehen.</string>
+    <string name="insights_title">Einblicke</string>
+
+    <!-- Explore -->
+    <string name="explore_title">Entdecken</string>
+    <string name="explore_mode_lanes">Zeitachse</string>
+    <string name="explore_mode_scatter">Streudiagramm</string>
+    <string name="explore_range_30">30 Tage</string>
+    <string name="explore_range_90">90 Tage</string>
+    <string name="explore_range_180">180 Tage</string>
+    <string name="explore_cap_hint">Bis zu vier Datenreihen gleichzeitig. Ein ausgewählter Chip lässt sich per Tippen entfernen, danach kann eine neue dazukommen.</string>
+    <string name="explore_chip_remove">Datenreihe entfernen</string>
+    <string name="explore_chip_add">Zur Zeitachse hinzufügen.</string>
+    <string name="explore_empty_title">Zum Anfangen eine Datenreihe wählen.</string>
+    <string name="explore_empty_body">Sobald du eine Datenreihe auswählst, erscheint sie auf der Zeitachse.</string>
+    <string name="explore_sparse_title">Noch nicht genug Daten.</string>
+    <string name="explore_sparse_body">Mit jedem weiteren Eintrag füllen sich diese Diagramme nach und nach. Nicht eingetragene Tage bleiben Lücken – eine Lücke ist ehrlich und keine Null.</string>
+    <string name="explore_event_tick">Eingetragen</string>
+    <string name="explore_scatter_soon">Das Streudiagramm kommt bald.</string>
+    <string name="explore_scatter_link">Die Tage dahinter ansehen</string>
+    <string name="explore_scatter_axis_x_label">Erster Faktor</string>
+    <string name="explore_scatter_axis_y_label">Zweiter Faktor</string>
+    <string name="explore_scatter_axis_placeholder">Faktor wählen</string>
+    <string name="explore_scatter_empty_title">Zwei Faktoren zum Vergleichen wählen.</string>
+    <string name="explore_scatter_empty_body">Für jede Achse lässt sich ein Faktor wählen. Jeder Punkt steht für einen Tag, an dem beides eingetragen wurde – Tage, an denen ein Faktor fehlt, bleiben außen vor und zählen nie als Null.</string>
+    <string name="explore_scatter_sparse_title">Noch nicht genug gemeinsame Tage.</string>
+    <string name="explore_scatter_sparse_body">Diese beiden Faktoren wurden an zu wenigen gleichen Tagen eingetragen, um sie darzustellen. Mit jedem weiteren Eintrag füllt sich das nach und nach.</string>
+    <string name="explore_scatter_caption">Grundlage: %1$d Tage, an denen beides eingetragen wurde.</string>
+    <string name="explore_scatter_summary">%1$s im Vergleich mit %2$s, %3$d Tage, an denen beides eingetragen wurde.</string>
+    <string name="explore_scatter_cell_days">%1$d Tage</string>
+    <string name="explore_event_lane_summary">%1$s – an %2$d Tagen eingetragen</string>
+
+    <!-- Encrypted export and import -->
+    <string name="export_section_header">Deine Daten</string>
+    <string name="export_export_label">Meine Daten exportieren</string>
+    <string name="export_import_label">Daten importieren</string>
+    <string name="export_choose_passphrase">Passphrase wählen</string>
+    <string name="export_confirm_passphrase">Passphrase bestätigen</string>
+    <string name="export_enter_passphrase">Passphrase eingeben</string>
+    <string name="export_passphrase_mismatch">Die beiden Passphrasen stimmen nicht überein.</string>
+    <string name="export_cannot_recover">Deine Passphrase lässt sich nicht wiederherstellen. Geht sie verloren, kann diese Datei nicht mehr geöffnet werden – bitte bewahre sie an einem sicheren Ort auf.</string>
+    <string name="export_export_in_progress">Sicherung wird vorbereitet …</string>
+    <string name="export_import_in_progress">Datei wird geöffnet …</string>
+    <string name="export_export_success">Deine Sicherung ist fertig.</string>
+    <string name="export_import_success">Deine Daten wurden importiert.</string>
+    <string name="export_read_back_failed">Die Datei konnte nicht überprüft werden. Es wurde nichts gespeichert.</string>
+    <string name="export_not_an_export">Das sieht nicht nach einem Endo-Export aus.</string>
+    <string name="export_wrong_passphrase">Die Passphrase passt nicht.</string>
+    <string name="export_unsupported">Dieser Export stammt von einer neueren Version der App.</string>
+
+    <!-- Clinician report -->
+    <string name="report_settings_entry_label">Bericht exportieren</string>
+    <string name="report_settings_entry_footer">Eine PDF-Zusammenfassung eines Zeitraums, die du mit deinem Behandlungsteam teilen kannst. Sie entsteht auf deinem Gerät und verlässt es nur, wenn du sie teilst.</string>
+    <string name="report_builder_title">Bericht exportieren</string>
+    <string name="report_generate_cta">PDF erstellen</string>
+    <string name="report_preset_last30">Letzte 30 Tage</string>
+    <string name="report_preset_last90">Letzte 90 Tage</string>
+    <string name="report_preset_custom">Individuell</string>
+    <string name="report_range_from_label">Von</string>
+    <string name="report_range_to_label">Bis</string>
+    <string name="report_share_action">Teilen</string>
+    <string name="report_empty_heading">Noch nichts zu berichten</string>
+    <string name="report_empty_body">Sobald in diesem Zeitraum ein paar Tage eingetragen sind, füllt sich dein Bericht. Ein größerer Zeitraum oder ein eingetragener Tag füllt ihn.</string>
+    <string name="report_generating_caption">Dein Bericht wird erstellt …</string>
+    <string name="report_error_heading">Der Bericht konnte nicht erstellt werden</string>
+    <string name="report_error_body">Beim Erstellen der PDF ist etwas schiefgegangen. Bitte noch einmal probieren.</string>
+    <string name="report_error_retry">Noch einmal probieren</string>
+    <string name="report_invalid_range">Das Bis-Datum darf nicht vor dem Von-Datum liegen.</string>
+    <string name="report_pdf_title">Endo-App – Bericht zur Selbstbeobachtung</string>
+    <string name="report_section_header_title">1. Überblick</string>
+    <string name="report_section_summary_title">2. Datengrundlage</string>
+    <string name="report_section_symptoms_title">3. Symptome &amp; Schmerzen</string>
+    <string name="report_section_cycle_title">4. Zyklus &amp; Blutung</string>
+    <string name="report_section_lifestyle_title">5. Alltagsfaktoren</string>
+    <string name="report_section_insights_title">6. Muster</string>
+    <string name="report_section_legend_title">7. Quellenangaben</string>
+    <string name="report_symptoms_col_symptom">Symptom</string>
+    <string name="report_symptoms_col_range">Stärke von–bis</string>
+    <string name="report_symptoms_col_days">Anzahl Tage</string>
+    <string name="report_lifestyle_sleep">Schlaf</string>
+    <string name="report_lifestyle_activity">Aktivität</string>
+    <string name="report_lifestyle_food">Essen eingetragen</string>
+    <string name="report_lifestyle_stress">Stress</string>
+    <string name="report_lifestyle_mood">Stimmung</string>
+    <string name="report_not_logged">Nicht eingetragen</string>
+    <string name="report_food_yes">Ja</string>
+    <string name="report_source_self_reported">Selbst berichtet</string>
+    <string name="report_source_health_connect">aus Health Connect</string>
+    <string name="report_source_mixed">Gemischt</string>
+    <string name="report_legend_intro">Quellenangaben:</string>
+    <string name="report_legend_self_reported">Selbst berichtet – das hast du in Endo-App eingetragen.</string>
+    <string name="report_legend_health_connect">aus Health Connect – nur lesend aus Health Connect übernommen.</string>
+    <string name="report_legend_mixed">Gemischt – beide Quellen kommen in diesem Zeitraum vor.</string>
+    <string name="report_not_enough_data_in_range">Nicht genug Daten in diesem Zeitraum.</string>
+    <string name="report_cycle_suppressed">Zyklus-Tracking ist aus.</string>
+    <string name="report_cycle_day_prefix">Zyklustag</string>
+    <string name="report_cycle_next_window_label">Geschätztes nächstes Zeitfenster</string>
+    <string name="report_insights_sparse">Nicht genug Daten, um für diesen Zeitraum Einblicke zu zeigen.</string>
+    <string name="report_coverage_line">Eingetragene Tage in diesem Zeitraum: %1$d</string>
+    <string name="report_cycle_confidence_high">Verlässlichkeit: hoch</string>
+    <string name="report_cycle_confidence_medium">Verlässlichkeit: mittel</string>
+    <string name="report_cycle_confidence_low">Verlässlichkeit: niedrig</string>
+    <string name="report_header_meta">Erstellt am %1$s · Zeitraum: %2$s – %3$s</string>
+    <string name="report_page_number">Seite %1$d von %2$d</string>
+
+    <!-- Logged days, runs and the month calendar (iOS ProgressCopy) -->
+    <string name="progress_week_title">Deine Woche</string>
+    <string name="progress_screen_title">Dein Fortschritt</string>
+    <string name="progress_open">Alle Tage ansehen</string>
+    <string name="progress_current_streak">Tage in Folge</string>
+    <string name="progress_longest_streak">Längste Folge</string>
+    <string name="progress_total_days">Eingetragene Tage</string>
+    <string name="progress_calendar_title">Eingetragene Tage</string>
+    <string name="progress_logged">eingetragen</string>
+    <string name="progress_not_logged">nicht eingetragen</string>
+    <string name="progress_today">heute</string>
+    <string name="progress_today_open">Heute ist noch offen.</string>
+    <string name="progress_today_done">Heute ist eingetragen.</string>
+    <string name="progress_gentle_note">Ruhetage gehören dazu. Eine Folge setzt mit deinem nächsten Check-in einfach wieder ein.</string>
+    <string name="progress_avatar_title">Dein Begleiter</string>
+    <string name="progress_choose_avatar">Begleiter auswählen</string>
+    <string name="progress_new_avatar">Neuer Begleiter</string>
+    <string name="progress_streak_line_one">1 Tag in Folge</string>
+    <string name="progress_streak_line_many">%1$d Tage in Folge</string>
+    <string name="progress_total_line_one">1 Tag eingetragen</string>
+    <string name="progress_total_line_many">%1$d Tage eingetragen</string>
+    <string name="progress_previous_month">Vorheriger Monat</string>
+    <string name="progress_next_month">Nächster Monat</string>
+
+    <!-- Daily affirmation (iOS AffirmationCopy) -->
+    <string name="affirmation_eyebrow">Ein Gedanke für heute</string>
+    <string name="affirmation_show_another">Einen anderen zeigen</string>
+    <string name="affirmation_settings_toggle">Tägliche Affirmation</string>
+    <string name="affirmation_settings_footer">Zeigt jeden Tag einen kurzen, freundlichen Satz auf der Startseite.</string>
+
+    <!-- The affirmations, in the iOS order (iOS Affirmations.all) -->
+    <string name="affirmation_01">Mein Schmerz ist echt, und ich bin es auch.</string>
+    <string name="affirmation_02">Ausruhen ist eine Art, gut zu meinem Körper zu sein.</string>
+    <string name="affirmation_03">Ich darf es heute langsam angehen lassen.</string>
+    <string name="affirmation_04">Mein Wert bemisst sich nicht daran, was ich schaffe.</string>
+    <string name="affirmation_05">Ich kenne meinen Körper besser als irgendjemand sonst.</string>
+    <string name="affirmation_06">Auch meine kleinen Schritte zählen.</string>
+    <string name="affirmation_07">Es ist in Ordnung, wenn ich um Hilfe bitte.</string>
+    <string name="affirmation_08">Ich darf heute sanft mit mir sein.</string>
+    <string name="affirmation_09">Dieser Moment ist schwer, und er ist nicht alles, was ich bin.</string>
+    <string name="affirmation_10">Ich bin mehr als meine Symptome.</string>
+    <string name="affirmation_11">Meine Gefühle ergeben Sinn.</string>
+    <string name="affirmation_12">Ich tue, was ich kann, mit der Kraft, die ich habe.</string>
+    <string name="affirmation_13">Nein zu sagen ist eine Art, gut für mich da zu sein.</string>
+    <string name="affirmation_14">Ich habe Geduld mit meinem Körper, während er seinen Rhythmus findet.</string>
+    <string name="affirmation_15">Auch ein langsamer Tag ist ein Tag, den ich gelebt habe.</string>
+    <string name="affirmation_16">Ich verdiene Geborgenheit und Freundlichkeit.</string>
+    <string name="affirmation_17">Mein Körper und ich stehen auf derselben Seite.</string>
+    <string name="affirmation_18">Ich lerne Tag für Tag, was mir guttut.</string>
+    <string name="affirmation_19">Mein Heute darf anders aussehen als mein Gestern.</string>
+    <string name="affirmation_20">Ich bin damit nicht allein.</string>
+    <string name="affirmation_21">Meine Bedürfnisse sind wichtig.</string>
+    <string name="affirmation_22">Ich bemerke die guten Momente, so klein sie auch sind.</string>
+    <string name="affirmation_23">Ich vertraue darauf, dass ich spüre, wann ich Ruhe brauche.</string>
+    <string name="affirmation_24">Freundlichkeit mir selbst gegenüber ist nie verschwendet.</string>
+    <string name="affirmation_25">Ich bin stolz darauf, wie ich weitermache.</string>
+    <string name="affirmation_26">Heute höre ich meinem Körper zu.</string>
+    <string name="affirmation_27">Ich kann beides halten: das Schwere und das Hoffnungsvolle.</string>
+    <string name="affirmation_28">Jeder Check-in ist ein kleiner Akt der Fürsorge für mich selbst.</string>
+    <string name="affirmation_29">Ich bin genug, genau so, wie ich heute bin.</string>
+    <string name="affirmation_30">Einatmen, ausatmen: Das ist gerade genug für mich.</string>
+    <string name="affirmation_31">Gute Tage und schwere Tage gehören beide zu mir.</string>
+    <string name="affirmation_32">Ich erlaube mir, zu fühlen, was ich fühle.</string>
+
+    <!-- Companions (iOS AvatarCopy) -->
+    <string name="companion_picker_title">Begleiter</string>
+    <string name="companion_starter">Von Anfang an dabei</string>
+    <string name="companion_selected">ausgewählt</string>
+    <string name="companion_locked">gesperrt</string>
+    <string name="companion_intro">Hier kannst du einen Begleiter für deine Startseite aussuchen. Mit jedem eingetragenen Tag kommen weitere dazu – und wer einmal da ist, bleibt.</string>
+    <string name="companion_progress">%1$d von %2$d</string>
+    <string name="companion_requirement_total">%1$d eingetragene Tage</string>
+    <string name="companion_requirement_streak">%1$d Tage in Folge</string>
+
+    <!-- Companion names -->
+    <string name="companion_name_sheep">Schaf</string>
+    <string name="companion_name_goat">Ziege</string>
+    <string name="companion_name_chick">Küken</string>
+    <string name="companion_name_cow">Kuh</string>
+    <string name="companion_name_chicken">Huhn</string>
+    <string name="companion_name_hamster">Hamster</string>
+    <string name="companion_name_duck">Ente</string>
+    <string name="companion_name_squirrel">Eichhörnchen</string>
+    <string name="companion_name_rabbit">Kaninchen</string>
+    <string name="companion_name_pig">Schwein</string>
+    <string name="companion_name_cat">Katze</string>
+    <string name="companion_name_dog">Hund</string>
+    <string name="companion_name_deer">Rehkitz</string>
+    <string name="companion_name_horse">Pferd</string>
+    <string name="companion_name_red_panda">Roter Panda</string>
+    <string name="companion_name_donkey">Esel</string>
+    <string name="companion_name_otter">Otter</string>
+    <string name="companion_name_alpaca">Alpaka</string>
+    <string name="companion_name_hedgehog">Igel</string>
+    <string name="companion_name_capybara">Capybara</string>
+    <string name="companion_name_fox">Fuchs</string>
+    <string name="companion_name_owl">Eule</string>
+    <string name="companion_name_koala">Koala</string>
+    <string name="companion_name_unicorn">Einhorn</string>
+
+    <!-- Legal and disclaimer texts (exempt from the claims scan, pinned by tests) -->
+    <string name="legal_report_footer">Selbstbeobachtung, keine Diagnose · Endo-App</string>
+    <string name="legal_disclaimer">Endo-App ist ein informatives Werkzeug zur Selbstbeobachtung. Es ist keine medizinische Beratung und kein Medizinprodukt. Es diagnostiziert, behandelt, heilt und verhindert keine Erkrankung. Die Muster, die es zeigt, stammen aus deinen eigenen Daten und sollen dir helfen, deinen Körper zu verstehen und bessere Gespräche mit deinem Behandlungsteam zu führen – nicht, professionelle Versorgung zu ersetzen.</string>
+
+    <!-- Date patterns (java.time DateTimeFormatter) -->
+    <string name="date_pattern_month_day">d. MMM</string>
+    <string name="date_pattern_month_day_long">d. MMMM</string>
+    <string name="date_pattern_weekday_month_day">EEE, d. MMM</string>
+    <string name="date_pattern_weekday_month_day_year">EEE, d. MMM yyyy</string>
+    <string name="date_pattern_month_day_year">d. MMM yyyy</string>
+
+    <!-- Date patterns for the calendar -->
+    <string name="date_pattern_month_year">MMMM yyyy</string>
+    <string name="date_pattern_weekday_month_day_full">EEEE, d. MMMM</string>
+
+    <!-- Not shown anywhere: the language this file is in (AppStrings.languageTag) -->
+    <string name="app_language_tag">de</string>
+</resources>

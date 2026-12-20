@@ -1,0 +1,375 @@
+{
+  "insights": [
+    {
+      "confidence": "high",
+      "detail": "Unterleibsschmerzen: Stärke im Schnitt 5,1, vorher 4,0.",
+      "headline": "Was sich in den letzten 30 Tagen verändert hat",
+      "id": "ac8bc35e-6554-5579-ae19-2f2b7ff9c508",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "summary.changes",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Über 160 eingetragene Tage lag die Hälfte deiner Werte zwischen 3 und 5; der niedrigste war 3, der höchste 9.",
+      "headline": "Unterleibsschmerzen: deine übliche Stärke liegt bei etwa 4",
+      "id": "a9ddf8dd-d831-5d6e-837a-c60bbfa515d7",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 160,
+        "first": "2025-01-01",
+        "last": "2025-06-09",
+        "sum": "665.000000"
+      },
+      "sampleSize": 160,
+      "signalKey": "symptom.pelvicPain.baseline",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "In den letzten 7 Tagen hast du Unterleibsschmerzen an 7 von 7 Tagen mit Einträgen eingetragen.",
+      "headline": "Unterleibsschmerzen: an 7 von 7 Tagen mit Einträgen eingetragen",
+      "id": "856d60f6-ae79-5e86-9358-b2cfb7810a69",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-06-03",
+        "last": "2025-06-09",
+        "sum": "7.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Unterleibsschmerzen: Die eingetragene Stärke lag im Schnitt bei 7,7, höher als im Zeitraum davor.",
+      "headline": "Unterleibsschmerzen: Stärke im Schnitt 7,7 in den letzten 7 Tagen",
+      "id": "e6ae926e-97cb-5dd9-ac37-a599e4fb209d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-06-03",
+        "last": "2025-06-09",
+        "sum": "54.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Stress: Der eingetragene Durchschnitt lag bei 4,1, etwa so wie im Zeitraum davor.",
+      "headline": "Stress im Schnitt 4,1 in den letzten 7 Tagen",
+      "id": "012ad92c-f635-5e5e-bd8f-fc0fe7dcc231",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-06-09",
+        "last": "2025-06-09",
+        "sum": "4.142857"
+      },
+      "sampleSize": 7,
+      "signalKey": "factor.stress.mean",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "In den letzten 7 Tagen hast du deinen Schlaf an 5 von 7 Tagen mit Schlaf-Eintrag als schlecht bewertet.",
+      "headline": "Schlechter Schlaf an 5 von 7 Tagen mit Schlaf-Eintrag",
+      "id": "a15972a3-dbc3-5781-851a-3f922b21549a",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-06-03",
+        "last": "2025-06-09",
+        "sum": "5.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "factor.sleep.poor.frequency",
+      "window": "last7"
+    },
+    {
+      "confidence": "high",
+      "detail": "In den letzten 30 Tagen hast du Unterleibsschmerzen an 30 von 30 Tagen mit Einträgen eingetragen.",
+      "headline": "Unterleibsschmerzen: an 30 von 30 Tagen mit Einträgen eingetragen",
+      "id": "fb327c02-1c5e-5121-89cf-af3e9c36a7c6",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-05-11",
+        "last": "2025-06-09",
+        "sum": "30.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Unterleibsschmerzen: Die eingetragene Stärke lag im Schnitt bei 5,1, höher als im Zeitraum davor.",
+      "headline": "Unterleibsschmerzen: Stärke im Schnitt 5,1 in den letzten 30 Tagen",
+      "id": "9422cc53-ddfa-54cb-9e8d-0eeebb138b5d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-05-11",
+        "last": "2025-06-09",
+        "sum": "152.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Stress: Der eingetragene Durchschnitt lag bei 4,6, etwa so wie im Zeitraum davor.",
+      "headline": "Stress im Schnitt 4,6 in den letzten 30 Tagen",
+      "id": "9f44f239-6fa9-59fa-83ee-7f57172c0e98",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-06-09",
+        "last": "2025-06-09",
+        "sum": "4.600000"
+      },
+      "sampleSize": 30,
+      "signalKey": "factor.stress.mean",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "In den letzten 30 Tagen hast du deinen Schlaf an 10 von 30 Tagen mit Schlaf-Eintrag als schlecht bewertet.",
+      "headline": "Schlechter Schlaf an 10 von 30 Tagen mit Schlaf-Eintrag",
+      "id": "cb391f33-c073-5022-b770-a8e60239be5a",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-05-11",
+        "last": "2025-06-09",
+        "sum": "10.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "factor.sleep.poor.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "low",
+      "detail": "In den letzten 30 Tagen hast du an 4 von 30 Tagen mit Einträgen eine Blutung eingetragen.",
+      "headline": "Blutung an 4 von 30 Tagen eingetragen",
+      "id": "61f533ed-ca4f-5e98-8511-144d11004581",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-05-11",
+        "last": "2025-06-09",
+        "sum": "4.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "bleeding.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "In den letzten 90 Tagen hast du Unterleibsschmerzen an 90 von 90 Tagen mit Einträgen eingetragen.",
+      "headline": "Unterleibsschmerzen: an 90 von 90 Tagen mit Einträgen eingetragen",
+      "id": "09afa025-8f24-513f-ab41-9cfffc5fdbff",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-03-12",
+        "last": "2025-06-09",
+        "sum": "90.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Unterleibsschmerzen: Die eingetragene Stärke lag im Schnitt bei 4,3, etwa so wie im Zeitraum davor.",
+      "headline": "Unterleibsschmerzen: Stärke im Schnitt 4,3 in den letzten 90 Tagen",
+      "id": "8aeb2442-d100-55db-b4cf-1d2b5f9ee826",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-03-12",
+        "last": "2025-06-09",
+        "sum": "387.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Stress: Der eingetragene Durchschnitt lag bei 4,5, etwa so wie im Zeitraum davor.",
+      "headline": "Stress im Schnitt 4,5 in den letzten 90 Tagen",
+      "id": "8dd92115-653c-519a-95b1-0d5dd599f6d0",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-06-09",
+        "last": "2025-06-09",
+        "sum": "4.522222"
+      },
+      "sampleSize": 90,
+      "signalKey": "factor.stress.mean",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "In den letzten 90 Tagen hast du deinen Schlaf an 23 von 90 Tagen mit Schlaf-Eintrag als schlecht bewertet.",
+      "headline": "Schlechter Schlaf an 23 von 90 Tagen mit Schlaf-Eintrag",
+      "id": "152580f4-fcb5-5063-8db1-b723a6c31b24",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-03-12",
+        "last": "2025-06-09",
+        "sum": "23.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "factor.sleep.poor.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "medium",
+      "detail": "In den letzten 90 Tagen hast du an 12 von 90 Tagen mit Einträgen eine Blutung eingetragen.",
+      "headline": "Blutung an 12 von 90 Tagen eingetragen",
+      "id": "9367c9b4-a55f-59a1-97d4-a152cf6d2dba",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-03-12",
+        "last": "2025-06-09",
+        "sum": "12.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "bleeding.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Über alle deine Einträge hinweg hast du Unterleibsschmerzen an 160 von 160 Tagen mit Einträgen eingetragen.",
+      "headline": "Unterleibsschmerzen: an 160 von 160 Tagen mit Einträgen eingetragen",
+      "id": "d0c9fe9d-c05e-5acc-88f3-40cbe0dd521b",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 160,
+        "first": "2025-01-01",
+        "last": "2025-06-09",
+        "sum": "160.000000"
+      },
+      "sampleSize": 160,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Unterleibsschmerzen: Die eingetragene Stärke lag im Schnitt bei 4,2.",
+      "headline": "Unterleibsschmerzen: Stärke im Schnitt 4,2 über alle deine Einträge hinweg",
+      "id": "69d98d51-f9f6-5dbf-a3e5-22dc4c78be50",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 160,
+        "first": "2025-01-01",
+        "last": "2025-06-09",
+        "sum": "665.000000"
+      },
+      "sampleSize": 160,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Stress: Der eingetragene Durchschnitt lag bei 4,3.",
+      "headline": "Stress im Schnitt 4,3 über alle deine Einträge hinweg",
+      "id": "f852468d-0572-5230-8a84-4262cad95867",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-06-09",
+        "last": "2025-06-09",
+        "sum": "4.337500"
+      },
+      "sampleSize": 160,
+      "signalKey": "factor.stress.mean",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Über alle deine Einträge hinweg hast du deinen Schlaf an 36 von 160 Tagen mit Schlaf-Eintrag als schlecht bewertet.",
+      "headline": "Schlechter Schlaf an 36 von 160 Tagen mit Schlaf-Eintrag",
+      "id": "2a9962dd-b526-5160-bcc7-bcd4939df14d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 160,
+        "first": "2025-01-01",
+        "last": "2025-06-09",
+        "sum": "36.000000"
+      },
+      "sampleSize": 160,
+      "signalKey": "factor.sleep.poor.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Über alle deine Einträge hinweg hast du an 24 von 160 Tagen mit Einträgen eine Blutung eingetragen.",
+      "headline": "Blutung an 24 von 160 Tagen eingetragen",
+      "id": "ba14d494-9d08-5b52-8ca7-d657c4ad8f50",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 160,
+        "first": "2025-01-01",
+        "last": "2025-06-09",
+        "sum": "24.000000"
+      },
+      "sampleSize": 160,
+      "signalKey": "bleeding.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "low",
+      "detail": "Das ist ein Muster in deinen eigenen Daten – etwas, das du im Blick behalten und mit deinem Behandlungsteam besprechen kannst. Unterleibsschmerzen: Eine schwierigere Phase bedeutet hier zwei oder mehr Tage innerhalb einer Woche über 5 – ein Wert, den du an mindestens vier von fünf eingetragenen Tagen nicht überschritten hast. In deinen früheren Einträgen war dieses Muster noch nicht zu sehen. Wie oft danach eine schwierigere Phase folgte, lässt sich deshalb noch nicht sagen.",
+      "headline": "Dein Muster der letzten Tage ähnelt Zeiten vor schwierigeren Tagen.",
+      "id": "9bb43de7-509b-5473-a933-d704574ab2af",
+      "isInsufficiencyNotice": false,
+      "kind": "flare",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "flare.warning",
+      "window": "allTime"
+    }
+  ],
+  "name": "rising-week"
+}

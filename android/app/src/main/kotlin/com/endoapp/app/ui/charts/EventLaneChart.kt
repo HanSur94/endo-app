@@ -12,6 +12,7 @@
 // TalkBack nodes reuse the Plan-03 `ChartSemanticsOverlay` (each ≥48dp), with a "Logged" stateDescription.
 package com.endoapp.app.ui.charts
 
+import com.endoapp.app.content.DateFormats
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -35,7 +36,6 @@ import com.endoapp.app.ui.charts.ChartPrimitives.drawScrubRule
 import com.endoapp.insights.ExploreSeries
 import com.endoapp.insights.InsightPoint
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 
 /** The event lane height (22-UI-SPEC §Spacing). The interactive scrub region is padded to ≥48dp at the
@@ -43,7 +43,6 @@ import java.time.temporal.ChronoUnit
 private val EVENT_LANE_HEIGHT = 44.dp
 
 /** Month + day a11y label (matches the quantitative overlay's format) — a FORMAT, not audited copy. */
-private val EVENT_DATE_LABEL: DateTimeFormatter = DateTimeFormatter.ofPattern("MMMM d")
 
 /**
  * One event-marker lane: a name title then a Canvas drawing one tick per [occurrenceDays] entry at a
@@ -136,7 +135,7 @@ fun EventLaneChart(
                     .map { day ->
                         ChartSemanticNode(
                             testTag = "$laneTag.point.${day.toEpochDay()}",
-                            contentDescription = day.format(EVENT_DATE_LABEL),
+                            contentDescription = day.format(DateFormats.monthDayLong),
                             stateDescription = ExploreCopy.EVENT_TICK,
                             xFraction = ChronoUnit.DAYS.between(windowStart, day).toFloat() / totalDays.toFloat(),
                         )

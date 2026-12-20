@@ -25,4 +25,11 @@ object Disclaimer {
             "The patterns it surfaces come from your own data and are meant to help you understand " +
             "your body and have better conversations with your clinician — not to replace " +
             "professional care."
+
+    /**
+     * The disclaimer in the app language, for every in-app surface. The English resource is this very
+     * [text] (`DisclaimerTest` pins it). The German resource reuses the iOS German, which is an unreviewed
+     * draft and needs legal review (issue #57).
+     */
+    val localized: String get() = str(com.endoapp.app.R.string.legal_disclaimer)
 }

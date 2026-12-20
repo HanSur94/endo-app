@@ -26,6 +26,7 @@
 // medication") are per-screen strings and land in later plans; none are reintroduced here.
 package com.endoapp.app.content
 
+import com.endoapp.app.R
 import com.endoapp.app.insightsbridge.EmotionTag
 import com.endoapp.insights.ActivityIntensity
 import com.endoapp.insights.ActivityType
@@ -51,253 +52,253 @@ object TrackingCopy : AuditableCopy {
     // --- Honesty caption (the shared "not logged" seam, absence ≠ 0) ---
 
     /** The shared caption every untouched optional factor section renders — NEVER a 0. */
-    const val NOT_LOGGED = "Not logged"
+    val NOT_LOGGED: String get() = str(R.string.tracking_not_logged)
 
     // --- SeverityControl ---
 
     /** The SeverityControl label. */
-    const val SEVERITY = "Severity"
+    val SEVERITY: String get() = str(R.string.tracking_severity)
 
     /** The `N/10` severity readout (e.g. "Severity 7/10"). Pure builder; sampled in [auditableStrings]. */
-    fun severityReadout(n: Int): String = "$n/10"
+    fun severityReadout(n: Int): String = str(R.string.tracking_severity_readout, n)
 
     /** Severity preset chip — the low end (maps to 3). */
-    const val SEVERITY_PRESET_MILD = "Mild"
+    val SEVERITY_PRESET_MILD: String get() = str(R.string.tracking_severity_preset_mild)
 
     /** Severity preset chip — the middle (maps to 6). */
-    const val SEVERITY_PRESET_MODERATE = "Moderate"
+    val SEVERITY_PRESET_MODERATE: String get() = str(R.string.tracking_severity_preset_moderate)
 
     /** Severity preset chip — the high end (maps to 9). */
-    const val SEVERITY_PRESET_SEVERE = "Severe"
+    val SEVERITY_PRESET_SEVERE: String get() = str(R.string.tracking_severity_preset_severe)
 
     // --- Shared control labels (reused across the factor sections) ---
 
     /** Activity duration label. */
-    const val DURATION = "Duration"
+    val DURATION: String get() = str(R.string.tracking_duration)
 
     /** Sleep hours label. */
-    const val HOURS = "Hours"
+    val HOURS: String get() = str(R.string.tracking_hours)
 
     /** Sleep quality label. */
-    const val QUALITY = "Quality"
+    val QUALITY: String get() = str(R.string.tracking_quality)
 
     /** Activity / general intensity label. */
-    const val INTENSITY = "Intensity"
+    val INTENSITY: String get() = str(R.string.tracking_intensity)
 
     // --- BodyMap value strings (TalkBack stateDescription + summary readouts) ---
 
     /** TalkBack `stateDescription` for a marked region — "severity N of 10". Pure builder. */
-    fun severityStateDescription(n: Int): String = "severity $n of 10"
+    fun severityStateDescription(n: Int): String = str(R.string.tracking_severity_state_description, n)
 
     /** TalkBack `stateDescription` for an unmarked region. */
-    const val NOT_MARKED = "not marked"
+    val NOT_MARKED: String get() = str(R.string.tracking_not_marked)
 
     /** Marked-summary pill value — "N/10". Pure builder. */
-    fun severitySummary(n: Int): String = "$n/10"
+    fun severitySummary(n: Int): String = str(R.string.tracking_severity_readout, n)
 
     /** The unset stepper/read-out em-dash. */
-    const val UNSET_READOUT = "—"
+    val UNSET_READOUT: String get() = str(R.string.tracking_unset_readout)
 
     // --- Log-home chrome (eyebrow reuses ShellCopy.TAB_LOG — not re-declared) ---
 
     /** The Log-home serif greeting heading. */
-    const val GREETING = "How are you today?"
+    val GREETING: String get() = str(R.string.tracking_greeting)
 
     /** The prominent primary CTA — opens Daily Check-In. */
-    const val CHECK_IN_CTA = "Daily check-in"
+    val CHECK_IN_CTA: String get() = str(R.string.tracking_check_in_cta)
 
     /** The always-visible secondary CTA — opens the full Day Log editor for today (pain map + factors). */
-    const val LOG_TODAY_CTA = "Log today"
+    val LOG_TODAY_CTA: String get() = str(R.string.tracking_log_today_cta)
 
     // --- Home cycle card (iOS CycleSummaryCopy parity; off/day/window strings reuse ReportCopy) ---
 
     /** The cycle card eyebrow. */
-    const val CYCLE_EYEBROW = "Your cycle"
+    val CYCLE_EYEBROW: String get() = str(R.string.tracking_cycle_eyebrow)
 
     /** The honest sparse state — never a fabricated or 28-day default cycle. */
-    const val CYCLE_NOT_ENOUGH_DATA = "Not enough data yet to estimate your cycle."
+    val CYCLE_NOT_ENOUGH_DATA: String get() = str(R.string.tracking_cycle_not_enough_data)
 
     /** The basis note under a derived estimate. */
-    const val CYCLE_BASIS = "Based on your logs."
+    val CYCLE_BASIS: String get() = str(R.string.tracking_cycle_basis)
 
     /** A plain confidence word for the estimate (never a number or percentage). */
     fun cycleConfidenceWord(confidence: InsightConfidence): String = when (confidence) {
-        InsightConfidence.HIGH -> "strong confidence"
-        InsightConfidence.MEDIUM -> "medium confidence"
-        InsightConfidence.LOW, InsightConfidence.NONE -> "low confidence"
+        InsightConfidence.HIGH -> str(R.string.tracking_cycle_confidence_high)
+        InsightConfidence.MEDIUM -> str(R.string.tracking_cycle_confidence_medium)
+        InsightConfidence.LOW, InsightConfidence.NONE -> str(R.string.tracking_cycle_confidence_low)
     }
 
     /** The "log a past day" affordance label. */
-    const val LOG_PAST_DAY = "Log a past day"
+    val LOG_PAST_DAY: String get() = str(R.string.tracking_log_past_day)
 
     /** Honest empty-state title when no days are logged yet. */
-    const val EMPTY_TITLE = "Nothing logged yet"
+    val EMPTY_TITLE: String get() = str(R.string.tracking_empty_title)
 
     /** Honest empty-state body (dodges the imperative "start"/"use" + gendered "her" traps). */
-    const val EMPTY_BODY = "Add your first check-in and your logged days appear in this list."
+    val EMPTY_BODY: String get() = str(R.string.tracking_empty_body)
 
     // --- Enum → user-facing label vocabularies (raw values are the parity contract; labels are here) ---
 
     /** SymptomType (11) → label. `GI_ENDO_BELLY` reworded off "nausea" (⊃ "use"). */
-    val symptomLabels: Map<SymptomType, String> = mapOf(
-        SymptomType.PELVIC_PAIN to "Pelvic / abdominal pain",
-        SymptomType.DYSMENORRHEA to "Pain during bleeding",
-        SymptomType.DYSPAREUNIA to "Pain during intimacy",
-        SymptomType.GI_ENDO_BELLY to "Bloating / queasy / gut",
-        SymptomType.URINARY to "Urinary discomfort",
-        SymptomType.FATIGUE to "Fatigue",
-        SymptomType.BRAIN_FOG to "Brain fog",
-        SymptomType.LOW_MOOD to "Low mood",
-        SymptomType.HEADACHE to "Headache",
-        SymptomType.BACK_LEG_PAIN to "Back / leg pain",
-        SymptomType.OTHER to "Something else",
+    val symptomLabels: Map<SymptomType, String> get() = mapOf(
+        SymptomType.PELVIC_PAIN to str(R.string.tracking_symptom_pelvic_pain),
+        SymptomType.DYSMENORRHEA to str(R.string.tracking_symptom_dysmenorrhea),
+        SymptomType.DYSPAREUNIA to str(R.string.tracking_symptom_dyspareunia),
+        SymptomType.GI_ENDO_BELLY to str(R.string.tracking_symptom_gi_endo_belly),
+        SymptomType.URINARY to str(R.string.tracking_symptom_urinary),
+        SymptomType.FATIGUE to str(R.string.tracking_symptom_fatigue),
+        SymptomType.BRAIN_FOG to str(R.string.tracking_symptom_brain_fog),
+        SymptomType.LOW_MOOD to str(R.string.tracking_symptom_low_mood),
+        SymptomType.HEADACHE to str(R.string.tracking_symptom_headache),
+        SymptomType.BACK_LEG_PAIN to str(R.string.tracking_symptom_back_leg_pain),
+        SymptomType.OTHER to str(R.string.tracking_symptom_other),
     )
 
     /** BodyRegion (36) → label. `SHOULDER` and the `SHOULDER_LEFT`/`SHOULDER_RIGHT` pair are reworded
      *  off "shoulder" (⊃ "should"); the rest mirror the iOS `BodyRegion.plainLabel` verbatim. */
-    val bodyRegionLabels: Map<BodyRegion, String> = mapOf(
-        BodyRegion.LOWER_ABDOMEN_PELVIS to "Lower abdomen / pelvis",
-        BodyRegion.LOWER_QUADRANT_LEFT to "Lower left side",
-        BodyRegion.LOWER_QUADRANT_RIGHT to "Lower right side",
-        BodyRegion.LOWER_BACK to "Lower back",
-        BodyRegion.HIPS to "Hips",
-        BodyRegion.UPPER_THIGHS to "Upper thighs",
-        BodyRegion.RECTAL_BOWEL to "Rectal / bowel",
-        BodyRegion.BLADDER to "Bladder",
-        BodyRegion.CHEST_DIAPHRAGM to "Chest / diaphragm",
-        BodyRegion.SHOULDER to "Neck / collarbone",
-        BodyRegion.HEAD to "Head",
-        BodyRegion.NECK to "Neck",
-        BodyRegion.SHOULDER_LEFT to "Left collarbone / upper arm",
-        BodyRegion.SHOULDER_RIGHT to "Right collarbone / upper arm",
-        BodyRegion.UPPER_BACK to "Upper back",
-        BodyRegion.MID_BACK to "Mid back",
-        BodyRegion.RIBS_LEFT to "Left ribs",
-        BodyRegion.RIBS_RIGHT to "Right ribs",
-        BodyRegion.UPPER_ABDOMEN to "Upper abdomen / stomach",
-        BodyRegion.MID_ABDOMEN to "Around the navel",
-        BodyRegion.FLANK_LEFT to "Left flank",
-        BodyRegion.FLANK_RIGHT to "Right flank",
-        BodyRegion.GROIN_LEFT to "Left groin",
-        BodyRegion.GROIN_RIGHT to "Right groin",
-        BodyRegion.PELVIC_FLOOR to "Pelvic floor / genital area",
-        BodyRegion.SACRUM_TAILBONE to "Sacrum / tailbone",
-        BodyRegion.HIP_LEFT to "Left hip",
-        BodyRegion.HIP_RIGHT to "Right hip",
-        BodyRegion.BUTTOCK_LEFT to "Left buttock",
-        BodyRegion.BUTTOCK_RIGHT to "Right buttock",
-        BodyRegion.THIGH_LEFT to "Left thigh (front)",
-        BodyRegion.THIGH_RIGHT to "Right thigh (front)",
-        BodyRegion.BACK_THIGH_LEFT to "Left thigh (back)",
-        BodyRegion.BACK_THIGH_RIGHT to "Right thigh (back)",
-        BodyRegion.LOWER_LEG_LEFT to "Left lower leg",
-        BodyRegion.LOWER_LEG_RIGHT to "Right lower leg",
+    val bodyRegionLabels: Map<BodyRegion, String> get() = mapOf(
+        BodyRegion.LOWER_ABDOMEN_PELVIS to str(R.string.tracking_body_region_lower_abdomen_pelvis),
+        BodyRegion.LOWER_QUADRANT_LEFT to str(R.string.tracking_body_region_lower_quadrant_left),
+        BodyRegion.LOWER_QUADRANT_RIGHT to str(R.string.tracking_body_region_lower_quadrant_right),
+        BodyRegion.LOWER_BACK to str(R.string.tracking_body_region_lower_back),
+        BodyRegion.HIPS to str(R.string.tracking_body_region_hips),
+        BodyRegion.UPPER_THIGHS to str(R.string.tracking_body_region_upper_thighs),
+        BodyRegion.RECTAL_BOWEL to str(R.string.tracking_body_region_rectal_bowel),
+        BodyRegion.BLADDER to str(R.string.tracking_body_region_bladder),
+        BodyRegion.CHEST_DIAPHRAGM to str(R.string.tracking_body_region_chest_diaphragm),
+        BodyRegion.SHOULDER to str(R.string.tracking_body_region_shoulder),
+        BodyRegion.HEAD to str(R.string.tracking_body_region_head),
+        BodyRegion.NECK to str(R.string.tracking_body_region_neck),
+        BodyRegion.SHOULDER_LEFT to str(R.string.tracking_body_region_shoulder_left),
+        BodyRegion.SHOULDER_RIGHT to str(R.string.tracking_body_region_shoulder_right),
+        BodyRegion.UPPER_BACK to str(R.string.tracking_body_region_upper_back),
+        BodyRegion.MID_BACK to str(R.string.tracking_body_region_mid_back),
+        BodyRegion.RIBS_LEFT to str(R.string.tracking_body_region_ribs_left),
+        BodyRegion.RIBS_RIGHT to str(R.string.tracking_body_region_ribs_right),
+        BodyRegion.UPPER_ABDOMEN to str(R.string.tracking_body_region_upper_abdomen),
+        BodyRegion.MID_ABDOMEN to str(R.string.tracking_body_region_mid_abdomen),
+        BodyRegion.FLANK_LEFT to str(R.string.tracking_body_region_flank_left),
+        BodyRegion.FLANK_RIGHT to str(R.string.tracking_body_region_flank_right),
+        BodyRegion.GROIN_LEFT to str(R.string.tracking_body_region_groin_left),
+        BodyRegion.GROIN_RIGHT to str(R.string.tracking_body_region_groin_right),
+        BodyRegion.PELVIC_FLOOR to str(R.string.tracking_body_region_pelvic_floor),
+        BodyRegion.SACRUM_TAILBONE to str(R.string.tracking_body_region_sacrum_tailbone),
+        BodyRegion.HIP_LEFT to str(R.string.tracking_body_region_hip_left),
+        BodyRegion.HIP_RIGHT to str(R.string.tracking_body_region_hip_right),
+        BodyRegion.BUTTOCK_LEFT to str(R.string.tracking_body_region_buttock_left),
+        BodyRegion.BUTTOCK_RIGHT to str(R.string.tracking_body_region_buttock_right),
+        BodyRegion.THIGH_LEFT to str(R.string.tracking_body_region_thigh_left),
+        BodyRegion.THIGH_RIGHT to str(R.string.tracking_body_region_thigh_right),
+        BodyRegion.BACK_THIGH_LEFT to str(R.string.tracking_body_region_back_thigh_left),
+        BodyRegion.BACK_THIGH_RIGHT to str(R.string.tracking_body_region_back_thigh_right),
+        BodyRegion.LOWER_LEG_LEFT to str(R.string.tracking_body_region_lower_leg_left),
+        BodyRegion.LOWER_LEG_RIGHT to str(R.string.tracking_body_region_lower_leg_right),
     )
 
     /** FoodTag (9) → label. */
-    val foodTagLabels: Map<FoodTag, String> = mapOf(
-        FoodTag.DAIRY to "Dairy",
-        FoodTag.GLUTEN_WHEAT to "Gluten / wheat",
-        FoodTag.CAFFEINE to "Caffeine",
-        FoodTag.ALCOHOL to "Alcohol",
-        FoodTag.HIGH_SUGAR to "High sugar",
-        FoodTag.HIGH_FODMAP to "High FODMAP",
-        FoodTag.RED_PROCESSED_MEAT to "Red / processed meat",
-        FoodTag.LARGE_MEAL to "Large meal",
-        FoodTag.OTHER to "Something else",
+    val foodTagLabels: Map<FoodTag, String> get() = mapOf(
+        FoodTag.DAIRY to str(R.string.tracking_food_tag_dairy),
+        FoodTag.GLUTEN_WHEAT to str(R.string.tracking_food_tag_gluten_wheat),
+        FoodTag.CAFFEINE to str(R.string.tracking_food_tag_caffeine),
+        FoodTag.ALCOHOL to str(R.string.tracking_food_tag_alcohol),
+        FoodTag.HIGH_SUGAR to str(R.string.tracking_food_tag_high_sugar),
+        FoodTag.HIGH_FODMAP to str(R.string.tracking_food_tag_high_fodmap),
+        FoodTag.RED_PROCESSED_MEAT to str(R.string.tracking_food_tag_red_processed_meat),
+        FoodTag.LARGE_MEAL to str(R.string.tracking_food_tag_large_meal),
+        FoodTag.OTHER to str(R.string.tracking_food_tag_other),
     )
 
     /** ActivityType (19) → label. Pickers render these in `ActivityType.pickerOrder` ("Something else" last). */
-    val activityTypeLabels: Map<ActivityType, String> = mapOf(
-        ActivityType.WALKING to "Walking",
-        ActivityType.CARDIO to "Cardio",
-        ActivityType.STRENGTH to "Strength",
-        ActivityType.YOGA_STRETCHING to "Yoga / stretching",
-        ActivityType.OTHER to "Something else",
-        ActivityType.CLIMBING to "Climbing / bouldering",
-        ActivityType.RUNNING to "Running",
-        ActivityType.CYCLING to "Cycling",
-        ActivityType.SWIMMING to "Swimming",
-        ActivityType.HIKING to "Hiking",
-        ActivityType.PILATES to "Pilates",
-        ActivityType.PELVIC_FLOOR to "Pelvic floor exercises",
-        ActivityType.DANCING to "Dancing",
-        ActivityType.TEAM_SPORTS to "Team sports",
-        ActivityType.RACKET_SPORTS to "Racket sports",
-        ActivityType.MARTIAL_ARTS to "Martial arts",
-        ActivityType.HORSE_RIDING to "Horse riding",
-        ActivityType.WINTER_SPORTS to "Skiing / snowboarding",
-        ActivityType.WATER_SPORTS to "Rowing / paddling",
+    val activityTypeLabels: Map<ActivityType, String> get() = mapOf(
+        ActivityType.WALKING to str(R.string.tracking_activity_type_walking),
+        ActivityType.CARDIO to str(R.string.tracking_activity_type_cardio),
+        ActivityType.STRENGTH to str(R.string.tracking_activity_type_strength),
+        ActivityType.YOGA_STRETCHING to str(R.string.tracking_activity_type_yoga_stretching),
+        ActivityType.OTHER to str(R.string.tracking_activity_type_other),
+        ActivityType.CLIMBING to str(R.string.tracking_activity_type_climbing),
+        ActivityType.RUNNING to str(R.string.tracking_activity_type_running),
+        ActivityType.CYCLING to str(R.string.tracking_activity_type_cycling),
+        ActivityType.SWIMMING to str(R.string.tracking_activity_type_swimming),
+        ActivityType.HIKING to str(R.string.tracking_activity_type_hiking),
+        ActivityType.PILATES to str(R.string.tracking_activity_type_pilates),
+        ActivityType.PELVIC_FLOOR to str(R.string.tracking_activity_type_pelvic_floor),
+        ActivityType.DANCING to str(R.string.tracking_activity_type_dancing),
+        ActivityType.TEAM_SPORTS to str(R.string.tracking_activity_type_team_sports),
+        ActivityType.RACKET_SPORTS to str(R.string.tracking_activity_type_racket_sports),
+        ActivityType.MARTIAL_ARTS to str(R.string.tracking_activity_type_martial_arts),
+        ActivityType.HORSE_RIDING to str(R.string.tracking_activity_type_horse_riding),
+        ActivityType.WINTER_SPORTS to str(R.string.tracking_activity_type_winter_sports),
+        ActivityType.WATER_SPORTS to str(R.string.tracking_activity_type_water_sports),
     )
 
     /** ActivityIntensity (3) → label. */
-    val activityIntensityLabels: Map<ActivityIntensity, String> = mapOf(
-        ActivityIntensity.LOW to "Low",
-        ActivityIntensity.MEDIUM to "Medium",
-        ActivityIntensity.HIGH to "High",
+    val activityIntensityLabels: Map<ActivityIntensity, String> get() = mapOf(
+        ActivityIntensity.LOW to str(R.string.tracking_activity_intensity_low),
+        ActivityIntensity.MEDIUM to str(R.string.tracking_activity_intensity_medium),
+        ActivityIntensity.HIGH to str(R.string.tracking_activity_intensity_high),
     )
 
     /** SleepQuality (3) → label. */
-    val sleepQualityLabels: Map<SleepQuality, String> = mapOf(
-        SleepQuality.POOR to "Poor",
-        SleepQuality.OKAY to "Okay",
-        SleepQuality.GOOD to "Good",
+    val sleepQualityLabels: Map<SleepQuality, String> get() = mapOf(
+        SleepQuality.POOR to str(R.string.tracking_sleep_quality_poor),
+        SleepQuality.OKAY to str(R.string.tracking_sleep_quality_okay),
+        SleepQuality.GOOD to str(R.string.tracking_sleep_quality_good),
     )
 
     /** FlowIntensity (4) → label. */
-    val flowIntensityLabels: Map<FlowIntensity, String> = mapOf(
-        FlowIntensity.SPOTTING to "Spotting",
-        FlowIntensity.LIGHT to "Light",
-        FlowIntensity.MEDIUM to "Medium",
-        FlowIntensity.HEAVY to "Heavy",
+    val flowIntensityLabels: Map<FlowIntensity, String> get() = mapOf(
+        FlowIntensity.SPOTTING to str(R.string.tracking_flow_intensity_spotting),
+        FlowIntensity.LIGHT to str(R.string.tracking_flow_intensity_light),
+        FlowIntensity.MEDIUM to str(R.string.tracking_flow_intensity_medium),
+        FlowIntensity.HEAVY to str(R.string.tracking_flow_intensity_heavy),
     )
 
     /** Mood 1–5 scale → label (there is no real "0" mood; nil = not logged). */
-    val moodLabels: Map<Int, String> = mapOf(
-        1 to "Very low",
-        2 to "Low",
-        3 to "Okay",
-        4 to "Good",
-        5 to "Great",
+    val moodLabels: Map<Int, String> get() = mapOf(
+        1 to str(R.string.tracking_mood_1),
+        2 to str(R.string.tracking_mood_2),
+        3 to str(R.string.tracking_mood_3),
+        4 to str(R.string.tracking_mood_4),
+        5 to str(R.string.tracking_mood_5),
     )
 
     // --- Feelings (the same words as the iOS app) ---
-    const val SECTION_EMOTIONS = "Feelings"
-    const val EMOTIONS_FOOTER = "Pick as many as fit. Feelings are logged as they are, with no score."
+    val SECTION_EMOTIONS: String get() = str(R.string.tracking_section_emotions)
+    val EMOTIONS_FOOTER: String get() = str(R.string.tracking_emotions_footer)
 
-    val emotionGroupTitles: Map<EmotionTag.Group, String> = mapOf(
-        EmotionTag.Group.HEAVY to "Weighing on me",
-        EmotionTag.Group.LIGHT to "Lifting me up",
+    val emotionGroupTitles: Map<EmotionTag.Group, String> get() = mapOf(
+        EmotionTag.Group.HEAVY to str(R.string.tracking_emotion_group_heavy),
+        EmotionTag.Group.LIGHT to str(R.string.tracking_emotion_group_light),
     )
 
-    val emotionLabels: Map<EmotionTag, String> = mapOf(
-        EmotionTag.SAD to "Sad",
-        EmotionTag.TEARFUL to "Tearful",
-        EmotionTag.ANXIOUS to "Anxious",
-        EmotionTag.WORRIED to "Worried",
-        EmotionTag.IRRITABLE to "Irritable",
-        EmotionTag.ANGRY to "Angry",
-        EmotionTag.FRUSTRATED to "Frustrated",
-        EmotionTag.OVERWHELMED to "Overwhelmed",
-        EmotionTag.LONELY to "Lonely",
-        EmotionTag.HOPELESS to "Hopeless",
-        EmotionTag.NUMB to "Numb / empty",
-        EmotionTag.DRAINED to "Emotionally drained",
-        EmotionTag.SELF_CONSCIOUS to "Self-conscious",
-        EmotionTag.CALM to "Calm",
-        EmotionTag.CONTENT to "Content",
-        EmotionTag.HAPPY to "Happy",
-        EmotionTag.GRATEFUL to "Grateful",
-        EmotionTag.HOPEFUL to "Hopeful",
-        EmotionTag.PROUD to "Proud",
-        EmotionTag.ENERGETIC to "Energetic",
-        EmotionTag.CONNECTED to "Connected / supported",
+    val emotionLabels: Map<EmotionTag, String> get() = mapOf(
+        EmotionTag.SAD to str(R.string.tracking_emotion_sad),
+        EmotionTag.TEARFUL to str(R.string.tracking_emotion_tearful),
+        EmotionTag.ANXIOUS to str(R.string.tracking_emotion_anxious),
+        EmotionTag.WORRIED to str(R.string.tracking_emotion_worried),
+        EmotionTag.IRRITABLE to str(R.string.tracking_emotion_irritable),
+        EmotionTag.ANGRY to str(R.string.tracking_emotion_angry),
+        EmotionTag.FRUSTRATED to str(R.string.tracking_emotion_frustrated),
+        EmotionTag.OVERWHELMED to str(R.string.tracking_emotion_overwhelmed),
+        EmotionTag.LONELY to str(R.string.tracking_emotion_lonely),
+        EmotionTag.HOPELESS to str(R.string.tracking_emotion_hopeless),
+        EmotionTag.NUMB to str(R.string.tracking_emotion_numb),
+        EmotionTag.DRAINED to str(R.string.tracking_emotion_drained),
+        EmotionTag.SELF_CONSCIOUS to str(R.string.tracking_emotion_self_conscious),
+        EmotionTag.CALM to str(R.string.tracking_emotion_calm),
+        EmotionTag.CONTENT to str(R.string.tracking_emotion_content),
+        EmotionTag.HAPPY to str(R.string.tracking_emotion_happy),
+        EmotionTag.GRATEFUL to str(R.string.tracking_emotion_grateful),
+        EmotionTag.HOPEFUL to str(R.string.tracking_emotion_hopeful),
+        EmotionTag.PROUD to str(R.string.tracking_emotion_proud),
+        EmotionTag.ENERGETIC to str(R.string.tracking_emotion_energetic),
+        EmotionTag.CONNECTED to str(R.string.tracking_emotion_connected),
         // iOS says "Relieved"; the copy audit here scans for the claim verb "relieve" as a substring, so
         // this side uses the noun (`relief`⊅`relieve`). The stored raw is the same on both.
-        EmotionTag.RELIEVED to "A sense of relief",
+        EmotionTag.RELIEVED to str(R.string.tracking_emotion_relieved),
     )
 
-    override val auditableStrings: List<String> = buildList {
+    override val auditableStrings: List<String> get() = buildList {
         add(NOT_LOGGED)
         add(SEVERITY)
         add(SEVERITY_PRESET_MILD)

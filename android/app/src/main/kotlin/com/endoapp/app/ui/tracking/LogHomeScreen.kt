@@ -4,6 +4,23 @@
 // days arrive as a Flow off the consent-gated repository (the host never touches a DAO directly).
 package com.endoapp.app.ui.tracking
 
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.remember
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.stateDescription
+import com.endoapp.app.content.AvatarCopy
+import com.endoapp.app.content.ProgressCopy
+import com.endoapp.app.domain.Avatar
+import com.endoapp.app.domain.LoggingProgress
+import com.endoapp.app.ui.progress.AffirmationCard
+import com.endoapp.app.ui.progress.AvatarBadge
+import com.endoapp.app.ui.progress.WeekCard
+import com.endoapp.app.content.SettingsCopy
+import com.endoapp.app.content.DateFormats
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,7 +39,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -43,7 +59,6 @@ import com.endoapp.app.designsystem.bloomH2
 import com.endoapp.app.designsystem.bloomH3
 import com.endoapp.app.domain.CycleSummary
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 
 /**
  * The Log-home content. [recentDays] is the live day history (newest first) off the repository;
@@ -59,8 +74,16 @@ fun LogHomeScreen(
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
     cycleSummary: CycleSummary? = null,
+    today: LocalDate = LocalDate.now(),
+    avatar: Avatar? = null,
+    hasNewCompanion: Boolean = false,
+    showAffirmation: Boolean = false,
+    onOpenProgress: () -> Unit = {},
+    onOpenCompanions: () -> Unit = {},
 ) {
     val colors = LocalBloomColors.current
+    // Logged days and runs: derived from the same day anchors the list below shows; nothing is stored.
+    val progress = remember(recentDays, today) { LoggingProgress.of(recentDays.map { it.epochDay }, today) }
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -74,9 +97,45 @@ fun LogHomeScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.Top,
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                EyebrowLabel(ShellCopy.TAB_LOG) // "Log" — reused (ShellCopy owns it; not re-declared).
-                Text(text = TrackingCopy.GREETING, style = bloomDisplay, color = colors.ink)
+            Row(
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                // The chosen companion; opens the picker. A rose dot marks a companion that joined
+                // since the picker was last opened.
+                if (avatar != null) {
+                    val companionLabel = "${ProgressCopy.AVATAR_TITLE}: ${AvatarCopy.name(avatar)}"
+                    Box(
+                        modifier = Modifier
+                            .sizeIn(minWidth = 52.dp, minHeight = 52.dp)
+                            .clickable(onClick = onOpenCompanions)
+                            .testTag("home.avatarButton")
+                            .clearAndSetSemantics {
+                                role = Role.Button
+                                contentDescription = companionLabel
+                                if (hasNewCompanion) stateDescription = ProgressCopy.NEW_AVATAR
+                                onClick(label = ProgressCopy.CHOOSE_AVATAR) { onOpenCompanions(); true }
+                            },
+                    ) {
+                        AvatarBadge(avatar = avatar, size = 52.dp)
+                        if (hasNewCompanion) {
+                            Box(
+                                modifier = Modifier
+                                    .align(Alignment.TopEnd)
+                                    .size(12.dp)
+                                    .clip(CircleShape)
+                                    .background(colors.rose)
+                                    .border(2.dp, colors.canvas, CircleShape)
+                                    .testTag("home.avatarButton.new"),
+                            )
+                        }
+                    }
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    EyebrowLabel(ShellCopy.TAB_LOG) // "Log" — reused (ShellCopy owns it; not re-declared).
+                    Text(text = TrackingCopy.GREETING, style = bloomDisplay, color = colors.ink)
+                }
             }
             Text(
                 text = "⚙",
@@ -86,7 +145,7 @@ fun LogHomeScreen(
                     .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                     .clickable(onClick = onOpenSettings)
                     .testTag("log.settingsButton")
-                    .semantics { role = Role.Button; contentDescription = "Settings" },
+                    .semantics { role = Role.Button; contentDescription = SettingsCopy.TITLE },
             )
         }
 
@@ -99,6 +158,17 @@ fun LogHomeScreen(
             onClick = onCheckIn,
             modifier = Modifier.testTag("log.checkInCta"),
         )
+
+        // "Your week": the last seven days, the current run, and the way into the progress screen.
+        WeekCard(
+            progress = progress,
+            today = today,
+            onSelectDay = { day -> onEditDay(day.toEpochDay()) },
+            onOpenProgress = onOpenProgress,
+        )
+
+        // The daily affirmation (can be turned off in Settings).
+        if (showAffirmation) AffirmationCard(date = today)
 
         // The always-visible "Log today" entry — the full Day Log editor for today (pain map + all
         // factors) stays reachable even before anything is logged.
@@ -150,10 +220,8 @@ private fun RecentDayRow(entry: DayEntry, onEditDay: (Long) -> Unit) {
 
 /** "Fri, Oct 30" in the current year, "Fri, Oct 30, 2025" otherwise — never a raw ISO key. */
 private fun dayRowLabel(date: LocalDate): String =
-    date.format(if (date.year == LocalDate.now().year) DAY_ROW_THIS_YEAR else DAY_ROW_OTHER_YEAR)
+    date.format(if (date.year == LocalDate.now().year) DateFormats.weekdayMonthDay else DateFormats.weekdayMonthDayYear)
 
-private val DAY_ROW_THIS_YEAR: DateTimeFormatter = DateTimeFormatter.ofPattern("EEE, MMM d")
-private val DAY_ROW_OTHER_YEAR: DateTimeFormatter = DateTimeFormatter.ofPattern("EEE, MMM d, yyyy")
 
 /**
  * The rose→plum cycle card (iOS `HomeView.cycleCard` + `CycleSummaryView`). Exactly three states and
@@ -163,18 +231,18 @@ private val DAY_ROW_OTHER_YEAR: DateTimeFormatter = DateTimeFormatter.ofPattern(
 @Composable
 private fun CycleCard(summary: CycleSummary) {
     val colors = LocalBloomColors.current
-    val soft = Color.White.copy(alpha = 0.82f)
+    val soft = colors.onFill.copy(alpha = 0.82f)
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
-            .background(Brush.linearGradient(listOf(colors.rose, colors.plum)))
+            .background(Brush.linearGradient(listOf(colors.heroStart, colors.heroEnd)))
             .padding(20.dp)
             .testTag("log.cycleSummary")
             .semantics(mergeDescendants = true) {},
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        EyebrowLabel(TrackingCopy.CYCLE_EYEBROW, color = Color.White.copy(alpha = 0.85f))
+        EyebrowLabel(TrackingCopy.CYCLE_EYEBROW, color = colors.onFill.copy(alpha = 0.85f))
         when {
             summary.isSuppressed ->
                 Text(ReportCopy.CYCLE_SUPPRESSED, style = bloomBody, color = soft, modifier = Modifier.testTag("log.cycleSummary.suppressed"))
@@ -182,10 +250,10 @@ private fun CycleCard(summary: CycleSummary) {
                 Text(TrackingCopy.CYCLE_NOT_ENOUGH_DATA, style = bloomBody, color = soft, modifier = Modifier.testTag("log.cycleSummary.notEnoughData"))
             else -> {
                 summary.cycleDay?.let {
-                    Text(ReportCopy.cycleDayValue(it), style = bloomH2, color = Color.White, modifier = Modifier.testTag("log.cycleSummary.cycleDay"))
+                    Text(ReportCopy.cycleDayValue(it), style = bloomH2, color = colors.onFill, modifier = Modifier.testTag("log.cycleSummary.cycleDay"))
                 }
                 summary.nextPeriod?.let { range ->
-                    val window = "${CYCLE_RANGE_FORMAT.format(range.start)} – ${CYCLE_RANGE_FORMAT.format(range.endInclusive)}"
+                    val window = "${DateFormats.monthDay.format(range.start)} – ${DateFormats.monthDay.format(range.endInclusive)}"
                     Text("${ReportCopy.CYCLE_NEXT_WINDOW_LABEL}: $window", style = bloomBody, color = soft, modifier = Modifier.testTag("log.cycleSummary.nextWindow"))
                 }
                 Text(
@@ -198,7 +266,6 @@ private fun CycleCard(summary: CycleSummary) {
     }
 }
 
-private val CYCLE_RANGE_FORMAT: DateTimeFormatter = DateTimeFormatter.ofPattern("MMM d")
 
 /** The honest empty state shown when no days are logged yet. */
 @Composable

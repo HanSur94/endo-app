@@ -25,7 +25,11 @@ import com.endoapp.app.insightsbridge.SnapshotProjector
 import com.endoapp.insights.DaySnapshot
 import com.endoapp.insights.FlowIntensity
 import com.endoapp.insights.Insight
+import com.endoapp.insights.InsightsContext
+import com.endoapp.insights.SuppressionPeriod
 import java.time.Instant
+import java.time.ZoneId
+import java.util.UUID
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.json.Json
 
@@ -227,7 +231,7 @@ class EndoRepository(
      */
     suspend fun daySnapshots(): List<DaySnapshot> {
         checkConsented()
-        val suppressed = medicationDao.latestTreatment()?.modeRaw == "suppressed"
+        val periods = suppressionPeriodsOf(medicationDao.allTreatments(), ZoneId.systemDefault())
         return SnapshotProjector.project(
             symptoms = symptomDao.allSymptoms(),
             pain = symptomDao.allPain(),
@@ -235,9 +239,51 @@ class EndoRepository(
             factors = symptomDao.allFactors(),
             entries = dayEntryDao.all(),
             imported = symptomDao.allImported(),
-            suppressed = suppressed,
+            isSuppressed = { day -> periods.any { it.start <= day && (it.end?.let { end -> day <= end } ?: true) } },
         )
     }
+
+    /**
+     * The periods without a natural cycle, from the WHOLE history of mode changes (issue #28). Every
+     * change of the Settings switch appends a timestamped [TreatmentState]; the day a "suppressed" row
+     * starts is the first suppressed day, and the day a later row with another mode starts is the first
+     * natural day again. An open-ended last period means "still going on".
+     *
+     * A row holds an instant, so its calendar day is read in [zone] (the device zone). After a change of
+     * time zone a period boundary can therefore move by one day; the logged days themselves are stored as
+     * calendar days and never move.
+     */
+    suspend fun suppressionPeriods(zone: ZoneId = ZoneId.systemDefault()): List<SuppressionPeriod> {
+        checkConsented()
+        return suppressionPeriodsOf(medicationDao.allTreatments(), zone)
+    }
+
+    /**
+     * What one insights run needs besides the day snapshots (issues #28 and #30): the suppression periods,
+     * and the names of the saved medications (archived ones too, so an older "taken" entry keeps its name)
+     * for the per-medication cards. A medication without a usable name or id is left out; the engine then
+     * numbers it.
+     */
+    suspend fun insightsContext(zone: ZoneId = ZoneId.systemDefault()): InsightsContext {
+        checkConsented()
+        val names = medicationDao.allMedications().mapNotNull { med ->
+            val id = runCatching { UUID.fromString(med.id) }.getOrNull() ?: return@mapNotNull null
+            val name = med.name?.trim().orEmpty()
+            if (name.isEmpty()) null else id to name
+        }.toMap()
+        return InsightsContext(
+            suppression = suppressionPeriodsOf(medicationDao.allTreatments(), zone),
+            medicationNames = names,
+        )
+    }
+
+    private fun suppressionPeriodsOf(states: List<TreatmentState>, zone: ZoneId): List<SuppressionPeriod> =
+        SuppressionPeriod.periods(
+            // Oldest first, so of two changes on one day the later one decides that day.
+            states.sortedBy { it.startedAtMillis }.map { state ->
+                Instant.ofEpochMilli(state.startedAtMillis).atZone(zone).toLocalDate() to (state.modeRaw == "suppressed")
+            },
+        )
 
     /**
      * Per-field provenance for a single day (D-03 badge / report SOURCE label). Port of the iOS

@@ -19,6 +19,9 @@ android/local.properties
 android/keystore.properties
 android/**/*.jks
 android/**/*.keystore
+# Signing keys never belong in the repo, wherever they are created (docs/release/SIGNING.md)
+*.jks
+*.keystore
 
 # Release artifacts — never commit binaries
 *.apk

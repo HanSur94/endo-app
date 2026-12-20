@@ -1,7 +1,7 @@
 // EndoInsights (:insights) — regression tests for the review findings in GitHub issues #18–#22.
 //
 // The Kotlin mirror of `EndoInsights/Tests/EndoInsightsTests/DirectionAndCycleRegressionTests.swift`,
-// minus the German-copy case (the Kotlin engine is English only).
+// German cases included.
 //
 //   #18  a severity finding is worded by the SIGN of the difference ("lower" when it is lower).
 //   #19  a symptom never logged on the factor days is not worded "more often".
@@ -23,8 +23,8 @@ class DirectionAndCycleRegressionTests {
 
     private val today = Fixtures.day(0)
 
-    private fun correlations(snapshots: List<DaySnapshot>): List<Insight> =
-        CorrelationEngine.insights(from = snapshots, asOf = today)
+    private fun correlations(snapshots: List<DaySnapshot>, language: InsightLanguage = InsightLanguage.EN): List<Insight> =
+        InsightLanguage.withLanguage(language) { CorrelationEngine.insights(from = snapshots, asOf = today) }
 
     // MARK: #18 — severity copy follows the sign.
 
@@ -35,6 +35,15 @@ class DirectionAndCycleRegressionTests {
         assertTrue(insight.headline.startsWith("Lower "), insight.headline)
         assertTrue(insight.detail.contains("5 points lower"), insight.detail)
         assertFalse(insight.headline.contains("Higher") || insight.detail.contains("higher"))
+    }
+
+    @Test
+    fun beneficialSeverityFinding_german_saysNiedriger() {
+        val insight = correlations(Fixtures.beneficialAssociationFixture(), InsightLanguage.DE)
+            .first { it.signalKey == "correlation.activity.present.symptom.pelvicPain" }
+        assertTrue(insight.headline.contains("niedrigere Stärke"), insight.headline)
+        assertTrue(insight.detail.contains("5 Punkte niedriger"), insight.detail)
+        assertFalse(insight.detail.contains("höher"))
     }
 
     @Test
@@ -63,7 +72,10 @@ class DirectionAndCycleRegressionTests {
                 foodTags = listOf(FoodTag.CAFFEINE),
             )
         }
-        for (insight in correlations(days)) assertFalse(insight.detail.contains("~0 "), insight.detail)
+        for (insight in correlations(days) + correlations(days, InsightLanguage.DE)) {
+            assertFalse(insight.detail.contains("~0 "), insight.detail)
+            assertFalse(insight.detail.contains("etwa 0 "), insight.detail)
+        }
     }
 
     // MARK: #19 — "never on those days" is not "more often".
@@ -88,6 +100,11 @@ class DirectionAndCycleRegressionTests {
             .first { it.signalKey == "correlation.food.dairy.symptom.fatigue" }
         assertTrue(insight.detail.startsWith("You did not log fatigue on any of the days you logged"), insight.detail)
         assertFalse(insight.detail.contains("more often"))
+
+        val german = correlations(neverOnFactorDaysFixture(), InsightLanguage.DE)
+            .first { it.signalKey == "correlation.food.dairy.symptom.fatigue" }
+        assertTrue(german.detail.contains("an keinem Tag eingetragen"), german.detail)
+        assertFalse(german.detail.contains("öfter"))
     }
 
     /** The mirror image has no finite ratio and keeps the plain "more often". */
@@ -99,11 +116,16 @@ class DirectionAndCycleRegressionTests {
     }
 
     @Test
-    fun newCopy_passesTheHonestyGate() {
+    fun newCopy_passesTheHonestyGate_inBothLanguages() {
         for (fixture in listOf(Fixtures.beneficialAssociationFixture(), neverOnFactorDaysFixture())) {
-            val raw = correlations(fixture)
-            assertTrue(raw.isNotEmpty())
-            assertEquals(raw.size, HonestyGate.applyReleaseScan(raw, dismissed = emptySet()).size)
+            for (language in InsightLanguage.entries) {
+                InsightLanguage.withLanguage(language) {
+                    val raw = CorrelationEngine.insights(from = fixture, asOf = today)
+                    val gated = HonestyGate.applyReleaseScan(raw, dismissed = emptySet())
+                    assertTrue(raw.isNotEmpty())
+                    assertEquals(raw.size, gated.size, "The gate withheld new copy in $language.")
+                }
+            }
         }
     }
 

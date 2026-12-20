@@ -26,6 +26,7 @@ package com.endoapp.app.insights
 
 import com.endoapp.insights.DaySnapshot
 import com.endoapp.insights.Insight
+import com.endoapp.insights.InsightsContext
 import com.endoapp.insights.InsightsEngine
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -62,6 +63,10 @@ data class InsightsUiState(
  * @param scope             the app-lifetime scope the coordinator launches on.
  * @param defaultDispatcher the OFF-MAIN dispatcher the engine runs inside (default [Dispatchers.Default]).
  * @param debounceMillis    the quiet period that coalesces rapid triggers into ONE recompute (D-01).
+ * @param loadContext       read the run context: suppression periods and medication names
+ *                          (repo.insightsContext(), issues #28 and #30).
+ * @param language          the language the engine writes in right now ("en" / "de"); part of the cache
+ *                          key, so a language change recomputes (issue #52).
  */
 class InsightsCoordinator(
     private val loadSnapshots: suspend () -> List<DaySnapshot>,
@@ -72,9 +77,11 @@ class InsightsCoordinator(
     private val now: () -> LocalDate,
     private val nowMillis: () -> Long,
     private val scope: CoroutineScope,
-    private val engine: (List<DaySnapshot>, LocalDate, Set<String>) -> List<Insight> = InsightsEngine::insights,
+    private val engine: (List<DaySnapshot>, LocalDate, Set<String>, InsightsContext) -> List<Insight> = InsightsEngine::insights,
     private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default,
     private val debounceMillis: Long = 400,
+    private val loadContext: suspend () -> InsightsContext = { InsightsContext() },
+    private val language: () -> String = { "en" },
 ) {
 
     private val _state = MutableStateFlow(InsightsUiState())
@@ -133,7 +140,8 @@ class InsightsCoordinator(
     private suspend fun recompute() {
         val snapshots = loadSnapshots()
         val dismissed = loadDismissed()
-        val fingerprint = InsightFingerprint.make(snapshots, dismissed)
+        val context = loadContext()
+        val fingerprint = InsightFingerprint.make(snapshots, dismissed, context, language())
 
         // Cache HIT: inputs identical to the last recompute → skip the engine entirely (D-04).
         if (fingerprint == lastFingerprint) {
@@ -144,7 +152,7 @@ class InsightsCoordinator(
         _state.update { it.copy(isUpdating = true) }
         // OFF-MAIN (SC2 / PITFALLS): the pure engine runs on the default dispatcher — NEVER on the
         // main/Compose thread. Snapshots + dismissed are value types; nothing else crosses.
-        val result = withContext(defaultDispatcher) { engine(snapshots, now(), dismissed) }
+        val result = withContext(defaultDispatcher) { engine(snapshots, now(), dismissed, context) }
 
         // Persist is best-effort: a cache-write failure must never drop the fresh insights or crash.
         runCatching { persist(result, nowMillis(), fingerprint) }

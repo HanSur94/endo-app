@@ -120,8 +120,14 @@ object TrendsEngine {
                         kind = InsightKind.TREND,
                         window = window,
                         signalKey = "symptom.${type.raw}.frequency",
-                        headline = "$label logged on $daysPresent of $daysWithAnyLog days you tracked anything",
-                        detail = "You logged ${label.lowercase()} on $daysPresent of the $daysWithAnyLog days you tracked anything ${windowPhrase(window)}.",
+                        headline = loc(
+                            "$label logged on $daysPresent of $daysWithAnyLog days you tracked anything",
+                            "$label: an $daysPresent von $daysWithAnyLog Tagen mit Einträgen eingetragen",
+                        ),
+                        detail = loc(
+                            "You logged ${label.lowercase()} on $daysPresent of the $daysWithAnyLog days you tracked anything ${windowPhrase(window)}.",
+                            "${windowLead(window)} hast du $label an $daysPresent von $daysWithAnyLog Tagen mit Einträgen eingetragen.",
+                        ),
                         confidence = confidence(daysPresent),
                         points = frequencyPoints(recent) { snap -> snap.symptoms.any { it.type == type } },
                         sampleSize = daysWithAnyLog,
@@ -149,8 +155,14 @@ object TrendsEngine {
                         kind = InsightKind.TREND,
                         window = window,
                         signalKey = "symptom.${type.raw}.severity",
-                        headline = "$label severity averaged ${format(mean)} ${windowPhrase(window)}",
-                        detail = "Average logged ${label.lowercase()} severity was ${format(mean)}${directionPhrase(dir, window)}.",
+                        headline = loc(
+                            "$label severity averaged ${format(mean)} ${windowPhrase(window)}",
+                            "$label: Stärke im Schnitt ${format(mean)} ${windowPhrase(window)}",
+                        ),
+                        detail = loc(
+                            "Average logged ${label.lowercase()} severity was ${format(mean)}${directionPhrase(dir, window)}.",
+                            "$label: Die eingetragene Stärke lag im Schnitt bei ${format(mean)}${directionPhrase(dir, window)}.",
+                        ),
                         confidence = confidence(severities.size),
                         points = severityPoints(recent, type),
                         sampleSize = severities.size,
@@ -167,10 +179,10 @@ object TrendsEngine {
         val out = mutableListOf<Insight>()
 
         // Stress mean (null excluded).
-        scaleMeanTrend(recent, prior, window, value = { it.stress?.toDouble() }, label = "stress", signal = "factor.stress.mean", scaleRange = tenPointScaleRange)
+        scaleMeanTrend(recent, prior, window, value = { it.stress?.toDouble() }, label = loc("stress", "Stress"), signal = "factor.stress.mean", scaleRange = tenPointScaleRange)
             ?.let { out.add(it) }
         // Mood mean (null excluded).
-        scaleMeanTrend(recent, prior, window, value = { it.mood?.toDouble() }, label = "mood", signal = "factor.mood.mean", scaleRange = moodScaleRange)
+        scaleMeanTrend(recent, prior, window, value = { it.mood?.toDouble() }, label = loc("mood", "Stimmung"), signal = "factor.mood.mean", scaleRange = moodScaleRange)
             ?.let { out.add(it) }
 
         // Poor-sleep-day frequency (denominator = days sleep quality was logged).
@@ -182,8 +194,14 @@ object TrendsEngine {
                     kind = InsightKind.TREND,
                     window = window,
                     signalKey = "factor.sleep.poor.frequency",
-                    headline = "Poor sleep on $poorDays of $sleepDays logged sleep days",
-                    detail = "You rated sleep poor on $poorDays of the $sleepDays days you logged sleep ${windowPhrase(window)}.",
+                    headline = loc(
+                        "Poor sleep on $poorDays of $sleepDays logged sleep days",
+                        "Schlechter Schlaf an $poorDays von $sleepDays Tagen mit Schlaf-Eintrag",
+                    ),
+                    detail = loc(
+                        "You rated sleep poor on $poorDays of the $sleepDays days you logged sleep ${windowPhrase(window)}.",
+                        "${windowLead(window)} hast du deinen Schlaf an $poorDays von $sleepDays Tagen mit Schlaf-Eintrag als schlecht bewertet.",
+                    ),
                     confidence = confidence(sleepDays),
                     points = frequencyPoints(recent.filter { it.sleepQuality != null }) { it.sleepQuality == SleepQuality.POOR },
                     sampleSize = sleepDays,
@@ -211,8 +229,14 @@ object TrendsEngine {
             kind = InsightKind.TREND,
             window = window,
             signalKey = signal,
-            headline = "${label.replaceFirstChar { it.uppercase() }} averaged ${format(mean)} ${windowPhrase(window)}",
-            detail = "Average logged $label was ${format(mean)}${directionPhrase(dir, window)}.",
+            headline = loc(
+                "${label.replaceFirstChar { it.uppercase() }} averaged ${format(mean)} ${windowPhrase(window)}",
+                "$label im Schnitt ${format(mean)} ${windowPhrase(window)}",
+            ),
+            detail = loc(
+                "Average logged $label was ${format(mean)}${directionPhrase(dir, window)}.",
+                "$label: Der eingetragene Durchschnitt lag bei ${format(mean)}${directionPhrase(dir, window)}.",
+            ),
             confidence = confidence(readings.size),
             points = listOf(InsightPoint(date = lastDay(recent), value = mean)),
             sampleSize = readings.size,
@@ -235,8 +259,14 @@ object TrendsEngine {
                 kind = InsightKind.TREND,
                 window = window,
                 signalKey = "bleeding.frequency",
-                headline = "Bleeding logged on $bleedingDayCount of $total days",
-                detail = "You logged bleeding on $bleedingDayCount of the $total days you tracked ${windowPhrase(window)}.",
+                headline = loc(
+                    "Bleeding logged on $bleedingDayCount of $total days",
+                    "Blutung an $bleedingDayCount von $total Tagen eingetragen",
+                ),
+                detail = loc(
+                    "You logged bleeding on $bleedingDayCount of the $total days you tracked ${windowPhrase(window)}.",
+                    "${windowLead(window)} hast du an $bleedingDayCount von $total Tagen mit Einträgen eine Blutung eingetragen.",
+                ),
                 confidence = confidence(bleedingDayCount),
                 points = frequencyPoints(recent) { it.flow != null },
                 sampleSize = total,
@@ -251,8 +281,14 @@ object TrendsEngine {
             kind = InsightKind.TREND,
             window = window,
             signalKey = "$signal.insufficient",
-            headline = "$label: not enough data yet",
-            detail = "Not enough data yet to describe ${label.lowercase()} ${windowPhrase(window)} — keep logging.",
+            headline = loc(
+                "$label: not enough data yet",
+                "$label: noch nicht genug Daten",
+            ),
+            detail = loc(
+                "Not enough data yet to describe ${label.lowercase()} ${windowPhrase(window)} — keep logging.",
+                "Noch nicht genug Daten, um $label ${windowPhrase(window)} zu beschreiben. Mit jedem weiteren Eintrag füllt sich das nach und nach.",
+            ),
             confidence = InsightConfidence.NONE,
             points = emptyList(),
             sampleSize = loggedDays,
@@ -286,9 +322,9 @@ object TrendsEngine {
 
     /** Descriptive, NON-CAUSAL, present/past-tense phrasing of a direction (no "trigger/cause/will"). */
     fun directionPhrase(dir: Direction, window: TrendWindow): String = when (dir) {
-        Direction.UP -> ", higher than the prior period"
-        Direction.DOWN -> ", lower than the prior period"
-        Direction.STEADY -> ", about the same as the prior period"
+        Direction.UP -> loc(", higher than the prior period", ", höher als im Zeitraum davor")
+        Direction.DOWN -> loc(", lower than the prior period", ", niedriger als im Zeitraum davor")
+        Direction.STEADY -> loc(", about the same as the prior period", ", etwa so wie im Zeitraum davor")
         Direction.NONE -> "" // allTime / no prior window → omit direction entirely
     }
 
@@ -302,31 +338,39 @@ object TrendsEngine {
     /**
      * One decimal, written the way the Swift engine writes it (`String(format: "%.1f")`): the EXACT
      * binary value, rounded half-to-even. `String.format` on the JVM rounds half-up, so a mean of exactly
-     * 5.25 read "5.3" here and "5.2" on iOS (found by the shared golden vectors, issue #54).
+     * 5.25 read "5.3" here and "5.2" on iOS (found by the shared golden vectors, issue #54). German
+     * writes a decimal comma ([locDecimal]).
      */
-    fun format(v: Double): String =
-        if (!v.isFinite()) v.toString()
-        else java.math.BigDecimal(v).setScale(1, java.math.RoundingMode.HALF_EVEN).toPlainString()
+    fun format(v: Double): String = locDecimal(v)
 
     fun windowPhrase(window: TrendWindow): String = when (window) {
-        TrendWindow.LAST7 -> "in the last 7 days"
-        TrendWindow.LAST30 -> "in the last 30 days"
-        TrendWindow.LAST90 -> "in the last 90 days"
-        TrendWindow.ALL_TIME -> "across all your logs"
+        TrendWindow.LAST7 -> loc("in the last 7 days", "in den letzten 7 Tagen")
+        TrendWindow.LAST30 -> loc("in the last 30 days", "in den letzten 30 Tagen")
+        TrendWindow.LAST90 -> loc("in the last 90 days", "in den letzten 90 Tagen")
+        TrendWindow.ALL_TIME -> loc("across all your logs", "über alle deine Einträge hinweg")
+    }
+
+    /** The same window as the opening of a German sentence ("In den letzten 7 Tagen hast du …"). German
+     *  puts the time first so the verb can follow it; English keeps [windowPhrase] at the end. */
+    fun windowLead(window: TrendWindow): String = when (window) {
+        TrendWindow.LAST7 -> "In den letzten 7 Tagen"
+        TrendWindow.LAST30 -> "In den letzten 30 Tagen"
+        TrendWindow.LAST90 -> "In den letzten 90 Tagen"
+        TrendWindow.ALL_TIME -> "Über alle deine Einträge hinweg"
     }
 
     fun displayName(type: SymptomType): String = when (type) {
-        SymptomType.PELVIC_PAIN -> "Pelvic pain"
-        SymptomType.DYSMENORRHEA -> "Period pain"
-        SymptomType.DYSPAREUNIA -> "Painful sex"
-        SymptomType.GI_ENDO_BELLY -> "Endo belly / GI"
-        SymptomType.URINARY -> "Urinary symptoms"
-        SymptomType.FATIGUE -> "Fatigue"
-        SymptomType.BRAIN_FOG -> "Brain fog"
-        SymptomType.LOW_MOOD -> "Low mood"
-        SymptomType.HEADACHE -> "Headache"
-        SymptomType.BACK_LEG_PAIN -> "Back / leg pain"
-        SymptomType.OTHER -> "Other symptom"
+        SymptomType.PELVIC_PAIN -> loc("Pelvic pain", "Unterleibsschmerzen")
+        SymptomType.DYSMENORRHEA -> loc("Period pain", "Periodenschmerzen")
+        SymptomType.DYSPAREUNIA -> loc("Painful sex", "Schmerzen beim Sex")
+        SymptomType.GI_ENDO_BELLY -> loc("Endo belly / GI", "Endo-Bauch / Verdauung")
+        SymptomType.URINARY -> loc("Urinary symptoms", "Blasenbeschwerden")
+        SymptomType.FATIGUE -> loc("Fatigue", "Erschöpfung")
+        SymptomType.BRAIN_FOG -> loc("Brain fog", "Gehirnnebel")
+        SymptomType.LOW_MOOD -> loc("Low mood", "Gedrückte Stimmung")
+        SymptomType.HEADACHE -> loc("Headache", "Kopfschmerzen")
+        SymptomType.BACK_LEG_PAIN -> loc("Back / leg pain", "Rücken- / Beinschmerzen")
+        SymptomType.OTHER -> loc("Other symptom", "Anderes Symptom")
     }
 
     fun lastDay(snapshots: List<DaySnapshot>): LocalDate =

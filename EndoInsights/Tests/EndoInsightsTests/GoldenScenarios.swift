@@ -33,7 +33,8 @@ enum GoldenScenarios {
 
     static var all: [GoldenScenario] {
         [naturalCycleRich, firstThreeWeeks, allDaysSuppressedFlag, risingWeek, nextDayFood, medicationRegionsSleep,
-         suppressionPeriodInHistory, suppressedNowAfterNaturalCycles]
+         suppressionPeriodInHistory, suppressedNowAfterNaturalCycles,
+         loggedMoreOftenAndTwoDaysLater, recurringHarderStretches, earlyFoodPattern, loggedAgainAfterAGap]
     }
 
     // MARK: - A: a rich, regular-cycle history
@@ -288,5 +289,113 @@ enum GoldenScenarios {
             description: "200 days: five natural cycles, then suppression from day 130 that is still going on (passed as an open period); headache clearly higher on caffeine days.",
             today: Fixtures.day(199), days: days,
             suppression: [(start: Fixtures.day(130), end: nil)])
+    }
+
+    // MARK: - I to L: sentence kinds the first eight histories do not produce
+    //
+    // Added with the German files: the engine writes these sentences in two languages, and a sentence
+    // that no history produces is compared by no test. The comments say what each history is for.
+
+    /// How OFTEN something was logged (the presence findings and the two recommendation headlines about
+    /// "more often" / "less often"), a symptom that was never logged on the factor days, a difference
+    /// two days later, and activity minutes that go with a symptom.
+    static var loggedMoreOftenAndTwoDaysLater: GoldenScenario {
+        var rng = Generator(state: 909)
+        var days: [DaySnapshot] = []
+        var sugar: [Bool] = []
+        for offset in 0..<170 {
+            let gluten = rng.chance(0.35)
+            let hasSugar = rng.chance(0.3)
+            let yoga = rng.chance(0.3)
+            sugar.append(hasSugar)
+            let sugarTwoDaysAgo = offset >= 2 && sugar[offset - 2]
+            let minutes: Double? = yoga ? Double(rng.int(2, 9) * 10) : (rng.chance(0.4) ? Double(rng.int(1, 9) * 10) : nil)
+            var symptoms = [SymptomPoint(type: .headache, severity: clamp(2 + (sugarTwoDaysAgo ? 4 : 0) + rng.int(-1, 1), 0, 10))]
+            // Urinary symptoms are logged on many gluten days and on few others.
+            if rng.chance(gluten ? 0.7 : 0.1) { symptoms.append(SymptomPoint(type: .urinary, severity: rng.int(3, 6))) }
+            // GI symptoms are never logged on a yoga day.
+            if !yoga && rng.chance(0.5) { symptoms.append(SymptomPoint(type: .giEndoBelly, severity: rng.int(3, 6))) }
+            let fatigue = clamp(((minutes ?? 0) >= 60 ? 3 : ((minutes ?? 0) >= 30 ? 5 : 7)) + rng.int(-1, 1), 0, 10)
+            symptoms.append(SymptomPoint(type: .fatigue, severity: fatigue))
+            var food: [FoodTag] = [.other]
+            if gluten { food.append(.glutenWheat) }
+            if hasSugar { food.append(.highSugar) }
+            days.append(Fixtures.snapshot(
+                offset: offset, symptoms: symptoms,
+                // No cycles: bleeding on many gluten days and on few others, every day marked suppressed
+                // would remove the bleeding target, so the days are plain and the bleeding is irregular.
+                flow: rng.chance(gluten ? 0.5 : 0.06) ? .light : nil,
+                foodTags: food,
+                activityType: minutes == nil ? nil : (yoga ? .yogaStretching : .walking), activityMinutes: minutes,
+                stress: rng.int(2, 6)))
+        }
+        return GoldenScenario(
+            name: "logged-more-often-and-two-days-later",
+            description: "170 days: urinary symptoms and bleeding logged far more often on gluten days, GI symptoms never logged on yoga days, headache about 4 points higher two days after sugar, fatigue lower on days with more activity minutes.",
+            today: Fixtures.day(169), days: days)
+    }
+
+    /// The flare card with its track record: a harder stretch of ten days every 110 days (far enough
+    /// apart that the three months before the latest one are steady), the latest one began six days ago, and a food that goes with harder days was logged in the last days.
+    static var recurringHarderStretches: GoldenScenario {
+        var rng = Generator(state: 1010)
+        var days: [DaySnapshot] = []
+        for offset in 0..<400 {
+            let age = 399 - offset
+            // Stretches began 6, 116, 226 and 336 days ago and last ten days each.
+            let stretch = stride(from: 6, to: 410, by: 110).contains { start in age <= start && age > start - 10 }
+            let alcohol = rng.chance(stretch ? 0.75 : 0.1)
+            let severity = clamp((stretch ? 7 : 3) + rng.int(-1, 1), 0, 10)
+            days.append(Fixtures.snapshot(
+                offset: offset,
+                symptoms: [SymptomPoint(type: .pelvicPain, severity: severity)],
+                foodTags: alcohol ? [.alcohol, .other] : [.other],
+                stress: rng.int(2, 6)))
+        }
+        return GoldenScenario(
+            name: "recurring-harder-stretches",
+            description: "400 days of pelvic pain around 3 with ten days around 7 every 110 days; the latest such stretch began six days ago, alcohol is logged mostly in those stretches.",
+            today: Fixtures.day(399), days: days)
+    }
+
+    /// Too few days for a tested finding, enough for an early pattern: three weeks, a food on about half
+    /// of the days, pelvic pain a little higher on those days and noisy.
+    static var earlyFoodPattern: GoldenScenario { earlyFoodPattern(seed: 1123) }
+
+    static func earlyFoodPattern(seed: UInt64) -> GoldenScenario {
+        var rng = Generator(state: seed)
+        var days: [DaySnapshot] = []
+        for offset in 0..<22 {
+            let caffeine = rng.chance(0.5)
+            var symptoms = [SymptomPoint(type: .pelvicPain, severity: clamp(4 + (caffeine ? 2 : 0) + rng.int(-2, 2), 0, 10))]
+            // The same level in every week: "stayed about the same".
+            symptoms.append(SymptomPoint(type: .fatigue, severity: 4))
+            if rng.chance(0.4) { symptoms.append(SymptomPoint(type: .headache, severity: rng.int(3, 5))) }
+            days.append(Fixtures.snapshot(
+                offset: offset, symptoms: symptoms,
+                foodTags: caffeine ? [.caffeine] : [.other],
+                sleepQuality: rng.chance(0.3) ? .poor : .good))
+        }
+        return GoldenScenario(
+            name: "early-food-pattern",
+            description: "22 days logged daily: pelvic pain about 2 points higher on caffeine days, with as much noise; fatigue always 4.",
+            today: Fixtures.day(21), days: days)
+    }
+
+    /// Ten days with a gap: four logged days at the start and today. The last 7 days hold too few
+    /// logged days, and the engine says so.
+    static var loggedAgainAfterAGap: GoldenScenario {
+        let days = [0, 1, 2, 3, 9].map { offset in
+            Fixtures.snapshot(
+                offset: offset,
+                symptoms: [SymptomPoint(type: .pelvicPain, severity: 4 + offset % 2),
+                           SymptomPoint(type: .dyspareunia, severity: offset == 1 ? 5 : nil)],
+                foodTags: offset % 2 == 0 ? [.caffeine] : [],
+                mood: 3)
+        }
+        return GoldenScenario(
+            name: "logged-again-after-a-gap",
+            description: "Four logged days, a gap of five days, and today: the last 7 days hold one logged day, too few to describe.",
+            today: Fixtures.day(9), days: days)
     }
 }

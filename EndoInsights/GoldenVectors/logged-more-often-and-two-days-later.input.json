@@ -1,0 +1,3700 @@
+{
+  "days": [
+    {
+      "day": "2025-01-01",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "yogaStretching",
+      "day": "2025-01-02",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 80,
+      "activityType": "walking",
+      "day": "2025-01-03",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 70,
+      "activityType": "yogaStretching",
+      "day": "2025-01-04",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 60,
+      "activityType": "walking",
+      "day": "2025-01-05",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-06",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "urinary"
+        },
+        {
+          "severity": 5,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-07",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "urinary"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 50,
+      "activityType": "walking",
+      "day": "2025-01-08",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-09",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-10",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "yogaStretching",
+      "day": "2025-01-11",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-12",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-13",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "urinary"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 60,
+      "activityType": "yogaStretching",
+      "day": "2025-01-14",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 40,
+      "activityType": "walking",
+      "day": "2025-01-15",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-16",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 80,
+      "activityType": "walking",
+      "day": "2025-01-17",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "urinary"
+        },
+        {
+          "severity": 3,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-18",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-19",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-20",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 90,
+      "activityType": "yogaStretching",
+      "day": "2025-01-21",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-22",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "yogaStretching",
+      "day": "2025-01-23",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "urinary"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "yogaStretching",
+      "day": "2025-01-24",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-25",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 90,
+      "activityType": "yogaStretching",
+      "day": "2025-01-26",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-27",
+      "flow": "light",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 60,
+      "activityType": "walking",
+      "day": "2025-01-28",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "urinary"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-29",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 70,
+      "activityType": "walking",
+      "day": "2025-01-30",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "urinary"
+        },
+        {
+          "severity": 5,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-31",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-01",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-02",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "yogaStretching",
+      "day": "2025-02-03",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "yogaStretching",
+      "day": "2025-02-04",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-05",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "urinary"
+        },
+        {
+          "severity": 4,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-06",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "urinary"
+        },
+        {
+          "severity": 3,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 70,
+      "activityType": "yogaStretching",
+      "day": "2025-02-07",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "urinary"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-08",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "urinary"
+        },
+        {
+          "severity": 3,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "yogaStretching",
+      "day": "2025-02-09",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "urinary"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-10",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 90,
+      "activityType": "yogaStretching",
+      "day": "2025-02-11",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "urinary"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 60,
+      "activityType": "walking",
+      "day": "2025-02-12",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-13",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-14",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "urinary"
+        },
+        {
+          "severity": 3,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "yogaStretching",
+      "day": "2025-02-15",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-16",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 40,
+      "activityType": "yogaStretching",
+      "day": "2025-02-17",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-18",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "urinary"
+        },
+        {
+          "severity": 5,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "yogaStretching",
+      "day": "2025-02-19",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 50,
+      "activityType": "yogaStretching",
+      "day": "2025-02-20",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "urinary"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-21",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "urinary"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-22",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 50,
+      "activityType": "walking",
+      "day": "2025-02-23",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 80,
+      "activityType": "yogaStretching",
+      "day": "2025-02-24",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "urinary"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-25",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 60,
+      "activityType": "walking",
+      "day": "2025-02-26",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "urinary"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 10,
+      "activityType": "walking",
+      "day": "2025-02-27",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 70,
+      "activityType": "yogaStretching",
+      "day": "2025-02-28",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "urinary"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "walking",
+      "day": "2025-03-01",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "urinary"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-02",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-03",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 90,
+      "activityType": "yogaStretching",
+      "day": "2025-03-04",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-05",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "walking",
+      "day": "2025-03-06",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-07",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 70,
+      "activityType": "yogaStretching",
+      "day": "2025-03-08",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "urinary"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 60,
+      "activityType": "walking",
+      "day": "2025-03-09",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "urinary"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 70,
+      "activityType": "walking",
+      "day": "2025-03-10",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 10,
+      "activityType": "walking",
+      "day": "2025-03-11",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "yogaStretching",
+      "day": "2025-03-12",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "urinary"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "yogaStretching",
+      "day": "2025-03-13",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-14",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "urinary"
+        },
+        {
+          "severity": 6,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-15",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "urinary"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 50,
+      "activityType": "yogaStretching",
+      "day": "2025-03-16",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-17",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "urinary"
+        },
+        {
+          "severity": 3,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 80,
+      "activityType": "walking",
+      "day": "2025-03-18",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-19",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "walking",
+      "day": "2025-03-20",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "urinary"
+        },
+        {
+          "severity": 5,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 80,
+      "activityType": "walking",
+      "day": "2025-03-21",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "urinary"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "yogaStretching",
+      "day": "2025-03-22",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-23",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "yogaStretching",
+      "day": "2025-03-24",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "urinary"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-25",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 60,
+      "activityType": "yogaStretching",
+      "day": "2025-03-26",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 70,
+      "activityType": "yogaStretching",
+      "day": "2025-03-27",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 50,
+      "activityType": "yogaStretching",
+      "day": "2025-03-28",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 70,
+      "activityType": "yogaStretching",
+      "day": "2025-03-29",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 90,
+      "activityType": "walking",
+      "day": "2025-03-30",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 70,
+      "activityType": "yogaStretching",
+      "day": "2025-03-31",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 50,
+      "activityType": "walking",
+      "day": "2025-04-01",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "urinary"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-02",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "yogaStretching",
+      "day": "2025-04-03",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "urinary"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 40,
+      "activityType": "yogaStretching",
+      "day": "2025-04-04",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 50,
+      "activityType": "yogaStretching",
+      "day": "2025-04-05",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 70,
+      "activityType": "walking",
+      "day": "2025-04-06",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "urinary"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-07",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 60,
+      "activityType": "yogaStretching",
+      "day": "2025-04-08",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 70,
+      "activityType": "walking",
+      "day": "2025-04-09",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 80,
+      "activityType": "yogaStretching",
+      "day": "2025-04-10",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "urinary"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 40,
+      "activityType": "yogaStretching",
+      "day": "2025-04-11",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "urinary"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 50,
+      "activityType": "walking",
+      "day": "2025-04-12",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 80,
+      "activityType": "yogaStretching",
+      "day": "2025-04-13",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-14",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "urinary"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-15",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-16",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "urinary"
+        },
+        {
+          "severity": 5,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 90,
+      "activityType": "yogaStretching",
+      "day": "2025-04-17",
+      "flow": "light",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 90,
+      "activityType": "yogaStretching",
+      "day": "2025-04-18",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "urinary"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "walking",
+      "day": "2025-04-19",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 80,
+      "activityType": "yogaStretching",
+      "day": "2025-04-20",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-21",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-22",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 10,
+      "activityType": "walking",
+      "day": "2025-04-23",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 40,
+      "activityType": "walking",
+      "day": "2025-04-24",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "urinary"
+        },
+        {
+          "severity": 5,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 40,
+      "activityType": "walking",
+      "day": "2025-04-25",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "urinary"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-26",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 50,
+      "activityType": "yogaStretching",
+      "day": "2025-04-27",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 40,
+      "activityType": "yogaStretching",
+      "day": "2025-04-28",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-29",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 40,
+      "activityType": "walking",
+      "day": "2025-04-30",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "urinary"
+        },
+        {
+          "severity": 6,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "yogaStretching",
+      "day": "2025-05-01",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "urinary"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "yogaStretching",
+      "day": "2025-05-02",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 80,
+      "activityType": "walking",
+      "day": "2025-05-03",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 70,
+      "activityType": "yogaStretching",
+      "day": "2025-05-04",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "walking",
+      "day": "2025-05-05",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "walking",
+      "day": "2025-05-06",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 80,
+      "activityType": "yogaStretching",
+      "day": "2025-05-07",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "yogaStretching",
+      "day": "2025-05-08",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-09",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-10",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-11",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "urinary"
+        },
+        {
+          "severity": 5,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-12",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 40,
+      "activityType": "yogaStretching",
+      "day": "2025-05-13",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 50,
+      "activityType": "yogaStretching",
+      "day": "2025-05-14",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "walking",
+      "day": "2025-05-15",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "walking",
+      "day": "2025-05-16",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-17",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "urinary"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "yogaStretching",
+      "day": "2025-05-18",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 80,
+      "activityType": "walking",
+      "day": "2025-05-19",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "urinary"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 60,
+      "activityType": "walking",
+      "day": "2025-05-20",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-21",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "urinary"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-22",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "urinary"
+        },
+        {
+          "severity": 4,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-23",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 70,
+      "activityType": "walking",
+      "day": "2025-05-24",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 2,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "walking",
+      "day": "2025-05-25",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 10,
+      "activityType": "walking",
+      "day": "2025-05-26",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 70,
+      "activityType": "yogaStretching",
+      "day": "2025-05-27",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 40,
+      "activityType": "yogaStretching",
+      "day": "2025-05-28",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "urinary"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "yogaStretching",
+      "day": "2025-05-29",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "urinary"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 50,
+      "activityType": "yogaStretching",
+      "day": "2025-05-30",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "urinary"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "yogaStretching",
+      "day": "2025-05-31",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 60,
+      "activityType": "yogaStretching",
+      "day": "2025-06-01",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-02",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-03",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "walking",
+      "day": "2025-06-04",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "urinary"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-05",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 80,
+      "activityType": "yogaStretching",
+      "day": "2025-06-06",
+      "foodTags": [
+        "other",
+        "highSugar"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 20,
+      "activityType": "walking",
+      "day": "2025-06-07",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "urinary"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 30,
+      "activityType": "yogaStretching",
+      "day": "2025-06-08",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-09",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 5,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-10",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 70,
+      "activityType": "walking",
+      "day": "2025-06-11",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat",
+        "highSugar"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "urinary"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-12",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 5,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 6,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 90,
+      "activityType": "walking",
+      "day": "2025-06-13",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "urinary"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-14",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 1,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "giEndoBelly"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-15",
+      "flow": "light",
+      "foodTags": [
+        "other",
+        "glutenWheat"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 6,
+          "type": "urinary"
+        },
+        {
+          "severity": 7,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-16",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 8,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 80,
+      "activityType": "yogaStretching",
+      "day": "2025-06-17",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 50,
+      "activityType": "yogaStretching",
+      "day": "2025-06-18",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "headache"
+        },
+        {
+          "severity": 3,
+          "type": "urinary"
+        },
+        {
+          "severity": 5,
+          "type": "fatigue"
+        }
+      ]
+    },
+    {
+      "activityMinutes": 60,
+      "activityType": "yogaStretching",
+      "day": "2025-06-19",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "headache"
+        },
+        {
+          "severity": 4,
+          "type": "fatigue"
+        }
+      ]
+    }
+  ],
+  "description": "170 days: urinary symptoms and bleeding logged far more often on gluten days, GI symptoms never logged on yoga days, headache about 4 points higher two days after sugar, fatigue lower on days with more activity minutes.",
+  "dismissed": [
+
+  ],
+  "name": "logged-more-often-and-two-days-later",
+  "today": "2025-06-19"
+}

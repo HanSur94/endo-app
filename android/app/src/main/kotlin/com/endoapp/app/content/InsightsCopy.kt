@@ -19,6 +19,7 @@
 //     and the UI-SPEC's load-error copy ("…try again…") would trip the imperative `try` substring anyway.
 package com.endoapp.app.content
 
+import com.endoapp.app.R
 import com.endoapp.insights.InsightConfidence
 import com.endoapp.insights.TrendWindow
 
@@ -29,69 +30,68 @@ import com.endoapp.insights.TrendWindow
 object InsightsCopy : AuditableCopy {
 
     /** The presentational subtitle under the "Insights" title (block 1). */
-    const val SUBTITLE = "Patterns in your own data, as they build over time."
+    /** The screen title. */
+    val TITLE: String get() = str(R.string.insights_title)
+
+    val SUBTITLE: String get() = str(R.string.insights_subtitle)
 
     // --- The five fixed-order kind-section headers (22-UI-SPEC §A block order) ---
 
     /** Section 5 — placed FIRST by POSITION only (calm-flare; the ONLY sanctioned "warning" word). */
-    const val SECTION_FLARE = "Flare early-warning"
-    const val SECTION_TRENDS = "Trends"
-    const val SECTION_CYCLE_PHASE = "Cycle phase"
+    val SECTION_FLARE: String get() = str(R.string.insights_section_flare)
+    val SECTION_TRENDS: String get() = str(R.string.insights_section_trends)
+    val SECTION_CYCLE_PHASE: String get() = str(R.string.insights_section_cycle_phase)
 
     /** "Possible associations" — deliberately avoids "Correlations"/causation framing. */
-    const val SECTION_ASSOCIATIONS = "Possible associations"
-    const val SECTION_RECOMMENDATIONS = "Recommendations"
+    val SECTION_ASSOCIATIONS: String get() = str(R.string.insights_section_associations)
+    val SECTION_RECOMMENDATIONS: String get() = str(R.string.insights_section_recommendations)
 
     // --- Plain-language confidence words (H6 — text, NEVER a number, NEVER color alone) ---
 
-    const val CONFIDENCE_LOW = "Low — possible association"
-    const val CONFIDENCE_MEDIUM = "Medium — possible association"
-    const val CONFIDENCE_HIGH = "High — possible association"
+    val CONFIDENCE_LOW: String get() = str(R.string.insights_confidence_low)
+    val CONFIDENCE_MEDIUM: String get() = str(R.string.insights_confidence_medium)
+    val CONFIDENCE_HIGH: String get() = str(R.string.insights_confidence_high)
 
     /** The qualitative confidence explainer (⊂ the info popover) — no threshold numbers, no percent. */
-    const val CONFIDENCE_INFO_TITLE = "What does this label mean?"
-    const val CONFIDENCE_INFO_BODY =
-        "These labels describe how much of your own logged data a pattern rests on. More logged days " +
-            "point to a firmer label. It is a plain-language guide for talking with your clinician, " +
-            "not a precise number."
+    val CONFIDENCE_INFO_TITLE: String get() = str(R.string.insights_confidence_info_title)
+    val CONFIDENCE_INFO_BODY: String get() = str(R.string.insights_confidence_info_body)
 
     /** The per-card basis note (block 5 of the card anatomy). */
-    const val BASIS_NOTE = "Based on your logs."
+    val BASIS_NOTE: String get() = str(R.string.insights_basis_note)
 
     // --- Window labels (the trend/evidence supporting line) ---
 
-    const val WINDOW_LAST7 = "last 7 days"
-    const val WINDOW_LAST30 = "last 30 days"
-    const val WINDOW_LAST90 = "last 90 days"
-    const val WINDOW_ALL_TIME = "all time"
+    val WINDOW_LAST7: String get() = str(R.string.insights_window_last7)
+    val WINDOW_LAST30: String get() = str(R.string.insights_window_last30)
+    val WINDOW_LAST90: String get() = str(R.string.insights_window_last90)
+    val WINDOW_ALL_TIME: String get() = str(R.string.insights_window_all_time)
 
     // --- Direction words (NEVER higher/lower — the "her" substring trap) ---
 
-    const val DIRECTION_UP = "trending up"
-    const val DIRECTION_DOWN = "trending down"
-    const val DIRECTION_STEADY = "steady"
+    val DIRECTION_UP: String get() = str(R.string.insights_direction_up)
+    val DIRECTION_DOWN: String get() = str(R.string.insights_direction_down)
+    val DIRECTION_STEADY: String get() = str(R.string.insights_direction_steady)
 
     // --- Non-destructive dismiss (gray/secondary — NEVER red; §Interaction) ---
 
-    const val DISMISS_ACTION = "This isn't right"
-    const val DISMISS_CONFIRMATION = "Thanks — we won't show that again."
+    val DISMISS_ACTION: String get() = str(R.string.insights_dismiss_action)
+    val DISMISS_CONFIRMATION: String get() = str(R.string.insights_dismiss_confirmation)
 
     /** The subtle non-blocking recompute caption (block 4). */
-    const val UPDATING = "Updating…"
+    val UPDATING: String get() = str(R.string.insights_updating)
 
     // --- The two honest non-enough states (§A states table) ---
 
-    const val EMPTY_HEADING = "Keep logging — insights appear once you have enough data."
-    const val EMPTY_BODY =
-        "The more days you log, the more patterns Endo-App can surface from your own data."
+    val EMPTY_HEADING: String get() = str(R.string.insights_empty_heading)
+    val EMPTY_BODY: String get() = str(R.string.insights_empty_body)
 
-    const val SPARSE_TITLE = "Not enough data yet."
-    const val SPARSE_SUBTITLE = "Keep logging and this fills in over time."
+    val SPARSE_TITLE: String get() = str(R.string.insights_sparse_title)
+    val SPARSE_SUBTITLE: String get() = str(R.string.insights_sparse_subtitle)
 
     // --- At-a-glance stat-strip tile labels (block 2) ---
 
-    const val STAT_TOTAL_LABEL = "patterns surfaced"
-    const val STAT_KINDS_LABEL = "insight kinds"
+    val STAT_TOTAL_LABEL: String get() = str(R.string.insights_stat_total_label)
+    val STAT_KINDS_LABEL: String get() = str(R.string.insights_stat_kinds_label)
 
     /** The plain-language confidence word for a level (LOW and NONE share the "Low" label). */
     fun confidenceWord(confidence: InsightConfidence): String = when (confidence) {
@@ -109,9 +109,10 @@ object InsightsCopy : AuditableCopy {
     }
 
     /** The words-only evidence line — a factual tally (a bare digit is legal; NEVER a coefficient/%). */
-    fun seenAcross(loggedDays: Int): String = "Seen across $loggedDays logged days."
+    fun seenAcross(loggedDays: Int): String = str(R.string.insights_seen_across, loggedDays)
 
-    override val auditableStrings: List<String> = listOf(
+    override val auditableStrings: List<String> get() = listOf(
+        TITLE,
         SUBTITLE,
         SECTION_FLARE, SECTION_TRENDS, SECTION_CYCLE_PHASE, SECTION_ASSOCIATIONS, SECTION_RECOMMENDATIONS,
         CONFIDENCE_LOW, CONFIDENCE_MEDIUM, CONFIDENCE_HIGH,

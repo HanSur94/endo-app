@@ -2,6 +2,7 @@ package com.endoapp.app.insights
 
 import com.endoapp.insights.DaySnapshot
 import com.endoapp.insights.Insight
+import com.endoapp.insights.InsightsContext
 import com.endoapp.insights.InsightConfidence
 import com.endoapp.insights.InsightKind
 import com.endoapp.insights.InsightPoint
@@ -42,14 +43,22 @@ class InsightsCoordinatorTest {
     /** A call-counting engine seam that records its inputs. */
     private class CountingEngine(
         private val output: List<Insight> = emptyList(),
-    ) : (List<DaySnapshot>, LocalDate, Set<String>) -> List<Insight> {
+    ) : (List<DaySnapshot>, LocalDate, Set<String>, InsightsContext) -> List<Insight> {
         var calls = 0
             private set
         var lastDismissed: Set<String> = emptySet()
             private set
+        var lastContext: InsightsContext? = null
+            private set
 
-        override fun invoke(snapshots: List<DaySnapshot>, asOf: LocalDate, dismissed: Set<String>): List<Insight> {
+        override fun invoke(
+            snapshots: List<DaySnapshot>,
+            asOf: LocalDate,
+            dismissed: Set<String>,
+            context: InsightsContext,
+        ): List<Insight> {
             calls++
+            lastContext = context
             lastDismissed = dismissed
             return output
         }
@@ -79,6 +88,8 @@ class InsightsCoordinatorTest {
         persist: suspend (List<Insight>, Long, String) -> Unit = { _, _, _ -> },
         writeDismissed: suspend (String) -> Unit = {},
         debounceMillis: Long = 400,
+        loadContext: suspend () -> InsightsContext = { InsightsContext() },
+        language: () -> String = { "en" },
     ): InsightsCoordinator = InsightsCoordinator(
         loadSnapshots = loadSnapshots,
         loadDismissed = loadDismissed,
@@ -91,6 +102,8 @@ class InsightsCoordinatorTest {
         engine = engine,
         defaultDispatcher = dispatcher,
         debounceMillis = debounceMillis,
+        loadContext = loadContext,
+        language = language,
     )
 
     @Test
@@ -141,6 +154,52 @@ class InsightsCoordinatorTest {
         c.dataChanged()
         advanceUntilIdle()
         assertEquals("unchanged inputs are a cache HIT — the engine is skipped", 1, engine.calls)
+    }
+
+    @Test
+    fun runContext_reachesTheEngine_andAChangeRecomputes() = runTest {
+        // Issues #28 and #30: suppression periods and medication names are engine inputs, so a change of
+        // either is a cache MISS although no logged day changed.
+        val engine = CountingEngine()
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        val med = java.util.UUID.fromString("00000000-0000-0000-0000-00000000000a")
+        var context = InsightsContext(suppression = emptyList(), medicationNames = mapOf(med to "Demo tablet A"))
+        val c = coordinator(this, dispatcher, engine, loadContext = { context })
+
+        c.dataChanged(); advanceUntilIdle()
+        assertEquals(1, engine.calls)
+        assertEquals("the engine gets the context the app loaded", context, engine.lastContext)
+
+        c.dataChanged(); advanceUntilIdle()
+        assertEquals("unchanged context: cache HIT", 1, engine.calls)
+
+        context = context.copy(medicationNames = mapOf(med to "Demo tablet B"))
+        c.dataChanged(); advanceUntilIdle()
+        assertEquals("a renamed medication recomputes", 2, engine.calls)
+
+        context = context.copy(
+            suppression = listOf(com.endoapp.insights.SuppressionPeriod(LocalDate.ofEpochDay(150), null)),
+        )
+        c.dataChanged(); advanceUntilIdle()
+        assertEquals("switching cycle tracking off recomputes", 3, engine.calls)
+        assertEquals(context, engine.lastContext)
+    }
+
+    @Test
+    fun languageChange_recomputes() = runTest {
+        // Issue #52: the engine writes the sentences, so cached English insights are stale in German.
+        val engine = CountingEngine()
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        var language = "en"
+        val c = coordinator(this, dispatcher, engine, language = { language })
+
+        c.dataChanged(); advanceUntilIdle()
+        c.dataChanged(); advanceUntilIdle()
+        assertEquals(1, engine.calls)
+
+        language = "de"
+        c.dataChanged(); advanceUntilIdle()
+        assertEquals("a language change recomputes", 2, engine.calls)
     }
 
     @Test
@@ -199,7 +258,7 @@ class InsightsCoordinatorTest {
                 now = { LocalDate.ofEpochDay(200) },
                 nowMillis = { 0L },
                 scope = scope,
-                engine = { _, _, _ -> engineThread.set(Thread.currentThread().name); latch.countDown(); emptyList() },
+                engine = { _, _, _, _ -> engineThread.set(Thread.currentThread().name); latch.countDown(); emptyList() },
                 defaultDispatcher = offMain,
                 debounceMillis = 0,
             )

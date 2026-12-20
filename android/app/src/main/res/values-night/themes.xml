@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Theme.EndoApp in dark mode — the same minimal launch theme on the dark platform parent, so the
+  launch window paints the dark Bloom canvas (no light flash) before Compose takes over.
+-->
+<resources>
+    <style name="Theme.EndoApp" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/canvas</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

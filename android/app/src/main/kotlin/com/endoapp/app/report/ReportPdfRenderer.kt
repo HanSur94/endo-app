@@ -22,6 +22,8 @@
 // content, and returns `null` so the caller routes to an honest error state (never a blank/zero-byte PDF).
 package com.endoapp.app.report
 
+import com.endoapp.app.content.AppStrings
+import com.endoapp.app.content.DateFormats
 import android.graphics.Paint
 import android.graphics.pdf.PdfDocument
 import android.text.StaticLayout
@@ -73,8 +75,6 @@ object ReportPdfRenderer {
 
     private const val LOG_TAG = "ReportPdfRenderer"
 
-    private val dateFormatter: DateTimeFormatter =
-        DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.US)
     private val stampFormatter: DateTimeFormatter =
         DateTimeFormatter.ofPattern("yyyyMMdd", Locale.US)
 
@@ -182,7 +182,7 @@ object ReportPdfRenderer {
 
     /** The PROMINENT boxed disclaimer band atop page 1 (NOT footer fine print). `Disclaimer.text` verbatim. */
     private fun drawDisclaimerBand(cursor: Cursor) {
-        val text = Disclaimer.text
+        val text = Disclaimer.localized
         val inset = 10f
         val textWidth = CONTENT_WIDTH - inset * 2
         val textHeight = cursor.canvas.measureWrapped(text, textWidth, BODY)
@@ -411,7 +411,7 @@ object ReportPdfRenderer {
             rangeEnd = formatDate(model.range.end),
         )
 
-    private fun formatDate(date: LocalDate): String = date.format(dateFormatter)
+    private fun formatDate(date: LocalDate): String = date.format(DateFormats.monthDayYear)
 
     /** A short, deterministic file-name stamp for the range (NO health content in the name; T-24-08). */
     private fun fileStamp(range: ReportRange): String =
@@ -424,7 +424,7 @@ object ReportPdfRenderer {
     private fun sleepValue(life: LifestyleSection): String? {
         if (life.sleepHours == null && life.sleepQuality == null) return null
         val parts = mutableListOf<String>()
-        life.sleepHours?.let { parts += String.format(Locale.US, "%.1f h", it) }
+        life.sleepHours?.let { parts += String.format(AppStrings.locale, "%.1f h", it) }
         life.sleepQuality?.let { parts += (TrackingCopy.sleepQualityLabels[it] ?: ReportCopy.NOT_LOGGED) }
         return parts.joinToString(" · ")
     }
@@ -433,7 +433,7 @@ object ReportPdfRenderer {
         if (life.activityType == null && life.activityMinutes == null) return null
         val parts = mutableListOf<String>()
         life.activityType?.let { parts += (TrackingCopy.activityTypeLabels[it] ?: ReportCopy.NOT_LOGGED) }
-        life.activityMinutes?.let { parts += String.format(Locale.US, "%.0f min", it) }
+        life.activityMinutes?.let { parts += String.format(AppStrings.locale, "%.0f min", it) }
         return parts.joinToString(" · ")
     }
 }

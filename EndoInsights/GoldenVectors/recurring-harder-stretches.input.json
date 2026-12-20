@@ -1,0 +1,5274 @@
+{
+  "days": [
+    {
+      "day": "2025-01-01",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-02",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-03",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-04",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-05",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-06",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-07",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-08",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-09",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-10",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-11",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-12",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-13",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-14",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-15",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-16",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-17",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-18",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-19",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-20",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-21",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-22",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-23",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-24",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-25",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-26",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-27",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-28",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-29",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-30",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-01-31",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-01",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-02",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-03",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-04",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-05",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-06",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-07",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-08",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-09",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-10",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-11",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-12",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-13",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-14",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-15",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-16",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-17",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-18",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-19",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-20",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-21",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-22",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-23",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-24",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-25",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-26",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-27",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-02-28",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-01",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-02",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-03",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-04",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-05",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-06",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-07",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-08",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-09",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-10",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-11",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-12",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-13",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-14",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-15",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-16",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-17",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-18",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-19",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-20",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-21",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-22",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-23",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-24",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-25",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-26",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-27",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-28",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-29",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-30",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-03-31",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-01",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-02",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-03",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-04",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-05",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-06",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-07",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-08",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-09",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-10",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-11",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-12",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-13",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-14",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-15",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-16",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-17",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-18",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-19",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-20",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-21",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-22",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-23",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-24",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-25",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-26",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-27",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-28",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-29",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-04-30",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-01",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-02",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-03",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-04",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-05",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-06",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-07",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-08",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-09",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-10",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-11",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-12",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-13",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-14",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-15",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-16",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-17",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-18",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-19",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-20",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-21",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-22",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-23",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-24",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-25",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-26",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-27",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-28",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-29",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-30",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-05-31",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-01",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-02",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-03",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-04",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-05",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-06",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-07",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-08",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-09",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-10",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-11",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-12",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-13",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-14",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-15",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-16",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-17",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-18",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-19",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-20",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-21",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-22",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-23",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-24",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-25",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-26",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-27",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-28",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-29",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-06-30",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-01",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-02",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-03",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-04",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-05",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-06",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-07",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-08",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-09",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-10",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-11",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-12",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-13",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-14",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-15",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-16",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-17",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-18",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-19",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-20",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-21",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-22",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-23",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-24",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-25",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-26",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-27",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-28",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-29",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-30",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-07-31",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-01",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-02",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-03",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-04",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-05",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-06",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-07",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-08",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-09",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-10",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-11",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-12",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-13",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-14",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-15",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-16",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-17",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-18",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-19",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-20",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-21",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-22",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-23",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-24",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-25",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-26",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-27",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-28",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-29",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-30",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-08-31",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-01",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-02",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-03",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-04",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-05",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-06",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-07",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-08",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-09",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-10",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-11",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-12",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-13",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-14",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-15",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-16",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-17",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-18",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-19",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-20",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-21",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-22",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-23",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-24",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-25",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-26",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-27",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-28",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-29",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-09-30",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-01",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-02",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-03",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-04",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-05",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-06",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-07",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-08",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-09",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-10",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-11",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-12",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-13",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-14",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-15",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-16",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-17",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-18",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-19",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-20",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-21",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-22",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-23",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-24",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-25",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-26",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-27",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-28",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-29",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-30",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-10-31",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-01",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-02",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-03",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-04",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-05",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-06",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-07",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-08",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-09",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-10",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-11",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-12",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-13",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-14",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-15",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-16",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-17",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-18",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-19",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-20",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-21",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-22",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-23",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-24",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-25",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-26",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-27",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-28",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-29",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-11-30",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-01",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-02",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-03",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-04",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-05",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-06",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-07",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-08",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-09",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-10",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-11",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-12",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-13",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-14",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-15",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-16",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-17",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-18",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-19",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-20",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-21",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-22",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-23",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-24",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-25",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-26",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-27",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-28",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-29",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-30",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2025-12-31",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-01",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-02",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-03",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-04",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-05",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-06",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-07",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-08",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-09",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-10",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-11",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-12",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-13",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-14",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-15",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-16",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-17",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-18",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-19",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-20",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-21",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 2,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-22",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-23",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 4,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-24",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-25",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-26",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-27",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 2,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-28",
+      "foodTags": [
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 3,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-29",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-30",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 4,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-01-31",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 3,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-02-01",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-02-02",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 7,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-02-03",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 5,
+      "symptoms": [
+        {
+          "severity": 8,
+          "type": "pelvicPain"
+        }
+      ]
+    },
+    {
+      "day": "2026-02-04",
+      "foodTags": [
+        "alcohol",
+        "other"
+      ],
+      "stress": 6,
+      "symptoms": [
+        {
+          "severity": 6,
+          "type": "pelvicPain"
+        }
+      ]
+    }
+  ],
+  "description": "400 days of pelvic pain around 3 with ten days around 7 every 110 days; the latest such stretch began six days ago, alcohol is logged mostly in those stretches.",
+  "dismissed": [
+
+  ],
+  "name": "recurring-harder-stretches",
+  "today": "2026-02-04"
+}

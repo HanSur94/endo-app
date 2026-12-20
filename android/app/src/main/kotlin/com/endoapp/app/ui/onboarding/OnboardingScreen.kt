@@ -95,7 +95,7 @@ fun OnboardingScreen(
 
         // (2) Disclaimer — "not medical advice / not a medical device", reachable before consent.
         DisclaimerBanner(
-            text = Disclaimer.text,
+            text = Disclaimer.localized,
             modifier = Modifier.testTag("onboarding.disclaimer"),
         )
 

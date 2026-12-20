@@ -18,6 +18,7 @@
 // so the honesty contract extends into every chart's semantics tree without re-solving gap-vs-0.
 package com.endoapp.app.ui.charts
 
+import com.endoapp.app.content.DateFormats
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,7 +42,6 @@ import com.endoapp.app.content.ChartsCopy
 import com.endoapp.insights.ChartScrubSelection
 import com.endoapp.insights.InsightPoint
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import kotlin.math.roundToInt
 
@@ -49,7 +49,6 @@ import kotlin.math.roundToInt
 private val MIN_TOUCH_TARGET = 48.dp
 
 /** Month + day label (e.g. "January 6") — the iOS `.month().day()` a11y label. A FORMAT, not audited copy. */
-private val A11Y_DATE_LABEL: DateTimeFormatter = DateTimeFormatter.ofPattern("MMMM d")
 
 /**
  * One TalkBack-focusable node in a chart's semantics overlay. Presentation-agnostic so lanes (Plan 05)
@@ -86,7 +85,7 @@ fun trendSemanticNodes(
     testTagRoot: String,
     describeValue: (InsightPoint) -> String,
     notLoggedText: String = ChartsCopy.NOT_LOGGED,
-    dateLabel: (LocalDate) -> String = { it.format(A11Y_DATE_LABEL) },
+    dateLabel: (LocalDate) -> String = { it.format(DateFormats.monthDayLong) },
     resolver: (LocalDate, List<InsightPoint>) -> ChartScrubSelection.Resolution? = ChartScrubSelection::resolve,
 ): List<ChartSemanticNode> {
     val totalDays = maxOf(1L, ChronoUnit.DAYS.between(domainStart, domainEnd))

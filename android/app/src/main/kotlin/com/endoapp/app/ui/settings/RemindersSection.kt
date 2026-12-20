@@ -132,8 +132,8 @@ fun RemindersSection(
                     .testTag("reminders.toggle")
                     .semantics { role = Role.Switch; contentDescription = ReminderCopy.DAILY_REMINDERS },
                 colors = SwitchDefaults.colors(
-                    checkedThumbColor = colors.card,
-                    checkedTrackColor = colors.plum,
+                    checkedThumbColor = colors.onFill,
+                    checkedTrackColor = colors.plumFill,
                 ),
             )
         }
@@ -189,8 +189,8 @@ fun RemindersSection(
                             .testTag("reminders.quietToggle")
                             .semantics { role = Role.Switch; contentDescription = ReminderCopy.QUIET_HOURS },
                         colors = SwitchDefaults.colors(
-                            checkedThumbColor = colors.card,
-                            checkedTrackColor = colors.plum,
+                            checkedThumbColor = colors.onFill,
+                            checkedTrackColor = colors.plumFill,
                         ),
                     )
                 }
@@ -251,7 +251,7 @@ fun RemindersSection(
             },
             dismissButton = {
                 TextButton(onClick = { editing = null }) {
-                    Text("Cancel", style = bloomButtonLabel, color = colors.inkMuted)
+                    Text(ReminderCopy.CANCEL, style = bloomButtonLabel, color = colors.inkMuted)
                 }
             },
             title = { Text(ReminderCopy.REMINDER_TIME, style = bloomH3, color = colors.ink) },

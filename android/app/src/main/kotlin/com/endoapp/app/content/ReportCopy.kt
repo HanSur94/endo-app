@@ -14,7 +14,7 @@
 // here to dodge the extra imperative/alarmist substrings — the audit WINS over the draft phrasing:
 //   • iOS "Try again" / "…try again" / "start date" trip the imperative "try"/"start" (note "Retry" also
 //     hides "try"): reworded to "Attempt again" / "…attempt it once more" / "…on or after the From date".
-//   • iOS legend "…contributed to this period" is reworded to "…both sources appear in this period"
+//   • iOS legend "…contributed to this period" is reworded to "…both sources appear in this range" (the glossary keeps "period" for menstruation)
 //     (defensive: no causal-connective flavor).
 //   • the platform tag "From Apple Health" → "from Health Connect" (Android provenance).
 //   • the legend lines avoid the "her" substring in "other"/"there".
@@ -25,6 +25,7 @@
 // must-contain test in `CopyAuditTest` instead.
 package com.endoapp.app.content
 
+import com.endoapp.app.R
 import com.endoapp.app.report.SectionSource
 import com.endoapp.insights.InsightConfidence
 
@@ -38,66 +39,62 @@ object ReportCopy : AuditableCopy {
 
     // --- Surface 1 — Settings entry + builder / preview ---
 
-    const val SETTINGS_ENTRY_LABEL = "Export report"
-    const val SETTINGS_ENTRY_FOOTER =
-        "Create a PDF summary of a date range to share with your clinician. It is made on your device " +
-            "and only leaves it if you choose to share it."
+    val SETTINGS_ENTRY_LABEL: String get() = str(R.string.report_settings_entry_label)
+    val SETTINGS_ENTRY_FOOTER: String get() = str(R.string.report_settings_entry_footer)
 
-    const val BUILDER_TITLE = "Export report"
-    const val GENERATE_CTA = "Generate PDF"
+    val BUILDER_TITLE: String get() = str(R.string.report_builder_title)
+    val GENERATE_CTA: String get() = str(R.string.report_generate_cta)
 
-    const val PRESET_LAST30 = "Last 30 days"
-    const val PRESET_LAST90 = "Last 90 days"
-    const val PRESET_CUSTOM = "Custom range"
+    val PRESET_LAST30: String get() = str(R.string.report_preset_last30)
+    val PRESET_LAST90: String get() = str(R.string.report_preset_last90)
+    val PRESET_CUSTOM: String get() = str(R.string.report_preset_custom)
 
-    const val RANGE_FROM_LABEL = "From"
-    const val RANGE_TO_LABEL = "To"
+    val RANGE_FROM_LABEL: String get() = str(R.string.report_range_from_label)
+    val RANGE_TO_LABEL: String get() = str(R.string.report_range_to_label)
 
-    const val SHARE_ACTION = "Share"
+    val SHARE_ACTION: String get() = str(R.string.report_share_action)
 
-    const val EMPTY_HEADING = "Nothing to report yet"
+    val EMPTY_HEADING: String get() = str(R.string.report_empty_heading)
 
     /** Reworded from the iOS draft to dodge the imperative "try": no "Try a wider range". */
-    const val EMPTY_BODY =
-        "Log a few days in this range, then your report fills in. A wider range, or one logged day, " +
-            "fills it out."
+    val EMPTY_BODY: String get() = str(R.string.report_empty_body)
 
-    const val GENERATING_CAPTION = "Generating your report…"
+    val GENERATING_CAPTION: String get() = str(R.string.report_generating_caption)
 
-    const val ERROR_HEADING = "We couldn't build the report"
+    val ERROR_HEADING: String get() = str(R.string.report_error_heading)
 
     /** Reworded to dodge the imperative "try": "…attempt it once more" (no "try again"). */
-    const val ERROR_BODY = "Something went wrong creating the PDF. Please attempt it once more."
+    val ERROR_BODY: String get() = str(R.string.report_error_body)
 
     /** Retry action — "Attempt again" dodges "try" (note "Retry" itself hides the "try" substring). */
-    const val ERROR_RETRY = "Attempt again"
+    val ERROR_RETRY: String get() = str(R.string.report_error_retry)
 
     /**
      * Invalid-range guard (drives the Generate-disabled state when "To" precedes "From"). Reworded to
      * dodge the imperative "start" — references the From/To labels instead of "start date".
      */
-    const val INVALID_RANGE = "Pick a To date on or after the From date."
+    val INVALID_RANGE: String get() = str(R.string.report_invalid_range)
 
     // --- Surface 2 — PDF document copy ---
 
-    const val PDF_TITLE = "Endo-App — Self-Tracking Report"
+    val PDF_TITLE: String get() = str(R.string.report_pdf_title)
 
     // The 7 numbered section headings (D-04 order). Plain, descriptive nouns — no causal/diagnostic verb.
-    const val SECTION_HEADER_TITLE = "1. Overview"
-    const val SECTION_SUMMARY_TITLE = "2. Coverage"
-    const val SECTION_SYMPTOMS_TITLE = "3. Symptoms & pain"
-    const val SECTION_CYCLE_TITLE = "4. Cycle & bleeding"
-    const val SECTION_LIFESTYLE_TITLE = "5. Daily factors"
-    const val SECTION_INSIGHTS_TITLE = "6. Patterns"
-    const val SECTION_LEGEND_TITLE = "7. Source labels"
+    val SECTION_HEADER_TITLE: String get() = str(R.string.report_section_header_title)
+    val SECTION_SUMMARY_TITLE: String get() = str(R.string.report_section_summary_title)
+    val SECTION_SYMPTOMS_TITLE: String get() = str(R.string.report_section_symptoms_title)
+    val SECTION_CYCLE_TITLE: String get() = str(R.string.report_section_cycle_title)
+    val SECTION_LIFESTYLE_TITLE: String get() = str(R.string.report_section_lifestyle_title)
+    val SECTION_INSIGHTS_TITLE: String get() = str(R.string.report_section_insights_title)
+    val SECTION_LEGEND_TITLE: String get() = str(R.string.report_section_legend_title)
 
     /** Summary / coverage line scaffolding (the day count is interpolated; this is the fixed wording). */
-    fun coverageLine(daysLogged: Int): String = "Logged days in this range: $daysLogged"
+    fun coverageLine(daysLogged: Int): String = str(R.string.report_coverage_line, daysLogged)
 
     // Symptoms table column headers (descriptive, absolute — never cycle-relative).
-    const val SYMPTOMS_COL_SYMPTOM = "Symptom"
-    const val SYMPTOMS_COL_RANGE = "Severity range"
-    const val SYMPTOMS_COL_DAYS = "Days logged"
+    val SYMPTOMS_COL_SYMPTOM: String get() = str(R.string.report_symptoms_col_symptom)
+    val SYMPTOMS_COL_RANGE: String get() = str(R.string.report_symptoms_col_range)
+    val SYMPTOMS_COL_DAYS: String get() = str(R.string.report_symptoms_col_days)
 
     /** One symptom row's severity-range cell (e.g. "2–6"); an em dash when no severity was recorded. */
     fun severityRange(min: Int?, max: Int?): String {
@@ -106,24 +103,24 @@ object ReportCopy : AuditableCopy {
     }
 
     // Lifestyle / daily-factor row labels (absence ≠ 0; a null field renders [NOT_LOGGED]).
-    const val LIFESTYLE_SLEEP = "Sleep"
-    const val LIFESTYLE_ACTIVITY = "Activity"
-    const val LIFESTYLE_FOOD = "Food logged"
-    const val LIFESTYLE_STRESS = "Stress"
-    const val LIFESTYLE_MOOD = "Mood"
+    val LIFESTYLE_SLEEP: String get() = str(R.string.report_lifestyle_sleep)
+    val LIFESTYLE_ACTIVITY: String get() = str(R.string.report_lifestyle_activity)
+    val LIFESTYLE_FOOD: String get() = str(R.string.report_lifestyle_food)
+    val LIFESTYLE_STRESS: String get() = str(R.string.report_lifestyle_stress)
+    val LIFESTYLE_MOOD: String get() = str(R.string.report_lifestyle_mood)
 
     /** The honest absence marker for an unlogged factor (absence ≠ 0 — distinct from a logged value). */
-    const val NOT_LOGGED = "Not logged"
-    const val FOOD_YES = "Yes"
+    val NOT_LOGGED: String get() = str(R.string.report_not_logged)
+    val FOOD_YES: String get() = str(R.string.report_food_yes)
 
     /** Formats the optional cycle-day (e.g. "Cycle day 7"). */
     fun cycleDayValue(day: Int): String = "$CYCLE_DAY_PREFIX $day"
 
     /** A plain confidence WORD for a derived cycle estimate (never a number/percentage — D-11). */
     fun cycleConfidenceWord(confidence: InsightConfidence): String = when (confidence) {
-        InsightConfidence.HIGH -> "Confidence: high"
-        InsightConfidence.MEDIUM -> "Confidence: medium"
-        InsightConfidence.LOW, InsightConfidence.NONE -> "Confidence: low"
+        InsightConfidence.HIGH -> str(R.string.report_cycle_confidence_high)
+        InsightConfidence.MEDIUM -> str(R.string.report_cycle_confidence_medium)
+        InsightConfidence.LOW, InsightConfidence.NONE -> str(R.string.report_cycle_confidence_low)
     }
 
     /**
@@ -131,14 +128,14 @@ object ReportCopy : AuditableCopy {
      * hard date). The dates are interpolated by the renderer; this is the fixed scaffolding.
      */
     fun headerMeta(generated: String, rangeStart: String, rangeEnd: String): String =
-        "Generated $generated · Covers $rangeStart – $rangeEnd"
+        str(R.string.report_header_meta, generated, rangeStart, rangeEnd)
 
     // Source tags (glyph + word, never color — AREL-02). Map a [SectionSource] to its word.
-    const val SOURCE_SELF_REPORTED = "Self-reported"
+    val SOURCE_SELF_REPORTED: String get() = str(R.string.report_source_self_reported)
 
     /** RENAMED from the iOS "From Apple Health" — Android imports from Health Connect. */
-    const val SOURCE_HEALTH_CONNECT = "from Health Connect"
-    const val SOURCE_MIXED = "Mixed"
+    val SOURCE_HEALTH_CONNECT: String get() = str(R.string.report_source_health_connect)
+    val SOURCE_MIXED: String get() = str(R.string.report_source_mixed)
 
     /** The PDF word for an aggregated [SectionSource] ([SectionSource.NONE] → empty: no badge). */
     fun sourceTag(source: SectionSource): String = when (source) {
@@ -149,21 +146,21 @@ object ReportCopy : AuditableCopy {
     }
 
     // Source legend (section 7). Reworded to avoid the "her" substring in "other"/"there".
-    const val LEGEND_INTRO = "Source labels:"
-    const val LEGEND_SELF_REPORTED = "Self-reported — you logged this in Endo-App."
-    const val LEGEND_HEALTH_CONNECT = "from Health Connect — imported read-only from Health Connect."
-    const val LEGEND_MIXED = "Mixed — both sources appear in this period."
+    val LEGEND_INTRO: String get() = str(R.string.report_legend_intro)
+    val LEGEND_SELF_REPORTED: String get() = str(R.string.report_legend_self_reported)
+    val LEGEND_HEALTH_CONNECT: String get() = str(R.string.report_legend_health_connect)
+    val LEGEND_MIXED: String get() = str(R.string.report_legend_mixed)
 
     /** The honest per-section sparse line (absence ≠ 0). */
-    const val NOT_ENOUGH_DATA_IN_RANGE = "Not enough data in this range."
+    val NOT_ENOUGH_DATA_IN_RANGE: String get() = str(R.string.report_not_enough_data_in_range)
 
     // Cycle section (the no-phantom-cycle off-state + derived framing).
-    const val CYCLE_SUPPRESSED = "Cycle tracking is off."
-    const val CYCLE_DAY_PREFIX = "Cycle day"
-    const val CYCLE_NEXT_WINDOW_LABEL = "Estimated next window"
+    val CYCLE_SUPPRESSED: String get() = str(R.string.report_cycle_suppressed)
+    val CYCLE_DAY_PREFIX: String get() = str(R.string.report_cycle_day_prefix)
+    val CYCLE_NEXT_WINDOW_LABEL: String get() = str(R.string.report_cycle_next_window_label)
 
     /** The insights-section sparse line (the engine surfaces nothing fabricated for a sparse range). */
-    const val INSIGHTS_SPARSE = "Not enough data to show insights for this range."
+    val INSIGHTS_SPARSE: String get() = str(R.string.report_insights_sparse)
 
     /**
      * The page footer framing, repeated on every page so it survives a single detached printed page.
@@ -172,10 +169,10 @@ object ReportCopy : AuditableCopy {
      * framing legitimately contains the alarmist "diagnos" stem as a NEGATION — it states what the app is
      * NOT. It is pinned by a dedicated must-contain test in `CopyAuditTest` instead.
      */
-    const val FOOTER = "Self-tracked, not diagnostic · Endo-App"
+    val FOOTER: String get() = str(R.string.legal_report_footer)
 
     /** The page-number format (e.g. "Page 2 of 5"); digits are interpolated by the renderer. */
-    fun pageNumber(n: Int, total: Int): String = "Page $n of $total"
+    fun pageNumber(n: Int, total: Int): String = str(R.string.report_page_number, n, total)
 
     // --- Auditable surface ---
 
@@ -184,7 +181,7 @@ object ReportCopy : AuditableCopy {
      * DELIBERATELY omitted (a legitimate "not diagnostic" negation; pinned by its own must-contain test),
      * exactly as `Disclaimer.text` is exempt from the curated scan.
      */
-    override val auditableStrings: List<String> = listOf(
+    override val auditableStrings: List<String> get() = listOf(
         // Surface 1
         SETTINGS_ENTRY_LABEL, SETTINGS_ENTRY_FOOTER, BUILDER_TITLE, GENERATE_CTA,
         PRESET_LAST30, PRESET_LAST90, PRESET_CUSTOM,

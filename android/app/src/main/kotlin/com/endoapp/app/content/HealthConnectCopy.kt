@@ -18,6 +18,8 @@
 // The automated `CopyAuditTest` is the enforcing artifact; this hand re-check is the belt.
 package com.endoapp.app.content
 
+import com.endoapp.app.R
+
 /**
  * The single copy surface for the entire Health Connect phase (connect entry point → rationale →
  * import states → provenance → denial → availability-unavailable states). Every string is a named
@@ -33,99 +35,88 @@ object HealthConnectCopy : AuditableCopy {
     // --- Entry point (Settings and/or Log) ---
 
     /** The Bloom row/card label that opens the connect flow. */
-    const val ENTRY_LABEL = "Connect Health data"
+    val ENTRY_LABEL: String get() = str(R.string.health_entry_label)
 
     /** The entry-point caption — what it brings in, read-only, on device. */
-    const val ENTRY_CAPTION =
-        "Bring in cycle, sleep, workouts, and meals — read-only, on your device."
+    val ENTRY_CAPTION: String get() = str(R.string.health_entry_caption)
 
     // --- Screen A — rationale-before-permission (HealthRationaleScreen, the manifest rationale target) ---
 
     /** Rationale headline (same label as the entry point). */
-    const val RATIONALE_HEADLINE = "Connect Health data"
+    val RATIONALE_HEADLINE: String get() = str(R.string.health_rationale_headline)
 
     /** Read-only line — the app only reads, never writes. */
-    const val RATIONALE_READ_ONLY =
-        "Endo-App only reads from Health Connect. It never changes or adds anything."
+    val RATIONALE_READ_ONLY: String get() = str(R.string.health_rationale_read_only)
 
     /** Privacy line — data stays on device. */
-    const val RATIONALE_PRIVATE =
-        "Your data stays on your device. No one else can see it."
+    val RATIONALE_PRIVATE: String get() = str(R.string.health_rationale_private)
 
     /** Optional line — skippable and reversible anytime. */
-    const val RATIONALE_OPTIONAL =
-        "This is optional. You can skip it, and you can turn it off anytime."
+    val RATIONALE_OPTIONAL: String get() = str(R.string.health_rationale_optional)
 
     /** What-it-reads line — the four domains, framed as avoiding double logging. */
-    const val RATIONALE_WHAT_IT_READS =
-        "It can bring in your cycle, sleep, workouts, and meal days so you do not log them twice."
+    val RATIONALE_WHAT_IT_READS: String get() = str(R.string.health_rationale_what_it_reads)
 
     /** Primary button — the only path to the system permission sheet. */
-    const val CONTINUE = "Continue"
+    val CONTINUE: String get() = str(R.string.health_continue)
 
     /** Dismiss button — closes the rationale, no nag. */
-    const val NOT_NOW = "Not now"
+    val NOT_NOW: String get() = str(R.string.health_not_now)
 
     // --- Screen C — import states (HealthImportScreen, Plan 04) ---
 
     /** In-progress line while importing. */
-    const val IMPORT_IN_PROGRESS = "Bringing in your data…"
+    val IMPORT_IN_PROGRESS: String get() = str(R.string.health_import_in_progress)
 
     /** Window label when READ_HEALTH_DATA_HISTORY is granted (full history). */
-    const val WINDOW_LABEL_HISTORY = "Bringing in your full history from Health Connect."
+    val WINDOW_LABEL_HISTORY: String get() = str(R.string.health_window_label_history)
 
     /** Window label when history is denied/not requested (honest 30-day window, AHC-04). */
-    const val WINDOW_LABEL_30_DAY = "Bringing in the last 30 days from Health Connect."
+    val WINDOW_LABEL_30_DAY: String get() = str(R.string.health_window_label_30_day)
 
     /** Done-with-data confirmation. */
-    const val IMPORT_DONE = "Connected. Imported data shows a Health Connect badge."
+    val IMPORT_DONE: String get() = str(R.string.health_import_done)
 
     /** Empty-result state — the common first-run outcome (nil-honest ethos). */
-    const val IMPORT_EMPTY =
-        "Nothing to bring in yet. When an app writes cycle, sleep, workouts, or meals to " +
-            "Health Connect, it can appear on this screen."
+    val IMPORT_EMPTY: String get() = str(R.string.health_import_empty)
 
     /** Optional per-permission status line — truthful, never a nag. */
-    const val PER_PERMISSION_STATUS = "Sleep: connected · Nutrition: not connected"
+    val PER_PERMISSION_STATUS: String get() = str(R.string.health_per_permission_status)
 
     /** Manual re-import action. */
-    const val REFRESH = "Refresh from Health Connect"
+    val REFRESH: String get() = str(R.string.health_refresh)
 
     // --- Provenance badge (HealthSourceBadge) ---
 
     /** The source chip shown on any imported value — a pure source tag, never a value claim. */
-    const val PROVENANCE_BADGE = "from Health Connect"
+    val PROVENANCE_BADGE: String get() = str(R.string.health_provenance_badge)
 
     // --- Denial (graceful, no nag) ---
 
     /** Denied banner — manual logging is unchanged. */
-    const val DENIED_BANNER = "No data was connected. Manual logging works exactly the same."
+    val DENIED_BANNER: String get() = str(R.string.health_denied_banner)
 
     /** Re-open hint — the path stated plainly. */
-    const val DENIED_REOPEN_HINT = "You can connect Health data anytime from Settings."
+    val DENIED_REOPEN_HINT: String get() = str(R.string.health_denied_reopen_hint)
 
     // --- Availability-unavailable states (honest, per getSdkStatus) ---
 
     /** PROVIDER_UPDATE_REQUIRED — provider not installed (API 28–33). */
-    const val UNAVAILABLE_NOT_INSTALLED =
-        "Health Connect is not on this device yet. You can add it from Google Play, or keep " +
-            "logging by hand."
+    val UNAVAILABLE_NOT_INSTALLED: String get() = str(R.string.health_unavailable_not_installed)
 
     /** Play deep-link button — install the provider. */
-    const val GET_ON_PLAY = "Get Health Connect on Google Play"
+    val GET_ON_PLAY: String get() = str(R.string.health_get_on_play)
 
     /** PROVIDER_UPDATE_REQUIRED — provider stale, needs update. */
-    const val UNAVAILABLE_STALE =
-        "Health Connect needs an update. You can update it on Google Play, or keep logging by hand."
+    val UNAVAILABLE_STALE: String get() = str(R.string.health_unavailable_stale)
 
     /** Play deep-link button — update the provider. */
-    const val UPDATE_ON_PLAY = "Update on Google Play"
+    val UPDATE_ON_PLAY: String get() = str(R.string.health_update_on_play)
 
     /** SDK_UNAVAILABLE — impossible on this device (API 26–27); softened, not an error. */
-    const val UNAVAILABLE_IMPOSSIBLE =
-        "Health Connect is not available on this device. Manual logging works exactly the same."
+    val UNAVAILABLE_IMPOSSIBLE: String get() = str(R.string.health_unavailable_impossible)
 
-    override val auditableStrings: List<String> = listOf(
+    override val auditableStrings: List<String> get() = listOf(
         ENTRY_LABEL,
         ENTRY_CAPTION,
         RATIONALE_HEADLINE,

@@ -44,7 +44,8 @@ object SnapshotProjector {
     /**
      * Fold the fetched day-scoped row lists into one [DaySnapshot] per union-day, ascending.
      *
-     * @param suppressed the current suppression flag (latest TreatmentState), stamped on EVERY snapshot.
+     * @param suppressed one flag for every day. Kept for callers with no history of mode changes; the
+     *   repository uses the per-day overload below (issue #28).
      */
     fun project(
         symptoms: List<SymptomReading>,
@@ -54,6 +55,22 @@ object SnapshotProjector {
         entries: List<DayEntry>,
         imported: List<ImportedSample>,
         suppressed: Boolean,
+    ): List<DaySnapshot> = project(symptoms, pain, bleeding, factors, entries, imported) { suppressed }
+
+    /**
+     * Fold the fetched day-scoped row lists into one [DaySnapshot] per union-day, ascending.
+     *
+     * @param isSuppressed whether a given day lies in a period without a natural cycle (issue #28). A
+     *   day is stamped with the mode that applied ON THAT DAY, not with today's setting.
+     */
+    fun project(
+        symptoms: List<SymptomReading>,
+        pain: List<PainPoint>,
+        bleeding: List<BleedingEvent>,
+        factors: List<FactorReading>,
+        entries: List<DayEntry>,
+        imported: List<ImportedSample>,
+        isSuppressed: (LocalDate) -> Boolean,
     ): List<DaySnapshot> {
         // Bucket every day-scoped type by epochDay. The union of all day keys drives one DaySnapshot
         // per day that carries ANY logged signal.
@@ -83,7 +100,7 @@ object SnapshotProjector {
                 factors = factorsByDay[key].orEmpty(),
                 imported = ImportedSignals.from(importedByDay[key].orEmpty()),
                 hasNote = noteDays.contains(key),
-                suppressed = suppressed,
+                suppressed = isSuppressed(LocalDate.ofEpochDay(key)),
             )
         }
     }

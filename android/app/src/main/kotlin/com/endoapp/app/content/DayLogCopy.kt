@@ -15,6 +15,8 @@
 // registry so a future edit that reintroduces a trap goes red.
 package com.endoapp.app.content
 
+import com.endoapp.app.R
+
 /**
  * The fixed Day Log editor + BodyMap strings. Named constants so each composable references a single
  * source; collected in [auditableStrings] for the `CopyAudit` substring scan. The `Not logged`
@@ -26,87 +28,86 @@ object DayLogCopy : AuditableCopy {
     // --- Section headers (order per UI-SPEC §1: Symptoms → Pain areas → Bleeding → Food → Activity
     //     → Sleep → Medication → Stress → Mood → Note) ---
 
-    const val SECTION_SYMPTOMS = "Symptoms"
-    const val SECTION_PAIN = "Pain areas"
-    const val SECTION_BLEEDING = "Bleeding"
-    const val SECTION_FOOD = "Food & drink"
-    const val SECTION_ACTIVITY = "Activity"
-    const val SECTION_SLEEP = "Sleep"
-    const val SECTION_MEDICATION = "Medication"
-    const val SECTION_STRESS = "Stress"
-    const val SECTION_MOOD = "Overall mood for the day"
-    const val SECTION_NOTE = "Note"
+    val SECTION_SYMPTOMS: String get() = str(R.string.daylog_section_symptoms)
+    val SECTION_PAIN: String get() = str(R.string.daylog_section_pain)
+    val SECTION_BLEEDING: String get() = str(R.string.daylog_section_bleeding)
+    val SECTION_FOOD: String get() = str(R.string.daylog_section_food)
+    val SECTION_ACTIVITY: String get() = str(R.string.daylog_section_activity)
+    val SECTION_SLEEP: String get() = str(R.string.daylog_section_sleep)
+    val SECTION_MEDICATION: String get() = str(R.string.daylog_section_medication)
+    val SECTION_STRESS: String get() = str(R.string.daylog_section_stress)
+    val SECTION_MOOD: String get() = str(R.string.daylog_section_mood)
+    val SECTION_NOTE: String get() = str(R.string.daylog_section_note)
 
     // --- Top bar ---
 
     /** The plum Save capsule — maps the draft through the mapper and persists it. */
-    const val SAVE = "Save"
+    val SAVE: String get() = str(R.string.daylog_save)
 
     /** The cancel / back affordance. */
-    const val CANCEL = "Cancel"
+    val CANCEL: String get() = str(R.string.daylog_cancel)
 
     // --- Section-specific control labels ---
 
     /** Bleeding clots toggle. */
-    const val CLOTS = "Clots"
+    val CLOTS: String get() = str(R.string.daylog_clots)
 
     /** As-needed pain-relief medication flag. `relief`⊅`relieve` (no trailing "ve"). */
-    const val PRN = "As-needed pain relief"
+    val PRN: String get() = str(R.string.daylog_prn)
 
     /** Stress reveal-on-opt-in row label. */
-    const val STRESS_LOG = "Log stress"
+    val STRESS_LOG: String get() = str(R.string.daylog_stress_log)
 
     /** Stress clear affordance (returns stress to not-logged). */
-    const val STRESS_CLEAR = "Clear stress"
+    val STRESS_CLEAR: String get() = str(R.string.daylog_stress_clear)
 
     /** Food free-text placeholder. */
-    const val FOOD_NOTE_PLACEHOLDER = "Anything else?"
+    val FOOD_NOTE_PLACEHOLDER: String get() = str(R.string.daylog_food_note_placeholder)
 
     /** Food footer — the "your own data, not a diary" framing. `spot`⊅`stop`. */
-    const val FOOD_FOOTER = "Optional tags to spot patterns in your own data — not a calorie diary."
+    val FOOD_FOOTER: String get() = str(R.string.daylog_food_footer)
 
     /** Day-note free-text placeholder. `your day`⊅`her`. */
-    const val NOTE_PLACEHOLDER = "How was your day?"
+    val NOTE_PLACEHOLDER: String get() = str(R.string.daylog_note_placeholder)
 
     // --- Destructive delete (guarded by a confirmation dialog) ---
 
     /** The destructive delete action, shown ONLY for a day that already has data. */
-    const val DELETE_DAY = "Delete this day"
+    val DELETE_DAY: String get() = str(R.string.daylog_delete_day)
 
     /** The confirmation dialog title. */
-    const val DELETE_TITLE = "Delete this day's log?"
+    val DELETE_TITLE: String get() = str(R.string.daylog_delete_title)
 
     /** The confirmation dialog body. `removes`⊅(`reduce`/`improve`); `undone`⊅any. */
-    const val DELETE_BODY =
-        "This removes the symptoms, pain areas, bleeding, and note logged for this day. It cannot be undone."
+    val DELETE_BODY: String get() = str(R.string.daylog_delete_body)
 
     /** The destructive confirm label. `Delete`⊅(`detect`/`treat`). */
-    const val DELETE_CONFIRM = "Delete"
+    val DELETE_CONFIRM: String get() = str(R.string.daylog_delete_confirm)
 
     // --- Accessible BodyMap (front/back toggle + region severity sheet + list fallback) ---
 
     /** The front/back segmented-toggle group label. */
-    const val BODY_SIDE = "Body side"
+    val BODY_SIDE: String get() = str(R.string.daylog_body_side)
 
     /** Front silhouette side. */
-    const val FRONT = "Front"
+    val FRONT: String get() = str(R.string.daylog_front)
 
     /** Back silhouette side. */
-    const val BACK = "Back"
+    val BACK: String get() = str(R.string.daylog_back)
 
     /** The non-visual list-fallback disclosure — the fully-operable no-map path (SYMP-02). */
-    const val ALL_AREAS = "All areas (list)"
+    val ALL_AREAS: String get() = str(R.string.daylog_all_areas)
 
     /** The region severity sheet title. */
-    const val PAIN_AREA = "Pain area"
+    val PAIN_AREA: String get() = str(R.string.daylog_pain_area)
 
     /** The destructive clear-this-region affordance (disabled when unmarked). */
-    const val CLEAR_AREA = "Clear this area"
+    val CLEAR_AREA: String get() = str(R.string.daylog_clear_area)
 
     /** The sheet dismiss action. */
-    const val DONE = "Done"
+    val DONE: String get() = str(R.string.daylog_done)
 
-    override val auditableStrings: List<String> = listOf(
+    override val auditableStrings: List<String> get() = listOf(
         SECTION_SYMPTOMS,
         SECTION_PAIN,
         SECTION_BLEEDING,
