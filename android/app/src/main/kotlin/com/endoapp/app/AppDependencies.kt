@@ -1,5 +1,6 @@
 package com.endoapp.app
 
+import com.endoapp.app.content.AppStrings
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
@@ -116,6 +117,8 @@ class AppDependencies(context: Context) {
         now = { LocalDate.now() },
         nowMillis = System::currentTimeMillis,
         scope = applicationScope,
+        loadContext = { repository.insightsContext() },
+        language = { AppStrings.languageTag },
     )
 
     // --- Daily check-in reminder (Phase-20 Plan 05) ---
@@ -238,5 +241,6 @@ class AppDependencies(context: Context) {
         loadSuppressed = { repository.latestTreatment()?.modeRaw == "suppressed" },
         loadDismissed = repository::dismissedSignalKeys,
         render = { model -> ReportPdfRenderer.render(model, appContext.cacheDir) },
+        loadContext = { repository.insightsContext() },
     )
 }

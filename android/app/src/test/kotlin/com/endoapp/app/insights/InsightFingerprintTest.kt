@@ -63,8 +63,9 @@ class InsightFingerprintTest {
     @Test
     fun emptyInputs_areWellFormed_notACrash() {
         val fp = InsightFingerprint.make(snapshots = emptyList(), dismissed = emptySet())
-        // count=0, latestDayEpoch=-1 (the empty sentinel), empty dismissed canonical.
-        assertEquals("0|-1|", fp)
+        // count=0, latestDayEpoch=-1 (the empty sentinel), empty dismissed canonical; then the run
+        // context: no periods given (the per-day flags decide), no medication names, English.
+        assertEquals("0|-1||s:flags|m:|l:en", fp)
     }
 
     @Test
@@ -96,5 +97,31 @@ class InsightFingerprintTest {
             dir = dir.parentFile
         }
         error("Could not resolve InsightFingerprint.kt source from ${System.getProperty("user.dir")}")
+    }
+
+    @Test
+    fun contextAndLanguage_arePartOfTheKey_inACanonicalOrder() {
+        val a = java.util.UUID.fromString("00000000-0000-0000-0000-00000000000a")
+        val b = java.util.UUID.fromString("00000000-0000-0000-0000-00000000000b")
+        val p1 = com.endoapp.insights.SuppressionPeriod(java.time.LocalDate.ofEpochDay(10), java.time.LocalDate.ofEpochDay(20))
+        val p2 = com.endoapp.insights.SuppressionPeriod(java.time.LocalDate.ofEpochDay(40), null)
+        fun key(context: com.endoapp.insights.InsightsContext, language: String = "en") =
+            InsightFingerprint.make(emptyList(), emptySet(), context, language)
+
+        val base = com.endoapp.insights.InsightsContext(suppression = listOf(p1, p2), medicationNames = mapOf(a to "A", b to "B"))
+        // Order of periods and of names never matters.
+        assertEquals(key(base), key(base.copy(suppression = listOf(p2, p1), medicationNames = mapOf(b to "B", a to "A"))))
+        // Every component flips the key.
+        assertNotEquals(key(base), key(base.copy(suppression = listOf(p1))))
+        assertNotEquals(key(base), key(base.copy(suppression = listOf(p1, p2.copy(end = java.time.LocalDate.ofEpochDay(50))))))
+        assertNotEquals(key(base), key(base.copy(medicationNames = mapOf(a to "A", b to "C"))))
+        assertNotEquals(key(base), key(base, language = "de"))
+        // "No periods given" (per-day flags decide) is not the same input as "never suppressed".
+        assertNotEquals(key(base.copy(suppression = null)), key(base.copy(suppression = emptyList())))
+        // A name cannot imitate another set of names through the separators.
+        assertNotEquals(
+            key(com.endoapp.insights.InsightsContext(medicationNames = mapOf(a to "x,$b=1:y"))),
+            key(com.endoapp.insights.InsightsContext(medicationNames = mapOf(a to "x", b to "y"))),
+        )
     }
 }

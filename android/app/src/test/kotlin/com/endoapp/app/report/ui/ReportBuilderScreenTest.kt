@@ -176,7 +176,7 @@ class ReportBuilderScreenTest {
         loadSuppressed = { false },
         loadDismissed = { emptySet() },
         render = { render() },
-        engine = { _, _, _ -> emptyList() },
+        engine = { _, _, _, _ -> emptyList() },
         now = { anchor },
     )
 

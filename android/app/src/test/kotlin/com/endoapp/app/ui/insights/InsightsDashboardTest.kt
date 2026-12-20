@@ -249,7 +249,7 @@ class InsightsDashboardTest {
             now = { LocalDate.ofEpochDay(200) },
             nowMillis = { 0L },
             scope = scope,
-            engine = { _, _, _ -> emptyList() },
+            engine = { _, _, _, _ -> emptyList() },
             defaultDispatcher = Dispatchers.Unconfined,
             debounceMillis = 0,
         )
