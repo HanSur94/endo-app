@@ -163,6 +163,9 @@ struct SettingsView: View {
 
                 yourDataSection
 
+                // Optional app lock: Face ID / Touch ID / passcode (issue #42).
+                AppLockSection()
+
                 // (c) Privacy reachable from Settings (ONBD-04).
                 Section {
                     NavigationLink {

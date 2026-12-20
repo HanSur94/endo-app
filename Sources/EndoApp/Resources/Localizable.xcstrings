@@ -558,6 +558,16 @@
         }
       }
     },
+    "App lock" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-Sperre"
+          }
+        }
+      }
+    },
     "Apple Health" : {
       "localizations" : {
         "de" : {
@@ -604,6 +614,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schmerzmittel bei Bedarf"
+          }
+        }
+      }
+    },
+    "Asks for Face ID, Touch ID or your device passcode when you open OpenEndo and after it was in the background. This setting stays on this device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fragt nach Face ID, Touch ID oder deinem Gerätecode, wenn du OpenEndo öffnest und nachdem die App im Hintergrund war. Diese Einstellung bleibt auf diesem Gerät."
           }
         }
       }
@@ -2305,6 +2325,16 @@
         }
       }
     },
+    "Lock OpenEndo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenEndo sperren"
+          }
+        }
+      }
+    },
     "Log" : {
       "localizations" : {
         "de" : {
@@ -2982,6 +3012,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OpenEndo ist ein informatives Werkzeug zur Selbstbeobachtung. Es ist keine medizinische Beratung und kein Medizinprodukt. Es diagnostiziert, behandelt, heilt und verhindert keine Erkrankung. Die Muster, die es zeigt, stammen aus deinen eigenen Daten und sollen dir helfen, deinen Körper zu verstehen und bessere Gespräche mit deinem Behandlungsteam zu führen – nicht, professionelle Versorgung zu ersetzen."
+          }
+        }
+      }
+    },
+    "OpenEndo is locked" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenEndo ist gesperrt"
           }
         }
       }
@@ -3895,6 +3935,16 @@
         }
       }
     },
+    "Set a passcode for this device in the Settings app to use the app lock." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lege in der App „Einstellungen“ einen Code für dieses Gerät fest, um die App-Sperre zu nutzen."
+          }
+        }
+      }
+    },
     "Set from your region. Change it if your printer uses a different size." : {
       "localizations" : {
         "de" : {
@@ -4416,6 +4466,26 @@
         }
       }
     },
+    "Turn off the app lock" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-Sperre ausschalten"
+          }
+        }
+      }
+    },
+    "Turn on the app lock" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-Sperre einschalten"
+          }
+        }
+      }
+    },
     "Turn this on if you don't have a cycle right now — for example on continuous treatment. OpenEndo stops showing any cycle estimate, and you can still log symptoms and bleeding as usual. Days in such a time are left out of cycle estimates; days before and after it are not." : {
       "localizations" : {
         "de" : {
@@ -4432,6 +4502,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Art oder Notiz (optional)"
+          }
+        }
+      }
+    },
+    "Unlock" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entsperren"
+          }
+        }
+      }
+    },
+    "Unlock OpenEndo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenEndo entsperren"
+          }
+        }
+      }
+    },
+    "Unlock to see your log." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entsperre die App, um deine Einträge zu sehen."
           }
         }
       }

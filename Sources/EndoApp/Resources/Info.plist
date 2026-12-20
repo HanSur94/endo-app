@@ -24,6 +24,8 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSFaceIDUsageDescription</key>
+	<string>OpenEndo uses Face ID to unlock the app when you have turned on the app lock.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>OpenEndo can read your cycle, sleep, workout, and meal-day records from Apple Health so you do not have to log them twice. It stays on your device and in your private iCloud, and it is entirely optional.</string>
 	<key>NSHealthUpdateUsageDescription</key>

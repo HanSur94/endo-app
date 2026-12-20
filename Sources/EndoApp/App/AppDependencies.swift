@@ -57,6 +57,10 @@ final class AppDependencies {
     let uiTestScrubDay: Date?
     /// How the store was opened: mirrored to iCloud, or local-only (no account, or no consent — #34).
     let syncMode: SyncMode
+    /// The optional app lock (issue #42) and the window that covers the content for it and in the app
+    /// switcher. Both carry over when the store is reopened, so a reopen never opens a locked app.
+    let appLock: AppLock
+    let privacyShield: PrivacyShield
     /// What the launch arguments asked for (always the defaults in a Release build).
     let options: LaunchOptions
 
@@ -114,7 +118,16 @@ final class AppDependencies {
             for: store.container)
         // UI-test / preview hook: show the store-health banner without having to corrupt a store.
         self.storeHealth = options.storeHealthOverride ?? store.health
+        // The stores stay readable after the first unlock since boot, so iCloud sync can import in the
+        // background (issue #42; `StoreFileProtection` has the reasoning).
+        StoreFileProtection.apply(to: store.container)
+        StoreFileProtection.apply(to: LocalStore.container(for: store.container))
         self.terminologyStore = previous?.terminologyStore ?? TerminologyStore()
+        let privacy = PrivacyServices.resolve(
+            carriedOver: previous.map { PrivacyServices(lock: $0.appLock, shield: $0.privacyShield) },
+            options: options)
+        self.appLock = privacy.lock
+        self.privacyShield = privacy.shield
         self.notificationScheduler = previous?.notificationScheduler ?? SystemNotificationScheduler()
         self.checkInRouter = previous?.checkInRouter ?? CheckInRouter()
         self.exploreScatterRouter = previous?.exploreScatterRouter ?? ExploreScatterRouter()

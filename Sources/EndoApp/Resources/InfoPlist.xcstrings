@@ -1,6 +1,24 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "NSFaceIDUsageDescription": {
+      "comment": "Shown by iOS the first time the app lock uses Face ID.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenEndo nutzt Face ID, um die App zu entsperren, wenn du die App-Sperre eingeschaltet hast."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenEndo uses Face ID to unlock the app when you have turned on the app lock."
+          }
+        }
+      }
+    },
     "NSHealthShareUsageDescription": {
       "comment": "Shown by iOS when the app asks to read from Apple Health.",
       "extractionState": "manual",

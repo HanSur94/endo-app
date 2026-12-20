@@ -39,8 +39,12 @@ struct EndoAppApp: App {
 
     var body: some Scene {
         WindowGroup {
+            // The app lock and the app-switcher cover sit OUTSIDE everything that is rebuilt when the
+            // store is reopened (`.id(storeGeneration)`), so a reopen never lifts the lock (issue #42).
+            PrivacyGate(lock: dependencies.appLock, shield: dependencies.privacyShield) {
             AppGate()
                 .environment(\.consentStore, dependencies.consentStore)
+                .environment(\.appLock, dependencies.appLock)
                 .environment(\.terminologyStore, dependencies.terminologyStore)
                 .environment(\.notificationScheduler, dependencies.notificationScheduler)
                 .environment(\.accountAvailability, dependencies.accountAvailability)
@@ -65,6 +69,7 @@ struct EndoAppApp: App {
                     SyncConsent.clearEraseUpload()
                     followConsent()
                 }
+            }
         }
     }
 
