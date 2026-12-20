@@ -214,9 +214,10 @@ struct ReportRenderTests {
         #expect(header.contains { firstTable.rect.insetBy(dx: -1, dy: -1).contains($0) })
     }
 
-    /// The defect of issue #48, reproduced: `ImageRenderer` draws with y growing up, so a plain translate
-    /// into the UIKit PDF context puts the chart upside down ABOVE its origin. `drawFlipped` puts it in
-    /// its box. If a future OS changes the convention, this test says so before a user sees it.
+    /// The defect of issue #48, reproduced: inside the UIKit PDF context the closure `ImageRenderer.render`
+    /// hands out mirrors y, so a plain translate puts the chart upside down ABOVE its origin.
+    /// `drawFlipped` puts it in its box. If a future OS changes the convention, this test says so before
+    /// a user sees it.
     @Test func translateOnlyDrawsTheChartAboveItsBox_theFlipDoesNot() throws {
         let cal = Calendar.current
         let points = [-20, -10, 0].map { InsightPoint(date: cal.date(byAdding: .day, value: $0, to: day0)!, value: 4) }

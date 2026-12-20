@@ -53,6 +53,8 @@ struct GreetingTests {
     }
 }
 
+// `SeverityControl` is a view, so its helpers are main-actor code; called from another thread they trap.
+@MainActor
 @Suite("Severity control for VoiceOver (#43)")
 struct SeverityControlAccessibilityTests {
     @Test func oneStepPerSwipe() {

@@ -7,11 +7,13 @@
 // footer + page numbers, draw a PROMINENT disclaimer band (`Disclaimer.text` verbatim) atop page 1, and
 // embed the existing `InsightTrendChart` as VECTOR via `ImageRenderer.render`.
 //
-// CHART TRANSFORM (issue #48): `ImageRenderer` draws in Core Graphics' own convention, y growing UP from
-// the origin. `UIGraphicsPDFRenderer` hands out a UIKit context, y growing DOWN. The chart is therefore
-// drawn through a flip: move to the BOTTOM-left corner of the chart box, then mirror y. The earlier
-// translate-only transform drew the chart upside down and upwards from its origin, over the symptom
-// table above it. `ReportRenderTests` now checks where the chart's text really lands on the page.
+// CHART TRANSFORM (issue #48): inside `UIGraphicsPDFRenderer`'s context (y growing DOWN), the drawing
+// closure `ImageRenderer.render` hands out mirrors y itself: with a plain translate the chart came out
+// upside down and ABOVE its origin, over the symptom table. The chart is therefore drawn through one
+// more mirror at the TOP-left corner of its box (`drawFlipped`), which puts it upright inside the box.
+// This is measured, not assumed: `ReportRenderTests` reads the position of the chart's text back from
+// the PDF (iOS 26.5 Simulator). A first attempt mirrored at the box's BOTTOM edge and drew the chart one
+// box height too low; those tests caught it.
 //
 // HONESTY (inherited from the model, never re-derived here):
 //   • the three-state `CycleSection` renders verbatim — suppressed off-state / not-enough-data / a derived
@@ -382,11 +384,12 @@ enum ReportPDFRenderer {
         cursor.y += chartBox.height + sectionGap / 2
     }
 
-    /// Draw content that uses Core Graphics' y-up convention (what `ImageRenderer` produces) into `frame`
-    /// of a UIKit context, whose y grows down: start at the frame's BOTTOM-left corner and mirror y.
+    /// Draw what `ImageRenderer.render`'s closure draws into `frame` of a UIKit PDF context (y growing
+    /// down). The closure mirrors y around its origin, so the origin goes to the frame's TOP-left corner
+    /// and y is mirrored once more (see the file header; `ReportRenderTests` checks the result).
     static func drawFlipped(in frame: CGRect, context cg: CGContext, _ draw: (CGContext) -> Void) {
         cg.saveGState()
-        cg.translateBy(x: frame.minX, y: frame.maxY)
+        cg.translateBy(x: frame.minX, y: frame.minY)
         cg.scaleBy(x: 1, y: -1)
         draw(cg)
         cg.restoreGState()

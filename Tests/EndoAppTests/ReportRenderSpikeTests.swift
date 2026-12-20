@@ -12,11 +12,11 @@
 //
 // ============================================================================================
 // CORRECTED (issue #48). This spike concluded that a plain translate was enough, and checked only that
-// a non-empty one-page PDF came out, not where the chart landed. That was wrong: `ImageRenderer`
-// draws with y growing UP, `UIGraphicsPDFRenderer` hands out a context with y growing DOWN, so the
-// chart came out upside down above its origin. The transform in use is `ReportPDFRenderer.drawFlipped`
-// (translate to the box's bottom-left corner, mirror y); `ReportRenderTests` reads the chart's text
-// position back from the PDF to prove it. This file keeps the smoke test only.
+// a non-empty one-page PDF came out, not where the chart landed. That was wrong: with a plain translate
+// the chart came out upside down above its origin. The transform in use is
+// `ReportPDFRenderer.drawFlipped` (origin at the box's top-left corner, y mirrored once more);
+// `ReportRenderTests` reads the chart's text position back from the PDF to prove it. This file keeps
+// the smoke test only.
 // ============================================================================================
 import Testing
 import Foundation
