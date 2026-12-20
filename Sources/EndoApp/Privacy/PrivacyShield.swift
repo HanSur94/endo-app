@@ -74,6 +74,20 @@ final class PrivacyShield {
         } else {
             window?.isHidden = true
         }
+        hideContentFromAccessibility(lock.isLocked)
+    }
+
+    /// While the app is locked, the app's own windows are taken out of the accessibility tree, so that
+    /// VoiceOver, Switch Control and Voice Control cannot read or operate what is under the cover.
+    /// `accessibilityHidden` on the SwiftUI root does not reach everything (navigation containers and
+    /// sheets are hosted by UIKit); a UI test found the consent button still there behind the lock.
+    private func hideContentFromAccessibility(_ hidden: Bool) {
+        for scene in UIApplication.shared.connectedScenes {
+            guard let scene = scene as? UIWindowScene else { continue }
+            for other in scene.windows where other !== window {
+                other.accessibilityElementsHidden = hidden
+            }
+        }
     }
 
     private func show() {

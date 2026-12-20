@@ -102,7 +102,10 @@ struct CycleSummaryView: View {
                 .accessibilityIdentifier("home.cycleSummary.notEnoughData")
         } else {
             // 3. Derived: cycle-day + a next-period RANGE + a confidence word (D-08/D-10).
+            // A container of its own: an identifier on a plain stack is handed down to its children
+            // and replaces theirs (`.cycleDay`, `.nextWindow`, `.windowWithheld`, `.confidence`).
             derivedSummary(summary)
+                .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("home.cycleSummary.derived")
         }
     }
