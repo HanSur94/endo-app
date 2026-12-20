@@ -34,7 +34,7 @@ internal sealed interface Factor {
 
     data object ActivityPresent : Factor {
         override val key: String get() = "activity.present"
-        override val displayLabel: String get() = "activity"
+        override val displayLabel: String get() = loc("activity", "Aktivität")
     }
 
     data class Activity(val type: ActivityType) : Factor {
@@ -44,32 +44,32 @@ internal sealed interface Factor {
 
     data object SleepPoor : Factor {
         override val key: String get() = "sleep.poor"
-        override val displayLabel: String get() = "poor sleep"
+        override val displayLabel: String get() = loc("poor sleep", "Schlechter Schlaf")
     }
 
     data object StressHigh : Factor {
         override val key: String get() = "stress.high"
-        override val displayLabel: String get() = "high stress"
+        override val displayLabel: String get() = loc("high stress", "Hoher Stress")
     }
 
     data object MoodLow : Factor {
         override val key: String get() = "mood.low"
-        override val displayLabel: String get() = "low mood"
+        override val displayLabel: String get() = loc("low mood", "Gedrückte Stimmung")
     }
 
     data object MedicationTaken : Factor {
         override val key: String get() = "medication.taken"
-        override val displayLabel: String get() = "medication"
+        override val displayLabel: String get() = loc("medication", "Medikament")
     }
 
     data object PrnTaken : Factor {
         override val key: String get() = "prn.taken"
-        override val displayLabel: String get() = "as-needed pain relief"
+        override val displayLabel: String get() = loc("as-needed pain relief", "Schmerzmittel bei Bedarf")
     }
 
     data class CyclePhaseFactor(val phase: CyclePhase) : Factor {
         override val key: String get() = "cyclePhase.${phase.raw}"
-        override val displayLabel: String get() = "${phaseLabel(phase)} phase"
+        override val displayLabel: String get() = loc("${phaseLabel(phase)} phase", phaseLabel(phase))
     }
 
     companion object {
@@ -201,42 +201,42 @@ internal sealed interface Factor {
 // MARK: - Labels (package-local; mirrors CyclePhaseMapper.displayName / phaseName).
 
 private fun foodLabel(tag: FoodTag): String = when (tag) {
-    FoodTag.DAIRY -> "dairy"
-    FoodTag.GLUTEN_WHEAT -> "gluten / wheat"
-    FoodTag.CAFFEINE -> "caffeine"
-    FoodTag.ALCOHOL -> "alcohol"
-    FoodTag.HIGH_SUGAR -> "high-sugar food"
-    FoodTag.HIGH_FODMAP -> "high-FODMAP food"
-    FoodTag.RED_PROCESSED_MEAT -> "red / processed meat"
-    FoodTag.LARGE_MEAL -> "a large meal"
-    FoodTag.OTHER -> "other food"
+    FoodTag.DAIRY -> loc("dairy", "Milchprodukte")
+    FoodTag.GLUTEN_WHEAT -> loc("gluten / wheat", "Gluten / Weizen")
+    FoodTag.CAFFEINE -> loc("caffeine", "Koffein")
+    FoodTag.ALCOHOL -> loc("alcohol", "Alkohol")
+    FoodTag.HIGH_SUGAR -> loc("high-sugar food", "Zuckerreiches Essen")
+    FoodTag.HIGH_FODMAP -> loc("high-FODMAP food", "FODMAP-reiches Essen")
+    FoodTag.RED_PROCESSED_MEAT -> loc("red / processed meat", "Rotes / verarbeitetes Fleisch")
+    FoodTag.LARGE_MEAL -> loc("a large meal", "Große Mahlzeit")
+    FoodTag.OTHER -> loc("other food", "Anderes Essen")
 }
 
 private fun activityLabel(type: ActivityType): String = when (type) {
-    ActivityType.WALKING -> "walking"
-    ActivityType.CARDIO -> "cardio"
-    ActivityType.STRENGTH -> "strength training"
-    ActivityType.YOGA_STRETCHING -> "yoga / stretching"
-    ActivityType.OTHER -> "other activity"
-    ActivityType.CLIMBING -> "climbing"
-    ActivityType.RUNNING -> "running"
-    ActivityType.CYCLING -> "cycling"
-    ActivityType.SWIMMING -> "swimming"
-    ActivityType.HIKING -> "hiking"
-    ActivityType.PILATES -> "pilates"
-    ActivityType.PELVIC_FLOOR -> "pelvic floor exercises"
-    ActivityType.DANCING -> "dancing"
-    ActivityType.TEAM_SPORTS -> "team sports"
-    ActivityType.RACKET_SPORTS -> "racket sports"
-    ActivityType.MARTIAL_ARTS -> "martial arts"
-    ActivityType.HORSE_RIDING -> "horse riding"
-    ActivityType.WINTER_SPORTS -> "skiing / snowboarding"
-    ActivityType.WATER_SPORTS -> "rowing / paddling"
+    ActivityType.WALKING -> loc("walking", "Gehen")
+    ActivityType.CARDIO -> loc("cardio", "Cardio")
+    ActivityType.STRENGTH -> loc("strength training", "Krafttraining")
+    ActivityType.YOGA_STRETCHING -> loc("yoga / stretching", "Yoga / Dehnen")
+    ActivityType.OTHER -> loc("other activity", "Andere Aktivität")
+    ActivityType.CLIMBING -> loc("climbing", "Klettern")
+    ActivityType.RUNNING -> loc("running", "Laufen")
+    ActivityType.CYCLING -> loc("cycling", "Radfahren")
+    ActivityType.SWIMMING -> loc("swimming", "Schwimmen")
+    ActivityType.HIKING -> loc("hiking", "Wandern")
+    ActivityType.PILATES -> loc("pilates", "Pilates")
+    ActivityType.PELVIC_FLOOR -> loc("pelvic floor exercises", "Beckenbodenübungen")
+    ActivityType.DANCING -> loc("dancing", "Tanzen")
+    ActivityType.TEAM_SPORTS -> loc("team sports", "Mannschaftssport")
+    ActivityType.RACKET_SPORTS -> loc("racket sports", "Schlägersport")
+    ActivityType.MARTIAL_ARTS -> loc("martial arts", "Kampfsport")
+    ActivityType.HORSE_RIDING -> loc("horse riding", "Reiten")
+    ActivityType.WINTER_SPORTS -> loc("skiing / snowboarding", "Skifahren / Snowboarden")
+    ActivityType.WATER_SPORTS -> loc("rowing / paddling", "Rudern / Paddeln")
 }
 
 private fun phaseLabel(phase: CyclePhase): String = when (phase) {
-    CyclePhase.MENSTRUAL -> "menstrual"
-    CyclePhase.FOLLICULAR -> "follicular"
-    CyclePhase.OVULATORY -> "ovulatory"
-    CyclePhase.LUTEAL -> "luteal"
+    CyclePhase.MENSTRUAL -> loc("menstrual", "Menstruationsphase")
+    CyclePhase.FOLLICULAR -> loc("follicular", "Follikelphase")
+    CyclePhase.OVULATORY -> loc("ovulatory", "Ovulationsphase")
+    CyclePhase.LUTEAL -> loc("luteal", "Lutealphase")
 }

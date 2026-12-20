@@ -17,6 +17,7 @@
 // Consented arm).
 package com.endoapp.app.ui.explore
 
+import com.endoapp.app.content.DateFormats
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -86,7 +87,6 @@ private const val MIN_LOGGED_DAYS = 2
 private const val SCATTER_MIN_OVERLAP = 5
 
 /** Medium absolute date (e.g. "Jan 6, 2026") for the tooltip header — a FORMAT, not audited copy. */
-private val TOOLTIP_DATE: DateTimeFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
 
 /**
  * The Explore tab entry point. [loadSnapshots] / [loadSuppressed] are the consent-gated SUSPEND seams
@@ -158,7 +158,7 @@ fun ExploreScreen(
         )
 
         // The pinned not-medical-advice disclaimer (reused; renders Disclaimer.text verbatim).
-        DisclaimerBanner(text = Disclaimer.text, modifier = Modifier.testTag("explore.disclaimer"))
+        DisclaimerBanner(text = Disclaimer.localized, modifier = Modifier.testTag("explore.disclaimer"))
 
         // The Lanes | Scatter mode toggle (default Lanes).
         ExploreSegmentedToggle(
@@ -410,7 +410,7 @@ private fun BoxScope.MultiSeriesTooltip(
     ) {
         // The scrubbed date once.
         Text(
-            text = day.format(TOOLTIP_DATE),
+            text = day.format(DateFormats.medium),
             style = bloomBody,
             color = colors.inkSecondary,
             modifier = Modifier.clearAndSetSemantics {},

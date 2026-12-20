@@ -58,6 +58,9 @@ object L10nSourceRegistry {
     /** The iOS string catalogs: UI copy and the Info.plist usage texts. */
     private val STRING_CATALOG = Regex("""Sources/EndoApp/Resources/(Localizable|InfoPlist)\.xcstrings""")
 
+    /** The German expectation files of the shared golden vectors. */
+    private val GOLDEN_GERMAN = Regex("""EndoInsights/GoldenVectors/[a-z0-9-]+\.expected\.de\.json""")
+
     /** The comment prefix that takes a catalog entry out of the claims scan. */
     private const val LEGAL_EXEMPT_MARK = "l10n:legal-exempt"
 
@@ -98,7 +101,46 @@ object L10nSourceRegistry {
                 "app does NOT do. The iOS `L10nCatalogTests` pins which entries may carry that mark.",
             extract = ::extractStringCatalog,
         ),
+        L10nSource(
+            pathPattern = Regex("""android/app/src/main/res/values-de/strings\.xml"""),
+            role = SourceRole.COPY,
+            reason = "The Android app's German strings (issue #52): every value is copy. Format specifiers are " +
+                "replaced by a digit before the scan. Keys starting with `legal_` are skipped: a disclaimer has " +
+                "to name what the app does NOT do. `StringResourcesTest` pins which keys may use that prefix.",
+            extract = ::extractAndroidGermanStrings,
+        ),
+        L10nSource(
+            pathPattern = GOLDEN_GERMAN,
+            role = SourceRole.COPY,
+            reason = "The German insight sentences both engines have to produce (issue #52): every `headline` " +
+                "and `detail` is copy a user reads, so it passes the German policy and the register like any " +
+                "other German string.",
+            extract = ::extractGoldenGerman,
+        ),
     )
+
+    private fun extractAndroidGermanStrings(file: File): List<L10nString> =
+        AndroidStringResources.read(file)
+            .filterNot { it.name.startsWith(AndroidStringResources.LEGAL_PREFIX) }
+            .map { entry ->
+                L10nString(
+                    PolicyLanguage.DE,
+                    AndroidStringResources.withoutFormatSpecifiers(entry.value),
+                    "values-de/strings.xml#${entry.name}",
+                )
+            }
+
+    private fun extractGoldenGerman(file: File): List<L10nString> =
+        Json.parseToJsonElement(file.readText(Charsets.UTF_8)).jsonObject.getValue("insights").jsonArray
+            .flatMapIndexed { i, insight ->
+                listOf("headline", "detail").map { field ->
+                    L10nString(
+                        PolicyLanguage.DE,
+                        insight.jsonObject.getValue(field).jsonPrimitive.content,
+                        "${file.name}#insights[$i].$field",
+                    )
+                }
+            }
 
     /** `%@`, `%lld`, `%1$@`, `%.1f` → "0", then `%%` → `%`. What is left is the text a person reads. */
     internal fun withoutFormatSpecifiers(text: String): String =

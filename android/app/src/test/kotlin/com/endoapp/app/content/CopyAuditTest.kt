@@ -5,6 +5,9 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 /**
  * The Kotlin port of the iOS `CopyAuditTests` MECHANISM (Tests/EndoAppTests/CopyAuditTests.swift;
@@ -26,6 +29,9 @@ import org.junit.Test
  * Phase 19's first `object FooCopy : AuditableCopy` will register into [CopyAuditRegistry.sources] and
  * be audited from birth.
  */
+// Runs under Robolectric because the copy is read from the string resources (issue #52).
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class CopyAuditTest {
 
     // --- The scan helpers under test (the SAME logic applied to the real catalog and the controls) ---

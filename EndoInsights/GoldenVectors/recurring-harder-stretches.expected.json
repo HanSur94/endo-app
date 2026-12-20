@@ -1,0 +1,286 @@
+{
+  "insights": [
+    {
+      "confidence": "high",
+      "detail": "Pelvic pain severity averaged 4.0, up from 3.0.",
+      "headline": "What changed in the last 30 days",
+      "id": "ac8bc35e-6554-5579-ae19-2f2b7ff9c508",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "summary.changes",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Across 400 logged days, half of your readings were between 2 and 4; the lowest was 2 and the highest 8.",
+      "headline": "Pelvic pain: your usual severity is around 3",
+      "id": "a9ddf8dd-d831-5d6e-837a-c60bbfa515d7",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 400,
+        "first": "2025-01-01",
+        "last": "2026-02-04",
+        "sum": "1352.000000"
+      },
+      "sampleSize": 400,
+      "signalKey": "symptom.pelvicPain.baseline",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "You logged pelvic pain on 7 of the 7 days you tracked anything in the last 7 days.",
+      "headline": "Pelvic pain logged on 7 of 7 days you tracked anything",
+      "id": "856d60f6-ae79-5e86-9358-b2cfb7810a69",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2026-01-29",
+        "last": "2026-02-04",
+        "sum": "7.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Average logged pelvic pain severity was 7.0, higher than the prior period.",
+      "headline": "Pelvic pain severity averaged 7.0 in the last 7 days",
+      "id": "e6ae926e-97cb-5dd9-ac37-a599e4fb209d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2026-01-29",
+        "last": "2026-02-04",
+        "sum": "49.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Average logged stress was 4.7, about the same as the prior period.",
+      "headline": "Stress averaged 4.7 in the last 7 days",
+      "id": "012ad92c-f635-5e5e-bd8f-fc0fe7dcc231",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2026-02-04",
+        "last": "2026-02-04",
+        "sum": "4.714286"
+      },
+      "sampleSize": 7,
+      "signalKey": "factor.stress.mean",
+      "window": "last7"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged pelvic pain on 30 of the 30 days you tracked anything in the last 30 days.",
+      "headline": "Pelvic pain logged on 30 of 30 days you tracked anything",
+      "id": "fb327c02-1c5e-5121-89cf-af3e9c36a7c6",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2026-01-06",
+        "last": "2026-02-04",
+        "sum": "30.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged pelvic pain severity was 4.0, higher than the prior period.",
+      "headline": "Pelvic pain severity averaged 4.0 in the last 30 days",
+      "id": "9422cc53-ddfa-54cb-9e8d-0eeebb138b5d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2026-01-06",
+        "last": "2026-02-04",
+        "sum": "119.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged stress was 4.5, about the same as the prior period.",
+      "headline": "Stress averaged 4.5 in the last 30 days",
+      "id": "9f44f239-6fa9-59fa-83ee-7f57172c0e98",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2026-02-04",
+        "last": "2026-02-04",
+        "sum": "4.466667"
+      },
+      "sampleSize": 30,
+      "signalKey": "factor.stress.mean",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged pelvic pain on 90 of the 90 days you tracked anything in the last 90 days.",
+      "headline": "Pelvic pain logged on 90 of 90 days you tracked anything",
+      "id": "09afa025-8f24-513f-ab41-9cfffc5fdbff",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-11-07",
+        "last": "2026-02-04",
+        "sum": "90.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged pelvic pain severity was 3.4, about the same as the prior period.",
+      "headline": "Pelvic pain severity averaged 3.4 in the last 90 days",
+      "id": "8aeb2442-d100-55db-b4cf-1d2b5f9ee826",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-11-07",
+        "last": "2026-02-04",
+        "sum": "306.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged stress was 4.2, about the same as the prior period.",
+      "headline": "Stress averaged 4.2 in the last 90 days",
+      "id": "8dd92115-653c-519a-95b1-0d5dd599f6d0",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2026-02-04",
+        "last": "2026-02-04",
+        "sum": "4.222222"
+      },
+      "sampleSize": 90,
+      "signalKey": "factor.stress.mean",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "You logged pelvic pain on 400 of the 400 days you tracked anything across all your logs.",
+      "headline": "Pelvic pain logged on 400 of 400 days you tracked anything",
+      "id": "d0c9fe9d-c05e-5acc-88f3-40cbe0dd521b",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 400,
+        "first": "2025-01-01",
+        "last": "2026-02-04",
+        "sum": "400.000000"
+      },
+      "sampleSize": 400,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged pelvic pain severity was 3.4.",
+      "headline": "Pelvic pain severity averaged 3.4 across all your logs",
+      "id": "69d98d51-f9f6-5dbf-a3e5-22dc4c78be50",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 400,
+        "first": "2025-01-01",
+        "last": "2026-02-04",
+        "sum": "1352.000000"
+      },
+      "sampleSize": 400,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Average logged stress was 4.1.",
+      "headline": "Stress averaged 4.1 across all your logs",
+      "id": "f852468d-0572-5230-8a84-4262cad95867",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2026-02-04",
+        "last": "2026-02-04",
+        "sum": "4.105000"
+      },
+      "sampleSize": 400,
+      "signalKey": "factor.stress.mean",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Among the days you logged pelvic pain, its severity averaged ~2 points higher on the days you also logged alcohol — a descriptive co-occurrence only.",
+      "headline": "Higher pelvic pain severity possibly associated with logging alcohol",
+      "id": "134efa93-94f5-5084-9dd7-cd304f2da7a9",
+      "isInsufficiencyNotice": false,
+      "kind": "correlation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 400,
+      "signalKey": "correlation.food.alcohol.symptom.pelvicPain",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "This is a pattern in your own data, not advice — something to discuss with your clinician.",
+      "headline": "Your pelvic pain tends to be more intense on days with alcohol — something you might explore.",
+      "id": "c55ff8f8-0325-5cde-b921-9acff4126d78",
+      "isInsufficiencyNotice": false,
+      "kind": "recommendation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 400,
+      "signalKey": "recommendation.food.alcohol.symptom.pelvicPain",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "This is a pattern in your own data — something to keep an eye on and discuss with your clinician. Based on a recent rising pattern and a factor you have logged recently. Pelvic pain: a harder stretch here means two or more days within a week above 4, a level you stayed at or below on at least four of five logged days. Looking back over the past year, a harder stretch followed within a week on 3 of the 4 earlier occasions this pattern showed.",
+      "headline": "Your recent pattern looks similar to times before more difficult days.",
+      "id": "9bb43de7-509b-5473-a933-d704574ab2af",
+      "isInsufficiencyNotice": false,
+      "kind": "flare",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "flare.warning",
+      "window": "allTime"
+    }
+  ],
+  "name": "recurring-harder-stretches"
+}

@@ -18,6 +18,8 @@
 // "do NOT introduce a new `stop` into a freshly-curated string").
 package com.endoapp.app.content
 
+import com.endoapp.app.R
+
 /**
  * The fixed Settings + manage-meds strings rendered by `SettingsScreen`, `ManageMedsSection`, and
  * `AddMedicationSheet` this phase. Exposed as named constants so each composable references a single
@@ -32,75 +34,70 @@ package com.endoapp.app.content
 object SettingsCopy : AuditableCopy {
 
     /** Settings top-app-bar title. */
-    const val TITLE = "Settings"
+    val TITLE: String get() = str(R.string.settings_title)
 
     // --- Manage meds ---
 
     /** Manage-meds section header. */
-    const val MANAGE_MEDS = "Manage meds"
+    val MANAGE_MEDS: String get() = str(R.string.settings_manage_meds)
 
     /** Add-a-medication action label (opens the add sheet). */
-    const val ADD_MED = "Add a medication"
+    val ADD_MED: String get() = str(R.string.settings_add_med)
 
     /** No-saved-meds empty-state title. */
-    const val NO_MEDS_TITLE = "No medications saved yet."
+    val NO_MEDS_TITLE: String get() = str(R.string.settings_no_meds_title)
 
     /** No-saved-meds empty-state body. */
-    const val NO_MEDS_BODY =
-        "Add the medications you want to keep track of, and they appear each day to tick off."
+    val NO_MEDS_BODY: String get() = str(R.string.settings_no_meds_body)
 
     /** Add-med form: the required name field label. */
-    const val MED_NAME = "Name"
+    val MED_NAME: String get() = str(R.string.settings_med_name)
 
     /** Add-med form: the optional type/note field label. */
-    const val MED_NOTE = "Type or note (optional)"
+    val MED_NOTE: String get() = str(R.string.settings_med_note)
 
     /** Add-med form / remove-dialog: save action. */
-    const val SAVE = "Save"
+    val SAVE: String get() = str(R.string.settings_save)
 
     /** Add-med form / remove-dialog: cancel action. */
-    const val CANCEL = "Cancel"
+    val CANCEL: String get() = str(R.string.settings_cancel)
 
     /** Remove-med confirmation dialog title. */
-    const val REMOVE_MED_TITLE = "Remove this medication?"
+    val REMOVE_MED_TITLE: String get() = str(R.string.settings_remove_med_title)
 
     /**
      * Remove-med confirmation body. Reworded off the UI-SPEC §7 "…logged it as taken stay unchanged."
      * because "taken" ⊃ the imperative "take" — the soft-archive keeps prior history valid, stated
      * without the forbidden substring.
      */
-    const val REMOVE_MED_BODY =
-        "This keeps it out of your daily check-in. Days you already logged it stay unchanged."
+    val REMOVE_MED_BODY: String get() = str(R.string.settings_remove_med_body)
 
     /** Remove-med confirm action (destructive; soft-archives, never hard-deletes). */
-    const val REMOVE = "Remove"
+    val REMOVE: String get() = str(R.string.settings_remove)
 
     /**
      * The line the Day-Log/Check-In medication section shows when no meds are saved yet. Reworded off
      * the UI-SPEC §7 "…mark it taken each day." because "taken" ⊃ "take".
      */
-    const val NO_MEDS_IN_LOG = "No saved medications yet. Add one in Settings to log it each day."
+    val NO_MEDS_IN_LOG: String get() = str(R.string.settings_no_meds_in_log)
 
     // --- Cycle tracking off (treatment / suppression state) ---
 
     /** Cycle-tracking-off toggle label. */
-    const val CYCLE_OFF = "Cycle tracking is off"
+    val CYCLE_OFF: String get() = str(R.string.settings_cycle_off)
 
     /**
      * Cycle-off footer. The UI-SPEC §7 reworded form (continuous hormonal medication; "then hides"
      * instead of "stops showing") — substring-clean ("usual" ⊅ "use").
      */
-    const val CYCLE_OFF_FOOTER =
-        "Turn this on if you don't have a cycle right now — for example on continuous hormonal " +
-            "medication. Endo-App then hides any cycle estimate, and you can still log symptoms and " +
-            "bleeding as usual."
+    val CYCLE_OFF_FOOTER: String get() = str(R.string.settings_cycle_off_footer)
 
     // --- Privacy ---
 
     /** Privacy row label — opens the Phase-19 `PrivacyPolicyScreen`. */
-    const val PRIVACY = "Privacy"
+    val PRIVACY: String get() = str(R.string.settings_privacy)
 
-    override val auditableStrings: List<String> = listOf(
+    override val auditableStrings: List<String> get() = listOf(
         TITLE,
         MANAGE_MEDS,
         ADD_MED,
@@ -138,16 +135,14 @@ object SettingsCopy : AuditableCopy {
 object WithdrawConsentCopy {
 
     /** Withdraw-consent confirmation dialog title. */
-    const val TITLE = "Withdraw consent?"
+    val TITLE: String get() = str(R.string.withdraw_title)
 
     /**
      * The plain-language destructive-consent explanation (GDPR withdraw). Legitimately carries the
      * "will"/"stop" legal register — exempt-scanned, never in the curated registry.
      */
-    const val BODY =
-        "You'll return to the welcome screen and the app will stop processing your health data. " +
-            "Your existing entries stay on this device until you delete them."
+    val BODY: String get() = str(R.string.legal_withdraw_body)
 
     /** The non-destructive cancel action — keep consent, dismiss the dialog. */
-    const val KEEP = "Keep consent"
+    val KEEP: String get() = str(R.string.withdraw_keep)
 }

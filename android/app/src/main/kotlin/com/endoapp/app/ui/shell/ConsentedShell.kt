@@ -1,5 +1,6 @@
 package com.endoapp.app.ui.shell
 
+import com.endoapp.app.wellbeing.WellbeingSettings
 import com.endoapp.app.domain.CycleSummary
 import androidx.activity.BackEventCompat
 import androidx.activity.compose.PredictiveBackHandler
@@ -85,6 +86,7 @@ fun ConsentedShell(
     insightsCoordinator: InsightsCoordinator? = null,
     exploreScatterRouter: ExploreScatterRouter = ExploreScatterRouter(),
     today: Long = LocalDate.now().toEpochDay(),
+    wellbeing: WellbeingSettings? = null,
 ) {
     var selectedTab by rememberSaveable { mutableStateOf(ConsentedTab.Log) }
 
@@ -143,6 +145,7 @@ fun ConsentedShell(
                     exportImport = exportImport,
                     report = report,
                     today = today,
+                    wellbeing = wellbeing,
                 )
                 ConsentedTab.Insights ->
                     // The Phase-22 gated dashboard (AINS-01) replaces the placeholder once the coordinator

@@ -51,7 +51,7 @@ class L10nTripwireTest {
     fun tripwireFlagsUnknownLocalizedFiles() {
         val root = tmp.newFolder("repo")
         val planted = listOf(
-            "android/app/src/main/res/values-de/strings.xml",
+            "android/app/src/main/res/values-de-rAT/strings.xml",
             "android/app/src/main/res/values-es-rUS/strings.xml",
             "android/app/src/main/res/values-b+es+419/strings.xml",
             "android/app/src/main/res/values-night-fr/strings.xml",
@@ -66,6 +66,7 @@ class L10nTripwireTest {
         )
         for (path in planted) touch(root, path)
         touch(root, "android/app/src/main/res/values/strings.xml") // English base: not localized
+        touch(root, "android/app/src/main/res/values-de/strings.xml") // registered (issue #52): claimed
         touch(root, "docs/release-notes.md")
         assertEquals(planted.sorted(), L10nSourceRegistry.unregisteredLocalizedFiles(root).sorted())
     }

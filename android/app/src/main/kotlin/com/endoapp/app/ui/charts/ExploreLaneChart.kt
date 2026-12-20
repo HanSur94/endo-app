@@ -16,6 +16,7 @@
 // phase (via [scrubDay]) so a finger movement invalidates DRAW, not composition (PITFALLS #14).
 package com.endoapp.app.ui.charts
 
+import com.endoapp.app.content.DateFormats
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -175,10 +176,9 @@ fun ExploreLaneChart(
 
         // The shared x-domain endpoints, so the lane reads as a dated window (not a bare squiggle).
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(LANE_DATE_FORMAT.format(windowStart), style = bloomChipLabel, fontWeight = FontWeight.Normal, color = colors.inkMuted)
-            Text(LANE_DATE_FORMAT.format(asOf), style = bloomChipLabel, fontWeight = FontWeight.Normal, color = colors.inkMuted)
+            Text(DateFormats.monthDay.format(windowStart), style = bloomChipLabel, fontWeight = FontWeight.Normal, color = colors.inkMuted)
+            Text(DateFormats.monthDay.format(asOf), style = bloomChipLabel, fontWeight = FontWeight.Normal, color = colors.inkMuted)
         }
     }
 }
 
-private val LANE_DATE_FORMAT: java.time.format.DateTimeFormatter = java.time.format.DateTimeFormatter.ofPattern("MMM d")

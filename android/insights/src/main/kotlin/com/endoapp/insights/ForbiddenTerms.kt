@@ -20,6 +20,9 @@
 // Kotlin side.
 package com.endoapp.insights
 
+import com.endoapp.insights.l10n.PolicyLanguage
+import com.endoapp.insights.l10n.forLanguage
+
 /** The non-causal language policy (mirrors the app's `ClaimsPolicy` forbidden lists, the causal list
  *  extended with the D-08 causal connectives). SINGLE SOURCE OF TRUTH for the shared forbidden
  *  substrings on the Kotlin side. Consumed by `HonestyGate` + the `ClaimsPolicyDriftTests` drift guard
@@ -95,8 +98,17 @@ public object ForbiddenTerms {
      *  clean. Scans the causal terms, then the imperative directives (D-04), then the alarmist/diagnostic
      *  terms (D-04, Phase 12), so a causal claim OR an instruction OR an alarmist word in any emitted
      *  insight is withheld. Pure — value-in / value-out, no logging (V7). `lowercased()` → Kotlin
-     *  `lowercase()` (ASCII-safe here). */
+     *  `lowercase()` (ASCII-safe here).
+     *
+     *  When the engine writes German ([InsightLanguage.current] is `DE`) the text is German, and the
+     *  German policy decides instead (as in the Swift `ForbiddenTerms.violation(in:)`): the returned
+     *  string is then the German term that matched. The English lists above are never run on German. */
     fun violation(text: String): String? {
+        // German copy is checked by the shared German policy (`l10n/claims-policy.de.json`) and by nothing
+        // else: the English substring lists would flag "Muster" (holds "must") and miss every German claim.
+        if (InsightLanguage.current == InsightLanguage.DE) {
+            return ForbiddenTerms.forLanguage(PolicyLanguage.DE).violation(text)?.term
+        }
         val lowered = text.lowercase()
         return causal.firstOrNull { lowered.contains(it) }
             ?: imperative.firstOrNull { lowered.contains(it) }

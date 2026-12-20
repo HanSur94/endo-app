@@ -19,6 +19,7 @@
 // recomposes the small tooltip (via `derivedStateOf` snapping to day granularity).
 package com.endoapp.app.ui.charts
 
+import com.endoapp.app.content.DateFormats
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -225,7 +226,7 @@ fun TrendChart(
                 ) {
                     // Line 1: the absolute date — same vocabulary as the axis labels.
                     Text(
-                        text = current.day.format(DATE_FORMAT),
+                        text = current.day.format(DateFormats.medium),
                         style = bloomBody,
                         color = colors.inkSecondary,
                     )
@@ -275,4 +276,3 @@ fun TrendChart(
 }
 
 /** Medium-style absolute date (e.g. "Jan 6, 2026") — a FORMAT, not audited copy. */
-private val DATE_FORMAT: DateTimeFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)

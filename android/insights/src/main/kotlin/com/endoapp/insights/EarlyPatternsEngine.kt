@@ -88,9 +88,16 @@ internal object EarlyPatternsEngine {
         return Insight.derived(
             kind = InsightKind.TREND, window = TrendWindow.ALL_TIME,
             signalKey = "symptom.${type.raw}${InsightSignal.baselineSuffix}",
-            headline = "$label: your usual severity is around $median",
-            detail = "Across $n logged days, half of your readings were between $lowerQuartile and $upperQuartile; " +
-                "the lowest was ${sorted.first()} and the highest ${sorted.last()}.",
+            headline = loc(
+                "$label: your usual severity is around $median",
+                "$label: deine übliche Stärke liegt bei etwa $median",
+            ),
+            detail = loc(
+                "Across $n logged days, half of your readings were between $lowerQuartile and $upperQuartile; " +
+                    "the lowest was ${sorted.first()} and the highest ${sorted.last()}.",
+                "Über $n eingetragene Tage lag die Hälfte deiner Werte zwischen $lowerQuartile und $upperQuartile; " +
+                    "der niedrigste war ${sorted.first()}, der höchste ${sorted.last()}.",
+            ),
             confidence = TrendsEngine.confidence(forLoggedDays = n),
             points = readings.map { InsightPoint(date = it.day, value = it.value.toDouble()) },
             sampleSize = n,
@@ -121,20 +128,31 @@ internal object EarlyPatternsEngine {
         if (highest.mean - lowest.mean < weekdayMinSpread) return null
 
         val label = TrendsEngine.displayName(type)
+        val high = TrendsEngine.format(highest.mean)
+        val low = TrendsEngine.format(lowest.mean)
         return Insight.derived(
             kind = InsightKind.TREND, window = TrendWindow.ALL_TIME,
             signalKey = "symptom.${type.raw}${InsightSignal.weekdaySuffix}",
-            headline = "$label: highest on ${weekdays[highest.index]}, lowest on ${weekdays[lowest.index]} so far",
-            detail = "Average severity was ${TrendsEngine.format(highest.mean)} across ${highest.count} ${weekdays[highest.index]} and " +
-                "${TrendsEngine.format(lowest.mean)} across ${lowest.count} ${weekdays[lowest.index]}. " +
-                "With this few days per weekday, the order can change as you log more.",
+            headline = loc(
+                "$label: highest on ${weekdaysEN[highest.index]}, lowest on ${weekdaysEN[lowest.index]} so far",
+                "$label: bisher ${weekdayAdverbsDE[highest.index]} am stärksten, ${weekdayAdverbsDE[lowest.index]} am schwächsten",
+            ),
+            detail = loc(
+                "Average severity was $high across ${highest.count} ${weekdaysEN[highest.index]} and " +
+                    "$low across ${lowest.count} ${weekdaysEN[lowest.index]}. " +
+                    "With this few days per weekday, the order can change as you log more.",
+                "Die Stärke lag im Schnitt bei $high an ${highest.count} ${weekdaysDativeDE[highest.index]} und bei $low an " +
+                    "${lowest.count} ${weekdaysDativeDE[lowest.index]}. Bei so wenigen Tagen je Wochentag kann sich die Reihenfolge noch ändern.",
+            ),
             confidence = if (minOf(highest.count, lowest.count) >= weekdayMediumReadings) InsightConfidence.MEDIUM else InsightConfidence.LOW,
             points = emptyList(),
             sampleSize = readings.size,
         )
     }
 
-    private val weekdays = listOf("Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays")
+    private val weekdaysEN = listOf("Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays")
+    private val weekdayAdverbsDE = listOf("montags", "dienstags", "mittwochs", "donnerstags", "freitags", "samstags", "sonntags")
+    private val weekdaysDativeDE = listOf("Montagen", "Dienstagen", "Mittwochen", "Donnerstagen", "Freitagen", "Samstagen", "Sonntagen")
 
     // MARK: - What changed against the period before
 
@@ -166,21 +184,41 @@ internal object EarlyPatternsEngine {
             val headline: String
             var detail: String
             if (changed.isEmpty()) {
-                headline = "The last $length days looked much like the $length days before"
+                headline = loc(
+                    "The last $length days looked much like the $length days before",
+                    "Die letzten $length Tage waren ähnlich wie die $length Tage davor",
+                )
                 detail = if (compared.size == 1) {
-                    "Average severity for the one symptom you logged in both periods stayed within half a point."
+                    loc(
+                        "Average severity for the one symptom you logged in both periods stayed within half a point.",
+                        "Bei dem einen Symptom, das du in beiden Zeiträumen eingetragen hast, blieb die Stärke im Schnitt innerhalb eines halben Punkts.",
+                    )
                 } else {
-                    "Average severity for the ${compared.size} symptoms you logged in both periods stayed within half a point."
+                    loc(
+                        "Average severity for the ${compared.size} symptoms you logged in both periods stayed within half a point.",
+                        "Bei den ${compared.size} Symptomen, die du in beiden Zeiträumen eingetragen hast, blieb die Stärke im Schnitt innerhalb eines halben Punkts.",
+                    )
                 }
             } else {
-                headline = "What changed ${TrendsEngine.windowPhrase(window)}"
+                headline = loc(
+                    "What changed ${TrendsEngine.windowPhrase(window)}",
+                    "Was sich ${TrendsEngine.windowPhrase(window)} verändert hat",
+                )
                 detail = changed.joinToString(" ") { entry ->
                     val label = TrendsEngine.displayName(entry.type)
-                    val word = if (entry.recent > entry.prior) "up" else "down"
-                    "$label severity averaged ${TrendsEngine.format(entry.recent)}, $word from ${TrendsEngine.format(entry.prior)}."
+                    val now = TrendsEngine.format(entry.recent)
+                    val before = TrendsEngine.format(entry.prior)
+                    if (entry.recent > entry.prior) {
+                        loc("$label severity averaged $now, up from $before.", "$label: Stärke im Schnitt $now, vorher $before.")
+                    } else {
+                        loc("$label severity averaged $now, down from $before.", "$label: Stärke im Schnitt $now, vorher $before.")
+                    }
                 }
                 if (compared.size > changed.size) {
-                    detail += " The other severities you logged in both periods stayed about the same."
+                    detail += loc(
+                        " The other severities you logged in both periods stayed about the same.",
+                        " Die übrigen Stärken, die du in beiden Zeiträumen eingetragen hast, blieben etwa gleich.",
+                    )
                 }
             }
             return Insight.derived(

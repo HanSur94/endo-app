@@ -6,6 +6,8 @@
 // 19-UI-SPEC §Copywriting curated table and hand-verified against the ClaimsPolicy substring traps.
 package com.endoapp.app.content
 
+import com.endoapp.app.R
+
 /**
  * The fixed shell/consent strings rendered by `OnboardingScreen`, `ConsentedShell`, and the
  * `ConsentedTab` labels this phase. Exposed as named constants so the composables reference a single
@@ -17,32 +19,34 @@ package com.endoapp.app.content
 object ShellCopy : AuditableCopy {
 
     /** Log tab label. */
-    const val TAB_LOG = "Log"
+    val TAB_LOG: String get() = str(R.string.shell_tab_log)
 
     /** Insights tab label. */
-    const val TAB_INSIGHTS = "Insights"
+    val TAB_INSIGHTS: String get() = str(R.string.shell_tab_insights)
 
     /** Explore tab label. */
-    const val TAB_EXPLORE = "Explore"
+    val TAB_EXPLORE: String get() = str(R.string.shell_tab_explore)
 
     /** Primary consent CTA (the only grant site). */
-    const val CONSENT_GRANT = "I consent"
+    val CONSENT_GRANT: String get() = str(R.string.shell_consent_grant)
 
     /** Low-emphasis decline affordance (explicit, fail-closed no-op). */
-    const val CONSENT_DECLINE = "Not now"
+    val CONSENT_DECLINE: String get() = str(R.string.shell_consent_decline)
 
     /** The calm acknowledgement shown after "Not now" — so the decline visibly did something. */
-    const val CONSENT_DECLINED_NOTE =
-        "No problem. Nothing has been stored. You can come back and consent whenever you're ready."
+    val CONSENT_DECLINED_NOTE: String get() = str(R.string.shell_consent_declined_note)
 
     /**
      * Temporary withdraw affordance label rendered by the shell so the withdraw-re-gate invariant is
      * exercisable this phase (the real Settings entry is Phase 20). Registered here — the same change
      * that renders it — so it does not escape the CopyAudit substring gate.
      */
-    const val WITHDRAW = "Withdraw consent"
+    val WITHDRAW: String get() = str(R.string.shell_withdraw)
 
-    override val auditableStrings: List<String> = listOf(
+    /** Screen-reader label of the spinner shown while the consent state loads. */
+    val LOADING: String get() = str(R.string.shell_loading)
+
+    override val auditableStrings: List<String> get() = listOf(
         TAB_LOG,
         TAB_INSIGHTS,
         TAB_EXPLORE,
@@ -50,5 +54,6 @@ object ShellCopy : AuditableCopy {
         CONSENT_DECLINE,
         CONSENT_DECLINED_NOTE,
         WITHDRAW,
+        LOADING,
     )
 }

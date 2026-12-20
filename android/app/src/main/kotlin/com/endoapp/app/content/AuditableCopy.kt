@@ -53,6 +53,10 @@ object CopyAuditRegistry {
         ExportImportCopy,
         ReportCopy,
         StoreListingCopy,
+        ProgressCopy,
+        Affirmations,
+        AffirmationCopy,
+        AvatarCopy,
     )
 
     /** The union of every registered source's auditable strings — the surface `CopyAudit` scans. */

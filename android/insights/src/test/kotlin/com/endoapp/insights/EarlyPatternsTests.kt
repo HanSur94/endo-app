@@ -2,6 +2,8 @@
 // simulation of how often an early pattern appears by chance and how much sooner a real one shows.
 package com.endoapp.insights
 
+import com.endoapp.insights.l10n.PolicyLanguage
+import com.endoapp.insights.l10n.forLanguage
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotNull
@@ -153,19 +155,28 @@ class EarlyPatternsTests {
     }
 
     @Test
-    fun everySentence_passesTheGate() {
+    fun everySentence_passesTheGate_inEnglishAndGerman() {
         var seen = 0
-        for (seed in 1..40) {
-            val snapshots = simulated(days = 12 + seed, effect = if (seed % 2 == 0) 3.0 else -3.0, seed = seed.toULong() * 31uL)
-            val cards = EarlyPatternsEngine.insights(from = snapshots, asOf = today) +
-                CorrelationEngine.insights(from = snapshots, asOf = today).filter { it.signalKey.startsWith("emerging.") }
-            for (card in cards) {
-                assertNull(ForbiddenTerms.violation(card.headline), card.headline)
-                assertNull(ForbiddenTerms.violation(card.detail), card.detail)
-                seen += 1
+        val germanPolicy = ForbiddenTerms.forLanguage(PolicyLanguage.DE)
+        for (language in InsightLanguage.entries) {
+            InsightLanguage.withLanguage(language) {
+                for (seed in 1..40) {
+                    val snapshots = simulated(days = 12 + seed, effect = if (seed % 2 == 0) 3.0 else -3.0, seed = seed.toULong() * 31uL)
+                    val cards = EarlyPatternsEngine.insights(from = snapshots, asOf = today) +
+                        CorrelationEngine.insights(from = snapshots, asOf = today).filter { it.signalKey.startsWith("emerging.") }
+                    for (card in cards) {
+                        assertNull(ForbiddenTerms.violation(card.headline), "$language: ${card.headline}")
+                        assertNull(ForbiddenTerms.violation(card.detail), "$language: ${card.detail}")
+                        if (language == InsightLanguage.DE) {
+                            assertNull(germanPolicy.violation(card.headline), card.headline)
+                            assertNull(germanPolicy.violation(card.detail), card.detail)
+                        }
+                        seen += 1
+                    }
+                }
             }
         }
-        assertTrue(seen > 50)
+        assertTrue(seen > 100)
     }
 
     @Test

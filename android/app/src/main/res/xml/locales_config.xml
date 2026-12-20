@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The languages the app ships (issue #52). Android 13+ lists them under Settings > Apps > OpenEndo >
+  Language; on every version the app follows the device language and falls back to English.
+  A new language needs a line here in the same change that adds its values-xx/strings.xml.
+-->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en" />
+    <locale android:name="de" />
+</locale-config>

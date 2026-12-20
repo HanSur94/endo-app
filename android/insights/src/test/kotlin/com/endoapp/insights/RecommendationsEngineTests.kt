@@ -11,6 +11,8 @@
 // causal ∪ imperative lists here rather than `ForbiddenTerms.violation(in:)`.
 package com.endoapp.insights
 
+import com.endoapp.insights.l10n.PolicyLanguage
+import com.endoapp.insights.l10n.forLanguage
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotNull
@@ -182,6 +184,28 @@ class RecommendationsEngineTests {
             for (factor in allFactorLabels) {
                 assertCleanCopy(RecommendationCopy.moreOftenHeadline(target = target, factor = factor))
                 assertCleanCopy(RecommendationCopy.lessOftenHeadline(target = target, factor = factor))
+            }
+        }
+    }
+
+    /** The German half of the Swift `everyProductionLabel_rendersCleanOftenCopy_inBothLanguages` (the
+     *  English half is part of the case above): every German label through the "häufiger / seltener"
+     *  headlines, checked by the German policy. */
+    @Test
+    fun everyProductionLabel_rendersCleanOftenCopy_inGerman() {
+        val policy = ForbiddenTerms.forLanguage(PolicyLanguage.DE)
+        InsightLanguage.withLanguage(InsightLanguage.DE) {
+            assertTrue(allFactorLabels.contains("Milchprodukte"), "The labels must be the German ones here.")
+            for (target in allSymptomLabels + "bleeding") {
+                for (factor in allFactorLabels) {
+                    for (headline in listOf(
+                        RecommendationCopy.moreOftenHeadline(target = target, factor = factor),
+                        RecommendationCopy.lessOftenHeadline(target = target, factor = factor),
+                    )) {
+                        assertEquals(null, ForbiddenTerms.violation(headline), "\"$headline\"")
+                        assertEquals(null, policy.violation(headline), "\"$headline\"")
+                    }
+                }
             }
         }
     }

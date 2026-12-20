@@ -172,26 +172,37 @@ object RecommendationsEngine {
 internal object RecommendationCopy {
 
     /** BENEFICIAL framing: the factor's present-group fares BETTER → the "feel better" discussion prompt. */
-    fun beneficialHeadline(factor: String): String =
-        "You tend to feel better on days with $factor — a pattern in your own data."
+    fun beneficialHeadline(factor: String): String = loc(
+        "You tend to feel better on days with $factor — a pattern in your own data.",
+        "An Tagen mit dem Eintrag ${quoted(factor)} geht es dir tendenziell besser \u2013 ein Muster in deinen eigenen Daten.",
+    )
 
     /** AGGRAVATING framing: the factor's present-group fares WORSE → a DESCRIPTIVE prompt. "more intense"
      *  (NOT "higher"/"lower" → the "her" trap), "something you might explore" (NOT "avoid"/"cut"). */
-    fun aggravatingHeadline(symptom: String, factor: String): String =
-        "Your ${symptom.lowercase()} tends to be more intense on days with $factor — something you might explore."
+    fun aggravatingHeadline(symptom: String, factor: String): String = loc(
+        "Your ${symptom.lowercase()} tends to be more intense on days with $factor — something you might explore.",
+        "$symptom: an Tagen mit dem Eintrag ${quoted(factor)} tendenziell stärker \u2013 etwas, das du dir genauer ansehen könntest.",
+    )
 
     /** A finding about how OFTEN the target was logged, more often with the factor. It says exactly that —
      *  nothing about intensity, which this finding did not measure (issue #24). */
-    fun moreOftenHeadline(target: String, factor: String): String =
-        "You logged ${target.lowercase()} more often on days with $factor — something you might explore."
+    fun moreOftenHeadline(target: String, factor: String): String = loc(
+        "You logged ${target.lowercase()} more often on days with $factor — something you might explore.",
+        "$target: an Tagen mit dem Eintrag ${quoted(factor)} häufiger eingetragen \u2013 etwas, das du dir genauer ansehen könntest.",
+    )
 
     /** A finding about how OFTEN the target was logged, less often with the factor. */
-    fun lessOftenHeadline(target: String, factor: String): String =
-        "You logged ${target.lowercase()} less often on days with $factor — a pattern in your own data."
+    fun lessOftenHeadline(target: String, factor: String): String = loc(
+        "You logged ${target.lowercase()} less often on days with $factor — a pattern in your own data.",
+        "$target: an Tagen mit dem Eintrag ${quoted(factor)} seltener eingetragen \u2013 ein Muster in deinen eigenen Daten.",
+    )
 
     /** The shared detail line — the honest "your own data, not advice" framing (matches `ClaimsPolicy`). */
-    const val detail: String =
-        "This is a pattern in your own data, not advice — something to discuss with your clinician."
+    val detail: String
+        get() = loc(
+            "This is a pattern in your own data, not advice — something to discuss with your clinician.",
+            "Das ist ein Muster in deinen eigenen Daten, kein Ratschlag \u2013 etwas, das du mit deinem Behandlungsteam besprechen kannst.",
+        )
 }
 
 // MARK: - Cross-boundary drift-guard surface — the ONLY public window onto the copy mirror.

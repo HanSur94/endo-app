@@ -18,7 +18,7 @@
 // "should", which the scan forbids in engine sentences. Both cards are therefore built with a placeholder,
 // and [resolveNames] puts the names in AFTER the gate. The sentences around them are scanned.
 //
-// English only, like the rest of the Kotlin engine. Every sentence is built in this file.
+// English and German ([InsightLanguage]), like the rest of the engine. Every sentence is built in this file.
 package com.endoapp.insights
 
 import java.time.LocalDate
@@ -120,7 +120,7 @@ internal object LoggedDataEngine {
         val parts = token.split("|", limit = 2)
         if (parts.size == 2 && parts[0] == regionToken) {
             val index = parts[1].toIntOrNull() ?: return ""
-            return BodyRegion.entries.getOrNull(index)?.let { ExploreSeriesCatalog.regionLabel(it) } ?: ""
+            return BodyRegion.entries.getOrNull(index)?.displayName ?: ""
         }
         val ordinal = parts.firstOrNull()?.toIntOrNull() ?: 1
         if (parts.size == 2) {
@@ -132,11 +132,12 @@ internal object LoggedDataEngine {
                 if (cleaned.isNotEmpty()) {
                     // Whole code points, so a cut never splits a surrogate pair.
                     val points = cleaned.codePoints().limit(maxNameLength.toLong()).toArray()
-                    return String(points, 0, points.size)
+                    val bounded = String(points, 0, points.size)
+                    return loc(bounded, quoted(bounded))
                 }
             }
         }
-        return "Medication $ordinal"
+        return loc("Medication $ordinal", "Medikament $ordinal")
     }
 
     // MARK: - Medication: before and after the first logged day.
@@ -182,11 +183,20 @@ internal object LoggedDataEngine {
                     kind = InsightKind.TREND,
                     window = TrendWindow.ALL_TIME,
                     signalKey = "medication.${id.toString().lowercase()}.beforeAfter",
-                    headline = "$label severity before and after you first logged $name",
-                    detail = "$label severity averaged ${TrendsEngine.format(beforeMean)} across ${chosen.before.size} logged days in the " +
-                        "$windowDays days before you first logged $name, and ${TrendsEngine.format(afterMean)} across " +
-                        "${chosen.after.size} logged days in the $windowDays days from that day on. Many things change over time, " +
-                        "so this describes your log and says nothing about the medication itself.",
+                    headline = loc(
+                        "$label severity before and after you first logged $name",
+                        "$label: Stärke vor und nach dem ersten Eintrag von $name",
+                    ),
+                    detail = loc(
+                        "$label severity averaged ${TrendsEngine.format(beforeMean)} across ${chosen.before.size} logged days in the " +
+                            "$windowDays days before you first logged $name, and ${TrendsEngine.format(afterMean)} across " +
+                            "${chosen.after.size} logged days in the $windowDays days from that day on. Many things change over time, " +
+                            "so this describes your log and says nothing about the medication itself.",
+                        "$label: Die Stärke lag in den $windowDays Tagen vor dem ersten Eintrag von $name im Schnitt bei " +
+                            "${TrendsEngine.format(beforeMean)} (${chosen.before.size} eingetragene Tage) und in den $windowDays Tagen ab " +
+                            "diesem Tag bei ${TrendsEngine.format(afterMean)} (${chosen.after.size} eingetragene Tage). Im Lauf der Zeit " +
+                            "ändert sich vieles; das beschreibt deine Einträge und sagt nichts über das Medikament selbst aus.",
+                    ),
                     confidence = TrendsEngine.confidence(minOf(chosen.before.size, chosen.after.size)),
                     points = emptyList(),
                     sampleSize = chosen.before.size + chosen.after.size,
@@ -222,17 +232,32 @@ internal object LoggedDataEngine {
             }.map { it.toDouble() }
 
             var detail =
-                if (hasFullPrior) "You marked this area on $count of the last $windowDays days and on $before of the $windowDays days before."
-                else "You marked this area on $count of the last $windowDays days."
+                if (hasFullPrior) {
+                    loc(
+                        "You marked this area on $count of the last $windowDays days and on $before of the $windowDays days before.",
+                        "Du hast diesen Bereich an $count der letzten $windowDays Tage markiert und an $before der $windowDays Tage davor.",
+                    )
+                } else {
+                    loc(
+                        "You marked this area on $count of the last $windowDays days.",
+                        "Du hast diesen Bereich an $count der letzten $windowDays Tage markiert.",
+                    )
+                }
             val mean = TrendsEngine.average(severities)
             if (severities.size >= TrendsEngine.minLoggedDays && mean != null) {
-                detail += " The marked severity averaged ${TrendsEngine.format(mean)} across ${severities.size} days with a severity."
+                detail += loc(
+                    " The marked severity averaged ${TrendsEngine.format(mean)} across ${severities.size} days with a severity.",
+                    " Die markierte Stärke lag im Schnitt bei ${TrendsEngine.format(mean)} (${severities.size} Tage mit Stärke).",
+                )
             }
             Insight.derived(
                 kind = InsightKind.TREND,
                 window = TrendWindow.LAST30,
                 signalKey = "pain.${region.raw}.frequency",
-                headline = "$name: pain logged on $count of the last $windowDays days",
+                headline = loc(
+                    "$name: pain logged on $count of the last $windowDays days",
+                    "$name: Schmerz an $count der letzten $windowDays Tage eingetragen",
+                ),
                 detail = detail,
                 confidence = TrendsEngine.confidence(count),
                 points = emptyList(),
@@ -243,6 +268,9 @@ internal object LoggedDataEngine {
 
     // MARK: - Sleep hours and activity minutes in bands.
 
+    /** One band of a banded card: its wording in both languages. */
+    class Band(val phraseEN: String, val phraseDE: String)
+
     private fun whole(value: Double): String = value.toInt().toString()
 
     fun bandCards(snapshots: List<DaySnapshot>): List<Insight> {
@@ -250,20 +278,26 @@ internal object LoggedDataEngine {
         bandCard(
             snapshots, value = { it.sleepHours }, lower = sleepLowerHours, upper = sleepUpperHours,
             phrases = listOf(
-                "under ${whole(sleepLowerHours)} hours of sleep",
-                "${whole(sleepLowerHours)} to ${whole(sleepUpperHours)} hours of sleep",
-                "over ${whole(sleepUpperHours)} hours of sleep",
+                Band("under ${whole(sleepLowerHours)} hours of sleep", "unter ${whole(sleepLowerHours)} Stunden Schlaf"),
+                Band(
+                    "${whole(sleepLowerHours)} to ${whole(sleepUpperHours)} hours of sleep",
+                    "${whole(sleepLowerHours)} bis ${whole(sleepUpperHours)} Stunden Schlaf",
+                ),
+                Band("over ${whole(sleepUpperHours)} hours of sleep", "über ${whole(sleepUpperHours)} Stunden Schlaf"),
             ),
-            signalPrefix = "sleep.hours.bands", title = "by hours of sleep",
+            signalPrefix = "sleep.hours.bands", titleEN = "by hours of sleep", titleDE = "nach Schlafdauer",
         )?.let { out.add(it) }
         bandCard(
             snapshots, value = { it.activityMinutes }, lower = activityLowerMinutes, upper = activityUpperMinutes,
             phrases = listOf(
-                "under ${whole(activityLowerMinutes)} minutes of activity",
-                "${whole(activityLowerMinutes)} to ${whole(activityUpperMinutes)} minutes of activity",
-                "over ${whole(activityUpperMinutes)} minutes of activity",
+                Band("under ${whole(activityLowerMinutes)} minutes of activity", "unter ${whole(activityLowerMinutes)} Minuten Aktivität"),
+                Band(
+                    "${whole(activityLowerMinutes)} to ${whole(activityUpperMinutes)} minutes of activity",
+                    "${whole(activityLowerMinutes)} bis ${whole(activityUpperMinutes)} Minuten Aktivität",
+                ),
+                Band("over ${whole(activityUpperMinutes)} minutes of activity", "über ${whole(activityUpperMinutes)} Minuten Aktivität"),
             ),
-            signalPrefix = "activity.minutes.bands", title = "by minutes of activity",
+            signalPrefix = "activity.minutes.bands", titleEN = "by minutes of activity", titleDE = "nach Aktivitätsminuten",
         )?.let { out.add(it) }
         return out
     }
@@ -276,9 +310,10 @@ internal object LoggedDataEngine {
         value: (DaySnapshot) -> Double?,
         lower: Double,
         upper: Double,
-        phrases: List<String>,
+        phrases: List<Band>,
         signalPrefix: String,
-        title: String,
+        titleEN: String,
+        titleDE: String,
     ): Insight? {
         val withValue = snapshots.filter { value(it) != null }
         var best: Pair<SymptomType, Int>? = null
@@ -310,17 +345,24 @@ internal object LoggedDataEngine {
         if (highest - lowest < bandMinSpread) return null
 
         val label = TrendsEngine.displayName(type)
-        val parts = shown.mapIndexed { position, band ->
-            "${TrendsEngine.format(means[position])} across ${bands[band].size} days with ${phrases[band]}"
+        val partsEN = shown.mapIndexed { position, band ->
+            "${TrendsEngine.format(means[position])} across ${bands[band].size} days with ${phrases[band].phraseEN}"
+        }
+        val partsDE = shown.mapIndexed { position, band ->
+            "bei ${TrendsEngine.format(means[position])} an ${bands[band].size} Tagen mit ${phrases[band].phraseDE}"
         }
         val smallest = shown.minOf { bands[it].size }
         return Insight.derived(
             kind = InsightKind.TREND,
             window = TrendWindow.ALL_TIME,
             signalKey = "$signalPrefix.symptom.${type.raw}",
-            headline = "$label severity $title",
-            detail = "Average severity was ${joined(parts)}. This describes your log; with this few days per group, " +
-                "the order can change as you log more.",
+            headline = loc("$label severity $titleEN", "$label: Stärke $titleDE"),
+            detail = loc(
+                "Average severity was ${joined(partsEN, "and")}. This describes your log; with this few days per group, " +
+                    "the order can change as you log more.",
+                "Die Stärke lag im Schnitt ${joined(partsDE, "und")}. Das beschreibt deine Einträge; bei so wenigen " +
+                    "Tagen je Gruppe kann sich die Reihenfolge noch ändern.",
+            ),
             confidence = if (smallest >= bandMediumDays) InsightConfidence.MEDIUM else InsightConfidence.LOW,
             points = emptyList(),
             sampleSize = shown.sumOf { bands[it].size },
@@ -328,7 +370,7 @@ internal object LoggedDataEngine {
     }
 
     /** "a and b" / "a, b and c". */
-    private fun joined(parts: List<String>): String =
+    private fun joined(parts: List<String>, word: String): String =
         if (parts.size <= 1) parts.firstOrNull() ?: ""
-        else parts.dropLast(1).joinToString(", ") + " and " + parts.last()
+        else parts.dropLast(1).joinToString(", ") + " $word " + parts.last()
 }

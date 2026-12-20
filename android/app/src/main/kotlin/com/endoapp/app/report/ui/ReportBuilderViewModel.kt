@@ -23,6 +23,7 @@ import com.endoapp.app.report.ReportModel
 import com.endoapp.app.report.ReportRangeMapping
 import com.endoapp.insights.DaySnapshot
 import com.endoapp.insights.Insight
+import com.endoapp.insights.InsightsContext
 import com.endoapp.insights.InsightsEngine
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -90,6 +91,8 @@ data class ReportBuilderUiState(
  * @param engine the LOCKED `:insights` gate (InsightsEngine::insights); `dismissed` is bound in per run.
  * @param now the clock seam (injected so tests need no real clock) — anchors the preset ranges.
  * @param dispatcher the background dispatcher the assemble + render run on (default [Dispatchers.Default]).
+ * @param loadContext the run context for the engine: suppression periods and medication names
+ *   (EndoRepository::insightsContext), so the report's patterns match the Insights tab.
  */
 class ReportBuilderViewModel(
     private val loadSnapshots: suspend () -> List<DaySnapshot>,
@@ -97,9 +100,10 @@ class ReportBuilderViewModel(
     private val loadSuppressed: suspend () -> Boolean,
     private val loadDismissed: suspend () -> Set<String>,
     private val render: suspend (ReportModel) -> File?,
-    private val engine: (List<DaySnapshot>, LocalDate, Set<String>) -> List<Insight> = InsightsEngine::insights,
+    private val engine: (List<DaySnapshot>, LocalDate, Set<String>, InsightsContext) -> List<Insight> = InsightsEngine::insights,
     private val now: () -> LocalDate = LocalDate::now,
     private val dispatcher: CoroutineDispatcher = Dispatchers.Default,
+    private val loadContext: suspend () -> InsightsContext = { InsightsContext() },
 ) {
 
     private val _state = MutableStateFlow(
@@ -158,6 +162,7 @@ class ReportBuilderViewModel(
                 .mapKeys { (epochDay, _) -> LocalDate.ofEpochDay(epochDay) }
             val suppressed = loadSuppressed()
             val dismissed = loadDismissed()
+            val context = loadContext()
 
             // Assemble (pure) + render (PDF) OFF the caller's thread — never block the UI thread.
             val model = withContext(dispatcher) {
@@ -166,7 +171,7 @@ class ReportBuilderViewModel(
                     snapshots = snapshots,
                     sourcesByDay = sourcesByDay,
                     suppressed = suppressed,
-                    engine = { snaps, engineAsOf -> engine(snaps, engineAsOf, dismissed) },
+                    engine = { snaps, engineAsOf -> engine(snaps, engineAsOf, dismissed, context) },
                     asOf = range.end,
                 )
             }

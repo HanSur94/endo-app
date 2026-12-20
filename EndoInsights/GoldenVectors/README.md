@@ -9,12 +9,13 @@ All data here is synthetic demo data from a seeded generator. No real person's e
 
 ## Files
 
-Each scenario is a pair:
+Each scenario is three files:
 
 | File | Content |
 |------|---------|
 | `<name>.input.json` | `today` (`yyyy-MM-dd`), `dismissed` signal keys, `days` (one object per logged day), and an optional `context` (`suppression` periods with inclusive `start` / optional `end`, `medicationNames` by lower-case UUID) |
 | `<name>.expected.json` | The insights the engine returns, in order, in English: `id`, `kind`, `window`, `signalKey`, `headline`, `detail`, `confidence` (`none`/`low`/`medium`/`high`), `sampleSize`, `isInsufficiencyNotice`, and a summary of the chart `points` (`count`, `first`, `last`, `sum` with six decimals) |
+| `<name>.expected.de.json` | The same run in German (`InsightLanguage.de`), in the same shape. Only `headline` and `detail` differ from the English file: the ids, signal keys, order, confidence, sample sizes and points are the same. Numbers are written with a decimal comma, a logged factor is named in quotes („Milchprodukte“) |
 
 In a day object, a key with its default value is left out: no `flow` means no bleeding logged, no
 `severity` means logged without a severity, no `suppressed` means `false`, and so on. Enum values are the
@@ -33,6 +34,13 @@ UTC calendar.
 | `all-days-suppressed-flag` | Every day carries the per-day suppressed flag (how the apps call the engine today) |
 | `suppression-period-in-history` | Natural cycles, a suppression period passed in the run context, natural cycles again |
 | `suppressed-now-after-natural-cycles` | Natural cycles, then an open-ended suppression period |
+| `logged-more-often-and-two-days-later` | Something logged more often, less often or never on the days of a factor; a symptom that is higher two days after a food tag; a symptom by activity minutes |
+| `recurring-harder-stretches` | 400 days with a harder stretch every 110 days and one in progress: the flare card with its look back at earlier occasions and a recently logged factor |
+| `early-food-pattern` | 22 days: too few for a tested finding, enough for an early pattern |
+| `logged-again-after-a-gap` | Five logged days with a gap: the notices that say there is not enough data yet |
+
+The last four were added together with the German files. They hold sentence kinds that the first eight
+histories do not produce; a sentence that no history produces is compared by no golden test.
 
 Each input file carries a longer `description`.
 
@@ -41,14 +49,25 @@ Each input file carries a longer `description`.
 - `EndoInsights/Tests/EndoInsightsTests/GoldenVectorTests.swift`
 - `android/insights/src/test/kotlin/com/endoapp/insights/GoldenVectorTests.kt`
 
-Both compare every field of every insight, in order.
+Both run every scenario once in English and once in German and compare every field of every insight, in
+order, with the file of that language. So the German wording of the Kotlin engine has to equal the Swift
+engine's byte for byte, and the same insights have to pass the German claims check on both sides (Swift:
+`GermanForbiddenTerms`; Kotlin: the shared `l10n/claims-policy.de.json`). Both suites also check that a
+German file differs from its English file in `headline` and `detail` only.
+
+The histories do not name every body region, activity or food tag. The per-case label tables
+(symptom, region, food, activity, phase and window names) are compared separately, in both languages, by
+`android/insights/src/test/kotlin/com/endoapp/insights/GermanLabelDriftTests.kt`, which reads them from
+the Swift source.
 
 ## Changing engine behaviour
 
 1. Change the Swift engine and the Kotlin engine.
 2. Regenerate from the Swift side:
    `cd EndoInsights && ENDO_WRITE_GOLDEN=1 swift test --filter Golden`
-3. Read the diff of the `*.expected.json` files. Every changed line is a change a user would see.
+3. Read the diff of the `*.expected.json` and `*.expected.de.json` files. Every changed line is a change a
+   user would see. A change of wording in one language must leave the files of the other language
+   byte-identical.
 4. Run both suites: `cd EndoInsights && swift test` and `cd android && ./gradlew :insights:test`.
 
 The inputs come from `EndoInsights/Tests/EndoInsightsTests/GoldenScenarios.swift`. A test fails when a

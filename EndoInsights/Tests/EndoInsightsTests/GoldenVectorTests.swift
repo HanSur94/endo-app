@@ -1,9 +1,10 @@
 // EndoInsights — shared golden vectors (GitHub issue #54): the Swift side.
 //
-// Reads `EndoInsights/GoldenVectors/<name>.input.json`, runs the public engine in English with the
-// fixed UTC calendar, and compares the result with `<name>.expected.json`. The Kotlin suite
-// (`android/insights/.../GoldenVectorTests.kt`) reads the SAME files, so the two engines are held to
-// one behaviour. To regenerate after an intended behaviour change:
+// Reads `EndoInsights/GoldenVectors/<name>.input.json`, runs the public engine with the fixed UTC
+// calendar once in English and once in German, and compares the results with `<name>.expected.json`
+// and `<name>.expected.de.json`. The Kotlin suite (`android/insights/.../GoldenVectorTests.kt`) reads
+// the SAME files, so the two engines are held to one behaviour and one wording in both languages. To
+// regenerate after an intended behaviour change:
 //     cd EndoInsights && ENDO_WRITE_GOLDEN=1 swift test --filter Golden
 // then review the diff of the JSON files and run the Kotlin suite.
 import Testing
@@ -13,8 +14,8 @@ import Foundation
 @Suite("#54 shared golden vectors (Golden)")
 struct GoldenVectorTests {
 
-    static func run(_ scenario: GoldenScenario) -> [Insight] {
-        InsightLanguage.$override.withValue(.en) {
+    static func run(_ scenario: GoldenScenario, language: InsightLanguage = .en) -> [Insight] {
+        InsightLanguage.$override.withValue(language) {
             GoldenRunner.insights(for: scenario)
         }
     }
@@ -31,9 +32,11 @@ struct GoldenVectorTests {
             try GoldenFiles.write(GoldenCodec.encode(scenario), to: GoldenFiles.input(scenario.name))
             // Expected output is computed from the file as it will be read back, not from memory.
             let stored = GoldenCodec.decodeScenario(try GoldenFiles.read(GoldenFiles.input(scenario.name)))
-            try GoldenFiles.write(
-                GoldenCodec.encodeExpected(scenario: stored, insights: Self.run(stored)),
-                to: GoldenFiles.expected(scenario.name))
+            for language in InsightLanguage.allCases {
+                try GoldenFiles.write(
+                    GoldenCodec.encodeExpected(scenario: stored, insights: Self.run(stored, language: language)),
+                    to: GoldenFiles.expected(scenario.name, language: language))
+            }
         }
     }
 
@@ -56,14 +59,39 @@ struct GoldenVectorTests {
         guard !GoldenFiles.writeMode else { return }
         for name in Self.storedNames {
             let scenario = GoldenCodec.decodeScenario(try GoldenFiles.read(GoldenFiles.input(name)))
-            let expected = (try GoldenFiles.read(GoldenFiles.expected(name)) as! [String: Any])["insights"] as! [[String: Any]]
-            let actual = Self.run(scenario).map(GoldenCodec.encode)
-            #expect(actual.count == expected.count, "\(name): \(actual.count) insights, expected \(expected.count)")
-            for (index, pair) in zip(actual, expected).enumerated() {
-                #expect(pair.0 as NSDictionary == pair.1 as NSDictionary,
-                        "\(name) insight \(index) (\(pair.1["signalKey"] ?? "?")) differs: \(pair.0)")
+            for language in InsightLanguage.allCases {
+                let file = GoldenFiles.expected(name, language: language)
+                let expected = (try GoldenFiles.read(file) as! [String: Any])["insights"] as! [[String: Any]]
+                let actual = Self.run(scenario, language: language).map(GoldenCodec.encode)
+                #expect(actual.count == expected.count,
+                        "\(file.lastPathComponent): \(actual.count) insights, expected \(expected.count)")
+                for (index, pair) in zip(actual, expected).enumerated() {
+                    #expect(pair.0 as NSDictionary == pair.1 as NSDictionary,
+                            "\(file.lastPathComponent) insight \(index) (\(pair.1["signalKey"] ?? "?")) differs: \(pair.0)")
+                }
             }
         }
+    }
+
+    /// The German file holds the same insights as the English one: only `headline` and `detail` differ.
+    @Test func germanVectorsDifferFromEnglishInWordsOnly() throws {
+        guard !GoldenFiles.writeMode else { return }
+        var compared = 0
+        for name in Self.storedNames {
+            let en = (try GoldenFiles.read(GoldenFiles.expected(name)) as! [String: Any])["insights"] as! [[String: Any]]
+            let de = (try GoldenFiles.read(GoldenFiles.expected(name, language: .de)) as! [String: Any])["insights"] as! [[String: Any]]
+            #expect(en.count == de.count, "\(name): \(de.count) German insights, \(en.count) English")
+            for (a, b) in zip(en, de) {
+                var wordlessA = a, wordlessB = b
+                for key in ["headline", "detail"] { wordlessA[key] = nil; wordlessB[key] = nil }
+                #expect(wordlessA as NSDictionary == wordlessB as NSDictionary,
+                        "\(name) (\(a["signalKey"] ?? "?")): German differs from English outside headline/detail")
+                #expect(a["headline"] as? String != b["headline"] as? String,
+                        "\(name) (\(a["signalKey"] ?? "?")): German headline equals the English one")
+                compared += 1
+            }
+        }
+        #expect(compared > 0)
     }
 
     /// The Kotlin engine writes one decimal with `BigDecimal(...).setScale(1, HALF_EVEN)`; this pins what

@@ -161,8 +161,8 @@ private fun SeriesChip(
     onClick: () -> Unit,
 ) {
     val colors = LocalBloomColors.current
-    val fill = if (isSelected) colors.plum else colors.petal
-    val fg = if (isSelected) Color.White else colors.ink
+    val fill = if (isSelected) colors.plumFill else colors.petal
+    val fg = if (isSelected) colors.onFill else colors.ink
     val a11yAction = if (isSelected) ExploreCopy.CHIP_REMOVE else ExploreCopy.CHIP_ADD
 
     Row(
@@ -189,7 +189,7 @@ private fun SeriesChip(
                 .size(10.dp)
                 .clip(CircleShape)
                 .then(
-                    if (isSelected) Modifier.background(Color.White)
+                    if (isSelected) Modifier.background(colors.onFill)
                     else Modifier.border(1.5.dp, colors.plum, CircleShape),
                 ),
         ) {}
@@ -233,10 +233,10 @@ fun <T> ExploreSegmentedToggle(
             Text(
                 text = label(option).uppercase(),
                 style = bloomEyebrow,
-                color = if (active) Color.White else colors.inkSecondary,
+                color = if (active) colors.onFill else colors.inkSecondary,
                 modifier = Modifier
                     .clip(CircleShape)
-                    .background(if (active) colors.plum else Color.Transparent)
+                    .background(if (active) colors.plumFill else Color.Transparent)
                     .clickable { onSelect(option) }
                     .padding(horizontal = 14.dp, vertical = 8.dp)
                     .testTag(optionTestTag(option))

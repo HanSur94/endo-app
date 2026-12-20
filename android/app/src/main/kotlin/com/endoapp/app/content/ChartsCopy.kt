@@ -14,6 +14,7 @@
 // These mirror the iOS `InsightsCopy.scrubNotLogged` / `scrubSeverity(_:)` (LOCKED wording).
 package com.endoapp.app.content
 
+import com.endoapp.app.R
 import com.endoapp.insights.ScaleKind
 import com.endoapp.insights.SeriesNormalization
 
@@ -26,14 +27,14 @@ object ChartsCopy : AuditableCopy {
     /** The gap-day tooltip line — the explicit honest absence (CONTEXT "Gap-Ehrlichkeit"): never "0",
      *  never "No data", never an error tone. The gap is information, not an error. Mirrors the iOS
      *  `InsightsCopy.scrubNotLogged`. */
-    const val NOT_LOGGED = "Not logged"
+    val NOT_LOGGED: String get() = str(R.string.charts_not_logged)
 
     /** The severity readout prefix. The value + unit ("{n} of 10") is composed via the honest
      *  [SeriesNormalization.readout] so a whole number renders without a trailing ".0". */
-    const val SEVERITY = "Severity"
+    val SEVERITY: String get() = str(R.string.charts_severity)
 
     /** The fixed real-unit suffix for the `0…10` severity domain. */
-    const val OF_TEN_UNIT = "of 10"
+    val OF_TEN_UNIT: String get() = str(R.string.charts_of_ten_unit)
 
     /**
      * The logged-day tooltip value line, e.g. "Severity 6 of 10". The REAL value + unit routes through
@@ -43,7 +44,7 @@ object ChartsCopy : AuditableCopy {
     fun severityReadout(value: Double): String =
         "$SEVERITY ${SeriesNormalization.readout(value, kind = ScaleKind.ORDINAL_0_TO_10, unit = OF_TEN_UNIT)}"
 
-    override val auditableStrings: List<String> = listOf(
+    override val auditableStrings: List<String> get() = listOf(
         NOT_LOGGED,
         SEVERITY,
         OF_TEN_UNIT,

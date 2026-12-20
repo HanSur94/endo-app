@@ -15,6 +15,8 @@
 // registry so a future edit that reintroduces a trap goes red.
 package com.endoapp.app.content
 
+import com.endoapp.app.R
+
 /**
  * The fixed Daily Check-In strings. Named constants so each composable references a single source;
  * collected in [auditableStrings] for the `CopyAudit` substring scan. The title/CTA + not-logged
@@ -25,54 +27,53 @@ object CheckInCopy : AuditableCopy {
     // --- Top bar ---
 
     /** The confirm action — commits touched sections and dismisses (fast-log, nothing mandatory). */
-    const val DONE = "Done for today"
+    val DONE: String get() = str(R.string.checkin_done)
 
     /** The cancel / back affordance (dismisses without recording anything). */
-    const val CANCEL = "Cancel"
+    val CANCEL: String get() = str(R.string.checkin_cancel)
 
     // --- Same as yesterday (sticky CONTEXT only — never symptoms/bleeding) ---
 
     /** The prefill affordance — brings back yesterday's sticky context. */
-    const val SAME_AS_YESTERDAY = "Same as yesterday"
+    val SAME_AS_YESTERDAY: String get() = str(R.string.checkin_same_as_yesterday)
 
     /** The subtitle making the sticky-context-only contract explicit. `usual`⊅`use`; `never`⊅`her`. */
-    const val SAME_AS_YESTERDAY_SUBTITLE =
-        "Brings back your usual meds, sleep and activity. Symptoms and bleeding are never carried over."
+    val SAME_AS_YESTERDAY_SUBTITLE: String get() = str(R.string.checkin_same_as_yesterday_subtitle)
 
     // --- Empty-confirm adherence note (records the marker, invents nothing) ---
 
     /** The inline note shown after an empty confirm — an honest adherence acknowledgement. */
-    const val CHECKED_IN_NOTE = "Checked in for today."
+    val CHECKED_IN_NOTE: String get() = str(R.string.checkin_checked_in_note)
 
     // --- Section headers (order per UI-SPEC §1) ---
 
-    const val SECTION_SYMPTOMS = "Symptoms"
-    const val SECTION_FOOD = "Food & drink"
-    const val SECTION_ACTIVITY = "Activity"
-    const val SECTION_SLEEP = "Sleep"
-    const val SECTION_MEDICATION = "Medication"
-    const val SECTION_STRESS = "Stress"
-    const val SECTION_MOOD = "Overall mood for the day"
-    const val SECTION_BLEEDING = "Bleeding"
+    val SECTION_SYMPTOMS: String get() = str(R.string.checkin_section_symptoms)
+    val SECTION_FOOD: String get() = str(R.string.checkin_section_food)
+    val SECTION_ACTIVITY: String get() = str(R.string.checkin_section_activity)
+    val SECTION_SLEEP: String get() = str(R.string.checkin_section_sleep)
+    val SECTION_MEDICATION: String get() = str(R.string.checkin_section_medication)
+    val SECTION_STRESS: String get() = str(R.string.checkin_section_stress)
+    val SECTION_MOOD: String get() = str(R.string.checkin_section_mood)
+    val SECTION_BLEEDING: String get() = str(R.string.checkin_section_bleeding)
 
     // --- Section-specific control labels ---
 
     /** Bleeding clots toggle. */
-    const val CLOTS = "Clots"
+    val CLOTS: String get() = str(R.string.checkin_clots)
 
     /** As-needed pain-relief medication flag. `relief`⊅`relieve` (no trailing "ve"). */
-    const val PRN = "As-needed pain relief"
+    val PRN: String get() = str(R.string.checkin_prn)
 
     /** Stress reveal-on-opt-in row label. `stress`⊅`treat`. */
-    const val STRESS_LOG = "Log stress"
+    val STRESS_LOG: String get() = str(R.string.checkin_stress_log)
 
     /** Stress clear affordance (returns stress to not-logged). */
-    const val STRESS_CLEAR = "Clear stress"
+    val STRESS_CLEAR: String get() = str(R.string.checkin_stress_clear)
 
     /** Food free-text placeholder. */
-    const val FOOD_NOTE_PLACEHOLDER = "Anything else?"
+    val FOOD_NOTE_PLACEHOLDER: String get() = str(R.string.checkin_food_note_placeholder)
 
-    override val auditableStrings: List<String> = listOf(
+    override val auditableStrings: List<String> get() = listOf(
         DONE,
         CANCEL,
         SAME_AS_YESTERDAY,

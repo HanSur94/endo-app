@@ -7,7 +7,8 @@
 // spec steps 4-6. Every constructor field is required with no default, so the default strict `Json`
 // rejects both a missing and an unknown/misspelled key (a dropped rule class can never decode as empty).
 // Rules are plain strings evaluated by the RuleKinds predicates, never regex. English text never goes
-// through this matcher; the English `ForbiddenTerms.violation` is neither called nor changed.
+// through this matcher. The one caller in the engine is `ForbiddenTerms.violation`, for German insight
+// copy only (`InsightLanguage.current == DE`); its English substring scan is unchanged.
 package com.endoapp.insights.l10n
 
 import kotlinx.serialization.Serializable

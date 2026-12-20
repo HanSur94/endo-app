@@ -172,70 +172,47 @@ object ExploreSeriesCatalog {
     // reached the Explore chips, lanes, and scatter axes. Symptom labels reuse
     // CyclePhaseMapper.displayName; region/food wording mirrors the app's body-map and food-tag copy.
 
-    /** Curated human pain-region label. Mirrors the Swift `BodyRegion.displayName` verbatim. */
-    fun regionLabel(region: BodyRegion): String = when (region) {
-        BodyRegion.LOWER_ABDOMEN_PELVIS -> "Lower abdomen / pelvis"
-        BodyRegion.LOWER_QUADRANT_LEFT -> "Lower left side"
-        BodyRegion.LOWER_QUADRANT_RIGHT -> "Lower right side"
-        BodyRegion.LOWER_BACK -> "Lower back"
-        BodyRegion.HIPS -> "Hips"
-        BodyRegion.UPPER_THIGHS -> "Upper thighs"
-        BodyRegion.RECTAL_BOWEL -> "Rectal / bowel"
-        BodyRegion.BLADDER -> "Bladder"
-        BodyRegion.CHEST_DIAPHRAGM -> "Chest / diaphragm"
-        BodyRegion.SHOULDER -> "Shoulder"
-        BodyRegion.HEAD -> "Head"
-        BodyRegion.NECK -> "Neck"
-        BodyRegion.SHOULDER_LEFT -> "Left shoulder"
-        BodyRegion.SHOULDER_RIGHT -> "Right shoulder"
-        BodyRegion.UPPER_BACK -> "Upper back"
-        BodyRegion.MID_BACK -> "Mid back"
-        BodyRegion.RIBS_LEFT -> "Left ribs"
-        BodyRegion.RIBS_RIGHT -> "Right ribs"
-        BodyRegion.UPPER_ABDOMEN -> "Upper abdomen / stomach"
-        BodyRegion.MID_ABDOMEN -> "Around the navel"
-        BodyRegion.FLANK_LEFT -> "Left flank"
-        BodyRegion.FLANK_RIGHT -> "Right flank"
-        BodyRegion.GROIN_LEFT -> "Left groin"
-        BodyRegion.GROIN_RIGHT -> "Right groin"
-        BodyRegion.PELVIC_FLOOR -> "Pelvic floor / genital area"
-        BodyRegion.SACRUM_TAILBONE -> "Sacrum / tailbone"
-        BodyRegion.HIP_LEFT -> "Left hip"
-        BodyRegion.HIP_RIGHT -> "Right hip"
-        BodyRegion.BUTTOCK_LEFT -> "Left buttock"
-        BodyRegion.BUTTOCK_RIGHT -> "Right buttock"
-        BodyRegion.THIGH_LEFT -> "Left thigh (front)"
-        BodyRegion.THIGH_RIGHT -> "Right thigh (front)"
-        BodyRegion.BACK_THIGH_LEFT -> "Left thigh (back)"
-        BodyRegion.BACK_THIGH_RIGHT -> "Right thigh (back)"
-        BodyRegion.LOWER_LEG_LEFT -> "Left lower leg"
-        BodyRegion.LOWER_LEG_RIGHT -> "Right lower leg"
-    }
+    /** Curated human pain-region label: [BodyRegion.displayName], in the current language. */
+    fun regionLabel(region: BodyRegion): String = region.displayName
 
-    /** Curated human food-tag label. */
+    /** Curated human food-tag label, in the current language. The German names are the Swift
+     *  `ExploreSeriesCatalog.foodName` ones. */
     fun foodLabel(tag: FoodTag): String = when (tag) {
-        FoodTag.DAIRY -> "Dairy"
-        FoodTag.GLUTEN_WHEAT -> "Gluten / wheat"
-        FoodTag.CAFFEINE -> "Caffeine"
-        FoodTag.ALCOHOL -> "Alcohol"
-        FoodTag.HIGH_SUGAR -> "High sugar"
-        FoodTag.HIGH_FODMAP -> "High FODMAP"
-        FoodTag.RED_PROCESSED_MEAT -> "Red / processed meat"
-        FoodTag.LARGE_MEAL -> "Large meal"
-        FoodTag.OTHER -> "Something else"
+        FoodTag.DAIRY -> loc("Dairy", "Milchprodukte")
+        FoodTag.GLUTEN_WHEAT -> loc("Gluten / wheat", "Gluten / Weizen")
+        FoodTag.CAFFEINE -> loc("Caffeine", "Koffein")
+        FoodTag.ALCOHOL -> loc("Alcohol", "Alkohol")
+        FoodTag.HIGH_SUGAR -> loc("High sugar", "Zuckerreiches Essen")
+        FoodTag.HIGH_FODMAP -> loc("High FODMAP", "FODMAP-reiches Essen")
+        FoodTag.RED_PROCESSED_MEAT -> loc("Red / processed meat", "Rotes / verarbeitetes Fleisch")
+        FoodTag.LARGE_MEAL -> loc("Large meal", "Große Mahlzeit")
+        FoodTag.OTHER -> loc("Something else", "Anderes Essen")
     }
 
     /** Every loggable series, in a stable order: per-symptom severity (11) → per-pain-region severity
      *  (one per `BodyRegion`, 36) → per-food-tag presence (9) → the singleton fields. Ids are unique, dotted, and
      *  value-independent. */
-    val all: List<ExploreSeries> = buildList {
+    val all: List<ExploreSeries>
+        get() = if (InsightLanguage.current == InsightLanguage.DE) german else english
+
+    /** The catalog with English names and units (the source language). */
+    private val english: List<ExploreSeries> by lazy { InsightLanguage.withLanguage(InsightLanguage.EN) { build() } }
+
+    /** The same series, same ids and order, with German names and units. */
+    private val german: List<ExploreSeries> by lazy { InsightLanguage.withLanguage(InsightLanguage.DE) { build() } }
+
+    /** Build the catalog in the current language. Ids, scale kinds and fields never depend on it. */
+    private fun build(): List<ExploreSeries> = buildList {
+        val of10 = loc("of 10", "von 10")
+
         // Per-symptom-type severity — a DISTINCT selectable series each (NOT a lumped "symptoms").
         for (type in SymptomType.entries) {
             add(
                 ExploreSeries(
                     id = "symptom.${type.raw}.severity",
-                    displayName = CyclePhaseMapper.displayName(type),
-                    unit = "of 10",
+                    // The English name is the Android one (unchanged); the German one is the Swift catalog's.
+                    displayName = loc(CyclePhaseMapper.displayName(type), "${type.displayName}: Stärke"),
+                    unit = of10,
                     scaleKind = ScaleKind.ORDINAL_0_TO_10,
                     field = ExploreSeriesField.SymptomSeverity(type),
                 ),
@@ -247,8 +224,8 @@ object ExploreSeriesCatalog {
             add(
                 ExploreSeries(
                     id = "pain.${region.raw}.severity",
-                    displayName = regionLabel(region),
-                    unit = "of 10",
+                    displayName = loc(regionLabel(region), "${region.displayName}: Schmerzstärke"),
+                    unit = of10,
                     scaleKind = ScaleKind.ORDINAL_0_TO_10,
                     field = ExploreSeriesField.PainSeverity(region),
                 ),
@@ -271,55 +248,55 @@ object ExploreSeriesCatalog {
         // Singleton fields.
         add(
             ExploreSeries(
-                id = "sleep.hours", displayName = "Sleep", unit = "h",
+                id = "sleep.hours", displayName = loc("Sleep", "Schlaf"), unit = loc("h", "Std."),
                 scaleKind = ScaleKind.CONTINUOUS_HOURS, field = ExploreSeriesField.SleepHours,
             ),
         )
         add(
             ExploreSeries(
-                id = "activity.minutes", displayName = "Activity", unit = "min",
+                id = "activity.minutes", displayName = loc("Activity", "Aktivität"), unit = loc("min", "Min."),
                 scaleKind = ScaleKind.CONTINUOUS_MINUTES, field = ExploreSeriesField.ActivityMinutes,
             ),
         )
         add(
             ExploreSeries(
-                id = "stress", displayName = "Stress", unit = "of 10",
+                id = "stress", displayName = "Stress", unit = of10,
                 scaleKind = ScaleKind.ORDINAL_0_TO_10, field = ExploreSeriesField.Stress,
             ),
         )
         add(
             ExploreSeries(
-                id = "mood", displayName = "Mood", unit = "of 5",
+                id = "mood", displayName = loc("Mood", "Stimmung"), unit = loc("of 5", "von 5"),
                 scaleKind = ScaleKind.ORDINAL_1_TO_5, field = ExploreSeriesField.Mood,
             ),
         )
         add(
             ExploreSeries(
-                id = "bleeding.intensity", displayName = "Bleeding intensity", unit = "",
+                id = "bleeding.intensity", displayName = loc("Bleeding intensity", "Blutungsstärke"), unit = "",
                 scaleKind = ScaleKind.ORDINAL_BLEEDING, field = ExploreSeriesField.BleedingIntensity,
             ),
         )
         add(
             ExploreSeries(
-                id = "bleeding.event", displayName = "Bleeding", unit = "",
+                id = "bleeding.event", displayName = loc("Bleeding", "Blutung"), unit = "",
                 scaleKind = ScaleKind.PRESENCE_EVENT, field = ExploreSeriesField.BleedingEvent,
             ),
         )
         add(
             ExploreSeries(
-                id = "clots", displayName = "Clots", unit = "",
+                id = "clots", displayName = loc("Clots", "Blutklümpchen"), unit = "",
                 scaleKind = ScaleKind.PRESENCE_EVENT, field = ExploreSeriesField.Clots,
             ),
         )
         add(
             ExploreSeries(
-                id = "prn", displayName = "PRN pain relief", unit = "",
+                id = "prn", displayName = loc("PRN pain relief", "Schmerzmittel bei Bedarf"), unit = "",
                 scaleKind = ScaleKind.PRESENCE_EVENT, field = ExploreSeriesField.Prn,
             ),
         )
         add(
             ExploreSeries(
-                id = "medication.taken", displayName = "Medication taken", unit = "",
+                id = "medication.taken", displayName = loc("Medication taken", "Medikament genommen"), unit = "",
                 scaleKind = ScaleKind.PRESENCE_EVENT, field = ExploreSeriesField.MedicationTaken,
             ),
         )

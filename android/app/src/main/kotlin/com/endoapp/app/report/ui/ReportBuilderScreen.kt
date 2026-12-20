@@ -12,6 +12,7 @@
 // API (the report package stays network-free; the reminders package stays the sole notification owner).
 package com.endoapp.app.report.ui
 
+import com.endoapp.app.content.DateFormats
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -219,7 +220,6 @@ fun ReportBuilderScreen(
 }
 
 /** A date-formatter for the From/To display (locale-stable, day-granular). */
-private val rangeDateFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.US)
 
 /** A selectable preset chip — a ≥48dp `Role.Button` whose selection is reflected in its ink weight. */
 @Composable
@@ -262,7 +262,7 @@ private fun DateStepperRow(
         Text(text = label, style = bloomBody, color = colors.inkSecondary, modifier = Modifier.weight(1f))
         Stepper("−", "$testTag.minus") { onChange(date.minusDays(1)) }
         Text(
-            text = date.format(rangeDateFormat),
+            text = date.format(DateFormats.monthDayYear),
             style = bloomBody,
             color = colors.ink,
             textAlign = TextAlign.Center,

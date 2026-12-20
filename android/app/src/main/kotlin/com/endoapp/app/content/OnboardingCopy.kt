@@ -12,6 +12,8 @@
 // likewise NOT here — they are single-sourced + exempt-scanned with their own must-contain tests.
 package com.endoapp.app.content
 
+import com.endoapp.app.R
+
 /**
  * The fixed onboarding/consent chrome strings rendered by `OnboardingScreen` this phase: the hero
  * title + welcome body, the privacy link, the consent section heading + explainer, and the
@@ -21,29 +23,24 @@ package com.endoapp.app.content
 object OnboardingCopy : AuditableCopy {
 
     /** Hero title. */
-    const val HERO_TITLE = "Welcome to Endo-App"
+    val HERO_TITLE: String get() = str(R.string.onboarding_hero_title)
 
     /** Warm, validating, non-clinical welcome body. */
-    const val WELCOME_BODY =
-        "A calm, private place to track your bleeding, symptoms, and cycle — and to slowly make " +
-            "sense of your own patterns, at your own pace."
+    val WELCOME_BODY: String get() = str(R.string.onboarding_welcome_body)
 
     /** Privacy link label — opens the offline `PrivacyPolicyScreen` BEFORE the consent action. */
-    const val PRIVACY_LINK = "Read how your data stays private"
+    val PRIVACY_LINK: String get() = str(R.string.onboarding_privacy_link)
 
     /** Consent section heading. */
-    const val CONSENT_HEADING = "Ready when you are"
+    val CONSENT_HEADING: String get() = str(R.string.onboarding_consent_heading)
 
     /** Plain-language consent explainer (on-device, no account, no cloud; withdraw anytime). */
-    const val CONSENT_EXPLAINER =
-        "Endo-App works only after you consent to it processing the health information you log. " +
-            "Everything stays on this device — no account, no cloud. Nothing is processed until you " +
-            "tap the button below, and you can withdraw your consent at any time in Settings."
+    val CONSENT_EXPLAINER: String get() = str(R.string.onboarding_consent_explainer)
 
     /** Error shown if persisting the consent choice fails (the consent-write failure path). */
-    const val CONSENT_WRITE_ERROR = "Something went wrong saving your choice. Please tap again."
+    val CONSENT_WRITE_ERROR: String get() = str(R.string.onboarding_consent_write_error)
 
-    override val auditableStrings: List<String> = listOf(
+    override val auditableStrings: List<String> get() = listOf(
         HERO_TITLE,
         WELCOME_BODY,
         PRIVACY_LINK,

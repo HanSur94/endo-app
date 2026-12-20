@@ -4,8 +4,9 @@
 // iOS mirror: `Sources/EndoApp/Content/L10n/*` (ported in 26-04). Pure-JVM, no android./androidx.
 // (BoundaryLintTests is the proof).
 //
-// Contract: an extension in a NEW file, so the English `ForbiddenTerms` object stays byte-identical
-// (SAFE-04). Loading is fail-closed: a missing resource, an unknown/missing key or a wrong language
+// Contract: an extension in a NEW file, so the English lists of the `ForbiddenTerms` object stay
+// byte-identical (SAFE-04). `ForbiddenTerms.violation` hands a text to the German policy loaded here when
+// the engine writes German (`InsightLanguage.current == DE`); the English path is unchanged. Loading is fail-closed: a missing resource, an unknown/missing key or a wrong language
 // throws; no code path ever returns an empty or partial policy. All three languages load together, so
 // one broken file fails every lookup.
 package com.endoapp.insights.l10n
