@@ -4,6 +4,8 @@
 
 ## Current State
 
+**Status 2026-12-19 (the blocks below are older and kept as history).** The iOS app is on the App Store as "Open Endo": 1.0.0 (2026-11-01), 1.0.1 (2026-12-11, dark mode) and 1.1.0 (2026-12-12; German, completed days, companions, more kinds of movement). The Android app is not on Google Play; it is an early, English-only version behind iOS, offered as a sideload APK on the GitHub releases page. A code review in December 2026 produced issues #26–#59. The current record is `STATE.md`; the proposed re-plan of v2.1 is in `ROADMAP.md`.
+
 **v2.0 Android Version (Port) — feature-complete (2026-07-10).** A native Android port of Endo-App, feature-equivalent to iOS v1.1, now lives in an `android/` monorepo directory alongside the **untouched** iOS app — Kotlin + Jetpack Compose + Room + Health Connect, local-only storage with passphrase-encrypted export/import, no backend, no accounts, no `INTERNET` permission. All 9 phases (17–25) verified; milestone audit PASSED (**42/42 requirements**, 636 tests green as one system — 460 `:app` + 176 `:insights`, real ~16 MB APK, lint clean; ~230 commits, +39,507 LOC across 294 Kotlin files). The insights engine was ported first as the correctness anchor (157-case parity against the Swift suite), and every honesty/privacy invariant carried over as a live enforcing test: consent-by-construction, honesty gate / absence ≠ 0, the delete-day cascade (more complete than iOS — includes ImportedSample), no-flare-notification separation, read-only Health Connect, no-INTERNET manifest, ClaimsPolicy copy audit (incl. store copy), chart honesty, enum/ClaimsPolicy drift guards, and a zero-analytics catalog. Remaining before Play submission = the documented **device/Console/human-gated checklist** (`docs/release/RELEASE-CHECKLIST.md`): organization account + D-U-N-S (start early), hosting the privacy policy + the URL, finalizing app-identity placeholders, the Console form submissions, and the pre-launch report on real Android 13-/14+ devices — plus the per-phase device manual checks. See [milestones/v2.0-ROADMAP.md](milestones/v2.0-ROADMAP.md), [v2.0-MILESTONE-AUDIT.md](v2.0-MILESTONE-AUDIT.md), [research/ANDROID-PORT-PLAN.md](research/ANDROID-PORT-PLAN.md).
 
 <details>
@@ -131,4 +133,5 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
+*Status paragraph added 2026-12-19 (issue #59).*
 *Last updated: 2026-10-31 — milestone v2.1 Multilingual started (v2.0 Android port feature-complete; audit PASSED 42/42).*
