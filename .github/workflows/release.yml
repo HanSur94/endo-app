@@ -138,6 +138,7 @@ jobs:
             -scheme EndoApp \
             -destination "platform=iOS Simulator,name=$DEVICE" \
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            -resultBundlePath build/TestResults.xcresult \
             CODE_SIGNING_ALLOWED=NO \
             $EXTRA \
             -quiet
