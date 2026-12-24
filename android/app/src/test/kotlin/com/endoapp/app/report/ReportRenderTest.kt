@@ -6,6 +6,7 @@
 // pageCount smoke is the instrumented `ReportPdfSmokeTest` (device-gated).
 package com.endoapp.app.report
 
+import com.endoapp.app.content.TrackingCopy
 import com.endoapp.app.content.Disclaimer
 import com.endoapp.app.content.ReportCopy
 import com.endoapp.app.data.DaySnapshotSource
@@ -130,6 +131,9 @@ class ReportRenderTest {
         assertTrue(rec.texts.contains(ReportCopy.SYMPTOMS_COL_RANGE))
         assertTrue(rec.texts.contains(ReportCopy.SYMPTOMS_COL_DAYS))
         assertTrue("the embedded trend chart is drawn", rec.chartCount >= 1)
+        val caption = rec.texts.single { " · of 10 · " in it }
+        assertTrue("the chart says which symptom it shows: $caption", richModel().symptoms.rows.any { caption.startsWith(TrackingCopy.symptomLabels.getValue(it.type)) })
+        assertTrue("the chart has a scale", rec.texts.containsAll(listOf("0", "5", "10")))
     }
 
     @Test
