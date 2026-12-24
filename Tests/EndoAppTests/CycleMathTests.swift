@@ -177,6 +177,28 @@ struct CycleMathTests {
         #expect(summary == .notEnoughData)
     }
 
+    // MARK: EDGE — a forgotten day inside a period, or bleeding between periods, changes nothing.
+
+    @Test func forgottenDayInsideAPeriod_doesNotStartANewCycle() async throws {
+        let complete = Self.bleedingDays(starts: [0, 28, 56, 84], length: 5)
+        let expected = summarize(complete, todayOffset: 90)
+        for missing in [[57], [57, 58], [1, 30, 86]] {
+            let days = complete.filter { d in !missing.contains { Self.day($0) == d } }
+            #expect(summarize(days, todayOffset: 90) == expected)
+        }
+        // Bleeding ten days into a cycle is not a new cycle either.
+        #expect(summarize(complete + [Self.day(66), Self.day(67)], todayOffset: 90) == expected)
+    }
+
+    @Test func periodsAtTheTwoLimits() async throws {
+        func starts(_ offsets: [Int]) -> [Date] {
+            CycleMath.periodRuns(offsets.map(Self.day), calendar: Self.calendar).compactMap(\.first)
+        }
+        #expect(starts([0, 3]) == [Self.day(0)])            // two unlogged days: still one period
+        #expect(starts([0, 14]) == [Self.day(0)])           // too soon for a new cycle
+        #expect(starts([0, 15]) == [Self.day(0), Self.day(15)])
+    }
+
     // MARK: EDGE — a never-cycling-then-suppressed user emits nothing (suppressed dominates sparse).
 
     @Test func neverCycledThenSuppressed_emitsNothing() async throws {
