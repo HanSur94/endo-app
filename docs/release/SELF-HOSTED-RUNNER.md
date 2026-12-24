@@ -1,18 +1,18 @@
 # CI on the Mac mini (self-hosted runner)
 
-Since 2026-12-20 the Android and docs jobs run on a self-hosted runner on the project's Mac mini instead of
-GitHub's machines. The iOS jobs still run on GitHub (`macos-latest`) until Xcode is installed on the mini.
+Since 2026-12-20 every job of this repository's workflows runs on a self-hosted runner on the project's
+Mac mini instead of GitHub's machines. Only GitHub Pages' own build and deployment still runs at GitHub.
 
 ## What runs where
 
 | Job | Where |
 |---|---|
-| `android.yml`: `:insights` tests, `:app` tests + lint + assemble | Mac mini |
+| `android.yml`: `:insights` tests, `:app` tests + lint + assemble, emulator tests | Mac mini |
 | `docs.yml`: generated pages check | Mac mini |
-| `release.yml`: Android tests, signed Android build | Mac mini |
-| `android.yml` / `release.yml`: emulator tests | GitHub, Linux (needs KVM) |
-| `ios.yml`, iOS jobs of `release.yml` | GitHub, macOS (no Xcode on the mini yet) |
-| `release.yml`: preflight, publish | GitHub, Linux |
+| `ios.yml`: build, unit tests, nightly UI tests | Mac mini |
+| `release.yml`: every job | Mac mini |
+| any of the above for a pull request from a fork | GitHub (`ubuntu-latest` / `macos-latest`) |
+| GitHub Pages build and deployment | GitHub (its own service) |
 
 ## Safety on a public repository
 
@@ -36,10 +36,15 @@ Do not relax the setting while a self-hosted runner is registered.
 - The Gradle daemon is off (`GRADLE_OPTS`) so no build process stays in memory after a job.
 - One runner means jobs run one after another.
 
-## Moving the iOS jobs later
+## iOS on the mini
 
-Needs on the mini: about 50 to 60 GB free disk, Xcode with an iOS simulator runtime, `xcode-select` pointing
-at it, and `brew install xcodegen`. Then change `runs-on` of the iOS jobs the same way.
+- Xcode is at `/Applications/Xcode.app` (copied from the development Mac, licence accepted, `xcode-select`
+  points at it) with one iOS simulator runtime; XcodeGen comes from Homebrew.
+- Build products go to `$RUNNER_TEMP/DerivedData`, which the runner empties after every job, so nothing
+  accumulates on the mini's small disk. The price is a full build per run.
+- An Xcode update means: update the app on the mini, run `sudo xcodebuild -runFirstLaunch`, and download the
+  matching simulator runtime (`xcodebuild -downloadPlatform iOS`).
+- The emulator lane uses the ARM system image on the mini (`arch` is chosen from `runner.arch`).
 
 ## Removing the runner
 

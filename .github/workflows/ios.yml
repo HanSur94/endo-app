@@ -35,13 +35,15 @@ permissions:
 jobs:
   build-test:
     name: 'build + test (simulator)'
-    runs-on: macos-latest
+    # Runs on the Mac mini (self-hosted runner `openendo`); a pull request from a fork runs on a GitHub
+    # machine instead. See docs/release/SELF-HOSTED-RUNNER.md.
+    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork) && '["macos-latest"]' || '["self-hosted","macOS","openendo"]') }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install XcodeGen
-        run: brew install xcodegen
+        run: command -v xcodegen >/dev/null || brew install xcodegen
 
       - name: Generate project
         run: xcodegen generate
@@ -67,6 +69,8 @@ jobs:
           xcodebuild test \
             -scheme EndoApp \
             -destination "platform=iOS Simulator,name=$DEVICE" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            -resultBundlePath build/TestResults.xcresult \
             CODE_SIGNING_ALLOWED=NO \
             $EXTRA \
             -quiet
