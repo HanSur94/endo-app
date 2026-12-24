@@ -1,5 +1,7 @@
 package com.endoapp.app.domain
 
+import com.endoapp.insights.SuppressionPeriod
+import java.time.temporal.ChronoUnit
 import com.endoapp.insights.InsightConfidence
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -109,5 +111,51 @@ class CycleMathTest {
     fun emptyHistory_returnsNotEnoughData() {
         val s = CycleMath.summarize(bleedingDays = emptyList(), isSuppressed = false, today = base)
         assertEquals(CycleSummary.notEnoughData, s)
+    }
+
+    /** Three-day periods starting on these day offsets (the iOS test helper `bleedingDays(starts:)`). */
+    private fun periods(starts: List<Int>): List<LocalDate> =
+        starts.flatMap { start -> (0L..2L).map { base.plusDays(start + it) } }
+
+    // Mirrors the iOS `veryIrregularCycler_windowWithheld_cycleDayKept`.
+    @Test
+    fun veryIrregularCycles_windowWithheld_cycleDayKept() {
+        // Gaps of 24, 35, 27, 40 days → spread 16: the window would span 26 days.
+        val s = CycleMath.summarize(periods(listOf(0, 24, 59, 86, 126)), isSuppressed = false, today = base.plusDays(130))
+        assertTrue(s.hasEnoughData)
+        assertTrue(s.estimateWithheld)
+        assertNull(s.nextPeriod)
+        assertEquals(5, s.cycleDay)
+        assertEquals(InsightConfidence.LOW, s.confidence)
+    }
+
+    // Mirrors the iOS `shownWindow_neverWiderThanTheLimit`.
+    @Test
+    fun shownWindow_isNeverWiderThanTheLimit() {
+        fun summary(starts: List<Int>, today: Long) = CycleMath.summarize(periods(starts), isSuppressed = false, today = base.plusDays(today))
+        for (spread in 0..30) {
+            for (starts in listOf(listOf(0, 28, 56 + spread), listOf(0, 28, 56, 84, 112 + spread))) {
+                val s = summary(starts, today = 150)
+                val window = s.nextPeriod
+                assertEquals("exactly one of the two: a window or the note", window == null, s.estimateWithheld)
+                if (window != null) {
+                    assertTrue(ChronoUnit.DAYS.between(window.start, window.endInclusive) <= CycleMath.MAX_USEFUL_WINDOW_DAYS)
+                }
+            }
+        }
+        // The boundary: three cycle lengths 9 days apart are shown, 10 days apart are not.
+        assertNotNull(summary(listOf(0, 28, 56, 93), today = 100).nextPeriod)
+        assertNull(summary(listOf(0, 28, 56, 94), today = 100).nextPeriod)
+    }
+
+    // Mirrors the iOS `cycleEstimatesStartOverAfterAFinishedPeriod`.
+    @Test
+    fun estimateStartsOverAfterAFinishedNoCyclePeriod() {
+        val days = listOf("2026-01-05", "2026-03-01", "2026-04-30", "2026-05-20", "2026-06-18").map(LocalDate::parse)
+        val ended = SuppressionPeriod(LocalDate.parse("2026-02-10"), LocalDate.parse("2026-04-30"))
+        assertEquals(days.takeLast(2), CycleMath.daysForCycleEstimate(days, listOf(ended)))
+        // No finished period: every day counts (an open one is handled by the "off" state itself).
+        assertEquals(days, CycleMath.daysForCycleEstimate(days, listOf(ended.copy(end = null))))
+        assertEquals(days, CycleMath.daysForCycleEstimate(days, emptyList()))
     }
 }

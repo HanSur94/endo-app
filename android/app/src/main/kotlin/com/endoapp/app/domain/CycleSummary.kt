@@ -32,6 +32,9 @@ data class CycleSummary(
     val confidence: InsightConfidence,
     /** `false` → "not enough data yet" (CYCL-04): hide the cycle summary entirely. */
     val hasEnoughData: Boolean,
+    /** `true` when the cycles vary so much that the window would be too wide to be useful: [nextPeriod] is
+     *  then `null` and the screen says so. The cycle day stays. */
+    val estimateWithheld: Boolean = false,
 ) {
     companion object {
         /** Suppressed / no-cycle mode — emits NOTHING derivable (the no-phantom-cycle proof, D-09). */
