@@ -11,6 +11,11 @@ updates:
         patterns: ["androidx.*"]
       kotlin:
         patterns: ["org.jetbrains.*", "com.google.devtools.ksp*"]
+    # Compose BOM 2026.12.00 needs compileSdk 37; the app is pinned to 36 (TargetSdkComplianceTest).
+    # Remove this entry when compileSdk is raised.
+    ignore:
+      - dependency-name: "androidx.compose:compose-bom"
+        versions: [">2026.06.00"]
   # Actions are pinned by commit SHA; Dependabot moves the SHA and the version comment together.
   - package-ecosystem: github-actions
     directory: /
