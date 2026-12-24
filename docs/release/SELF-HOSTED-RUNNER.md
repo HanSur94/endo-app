@@ -35,6 +35,8 @@ Do not relax the setting while a self-hosted runner is registered.
   the Android Gradle plugin on first use (the SDK licences are accepted on the mini).
 - The Gradle daemon is off (`GRADLE_OPTS`) so no build process stays in memory after a job.
 - One runner means jobs run one after another.
+- The emulator jobs set a 4 GB data partition (`disk-size`). Without it the emulator refuses to start below
+  12 GB of free disk, and the job only reports "Timeout waiting for emulator to boot".
 
 ## iOS on the mini
 
