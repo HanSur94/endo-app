@@ -108,6 +108,7 @@ struct CopyAuditTests {
         out += AppLockCopy.auditableStrings
         out += FeedbackCopy.auditableStrings
         out += QuickLogCopy.auditableStrings
+        out += WidgetCopy.auditableStrings
         return out
     }
 

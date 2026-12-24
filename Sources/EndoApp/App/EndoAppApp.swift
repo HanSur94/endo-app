@@ -60,7 +60,17 @@ struct EndoAppApp: App {
                 .id(storeGeneration)
                 // Consent decides whether the store is mirrored to iCloud (issue #34): giving or
                 // withdrawing it reopens the store in the matching mode.
-                .onChange(of: dependencies.consentStore.state) { _, _ in followConsent() }
+                .onChange(of: dependencies.consentStore.state) { _, _ in
+                    // First: without consent the widget forgets the log at once (issue #46).
+                    dependencies.widgetPublisher.refresh()
+                    followConsent()
+                }
+                .onChange(of: dependencies.appLock.isEnabled) { _, _ in dependencies.widgetPublisher.refresh() }
+                // A tap on the Home Screen widget. Without consent only the app opens (`QuickLog`).
+                .onOpenURL { url in
+                    guard WidgetLink.opensCheckIn(url) else { return }
+                    QuickLog.openCheckIn(consent: dependencies.consentStore.state, router: dependencies.checkInRouter)
+                }
                 .onReceive(
                     NotificationCenter.default.publisher(for: NSPersistentCloudKitContainer.eventChangedNotification)
                         .receive(on: RunLoop.main)
@@ -118,16 +128,6 @@ final class CheckInNotificationDelegate: NSObject, UNUserNotificationCenterDeleg
                 router.presentCheckIn = true
             }
         }
-        completionHandler()
-    }
-
-    /// Present reminders as a banner even while the app is foregrounded (so a foreground reminder is
-    /// still visible). No health content is shown — only the gentle ReminderCopy title/body.
-    ///
-    /// D-19b auto-suppress (CR-01): a reminder for a day ALREADY logged is dropped here
-    /// (`completionHandler([])`) instead of removing the repeating registration. The repeating
-    /// trigger therefore survives and fires again tomorrow — only TODAY's banner is suppressed.
-    func userNotificationCenter(
         // "Same as yesterday" (issue #46) runs without opening the app. iOS may suspend the app as soon as
         // the handler is called, so it is called when the work is done.
         if ReminderCategory.copiesYesterday(actionIdentifier: response.actionIdentifier, deepLink: deepLink) {
