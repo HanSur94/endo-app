@@ -38,8 +38,10 @@ UTC calendar.
 | `recurring-harder-stretches` | 400 days with a harder stretch every 110 days and one in progress: the flare card with its look back at earlier occasions and a recently logged factor |
 | `early-food-pattern` | 22 days: too few for a tested finding, enough for an early pattern |
 | `logged-again-after-a-gap` | Five logged days with a gap: the notices that say there is not enough data yet |
+| `weekends-and-slow-changes` | Alcohol and headache that share the weekend, dairy and fatigue that share stretches of weeks (both must NOT be findings), next to a real caffeine pattern that is one |
+| `clots-since-suppression-ended` | Clots before, during and after a suppression period: the clots card counts the bleeding days since it ended |
 
-The last four were added together with the German files. They hold sentence kinds that the first eight
+`logged-more-often-and-two-days-later` to `logged-again-after-a-gap` were added together with the German files. They hold sentence kinds that the first eight
 histories do not produce; a sentence that no history produces is compared by no golden test.
 
 Each input file carries a longer `description`.

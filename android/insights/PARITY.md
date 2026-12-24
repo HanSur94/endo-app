@@ -151,7 +151,8 @@ shown (early or gated) for 2% at day 14, 28.5% at day 21 and 64.5% at day 30, ag
 46.5% for the gated finding alone. (Before issues #26 and #27 these were 16.5% / 64.5% / 94.5% and 0.5% /
 42% / 84.5%: every factor is now also tested one and two days earlier in the same false-discovery family,
 and a day without any food tag no longer counts as a day without caffeine. A real pattern is seen later;
-the test bars are 1%, 20% and 55%.) The copy test checks English and German on both sides. The Swift
+the test bars are 1%, 20% and 55%. These are the shares before the corrections for dependence and weekday;
+the current ones are in the section "December 2026 — dependence, weekday, clots".) The copy test checks English and German on both sides. The Swift
 simulation cases are parameterised; the Kotlin cases loop over the same arguments.
 
 ## December 2026 — issues #26–#30 and #54
@@ -303,8 +304,47 @@ same classes (`EngineHonestyDecember2026Tests.kt` holds four test classes: 9 + 1
   German half of the Swift `…_inBothLanguages`; its English half was already part of
   `everyProductionLabel_rendersCleanRecommendationCopy`).
 
-Totals now: `swift test` runs 262 tests in 30 suites; `:insights:test` runs 346 test cases in 37 classes
+Totals at that point: `swift test` runs 262 tests in 30 suites; `:insights:test` runs 346 test cases in 37 classes
 (0 failures, 0 errors, 0 skipped). The two numbers are not comparable one to one.
+
+## December 2026 — dependence, weekday, clots (rest of issues #27 and #30)
+
+- **Day-to-day dependence.** `CorrelationStats.varianceInflation` and `dependentRankP` exist on both sides,
+  line by line. The arithmetic up to the inflation factor is plain addition, multiplication and division on
+  the same values in the same order; the last step (`erf`) is the hand-written Kotlin one, so p-values agree
+  to the tolerance described at the top, not bit for bit. What is held equal is the DECISION: which cards
+  appear, in which order, with which text (golden vectors), and the simulated shares.
+- **Weekday.** `CorrelationEngine.robustP`: the association also has to be there when weekdays are compared
+  with weekdays and weekend days with weekend days. Saturday and Sunday on both sides, not a locale setting.
+- **Severity arm.** Decision: a day without the symptom is left out and is NOT severity 0 (absence is not 0).
+  The reasoning is at `severityCandidate` in the Swift engine. No change in behaviour.
+- **Clots.** `LoggedDataEngine.clotCards`, signal key `bleeding.clots.frequency`.
+- **Golden vectors.** Two more scenarios (`weekends-and-slow-changes`, `clots-since-suppression-ended`), so
+  fourteen; 397 insights per language. Of the twelve older ones only `natural-cycle-rich` changed: one clots
+  card more.
+
+Seeded simulation of `EarlyPatternsTests`, 200 loggers. "Shown" is early or gated:
+
+| | day 14 | day 21 | day 30 | day 45 |
+|---|---|---|---|---|
+| real 3-point difference, shown: before | 2% | 28.5% | 64.5% | |
+| real 3-point difference, shown: now | 2% | 25% | 56.5% | |
+| gated alone: before | 0% | 16% | 46.5% | |
+| gated alone: now | 0% | 13% | 38.5% | |
+| nothing real, early / gated: before | 0 / 0% | 0 / 0.5% | 3.5 / 2% | 1 / 0.5% |
+| nothing real, early / gated: now | 0 / 0% | 0 / 0% | 3 / 1.5% | 1 / 0.5% |
+
+| Swift file | Swift @Test | Kotlin file | Kotlin count | Status |
+|------------|------------:|-------------|-------------:|--------|
+| `DependenceAndWeekdayTests.swift` | 11 | `DependenceAndWeekdayTests.kt` | 11 | ✅ done |
+| `EngineHonestyDecember2026Tests.swift` | 39 | `EngineHonestyDecember2026Tests.kt` | 39 | ✅ done |
+
+The fixtures `strongAssociationFixture`, `beneficialAssociationFixture` and
+`twoFactorsSameBleedingTargetFixture` let the factor days and the other days take turns now (`inTurns`, both
+sides). Before, they were twenty days with the factor followed by twenty without, which is one change over
+time and no longer a finding.
+
+Totals now: `swift test` runs 276 tests in 31 suites; `:insights:test` runs 360 test cases in 38 classes (0 failures).
 
 **Not equal between the platforms (known, older than this change, left as it is)**
 
