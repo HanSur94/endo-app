@@ -102,6 +102,8 @@ jobs:
           api-level: 34
           # Apple silicon (the Mac mini) runs the ARM image natively; GitHub's Linux machines use x86_64.
           arch: ${{ runner.arch == 'ARM64' && 'arm64-v8a' || 'x86_64' }}
+          # The default data partition makes the emulator ask for 12 GB of free disk, more than the mini may have.
+          disk-size: 4096M
           working-directory: android
           script: ./gradlew :app:connectedDebugAndroidTest --console=plain --stacktrace
 
