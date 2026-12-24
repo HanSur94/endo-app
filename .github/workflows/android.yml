@@ -106,7 +106,9 @@ jobs:
   app-instrumentation:
     name: ':app connected androidTest (emulator)'
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
-    runs-on: ubuntu-latest
+    # Runs on the Mac mini (self-hosted runner `openendo`). This job never runs for a pull request.
+    # See docs/release/SELF-HOSTED-RUNNER.md.
+    runs-on: [self-hosted, macOS, openendo]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -116,9 +118,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: gradle
+          cache: ${{ runner.environment == 'github-hosted' && 'gradle' || '' }}
 
       - name: Enable KVM
+        if: runner.os == 'Linux'
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
@@ -128,6 +131,7 @@ jobs:
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 34
-          arch: x86_64
+          # Apple silicon (the Mac mini) runs the ARM image natively; GitHub's Linux machines use x86_64.
+          arch: ${{ runner.arch == 'ARM64' && 'arm64-v8a' || 'x86_64' }}
           working-directory: android
           script: ./gradlew :app:connectedDebugAndroidTest --console=plain --stacktrace
