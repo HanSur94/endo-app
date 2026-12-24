@@ -4,6 +4,16 @@
     "" : {
       "shouldTranslate" : false
     },
+    "“Same as yesterday” on the reminder copies yesterday's medication, sleep and activity to today. Symptoms, bleeding and feelings are never copied." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Wie gestern“ in der Erinnerung übernimmt Medikamente, Schlaf und Aktivität von gestern für heute. Symptome, Blutung und Gefühle werden nie übernommen."
+          }
+        }
+      }
+    },
     "%.1f h" : {
       "localizations" : {
         "de" : {
@@ -1075,12 +1085,12 @@
         }
       }
     },
-    "Choose one or more of your logged series from the chips above to plot them on a shared timeline. Each series keeps its own real scale." : {
+    "Choose one or more of your logged series from the chips to plot them on a shared timeline. Each series keeps its own real scale." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Über die Chips oben kannst du eine oder mehrere deiner eingetragenen Datenreihen auswählen und auf einer gemeinsamen Zeitachse anzeigen. Jede Datenreihe behält ihre eigene echte Skala."
+            "value" : "Über die Chips kannst du eine oder mehrere deiner eingetragenen Datenreihen auswählen und auf einer gemeinsamen Zeitachse anzeigen. Jede Datenreihe behält ihre eigene echte Skala."
           }
         }
       }
@@ -4191,6 +4201,16 @@
         }
       }
     },
+    "See if today is logged, and how many days in a row you have logged. A tap opens the check-in." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt, ob heute eingetragen ist und wie viele Tage in Folge du eingetragen hast. Ein Tipp öffnet den Check-in."
+          }
+        }
+      }
+    },
     "See the days behind this" : {
       "localizations" : {
         "de" : {
@@ -5084,6 +5104,16 @@
         }
       }
     },
+    "While the lock is on, the Home Screen widget only shows “Log today”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solange die Sperre an ist, zeigt das Widget auf dem Home-Bildschirm nur „Heute eintragen“."
+          }
+        }
+      }
+    },
     "With you from day one" : {
       "localizations" : {
         "de" : {
@@ -5394,7 +5424,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Daily check-in"
+            "value" : "Check-in"
           }
         }
       }

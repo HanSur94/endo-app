@@ -27,8 +27,11 @@ struct AppLockSection: View {
         } header: {
             Text(AppLockCopy.sectionTitle)
         } footer: {
-            Text(available ? AppLockCopy.footer : AppLockCopy.unavailableFooter)
-                .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(available ? AppLockCopy.footer : AppLockCopy.unavailableFooter)
+                if available { Text(WidgetCopy.lockNote) }
+            }
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 }

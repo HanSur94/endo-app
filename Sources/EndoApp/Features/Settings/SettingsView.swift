@@ -488,8 +488,11 @@ struct SettingsView: View {
         } footer: {
             // WR-03: the footer must reflect the ACTUAL enabled state — never tell an enabled user
             // "Reminders are off."
-            Text(remindersFooterText)
-                .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(remindersFooterText)
+                if reminders.enabled && authStatus != .denied { Text(QuickLogCopy.sameAsYesterdayNote) }
+            }
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 

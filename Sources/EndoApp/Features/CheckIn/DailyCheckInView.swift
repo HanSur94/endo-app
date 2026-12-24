@@ -31,9 +31,9 @@ import SwiftData
 enum CheckInCopy {
     /// The Home CTA.
     static let title = String(localized: "Daily check-in")
-    /// The sheet title. Same words in English; its own key, because the bar between "Cancel" and
-    /// "Done for today" has room for less than the German button labels leave ("Check-in").
-    static let sheetTitle = String(localized: "checkin.sheetTitle", defaultValue: "Daily check-in")
+    /// The sheet title. Short on purpose: it stands between two buttons, and at larger text sizes the
+    /// bar cuts "Daily check-in" to "Daily…" or leaves the title out altogether (issue #43).
+    static let sheetTitle = String(localized: "checkin.sheetTitle", defaultValue: "Check-in")
     /// The gentle, non-coercive confirm label.
     static let confirm = String(localized: "Done for today")
     /// The sticky-context prefill control.
@@ -133,8 +133,12 @@ struct DailyCheckInView: View {
                 .accessibilityIdentifier("checkin.confirmButton")
             }
             ToolbarItem(placement: .cancellationAction) {
-                Button("Cancel") { dismiss() }
-                    .foregroundStyle(Color.inkSecondary)
+                // An icon, so the title keeps its room next to "Done for today" at every text size
+                // (issue #43). VoiceOver, Voice Control and the large-content view still say "Cancel".
+                Button { dismiss() } label: {
+                    Label("Cancel", systemImage: "xmark").labelStyle(.iconOnly)
+                }
+                .foregroundStyle(Color.inkSecondary)
             }
         }
         .onAppear(perform: loadExistingState)

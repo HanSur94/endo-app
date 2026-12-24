@@ -115,12 +115,30 @@ struct QuickLogTests {
 
     // MARK: The reminder's action
 
-    @Test func reminderHasOneForegroundAction() {
+    /// "Log now" opens the app. "Same as yesterday" does not, and writes to the log, so it needs the
+    /// device unlocked.
+    @Test func reminderHasTwoActions() throws {
         let category = ReminderCategory.make()
         #expect(category.identifier == ReminderCategory.identifier)
-        #expect(category.actions.map(\.identifier) == [ReminderCategory.logNowAction])
-        #expect(category.actions.first?.options.contains(.foreground) == true, "It has to open the app.")
-        #expect(category.actions.first?.title == QuickLogCopy.reminderAction)
+        #expect(category.actions.map(\.identifier)
+            == [ReminderCategory.logNowAction, ReminderCategory.sameAsYesterdayAction])
+        let logNow = try #require(category.actions.first)
+        #expect(logNow.options.contains(.foreground) == true, "It has to open the app.")
+        #expect(logNow.title == QuickLogCopy.reminderAction)
+        let same = try #require(category.actions.last)
+        #expect(!same.options.contains(.foreground))
+        #expect(same.options.contains(.authenticationRequired))
+        #expect(same.title == CheckInCopy.sameAsYesterday)
+    }
+
+    @Test func onlyTheRemindersOwnActionCopiesYesterday() {
+        let same = ReminderCategory.sameAsYesterdayAction
+        #expect(ReminderCategory.copiesYesterday(actionIdentifier: same, deepLink: "checkin"))
+        #expect(!ReminderCategory.copiesYesterday(actionIdentifier: same, deepLink: nil))
+        #expect(!ReminderCategory.copiesYesterday(actionIdentifier: ReminderCategory.logNowAction, deepLink: "checkin"))
+        #expect(!ReminderCategory.copiesYesterday(
+            actionIdentifier: UNNotificationDefaultActionIdentifier, deepLink: "checkin"))
+        #expect(!ReminderCategory.opensCheckIn(actionIdentifier: same, deepLink: "checkin"), "It must not open the app.")
     }
 
     @Test func tapAndActionOpenTheCheckIn_dismissalAndOtherNotificationsDoNot() {
@@ -136,5 +154,162 @@ struct QuickLogTests {
             #expect(!text.isEmpty)
             for verb in ClaimsPolicy.forbiddenVerbs { #expect(!text.lowercased().contains(verb.lowercased()), "\(text)") }
         }
+    }
+}
+
+@MainActor
+@Suite("Same as yesterday, from the reminder (#46)")
+struct SameAsYesterdayTests {
+    private let consented = ConsentState.consented(Date(timeIntervalSince1970: 1_700_000_000))
+    private let calendar: Calendar = {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "Europe/Berlin")!
+        return c
+    }()
+    private var now: Date { calendar.date(from: DateComponents(year: 2026, month: 12, day: 24, hour: 20))! }
+    private var yesterday: Date { calendar.date(byAdding: .day, value: -1, to: now)! }
+
+    private func repository() throws -> SwiftDataRepository {
+        SwiftDataRepository(context: ModelContext(try makeModelContainer(inMemory: true)), calendar: calendar)
+    }
+
+    /// Runs the action and returns its outcome and how often the insights were told.
+    private func run(_ repo: SwiftDataRepository, consent: ConsentState? = nil) -> (QuickLog.CopyOutcome, Int) {
+        var told = 0
+        let outcome = QuickLog.copyYesterday(
+            consent: consent ?? consented, context: repo.context, now: now, calendar: calendar,
+            dataChanged: { told += 1 })
+        return (outcome, told)
+    }
+
+    /// A day with everything a day can have. Returns the medication that was taken.
+    @discardableResult
+    private func logFullDay(_ repo: SwiftDataRepository, on day: Date) throws -> UUID {
+        let med = try repo.addMedication(name: "Med A", note: nil)
+        try repo.setMedicationTaken(medID: med, taken: true, on: day)
+        try repo.setPRN(true, on: day)
+        try repo.setSleep(hours: 7.5, quality: SleepQuality.allCases.first, on: day)
+        try repo.setActivity(type: ActivityType.allCases.first, minutes: 30, intensity: .medium, on: day)
+        try repo.upsertSymptom(type: .pelvicPain, severity: 8, on: day)
+        try repo.setPainPoint(region: try #require(BodyRegion.allCases.first), severity: 7, on: day)
+        try repo.setBleeding(intensity: FlowIntensity.allCases.first, clots: true, on: day)
+        try repo.setFood(tags: [.dairy], freeText: "soup", on: day)
+        try repo.setStress(6, on: day)
+        try repo.setMood(2, on: day)
+        try repo.setEmotions([try #require(EmotionTag.allCases.first)], on: day)
+        try repo.setNote("a note", on: day)
+        return med
+    }
+
+    @Test func copiesMedicationSleepAndActivity_andNothingElse() throws {
+        let repo = try repository()
+        let med = try logFullDay(repo, on: yesterday)
+        let before = try repo.dayForm(on: yesterday)
+
+        let (outcome, told) = run(repo)
+        #expect(outcome == .copied([.medication, .sleep, .activity]))
+        #expect(told == 1)
+
+        // Everything not named here has to be as empty as on a day without entries.
+        var expected = DayForm()
+        expected.medsTaken = [med]
+        expected.tookPRN = true
+        expected.sleepHours = 7.5
+        expected.sleepHoursSet = true
+        expected.sleepQuality = SleepQuality.allCases.first
+        expected.activityType = ActivityType.allCases.first
+        expected.activityMinutes = 30
+        expected.activityIntensity = .medium
+        expected.hasExistingLog = true
+        #expect(try repo.dayForm(on: now) == expected)
+        #expect(try repo.symptomReadings(on: now).isEmpty)
+        #expect(try repo.painPoints(on: now).isEmpty)
+        #expect(try repo.bleedingEvents(on: now).isEmpty)
+        #expect(try repo.dayForm(on: yesterday) == before, "Yesterday is only read.")
+        #expect(try repo.dayEntry(on: now) != nil, "The day shows in the history and counts as logged.")
+    }
+
+    @Test func refusesWithoutConsent_andWritesNothing() throws {
+        let repo = try repository()
+        try logFullDay(repo, on: yesterday)
+        let (outcome, told) = run(repo, consent: .notConsented)
+        #expect(outcome == .refused(.noConsent))
+        #expect(told == 0)
+        #expect(try repo.dayForm(on: now) == DayForm())
+    }
+
+    @Test func refusesWhenTheStoreIsNotThere() {
+        let outcome = QuickLog.copyYesterday(consent: consented, context: nil, dataChanged: { Issue.record("told") })
+        #expect(outcome == .refused(.notReady))
+    }
+
+    /// What today already has stays as it is; only the gaps are filled.
+    @Test func neverOverwritesWhatIsLoggedToday() throws {
+        let repo = try repository()
+        try logFullDay(repo, on: yesterday)
+        let other = try repo.addMedication(name: "Med B", note: nil)
+        try repo.setMedicationTaken(medID: other, taken: true, on: now)
+        try repo.setSleep(hours: 4, quality: nil, on: now)
+        try repo.upsertSymptom(type: .fatigue, severity: 3, on: now)
+
+        #expect(run(repo).0 == .copied([.activity]))
+        let today = try repo.dayForm(on: now)
+        #expect(today.medsTaken == [other])
+        #expect(!today.tookPRN)
+        #expect(today.sleepHours == 4)
+        #expect(today.sleepQuality == nil)
+        #expect(today.severities == [.fatigue: 3])
+        #expect(today.activityType == ActivityType.allCases.first)
+    }
+
+    @Test func todayComplete_isNothingToCopy() throws {
+        let repo = try repository()
+        try logFullDay(repo, on: yesterday)
+        _ = run(repo)
+        let (outcome, told) = run(repo)
+        #expect(outcome == .nothingToCopy, "Doing it twice changes nothing.")
+        #expect(told == 0)
+        #expect(try repo.factorReadings(on: now).count == 4)
+    }
+
+    /// Hours measured by Apple Health for today count as today's: a copied value would win over them.
+    @Test func leavesDaysImportedFromHealthAlone() throws {
+        let repo = try repository()
+        try logFullDay(repo, on: yesterday)
+        let row = LocalSchema.HealthDayRecord(dayKey: repo.key(now), domainRaw: HealthDomain.sleep.rawValue)
+        row.sleepHours = 5
+        repo.local.insert(row)
+        try repo.local.save()
+        #expect(run(repo).0 == .copied([.medication, .activity]))
+        #expect(try repo.factorDay(on: now)?.sleepHours == nil)
+    }
+
+    @Test func emptyYesterday_doesNothing() throws {
+        let repo = try repository()
+        let twoDaysAgo = calendar.date(byAdding: .day, value: -2, to: now)!
+        try logFullDay(repo, on: twoDaysAgo)
+        let (outcome, told) = run(repo)
+        #expect(outcome == .nothingToCopy)
+        #expect(told == 0)
+        #expect(try repo.dayEntry(on: now) == nil, "No empty entry, so the reminder stays useful.")
+    }
+
+    @Test func yesterdayWithSymptomsOnly_doesNothing() throws {
+        let repo = try repository()
+        try repo.upsertSymptom(type: .pelvicPain, severity: 8, on: yesterday)
+        try repo.setMood(2, on: yesterday)
+        try repo.setFood(tags: [.dairy], freeText: nil, on: yesterday)
+        #expect(run(repo).0 == .nothingToCopy)
+        #expect(try repo.dayForm(on: now) == DayForm())
+    }
+
+    /// A medication the user has removed in Settings since is not ticked again.
+    @Test func removedMedicationsAreNotCopied() throws {
+        let repo = try repository()
+        let med = try repo.addMedication(name: "Med A", note: nil)
+        try repo.setMedicationTaken(medID: med, taken: true, on: yesterday)
+        try repo.archiveMedication(med)
+        #expect(run(repo).0 == .nothingToCopy)
+        #expect(try repo.factorDay(on: now) == nil)
     }
 }

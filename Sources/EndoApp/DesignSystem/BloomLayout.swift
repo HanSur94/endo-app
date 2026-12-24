@@ -9,6 +9,9 @@ enum BloomLayout {
     static let sidebarWidth: CGFloat = 250
     /// From this width of the content area on, card lists are laid out in two columns.
     static let twoColumnMinWidth: CGFloat = 700
+    /// How wide the only card of a category gets on such a screen: the full width of an iPad in
+    /// portrait beside the sidebar, and no more than that in landscape.
+    static let loneCardMaxWidth: CGFloat = 760
 
     /// The width of the controls column of a two-column screen (Explore).
     static let controlsColumnWidth: CGFloat = 340
@@ -47,6 +50,30 @@ extension View {
         readableContentWidth(width)
             .background(background.ignoresSafeArea())
     }
+}
+
+// MARK: - Room for the window buttons of iPadOS 26 (issue #49)
+
+/// In a window that is not full screen, iPadOS 26 draws its close/minimise buttons over the top leading
+/// corner. A navigation bar with something in it makes room for them; a screen that starts with its own
+/// title there does not. This moves the start of a scroll view down by the height of that corner. 0 in
+/// full screen, on an iPhone and before iOS 26.
+private struct WindowControlsClearance: ViewModifier {
+    @State private var height: CGFloat = 0
+
+    func body(content: Content) -> some View {
+        content
+            .safeAreaPadding(.top, height)
+            .onGeometryChange(for: CGFloat.self) { proxy in
+                if #available(iOS 26.0, *) { return proxy.containerCornerInsets.topLeading.height }
+                return 0
+            } action: { height = $0 }
+    }
+}
+
+extension View {
+    /// For a `ScrollView` in the top leading corner of the window whose content starts with a title.
+    func clearsWindowControls() -> some View { modifier(WindowControlsClearance()) }
 }
 
 // MARK: - A row of choices that still reads at the largest text sizes (issue #43)
@@ -102,5 +129,49 @@ extension BloomLayout {
     /// Whether a row of choices becomes a column: at the five accessibility text sizes.
     static func stacksChoicesVertically(_ size: DynamicTypeSize) -> Bool {
         size.isAccessibilitySize
+    }
+}
+
+// MARK: - Hyphenated text that keeps its last line (issue #43)
+
+/// Gives a wrapped `Text` the height it is really drawn with.
+///
+/// At large text sizes iOS hyphenates long words. A hyphenated `Text` can report a width that is a
+/// little narrower than its own line breaks need: drawn at the width it asked for, it breaks once more,
+/// needs one line more than it was given, and ends in "…". Neither `fixedSize` nor `lineLimit(nil)`
+/// helps, because the height is wrong from the start.
+///
+/// This asks the text again at the width it reported and, while the answer is taller, takes that one.
+/// The question is put a hair below the reported width: for any width from the reported one up to the
+/// first proposal SwiftUI returns its cached first answer.
+struct FullyWrappedLayout: Layout {
+    private static let hair: CGFloat = 0.001
+
+    private func settledSize(_ text: LayoutSubview, width: CGFloat?) -> CGSize {
+        var size = text.sizeThatFits(ProposedViewSize(width: width, height: nil))
+        guard width != nil else { return size }
+        for _ in 0..<4 {
+            let again = text.sizeThatFits(ProposedViewSize(width: size.width - Self.hair, height: nil))
+            guard again.height > size.height else { break }
+            size = again
+        }
+        return size
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let text = subviews.first else { return .zero }
+        return settledSize(text, width: proposal.width)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(
+            at: bounds.origin, proposal: ProposedViewSize(width: bounds.width - Self.hair, height: bounds.height))
+    }
+}
+
+extension View {
+    /// For a `Text` that wraps over several lines: never cut off its last line (see `FullyWrappedLayout`).
+    func wrapsFully() -> some View {
+        FullyWrappedLayout { self }
     }
 }

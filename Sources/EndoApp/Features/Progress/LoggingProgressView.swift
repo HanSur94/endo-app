@@ -108,7 +108,7 @@ struct LoggingProgressView: View {
     private let gridColumns = Array(repeating: GridItem(.flexible(), spacing: 0), count: 7)
 
     var body: some View {
-        let progress = LoggingProgress(dates: days.map(\.date))
+        let progress = LoggingProgress(dates: days.map(\.localDay))
 
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {

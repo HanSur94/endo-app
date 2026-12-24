@@ -31,20 +31,28 @@ enum ReminderCopy {
     static var auditableStrings: [String] { [title, body] }
 }
 
-// MARK: - The reminder's action (issue #46)
+// MARK: - The reminder's actions (issue #46)
 
-/// The category of the daily reminder: one action, "Log now", which opens the app on the check-in.
-/// (Tapping the reminder itself does the same; the action makes that visible on a long press and on
-/// the Lock Screen.) It carries no health data, like the reminder.
+/// The category of the daily reminder. "Log now" opens the app on the check-in. (Tapping the reminder
+/// itself does the same; the action makes that visible on a long press and on the Lock Screen.) "Same as
+/// yesterday" copies yesterday's medication, sleep and activity to today without opening the app
+/// (`QuickLog.copyYesterday`); it writes to the log, so iOS asks for the device to be unlocked first.
+/// Neither carries any health data, like the reminder.
 enum ReminderCategory {
     static let identifier = "checkin.reminder"
     static let logNowAction = "checkin.logNow"
+    static let sameAsYesterdayAction = "checkin.sameAsYesterday"
 
     static func make() -> UNNotificationCategory {
         UNNotificationCategory(
             identifier: identifier,
-            actions: [UNNotificationAction(
-                identifier: logNowAction, title: QuickLogCopy.reminderAction, options: [.foreground])],
+            actions: [
+                UNNotificationAction(
+                    identifier: logNowAction, title: QuickLogCopy.reminderAction, options: [.foreground]),
+                UNNotificationAction(
+                    identifier: sameAsYesterdayAction, title: CheckInCopy.sameAsYesterday,
+                    options: [.authenticationRequired]),
+            ],
             intentIdentifiers: [])
     }
 
@@ -53,6 +61,11 @@ enum ReminderCategory {
     static func opensCheckIn(actionIdentifier: String, deepLink: String?) -> Bool {
         guard deepLink == "checkin" else { return false }
         return actionIdentifier == UNNotificationDefaultActionIdentifier || actionIdentifier == logNowAction
+    }
+
+    /// Whether a response is the reminder's "Same as yesterday" action.
+    static func copiesYesterday(actionIdentifier: String, deepLink: String?) -> Bool {
+        deepLink == "checkin" && actionIdentifier == sameAsYesterdayAction
     }
 }
 
