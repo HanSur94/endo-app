@@ -13,6 +13,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -31,6 +33,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
@@ -44,7 +47,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.TextUnit
 import com.endoapp.app.content.AffirmationCopy
 import com.endoapp.app.content.Affirmations
 import com.endoapp.app.content.AppStrings
@@ -63,6 +66,10 @@ import com.endoapp.app.domain.LoggingProgress
 import com.endoapp.app.domain.MonthGrid
 import java.time.LocalDate
 import java.time.format.TextStyle
+
+/** A text size in the dot's own measure: the circle has a fixed size, so its text must not grow out of it. */
+@Composable
+private fun Dp.asFixedText(share: Float): TextUnit = with(LocalDensity.current) { (this@asFixedText * share).toSp() }
 
 /**
  * One day as a dot: a filled plum circle with a check mark and the day number when logged, a sunken
@@ -94,14 +101,14 @@ fun DayDot(
         ) {
             if (logged) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("✓", color = colors.onFill, fontSize = (size.value * 0.26f).sp, lineHeight = (size.value * 0.3f).sp, fontWeight = FontWeight.Bold)
-                    Text("$dayNumber", color = colors.onFill, fontSize = (size.value * 0.3f).sp, lineHeight = (size.value * 0.34f).sp, fontWeight = FontWeight.SemiBold)
+                    Text("✓", color = colors.onFill, fontSize = size.asFixedText(0.26f), lineHeight = size.asFixedText(0.3f), fontWeight = FontWeight.Bold)
+                    Text("$dayNumber", color = colors.onFill, fontSize = size.asFixedText(0.3f), lineHeight = size.asFixedText(0.34f), fontWeight = FontWeight.SemiBold)
                 }
             } else {
                 Text(
                     "$dayNumber",
                     color = if (isFuture) colors.inkMuted.copy(alpha = 0.6f) else colors.inkSecondary,
-                    fontSize = (size.value * 0.38f).sp,
+                    fontSize = size.asFixedText(0.38f),
                     fontWeight = FontWeight.Medium,
                 )
             }
@@ -155,8 +162,10 @@ fun WeekStrip(
 
 /**
  * "Your week" on Home: the week strip, the current run as a chip, whether today is logged, and the way
- * into the progress screen. No chip at a run of 0 — there is no "lost" state to show.
+ * into the progress screen. No chip at a run of 0 — there is no "lost" state to show. Both rows wrap when
+ * their two parts do not fit next to each other (large text, German).
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun WeekCard(
     progress: LoggingProgress,
@@ -170,10 +179,11 @@ fun WeekCard(
         modifier = modifier.bloomCard().testTag("home.week"),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row(
+        FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             EyebrowLabel(ProgressCopy.WEEK_TITLE)
             if (progress.currentStreak > 0) {
@@ -184,16 +194,17 @@ fun WeekCard(
             }
         }
         WeekStrip(progress = progress, today = today, onSelect = onSelectDay)
-        Row(
+        FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = if (progress.loggedToday) ProgressCopy.TODAY_DONE else ProgressCopy.TODAY_OPEN,
                 style = bloomBody,
                 color = colors.inkSecondary,
-                modifier = Modifier.weight(1f).testTag("home.week.today"),
+                modifier = Modifier.testTag("home.week.today"),
             )
             Text(
                 text = "${ProgressCopy.OPEN_PROGRESS} ›",

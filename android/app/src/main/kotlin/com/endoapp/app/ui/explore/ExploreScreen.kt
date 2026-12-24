@@ -75,9 +75,16 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 /** The two Explore surfaces. Lanes is the default + the only one this plan fills; Scatter lands in Plan 06. */
-enum class ExploreMode(val label: String) {
-    Lanes(ExploreCopy.MODE_LANES),
-    Scatter(ExploreCopy.MODE_SCATTER),
+enum class ExploreMode {
+    Lanes,
+    Scatter;
+
+    /** Looked up on every read: an enum is built once per process, but the language can change while it runs. */
+    val label: String
+        get() = when (this) {
+            Lanes -> ExploreCopy.MODE_LANES
+            Scatter -> ExploreCopy.MODE_SCATTER
+        }
 }
 
 /** The per-lane minimum logged days in the window before the stack is considered non-sparse. */
