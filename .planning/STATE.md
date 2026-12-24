@@ -68,7 +68,7 @@ How the findings sit relative to milestone v2.1 is proposed in ROADMAP.md ("Revi
 
 ### Release 1.2.0 (in preparation)
 
-Before it can go out: the Android signing secrets (#55) for the GitHub release, and the CloudKit schema deployed to Production for the App Store release (new field `CD_dayKey`; without it sync fails for real users).
+Steps in order: `docs/release/RELEASE-1.2.0.md`. Before it can go out: the Android signing secrets (#55) for the GitHub release, and the CloudKit schema deployed to Production for the App Store release (new field `CD_dayKey`; without it sync fails for real users).
 
 ## Performance Metrics
 
@@ -163,6 +163,10 @@ Items carried forward from previous milestone closes (release/device/human-gated
 | 261212-cmp | The seven companions that were waiting (squirrel, pig, donkey, otter, alpaca, capybara, unicorn), drawn by hand; 24 in the app | complete ✓ (verified in Simulator) | 2026-12-12 |
 | 261212-rel | Release 1.1.0 (iOS 104, Android 110), homepage section "New in 1.1", what's-new store copy, privacy parity check fixed | complete ✓ (App Store upload not part of it) | 2026-12-12 |
 | 261219-doc | Docs and site: honest Android copy, one hosted privacy policy for both apps, static German page, changelog and roadmap pages, German legal review pack, this planning refresh (issues #56, #57, #59, policy URL of #53) | complete ✓ (legal review itself is open; Jekyll pages not rendered locally) | 2026-12-19 |
+| 261224-emu | Test emulator starts on the Mac mini with little free disk (PR 83) | complete ✓ | 2026-12-24 |
+| 261224-and | Android leftovers of #51: Home as on iOS, the word for bleeding, plurals (PR 84) | complete ✓ (not seen on a device) | 2026-12-24 |
+| 261224-ins | Insights leftovers of #27 and #30: dependent days, weekends, clots card (PR 85) | complete ✓ | 2026-12-24 |
+| 261224-iui | iOS leftovers of #43, #46, #49: widget, reminder action, large text, iPad (PR 86) | complete ✓ (not run on a device) | 2026-12-24 |
 
 ## Session Continuity
 

@@ -108,6 +108,7 @@ New in 1.2
 • Patterns are stricter about coincidence, so some show up later or no longer appear
 • Your data is yours: an encrypted backup file, export as CSV, and "erase all data" in Settings
 • Optional app lock with Face ID, Touch ID or your passcode
+• A small Home Screen widget, and "Same as yesterday" on the reminder for medication, sleep and activity
 • Shortcuts and Siri: "Log today" and "Log pain level"
 • iPad: a sidebar, two columns in Insights and Explore, and forms at a comfortable width
 • The PDF report comes in A4 or US Letter
@@ -122,6 +123,7 @@ Neu in 1.2
 • Muster werden strenger auf Zufall geprüft. Manche erscheinen dadurch später oder gar nicht mehr
 • Deine Daten gehören dir: verschlüsselte Sicherungsdatei, Export als CSV und „Alle Daten löschen“ in den Einstellungen
 • App-Sperre mit Face ID, Touch ID oder Code, wenn du möchtest
+• Ein kleines Widget für den Home-Bildschirm und „Wie gestern“ in der Erinnerung für Medikamente, Schlaf und Aktivität
 • Kurzbefehle und Siri: „Heute eintragen“ und „Schmerzstärke eintragen“
 • iPad: Seitenleiste, zwei Spalten in „Einblicke“ und „Entdecken“ und Formulare in angenehmer Breite
 • Der PDF-Report kommt in A4 oder US Letter

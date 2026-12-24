@@ -25,6 +25,10 @@ The Android app is behind the iOS app: an entry applies to iOS unless it says An
 - iOS: "Send feedback" in Settings.
 - iOS: Shortcuts and Siri actions "Log today" and "Log pain level", and a "Log now" action on the daily
   reminder.
+- iOS: a small Home Screen widget shows if today is logged and how many days in a row you have logged. A tap
+  opens the check-in.
+- iOS: "Same as yesterday" on the daily reminder copies yesterday's medication, sleep and activity. Symptoms,
+  bleeding and feelings are never copied, and nothing you already logged today is changed.
 - iPad: a sidebar instead of the tab bar at full width, two columns in Insights and Explore, and forms at
   a comfortable reading width.
 
@@ -38,6 +42,7 @@ The Android app is behind the iOS app: an entry applies to iOS unless it says An
 - iOS: Home has one main action, "Log today", a greeting for the time of day, and a menu on each day in the
   history to edit or delete it. With very irregular cycles it says that there is no estimated window yet
   instead of showing one that spans several weeks.
+- iPad: charts in Explore stay in view while you choose what to show.
 - iOS: better support for VoiceOver, large text sizes, Increase Contrast and Differentiate Without Colour.
 - Android: Home has one main action, "Log today", a greeting for the time of day, and a summary of each day in
   the history, with edit and delete by touch and hold.
@@ -56,6 +61,9 @@ The Android app is behind the iOS app: an entry applies to iOS unless it says An
 - iOS: duplicate rows created by two devices are folded into one.
 - iOS: a store that cannot be read is kept and reported instead of being replaced.
 - iOS: the trend chart in the PDF report was drawn upside down and reached into the symptom table.
+- iOS: with large text, sentences on the Home screen are no longer cut off, and the check-in title is shown in
+  full.
+- iOS: the run of days is counted by the calendar day you logged, also after changing time zones.
 - Android: an app left open over midnight showed, and logged to, the day before.
 
 ## 1.1.0 (2026-12-12)
