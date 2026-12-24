@@ -65,7 +65,7 @@ struct HomeView: View {
     @AppStorage(AffirmationCopy.enabledKey) private var affirmationsEnabled = true
 
     /// Logged days + streaks, derived from the `DayEntry` anchors (see `LoggingProgress`).
-    private var progress: LoggingProgress { LoggingProgress(dates: days.map(\.date)) }
+    private var progress: LoggingProgress { LoggingProgress(dates: days.map(\.localDay)) }
 
     private var terminology: Terminology {
         Terminology(preference: terminologyStore.preference)

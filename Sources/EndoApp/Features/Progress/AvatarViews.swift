@@ -39,7 +39,7 @@ struct AvatarPickerView: View {
     @AppStorage(AvatarPreference.selectedKey) private var selectedRaw = Avatar.starter.rawValue
     @AppStorage(AvatarPreference.seenUnlockedCountKey) private var seenUnlockedCount = 1
 
-    private var progress: LoggingProgress { LoggingProgress(dates: days.map(\.date)) }
+    private var progress: LoggingProgress { LoggingProgress(dates: days.map(\.localDay)) }
 
     private let columns = [GridItem(.adaptive(minimum: 100), spacing: 12, alignment: .top)]
 
