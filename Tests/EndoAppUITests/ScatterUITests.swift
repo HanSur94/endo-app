@@ -160,7 +160,7 @@ final class ScatterUITests: XCTestCase {
         case "stress":                       return "Stress"
         case "mood":                         return "Mood"
         case "sleep.hours":                  return "Sleep"
-        case "symptom.pelvicPain.severity":  return "Pelvic pain severity"   // the catalog display name in English
+        case "symptom.pelvicPain.severity":  return "Pelvic / abdominal pain severity"   // the catalog display name in English
         default:                             return seriesID
         }
     }
@@ -287,6 +287,19 @@ final class ScatterUITests: XCTestCase {
         XCTAssertTrue(painOption.waitForExistence(timeout: 10),
                       "A non-bleeding quantitative option (pelvicPain severity) must still be offered "
                       + "(the axis menu is populated, not blank).")
+        // The menu is longer than the screen and only exposes its visible rows. Bleeding intensity follows
+        // Mood at the end of the catalog, so scroll until Mood shows; otherwise the absence below proves nothing.
+        let moodOption = app.buttons.matching(
+            NSPredicate(format: "label == %@", axisDisplayName(for: "mood"))).firstMatch
+        let menu = app.collectionViews.firstMatch
+        var swipes = 0
+        while !(moodOption.exists && moodOption.isHittable) && swipes < 8 {
+            menu.swipeUp()
+            swipes += 1
+        }
+        XCTAssertTrue(moodOption.exists && moodOption.isHittable,
+                      "The axis menu must scroll to its last options (Mood).")
+        menu.swipeUp()   // a row below Mood could still be cut off
         // …but the bleeding axis option is ABSENT (the suppression filter removed it). "Bleeding intensity"
         // is the bleeding.intensity displayName; it must not appear as a selectable Menu option.
         let bleedingOption = app.buttons.matching(NSPredicate(format: "label == %@", "Bleeding intensity"))
