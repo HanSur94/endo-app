@@ -1,12 +1,18 @@
 package com.endoapp.app.content
 
+import android.content.Context
+import android.content.res.Configuration
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.test.core.app.ApplicationProvider
 import com.endoapp.app.designsystem.BloomTheme
 import com.endoapp.app.l10n.L10nSourceRegistry
 import com.endoapp.app.l10n.L10nString
+import com.endoapp.app.ui.explore.ExploreMode
+import com.endoapp.app.ui.explore.ExploreRange
 import com.endoapp.app.ui.onboarding.OnboardingScreen
+import com.endoapp.app.ui.shell.ConsentedTab
 import com.endoapp.insights.InsightLanguage
 import com.endoapp.insights.SymptomType
 import com.endoapp.insights.TrendWindow
@@ -21,6 +27,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.time.LocalDate
+import java.util.Locale
 
 /**
  * The app in German (issue #52): the German counterpart of `CopyAuditTest`, run with the device language
@@ -47,6 +54,23 @@ class GermanCopyTest {
         assertEquals("Seite 2 von 5", ReportCopy.pageNumber(2, 5))
         assertEquals("Erschöpfung", TrackingCopy.symptomLabels.getValue(SymptomType.FATIGUE))
         assertEquals(SymptomType.entries.size, TrackingCopy.symptomLabels.values.toSet().size)
+    }
+
+    @Test
+    fun enumLabelsFollowALanguageChangeWhileTheAppRuns() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val english = Configuration(context.resources.configuration).apply { setLocale(Locale.ENGLISH) }
+        try {
+            AppStrings.install(context.createConfigurationContext(english))
+            assertEquals(listOf("Log", "Insights", "Explore"), ConsentedTab.entries.map { it.label })
+            val before = (ExploreMode.entries.map { it.label } + ExploreRange.entries.map { it.label })
+            AppStrings.install(context)
+            assertEquals(listOf("Tagebuch", "Einblicke", "Entdecken"), ConsentedTab.entries.map { it.label })
+            val after = (ExploreMode.entries.map { it.label } + ExploreRange.entries.map { it.label })
+            before.zip(after).forEach { (en, de) -> assertNotEquals(en, de) }
+        } finally {
+            AppStrings.install(context)
+        }
     }
 
     @Test

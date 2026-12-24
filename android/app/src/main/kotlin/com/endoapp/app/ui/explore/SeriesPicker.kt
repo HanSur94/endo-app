@@ -49,10 +49,18 @@ const val MAX_QUANTITATIVE_SERIES: Int = 4
 
 /** The descriptive time windows offered by the range control. `days` sets the x-domain span (asOf-back).
  *  Descriptive-only — NOT the engine's `TrendWindow` (Explore bypasses the engine). */
-enum class ExploreRange(val days: Long, val key: String, val label: String) {
-    DAYS_30(30, "30d", ExploreCopy.RANGE_30),
-    DAYS_90(90, "90d", ExploreCopy.RANGE_90),
-    DAYS_180(180, "180d", ExploreCopy.RANGE_180),
+enum class ExploreRange(val days: Long, val key: String) {
+    DAYS_30(30, "30d"),
+    DAYS_90(90, "90d"),
+    DAYS_180(180, "180d");
+
+    /** Looked up on every read: an enum is built once per process, but the language can change while it runs. */
+    val label: String
+        get() = when (this) {
+            DAYS_30 -> ExploreCopy.RANGE_30
+            DAYS_90 -> ExploreCopy.RANGE_90
+            DAYS_180 -> ExploreCopy.RANGE_180
+        }
 }
 
 /** The default range on first appear (widest-but-focused). */
