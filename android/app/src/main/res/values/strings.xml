@@ -456,10 +456,14 @@
     <string name="progress_avatar_title">Your companion</string>
     <string name="progress_choose_avatar">Choose a companion</string>
     <string name="progress_new_avatar">New companion</string>
-    <string name="progress_streak_line_one">1 day in a row</string>
-    <string name="progress_streak_line_many">%1$d days in a row</string>
-    <string name="progress_total_line_one">1 day logged</string>
-    <string name="progress_total_line_many">%1$d days logged</string>
+    <plurals name="progress_streak_line">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+    <plurals name="progress_total_line">
+        <item quantity="one">%1$d day logged</item>
+        <item quantity="other">%1$d days logged</item>
+    </plurals>
     <string name="progress_previous_month">Previous month</string>
     <string name="progress_next_month">Next month</string>
 

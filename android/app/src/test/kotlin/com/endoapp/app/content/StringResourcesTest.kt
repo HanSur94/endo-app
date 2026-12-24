@@ -1,5 +1,6 @@
 package com.endoapp.app.content
 
+import com.endoapp.app.l10n.AndroidString
 import com.endoapp.app.l10n.AndroidStringResources
 import com.endoapp.app.l10n.L10nSourceRegistry
 import com.endoapp.insights.l10n.GlossaryVerdict
@@ -8,6 +9,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -81,6 +83,8 @@ class StringResourcesTest {
             // Animal names that are the same word in German, and a date pattern without words.
             "companion_name_hamster", "companion_name_otter", "companion_name_capybara", "companion_name_koala",
             "date_pattern_month_year",
+            // The formal word is the same in both languages (l10n/glossary.json).
+            "terminology_menstruation",
         )
         assertEquals("German values identical to English (translate them or allow them here)", emptySet<String>(), same - allowed)
     }
@@ -179,8 +183,39 @@ class StringResourcesTest {
     fun everyKeyIsUsedByTheCode() {
         val sources = File(root, "android/app/src/main/kotlin").walkTopDown().filter { it.extension == "kt" }
             .joinToString("\n") { it.readText() }
-        val unused = english.map { it.name }.filterNot { sources.contains("R.string.${it}") }
+        val unused = english.map { it.codeReference }.distinct().filterNot { sources.contains(Regex(Regex.escape(it) + "\\b")) }
         assertEquals("String resources no Kotlin code reads", emptyList<String>(), unused)
+    }
+
+    @Test
+    fun readerSeesEveryPluralItem_andRefusesOtherElements() {
+        fun read(body: String): List<AndroidString> {
+            val file = File.createTempFile("strings", ".xml")
+            try {
+                file.writeText("<resources>$body</resources>")
+                return AndroidStringResources.read(file)
+            } finally {
+                file.delete()
+            }
+        }
+        val items = read("""<plurals name="p"><item quantity="one">%1${'$'}d day</item><item quantity="other">%1${'$'}d days</item></plurals>""")
+        assertEquals(listOf("p#one", "p#other"), items.map { it.name })
+        assertEquals("R.plurals.p", items.first().codeReference)
+        // The planted claim sits in ONE quantity only, and is still found.
+        val planted = read("""<plurals name="p"><item quantity="one">fine</item><item quantity="other">this will diagnose</item></plurals>""")
+        assertEquals(listOf(null, "will"), planted.map { firstForbiddenEnglishToken(it.value) })
+        for (body in listOf("""<string-array name="a"><item>x</item></string-array>""", """<plurals name="p"/>""", """<plurals name="p"><item>x</item></plurals>""")) {
+            assertThrows(AssertionError::class.java) { read(body) }
+        }
+    }
+
+    @Test
+    fun pluralsHaveTheTwoFormsEnglishAndGermanNeed() {
+        for (entries in listOf(english, german)) {
+            val forms = entries.filter { '#' in it.name }.groupBy({ it.name.substringBefore('#') }, { it.name.substringAfter('#') })
+            assertTrue("the plurals are read", forms.isNotEmpty())
+            for ((name, quantities) in forms) assertEquals(name, setOf("one", "other"), quantities.toSet())
+        }
     }
 
     @Test

@@ -7,8 +7,16 @@ import org.w3c.dom.Element
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 
-/** One `<string>` entry: the text a person reads (Android escapes undone) and its `translatable` flag. */
-data class AndroidString(val name: String, val value: String, val translatable: Boolean)
+/**
+ * One text a person reads (Android escapes undone) and its `translatable` flag: a `<string>`, or one
+ * `<item>` of a `<plurals>`. A plural item is named `<plurals name>#<quantity>`, so every quantity is an
+ * entry of its own and goes through every audit.
+ */
+data class AndroidString(val name: String, val value: String, val translatable: Boolean) {
+    /** The resource this text belongs to, as Kotlin code names it. */
+    val codeReference: String
+        get() = if ('#' in name) "R.plurals.${name.substringBefore('#')}" else "R.string.$name"
+}
 
 object AndroidStringResources {
 
@@ -21,26 +29,31 @@ object AndroidStringResources {
 
     private val FORMAT_SPECIFIER = Regex("""%(\d+\$)?(\.\d+)?[ds]""")
 
-    /** Every `<string>` of [file], in file order. Any other resource element (plurals, string-array) is an
-     *  error: this reader would not see its text, so it could ship unscanned. */
+    /** Every `<string>` and every `<plurals>` item of [file], in file order. Any other resource element
+     *  (string-array) is an error: this reader would not see its text, so it could ship unscanned. */
     fun read(file: File): List<AndroidString> {
         if (!file.isFile) throw AssertionError("${file.path} is missing (fail, never skip).")
         val root = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file).documentElement
-        val out = ArrayList<AndroidString>()
-        val children = root.childNodes
-        for (i in 0 until children.length) {
-            val node = children.item(i) as? Element ?: continue
-            if (node.tagName != "string") {
-                throw AssertionError("${file.name}: <${node.tagName}> is not read by the audit; teach AndroidStringResources first")
+        return elements(root).flatMap { node ->
+            val name = node.getAttribute("name")
+            val translatable = node.getAttribute("translatable") != "false"
+            when (node.tagName) {
+                "string" -> listOf(AndroidString(name, unescape(node.textContent), translatable))
+                "plurals" -> elements(node).map { item ->
+                    val quantity = item.getAttribute("quantity")
+                    if (item.tagName != "item" || quantity.isEmpty()) unreadable(file, "$name/${item.tagName}")
+                    AndroidString("$name#$quantity", unescape(item.textContent), translatable)
+                }.ifEmpty { unreadable(file, "$name (no items)") }
+                else -> unreadable(file, node.tagName)
             }
-            out += AndroidString(
-                name = node.getAttribute("name"),
-                value = unescape(node.textContent),
-                translatable = node.getAttribute("translatable") != "false",
-            )
         }
-        return out
     }
+
+    private fun elements(parent: Element): List<Element> =
+        (0 until parent.childNodes.length).mapNotNull { parent.childNodes.item(it) as? Element }
+
+    private fun unreadable(file: File, what: String): Nothing =
+        throw AssertionError("${file.name}: <$what> is not read by the audit; teach AndroidStringResources first")
 
     fun english(repoRoot: File): List<AndroidString> = read(File(repoRoot, ENGLISH_PATH))
 

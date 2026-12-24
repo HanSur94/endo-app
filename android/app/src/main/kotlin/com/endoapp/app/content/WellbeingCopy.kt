@@ -37,12 +37,10 @@ object ProgressCopy : AuditableCopy {
     val NEXT_MONTH: String get() = str(R.string.progress_next_month)
 
     /** "3 days in a row" / "1 day in a row". */
-    fun streakLine(days: Int): String =
-        if (days == 1) str(R.string.progress_streak_line_one) else str(R.string.progress_streak_line_many, days)
+    fun streakLine(days: Int): String = plural(R.plurals.progress_streak_line, days)
 
     /** "12 days logged" / "1 day logged". */
-    fun totalLine(days: Int): String =
-        if (days == 1) str(R.string.progress_total_line_one) else str(R.string.progress_total_line_many, days)
+    fun totalLine(days: Int): String = plural(R.plurals.progress_total_line, days)
 
     /** What a screen reader says for a day dot: "logged" / "not logged", led by "today" on today. */
     fun dayState(logged: Boolean, isToday: Boolean): String {

@@ -453,10 +453,14 @@
     <string name="progress_avatar_title">Dein Begleiter</string>
     <string name="progress_choose_avatar">Begleiter auswählen</string>
     <string name="progress_new_avatar">Neuer Begleiter</string>
-    <string name="progress_streak_line_one">1 Tag in Folge</string>
-    <string name="progress_streak_line_many">%1$d Tage in Folge</string>
-    <string name="progress_total_line_one">1 Tag eingetragen</string>
-    <string name="progress_total_line_many">%1$d Tage eingetragen</string>
+    <plurals name="progress_streak_line">
+        <item quantity="one">%1$d Tag in Folge</item>
+        <item quantity="other">%1$d Tage in Folge</item>
+    </plurals>
+    <plurals name="progress_total_line">
+        <item quantity="one">%1$d Tag eingetragen</item>
+        <item quantity="other">%1$d Tage eingetragen</item>
+    </plurals>
     <string name="progress_previous_month">Vorheriger Monat</string>
     <string name="progress_next_month">Nächster Monat</string>
 
