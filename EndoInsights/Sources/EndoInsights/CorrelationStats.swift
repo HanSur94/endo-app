@@ -222,6 +222,13 @@ enum CorrelationStats {
         var pairs: Int { summaries.reduce(0) { $0 + $1.m * $1.n } }
         /// Cliff's δ over same-stratum pairs.
         var delta: Double { (2 * u - Double(pairs)) / Double(pairs) }
+        /// The z-score of Σ U_k against Σ mean_k and Σ variance_k; `nil` when every value is tied.
+        var z: Double? {
+            let variance = summaries.reduce(0) { $0 + $1.varianceU }
+            guard variance > 0 else { return nil }
+            let mean = summaries.reduce(0) { $0 + $1.meanU }
+            return (u - mean) / variance.squareRoot()
+        }
     }
 
     /// `nil` when no stratum has both groups.
@@ -257,10 +264,7 @@ enum CorrelationStats {
         if present + absent <= exactRankTestMaxDays, min(present, absent) <= exactRankTestMaxSmallGroup {
             return exactRankP(informative)
         }
-        let variance = ranks.summaries.reduce(0) { $0 + $1.varianceU }
-        guard variance > 0 else { return 1.0 }
-        let mean = ranks.summaries.reduce(0) { $0 + $1.meanU }
-        let z = (ranks.u - mean) / variance.squareRoot()
+        guard let z = ranks.z else { return 1.0 }
         return 2 * (1 - normalCDF(abs(z)))
     }
 
@@ -347,6 +351,104 @@ enum CorrelationStats {
             if presentValue >= 0, presentValue < result.count { result[presentValue] += count / total }
         }
         return result
+    }
+
+    // MARK: - Day-to-day dependence (GitHub issue #27).
+    //
+    // The tests above treat every day as a new, independent observation. Pain today resembles pain
+    // yesterday, and habits come in runs too. When BOTH series persist, twenty days hold the information
+    // of far fewer, and two unrelated series line up by chance much more often than the p-value says.
+    //
+    // The correction is the usual effective-sample-size one: with correlations rx(k) and ry(k) between days
+    // that lie k days apart, two unrelated series have an association whose variance grows by
+    // 1 + 2·Σ rx(k)·ry(k). The z-score of the rank comparison is divided by the square root of that factor,
+    // and the pair keeps the larger of its own p-value and the one from this z. A factor that does not
+    // persist or a target that does not changes nothing. The p-value can only grow, so the correction can
+    // only remove findings.
+    //
+    // Why more than the day before (k = 1): a slow drift over weeks with day-to-day noise on top looks only
+    // mildly persistent from one day to the next. With k = 1 alone, 19.5 % of the simulated loggers had a
+    // chance finding after 200 days; with the sum it is at most 2 %.
+
+    /// One compared day of a pair, for the dependence estimate.
+    struct PairedDay {
+        /// The stratum the pair is compared in: the factor is taken as deviation from its mean there.
+        let stratum: Int
+        /// The cycle phase of the day: the target is taken as deviation from its mean there. The same as
+        /// `stratum` for every factor except the phase itself, which is compared in ONE stratum.
+        let level: Int
+        /// Calendar day as a running number: neighbours differ by one.
+        let dayNumber: Int
+        let isPresent: Bool
+        /// The severity, or 1/0 for logged / not logged.
+        let value: Double
+    }
+
+    /// An estimated correlation above this counts as this (keeps the factor finite).
+    static let maxPersistence = 0.95
+    /// With fewer pairs of days at a distance, the correlation at that distance is not estimated.
+    static let minDayPairs = 5
+    /// The longest distance in days that is looked at.
+    static let maxDependenceLag = 14
+
+    /// The factor by which day-to-day dependence inflates the variance of the pair's statistic, >= 1.
+    /// `days` are the compared days in ascending order. A level that only follows the cycle phase is not
+    /// persistence: for a lifestyle factor it is held fixed by the comparison, and for the phase factor it
+    /// is the very difference that is tested.
+    static func varianceInflation(_ days: [PairedDay], strataCount: Int) -> Double {
+        guard let first = days.first?.dayNumber, let last = days.last?.dayNumber else { return 1 }
+        var stratumDays = [Double](repeating: 0, count: strataCount), stratumPresent = stratumDays
+        var levelDays = stratumDays, levelSum = stratumDays
+        for day in days {
+            stratumDays[day.stratum] += 1
+            stratumPresent[day.stratum] += day.isPresent ? 1 : 0
+            levelDays[day.level] += 1
+            levelSum[day.level] += day.value
+        }
+        // Both series by calendar day; a day that is not compared stays a gap.
+        let span = last - first + 1
+        var x = [Double](repeating: 0, count: span), y = x
+        var isCompared = [Bool](repeating: false, count: span)
+        var squaresX = 0.0, squaresY = 0.0
+        for day in days {
+            let index = day.dayNumber - first
+            x[index] = (day.isPresent ? 1.0 : 0.0) - stratumPresent[day.stratum] / stratumDays[day.stratum]
+            y[index] = day.value - levelSum[day.level] / levelDays[day.level]
+            isCompared[index] = true
+            squaresX += x[index] * x[index]
+            squaresY += y[index] * y[index]
+        }
+        guard squaresX > 0, squaresY > 0 else { return 1 }
+
+        // Sum rx(k)·ry(k) up to the first distance where one of them is gone. Only persistence counts: an
+        // alternating series (negative correlation) is treated as independent.
+        var sum = 1.0, fromNeighbours = 1.0
+        for lag in 1...maxDependenceLag {
+            var productsX = 0.0, productsY = 0.0, pairs = 0
+            for index in stride(from: lag, to: span, by: 1) where isCompared[index] && isCompared[index - lag] {
+                productsX += x[index] * x[index - lag]
+                productsY += y[index] * y[index - lag]
+                pairs += 1
+            }
+            guard pairs >= minDayPairs else { break }
+            // Mean product of the day pairs over the mean square of a day.
+            let scale = Double(days.count) / Double(pairs)
+            let product = min(max(scale * productsX / squaresX, 0), maxPersistence)
+                * min(max(scale * productsY / squaresY, 0), maxPersistence)
+            guard product > 0 else { break }
+            // From the neighbouring days alone, for a dependence that fades evenly (r, r², r³, …). In a
+            // short log the sum over the distances comes out too small, so the larger one counts.
+            if lag == 1 { fromNeighbours = (1 + product) / (1 - product) }
+            sum += 2 * product
+        }
+        return max(sum, fromNeighbours)
+    }
+
+    /// The two-sided p of the rank comparison when its z-score is divided by the square root of
+    /// `inflation`. The engine takes the larger of this and the pair's own p-value.
+    static func dependentRankP(_ ranks: StratifiedRanks, inflation: Double) -> Double {
+        guard let z = ranks.z else { return 1.0 }
+        return 2 * (1 - normalCDF(abs(z) / inflation.squareRoot()))
     }
 
     /// One stratum of the presence arm: a 2×2 table (a: factor & target, b: factor & no target,

@@ -17,6 +17,9 @@
 //   • a factor counts as absent only when its part of the log was used that day (#27, `Factor.state`).
 //   • the comparison is made WITHIN the estimated cycle phase when a cycle model exists (#27), and
 //     the p-value is exact for small samples (`CorrelationStats`).
+//   • days are not independent: the p-value is corrected for day-to-day persistence of the two series,
+//     and an association that does not hold among weekdays and among weekend days is dropped (#27,
+//     `robustP`).
 //   • at most ONE finding per factor and target is shown: not both arms, not several lags, and not
 //     "activity" next to a specific activity (#27).
 //   • a suppressed day has no phase label and is left out of the bleeding target (#28).
@@ -37,6 +40,9 @@ enum CorrelationEngine {
     /// The lags a factor is tested at, in days (issue #26): the same day, the day before the target
     /// day, two days before it.
     static let lagDays = [0, 1, 2]
+
+    /// The weekday check (issue #27): the largest p the comparison within weekdays and weekend days may have.
+    static let weekdayCheckMaxP = 0.05
 
     // Cliff's-δ effect-magnitude floors (severity arm) — the locked Romano bands (07-RESEARCH §2A).
     private static let severityMediumFloor = 0.33
@@ -140,6 +146,15 @@ enum CorrelationEngine {
         let oneStratum = [Int](repeating: 0, count: snapshots.count)
         let strataCount = CyclePhase.allCases.count + 1
         let earlier = EarlierDayIndex(snapshots, calendar: calendar)
+        // For the dependence and weekday checks (#27): a running day number, and Saturday/Sunday or not.
+        let firstDay = snapshots.first.map { calendar.startOfDay(for: $0.day) }
+        let dayNumbers: [Int] = snapshots.map { snap in
+            firstDay.flatMap { calendar.dateComponents([.day], from: $0, to: calendar.startOfDay(for: snap.day)).day } ?? 0
+        }
+        let isWeekend: [Bool] = snapshots.map { snap in
+            let weekday = calendar.component(.weekday, from: snap.day)      // 1 = Sunday … 7 = Saturday
+            return weekday == 1 || weekday == 7
+        }
 
         // (3) Enumerate the bounded (factor × lag × target) pairs (D-09), build a candidate per pair that
         //     clears the sample floor + per-group minimum. Defer FDR + confidence (need ALL p-values first).
@@ -164,7 +179,8 @@ enum CorrelationEngine {
                         earlier.index(of: index, daysBefore: lag).map { sameDay[$0] } ?? .unobserved
                     }
                 let pair = PairContext(
-                    factor: factor, lag: lag, states: states, strata: strata, strataCount: strataCount)
+                    factor: factor, lag: lag, states: states, strata: strata, strataCount: strataCount,
+                    phaseLevels: phaseStrata, dayNumbers: dayNumbers, isWeekend: isWeekend)
 
                 // Severity arm + presence arm, per symptom; bleeding presence arm (OQ3). Excluded pairs
                 // are skipped BEFORE they become candidates, so they neither surface nor count toward
@@ -338,6 +354,10 @@ enum CorrelationEngine {
         let states: [FactorState]
         let strata: [Int]
         let strataCount: Int
+        /// The cycle phase of every day as an index, also for the phase factor (which has one stratum).
+        let phaseLevels: [Int]
+        let dayNumbers: [Int]
+        let isWeekend: [Bool]
 
         /// `food.dairy`, or `food.dairy.lag1` for the day before.
         var keyFragment: String { lag == 0 ? factor.key : "\(factor.key).lag\(lag)" }
@@ -360,6 +380,12 @@ enum CorrelationEngine {
     /// for `symptom`, split by the factor's observed state and compared within each stratum. nil
     /// severities are EXCLUDED (absence ≠ 0): this arm speaks about the days the symptom was logged
     /// with a severity, and its copy says so.
+    ///
+    /// DECISION (issue #27): a day without the symptom is NOT counted as severity 0. The app cannot tell
+    /// "no pain" from "did not log it", so a zero would be made up, and it would bring back the
+    /// logging-effort artefact: thorough days carry more tags and more symptoms, sparse days would add
+    /// zeros. Someone who had no pain can log severity 0, and that day is compared. Whether the symptom
+    /// was logged more often is the presence arm's question, and its copy says "logged".
     private static func severityCandidate(
         _ pair: PairContext,
         symptom: SymptomType,
@@ -389,7 +415,9 @@ enum CorrelationEngine {
         // Issue #29: ONE rank pass per stratum gives both Cliff's δ and the p-value.
         guard let ranks = CorrelationStats.stratifiedRanks(strata),
               let meanDiff = CorrelationStats.stratifiedMeanDifference(strata) else { return nil }
-        let p = CorrelationStats.stratifiedRankP(strata)
+        let p = robustP(
+            CorrelationStats.stratifiedRankP(strata), pair, values: severities,
+            effect: ranks.delta, floor: severityMediumFloor)
 
         return Candidate(
             signalKey: "correlation.\(pair.keyFragment).symptom.\(symptom.rawValue)",
@@ -450,7 +478,12 @@ enum CorrelationEngine {
         guard passesSampleFloor(pairedDays: pairedDays, present: presentDays, absent: absentDays) else { return nil }
         guard let rd = CorrelationStats.stratifiedRiskDifference(strata) else { return nil }
         let rr = CorrelationStats.stratifiedRiskRatio(strata)
-        let p = CorrelationStats.stratifiedExactTableP(strata)
+        let p = robustP(
+            CorrelationStats.stratifiedExactTableP(strata), pair,
+            values: logged.indices.map { index in
+                observed.map { $0[index] } ?? true ? (logged[index] ? 1 : 0) : nil
+            },
+            effect: rd, floor: presenceMediumFloor)
 
         let targetLabel: String
         switch target {
@@ -473,6 +506,58 @@ enum CorrelationEngine {
             mediumFloor: presenceMediumFloor,
             largeFloor: presenceLargeFloor
         )
+    }
+
+    /// The pair's p-value after the two checks of issue #27. Both can only make it larger, so together
+    /// they can only remove findings.
+    ///   1. Weekday: habits and symptoms both follow the week. Weekdays are compared with weekdays and
+    ///      weekend days with weekend days (inside the same cycle phase); the association has to be there
+    ///      too: same direction, at least the medium effect, p at most `weekdayCheckMaxP`. If it is not, or
+    ///      if nothing can be compared that way, the pair counts as untested evidence: p = 1.
+    ///      A check and not a finer stratum of the main test, because splitting the main test by weekend
+    ///      costs a quarter of the sensitivity in the first month.
+    ///   2. Day-to-day dependence: `CorrelationStats.varianceInflation`. The presence arm uses the
+    ///      same rank comparison on 1/0, which for two values is the Mantel–Haenszel test.
+    /// - Parameter values: the target on every day (severity, or 1/0 for logged); `nil` leaves the day out.
+    private static func robustP(
+        _ p: Double, _ pair: PairContext, values: [Double?], effect: Double, floor: Double
+    ) -> Double {
+        // Above the loosest false-discovery rate the pair cannot be shown anyway.
+        guard p <= emergingQ else { return p }
+
+        var present = [[Double]](repeating: [], count: 2 * pair.strataCount), absent = present
+        var hasPresent = [Bool](repeating: false, count: pair.strataCount), hasAbsent = hasPresent
+        for index in pair.states.indices {
+            guard let value = values[index] else { continue }
+            let stratum = pair.strata[index]
+            let cell = 2 * stratum + (pair.isWeekend[index] ? 1 : 0)
+            switch pair.states[index] {
+            case .present:    present[cell].append(value); hasPresent[stratum] = true
+            case .absent:     absent[cell].append(value); hasAbsent[stratum] = true
+            case .unobserved: break
+            }
+        }
+        let cells = present.indices.map { CorrelationStats.RankStratum(present: present[$0], absent: absent[$0]) }
+        guard let within = CorrelationStats.stratifiedRanks(cells),
+              within.delta * effect > 0, abs(within.delta) >= floor,
+              CorrelationStats.stratifiedRankP(cells) <= weekdayCheckMaxP else { return 1 }
+
+        // The compared days, in calendar order: observed, in a stratum that holds both groups.
+        var days: [CorrelationStats.PairedDay] = []
+        for index in pair.states.indices {
+            let stratum = pair.strata[index]
+            guard let value = values[index], pair.states[index] != .unobserved,
+                  hasPresent[stratum], hasAbsent[stratum] else { continue }
+            days.append(CorrelationStats.PairedDay(
+                stratum: stratum, level: pair.phaseLevels[index], dayNumber: pair.dayNumbers[index],
+                isPresent: pair.states[index] == .present, value: value))
+        }
+        let inflation = CorrelationStats.varianceInflation(days, strataCount: pair.strataCount)
+        guard inflation > 1, let ranks = CorrelationStats.stratifiedRanks((0..<pair.strataCount).map { k in
+            CorrelationStats.RankStratum(
+                present: present[2 * k] + present[2 * k + 1], absent: absent[2 * k] + absent[2 * k + 1])
+        }) else { return p }
+        return max(p, CorrelationStats.dependentRankP(ranks, inflation: inflation))
     }
 
     /// Pair-level floor (single source of truth) + per-group minimum. A pair that clears BOTH is tested;

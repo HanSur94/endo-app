@@ -842,6 +842,21 @@
     },
     {
       "confidence": "medium",
+      "detail": "You logged clots on 2 of your last 10 bleeding days and on 2 of the 10 bleeding days before. On the other bleeding days, nothing was logged about clots.",
+      "headline": "Clots logged on 2 of the last 10 bleeding days",
+      "id": "113523b6-3a3b-57ef-9944-316703e193f4",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 10,
+      "signalKey": "bleeding.clots.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
       "detail": "Period pain was logged on 33 of 36 of your estimated menstrual-phase days, compared with 0 of 147 other estimated cycle days — a descriptive co-occurrence only.",
       "headline": "Period pain tended to co-occur with your menstrual phase",
       "id": "7a643095-f039-52ac-8427-30e83dd5434e",

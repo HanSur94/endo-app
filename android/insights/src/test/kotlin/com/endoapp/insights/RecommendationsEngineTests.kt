@@ -226,14 +226,14 @@ class RecommendationsEngineTests {
     @Test
     fun presenceFinding_saysLessOften_notFeelBetter() {
         val days = mutableListOf<DaySnapshot>()
-        for (i in 0 until 20) days.add(Fixtures.snapshot(offset = -i, foodTags = listOf(FoodTag.DAIRY)))
+        for (i in 0 until 20) days.add(Fixtures.snapshot(offset = Fixtures.inTurns(i), foodTags = listOf(FoodTag.DAIRY)))
         // The other days carry another food tag: without one, dairy would be unobserved there (issue #27).
         // The other tags take turns, so none of them is logged often enough to be a finding of its own.
         val others = FoodTag.entries.filter { it != FoodTag.DAIRY }
         for (i in 20 until 40) {
             days.add(
                 Fixtures.snapshot(
-                    offset = -i, flow = FlowIntensity.MEDIUM, foodTags = listOf(others[i % others.size]), sleepQuality = SleepQuality.GOOD,
+                    offset = Fixtures.inTurns(i), flow = FlowIntensity.MEDIUM, foodTags = listOf(others[i % others.size]), sleepQuality = SleepQuality.GOOD,
                 ),
             )
         }

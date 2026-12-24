@@ -60,14 +60,14 @@ class DirectionAndCycleRegressionTests {
         val days = mutableListOf<DaySnapshot>()
         for (i in 0 until 20) { // dairy days: mostly 5, sometimes 6
             days += Fixtures.snapshot(
-                offset = -i,
+                offset = Fixtures.inTurns(i),
                 symptoms = listOf(SymptomPoint(SymptomType.PELVIC_PAIN, if (i % 5 == 0) 6 else 5)),
                 foodTags = listOf(FoodTag.DAIRY),
             )
         }
         for (i in 20 until 40) { // other days: mostly 5, sometimes 4
             days += Fixtures.snapshot(
-                offset = -i,
+                offset = Fixtures.inTurns(i),
                 symptoms = listOf(SymptomPoint(SymptomType.PELVIC_PAIN, if (i % 5 == 0) 4 else 5)),
                 foodTags = listOf(FoodTag.CAFFEINE),
             )
@@ -83,10 +83,10 @@ class DirectionAndCycleRegressionTests {
     /** Fatigue logged on every caffeine day and on NO dairy day. */
     private fun neverOnFactorDaysFixture(): List<DaySnapshot> {
         val days = mutableListOf<DaySnapshot>()
-        for (i in 0 until 20) days += Fixtures.snapshot(offset = -i, foodTags = listOf(FoodTag.DAIRY))
+        for (i in 0 until 20) days += Fixtures.snapshot(offset = Fixtures.inTurns(i), foodTags = listOf(FoodTag.DAIRY))
         for (i in 20 until 40) {
             days += Fixtures.snapshot(
-                offset = -i,
+                offset = Fixtures.inTurns(i),
                 symptoms = listOf(SymptomPoint(SymptomType.FATIGUE, null)),
                 foodTags = listOf(FoodTag.CAFFEINE),
             )

@@ -59,8 +59,8 @@ public enum InsightsEngine {
             // no test and appear in the first weeks; first among the trends.
             EarlyPatternsEngine.insights(from: snapshots, asOf: today, calendar: calendar)
             + TrendsEngine.trends(from: snapshots, asOf: today, calendar: calendar, suppression: suppression)
-            // Issue #30: medications, pain regions, sleep hours and activity minutes as descriptive cards.
-            + LoggedDataEngine.insights(from: snapshots, asOf: today, calendar: calendar)
+            // Issue #30: medications, pain regions, sleep hours, activity minutes and clots as descriptive cards.
+            + LoggedDataEngine.insights(from: snapshots, asOf: today, calendar: calendar, suppression: suppression)
             + CyclePhaseMapper.insights(from: snapshots, asOf: today, calendar: calendar, suppression: suppression)
             + correlations.insights
             // Phase 11 (INST-05, D-08): re-framed associations. Concatenated AFTER the correlations they

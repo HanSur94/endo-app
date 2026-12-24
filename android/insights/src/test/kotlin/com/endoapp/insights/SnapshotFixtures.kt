@@ -204,6 +204,11 @@ internal object Fixtures {
 
     // MARK: Phase-7 correlation fixtures (surfaced/withheld/suppressed/deterministic).
 
+    /** The day offset of entry [i] in a 40-day fixture whose two halves (0 until 20 and 20 until 40) take turns:
+     *  one day with the factor, one without. Twenty days in a row with the factor followed by twenty without
+     *  would be ONE change over time, which the engine no longer takes for a finding (issue #27). */
+    fun inTurns(i: Int): Int = if (i < 20) -2 * i else -(2 * (i - 20) + 1)
+
     /** A STRONG, well-sampled severity association: ~40 days. 20 dairy days at pelvicPain severity 7; 20
      *  non-dairy (caffeine) days at severity 2 → large Cliff's δ over n=40 → ONE `.correlation` surfaces. */
     fun strongAssociationFixture(): List<DaySnapshot> {
@@ -211,7 +216,7 @@ internal object Fixtures {
         for (i in 0 until 20) {
             days.add(
                 snapshot(
-                    offset = -i,
+                    offset = inTurns(i),
                     symptoms = listOf(SymptomPoint(SymptomType.PELVIC_PAIN, 7)),
                     foodTags = listOf(FoodTag.DAIRY),
                 ),
@@ -220,7 +225,7 @@ internal object Fixtures {
         for (i in 20 until 40) {
             days.add(
                 snapshot(
-                    offset = -i,
+                    offset = inTurns(i),
                     symptoms = listOf(SymptomPoint(SymptomType.PELVIC_PAIN, 2)),
                     foodTags = listOf(FoodTag.CAFFEINE),
                 ),
@@ -237,7 +242,7 @@ internal object Fixtures {
         for (i in 0 until 20) {
             days.add(
                 snapshot(
-                    offset = -i,
+                    offset = inTurns(i),
                     symptoms = listOf(SymptomPoint(SymptomType.PELVIC_PAIN, 2)),
                     activityType = ActivityType.WALKING,
                     activityMinutes = 30.0,
@@ -247,7 +252,7 @@ internal object Fixtures {
         for (i in 20 until 40) {
             days.add(
                 snapshot(
-                    offset = -i,
+                    offset = inTurns(i),
                     symptoms = listOf(SymptomPoint(SymptomType.PELVIC_PAIN, 7)),
                     foodTags = listOf(FoodTag.CAFFEINE),
                 ),
@@ -350,7 +355,7 @@ internal object Fixtures {
         for (i in 0 until 20) {
             days.add(
                 snapshot(
-                    offset = -i,
+                    offset = inTurns(i),
                     flow = FlowIntensity.MEDIUM,
                     foodTags = listOf(FoodTag.DAIRY),
                     sleepQuality = SleepQuality.POOR,
@@ -360,7 +365,7 @@ internal object Fixtures {
         for (i in 20 until 40) {
             days.add(
                 snapshot(
-                    offset = -i,
+                    offset = inTurns(i),
                     foodTags = listOf(FoodTag.CAFFEINE),
                     sleepQuality = SleepQuality.GOOD,
                 ),

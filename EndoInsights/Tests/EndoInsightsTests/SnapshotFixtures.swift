@@ -247,6 +247,11 @@ enum Fixtures {
 
     // MARK: Phase-7 correlation fixtures (INST-03 — surfaced/withheld/suppressed/deterministic).
 
+    /// The day offset of entry `i` in a 40-day fixture whose two halves (0..<20 and 20..<40) take turns: one
+    /// day with the factor, one without. Twenty days in a row with the factor followed by twenty without
+    /// would be ONE change over time, which the engine no longer takes for a finding (issue #27).
+    static func inTurns(_ i: Int) -> Int { i < 20 ? -2 * i : -(2 * (i - 20) + 1) }
+
     /// A STRONG, well-sampled severity association: ~40 days. On ~20 dairy days `pelvicPain` severity is
     /// ~7; on ~20 non-dairy (but logged) days `pelvicPain` severity is ~2 → a large Cliff's δ over n=40 →
     /// ONE `.correlation` should surface at `.medium`/`.high`, `sampleSize ≥ 20`, signalKey
@@ -256,14 +261,14 @@ enum Fixtures {
         var days: [DaySnapshot] = []
         for i in 0..<20 {   // dairy days, high pelvic-pain severity
             days.append(snapshot(
-                offset: -i,
+                offset: inTurns(i),
                 symptoms: [SymptomPoint(type: .pelvicPain, severity: 7)],
                 foodTags: [.dairy]
             ))
         }
         for i in 20..<40 {  // non-dairy days (a DIFFERENT food logged so the day exists), low severity
             days.append(snapshot(
-                offset: -i,
+                offset: inTurns(i),
                 symptoms: [SymptomPoint(type: .pelvicPain, severity: 2)],
                 foodTags: [.caffeine]
             ))
@@ -285,7 +290,7 @@ enum Fixtures {
         var days: [DaySnapshot] = []
         for i in 0..<20 {   // ACTIVITY days, LOW pelvic-pain severity → beneficial (present-group fares better)
             days.append(snapshot(
-                offset: -i,
+                offset: inTurns(i),
                 symptoms: [SymptomPoint(type: .pelvicPain, severity: 2)],
                 activityType: .walking,
                 activityMinutes: 30
@@ -293,7 +298,7 @@ enum Fixtures {
         }
         for i in 20..<40 {  // NO-activity days (a food logged so the day exists / is honestly absent), HIGH severity
             days.append(snapshot(
-                offset: -i,
+                offset: inTurns(i),
                 symptoms: [SymptomPoint(type: .pelvicPain, severity: 7)],
                 foodTags: [.caffeine]
             ))
@@ -405,7 +410,7 @@ enum Fixtures {
         var days: [DaySnapshot] = []
         for i in 0..<20 {   // dairy + poor sleep + bleeding present
             days.append(snapshot(
-                offset: -i,
+                offset: inTurns(i),
                 flow: .medium,
                 foodTags: [.dairy],
                 sleepQuality: .poor
@@ -413,7 +418,7 @@ enum Fixtures {
         }
         for i in 20..<40 {  // a different food + good sleep + NO bleeding (day still logged → honest absent)
             days.append(snapshot(
-                offset: -i,
+                offset: inTurns(i),
                 foodTags: [.caffeine],
                 sleepQuality: .good
             ))

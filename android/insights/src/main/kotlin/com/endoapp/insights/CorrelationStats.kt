@@ -189,6 +189,15 @@ object CorrelationStats {
         val u: Double get() = summaries.fold(0.0) { acc, s -> acc + s.u }
         val pairs: Int get() = summaries.fold(0) { acc, s -> acc + s.m * s.n }
         val delta: Double get() = (2 * u - pairs.toDouble()) / pairs.toDouble()
+
+        /** The z-score of Σ U_k against Σ mean_k and Σ variance_k; `null` when every value is tied. */
+        val z: Double?
+            get() {
+                val variance = summaries.fold(0.0) { acc, s -> acc + s.varianceU }
+                if (variance <= 0.0) return null
+                val mean = summaries.fold(0.0) { acc, s -> acc + s.meanU }
+                return (u - mean) / sqrt(variance)
+            }
     }
 
     fun stratifiedRanks(strata: List<RankStratum>): StratifiedRanks? {
@@ -225,10 +234,7 @@ object CorrelationStats {
         if (present + absent <= exactRankTestMaxDays && minOf(present, absent) <= exactRankTestMaxSmallGroup) {
             return exactRankP(informative)
         }
-        val variance = ranks.summaries.fold(0.0) { acc, s -> acc + s.varianceU }
-        if (variance <= 0.0) return 1.0
-        val mean = ranks.summaries.fold(0.0) { acc, s -> acc + s.meanU }
-        val z = (ranks.u - mean) / sqrt(variance)
+        val z = ranks.z ?: return 1.0
         return 2 * (1 - normalCDF(abs(z)))
     }
 
@@ -311,6 +317,99 @@ object CorrelationStats {
             if (presentValue >= 0 && presentValue < result.size) result[presentValue] += count / total
         }
         return result
+    }
+
+    // MARK: - Day-to-day dependence (GitHub issue #27).
+    //
+    // Mirrors the Swift section of the same name line by line; the reasoning is written there. With
+    // correlations rx(k) and ry(k) between days that lie k days apart, two unrelated series have an
+    // association whose variance grows by 1 + 2·Σ rx(k)·ry(k). The z-score of the rank comparison is divided
+    // by the square root of that factor, and the pair keeps the larger of its own p-value and the one from
+    // this z. The p-value can only grow, so the correction can only remove findings.
+
+    /** One compared day of a pair, for the dependence estimate. [stratum]: where the pair is compared; the
+     *  factor is taken as deviation from its mean there. [level]: the cycle phase of the day; the target is
+     *  taken as deviation from its mean there (the same as [stratum] except for the phase factor itself).
+     *  [dayNumber]: neighbouring calendar days differ by one. [value]: the severity, or 1/0 for logged / not
+     *  logged. */
+    class PairedDay(val stratum: Int, val level: Int, val dayNumber: Long, val isPresent: Boolean, val value: Double)
+
+    /** An estimated correlation above this counts as this (keeps the factor finite). */
+    const val maxPersistence: Double = 0.95
+
+    /** With fewer pairs of days at a distance, the correlation at that distance is not estimated. */
+    const val minDayPairs: Int = 5
+
+    /** The longest distance in days that is looked at. */
+    const val maxDependenceLag: Int = 14
+
+    /** The factor by which day-to-day dependence inflates the variance of the pair's statistic, >= 1.
+     *  [days] are the compared days in ascending order. A level that only follows the cycle phase is not
+     *  persistence: for a lifestyle factor it is held fixed by the comparison, and for the phase factor it is
+     *  the very difference that is tested. */
+    fun varianceInflation(days: List<PairedDay>, strataCount: Int): Double {
+        if (days.isEmpty()) return 1.0
+        val first = days.first().dayNumber
+        val stratumDays = DoubleArray(strataCount)
+        val stratumPresent = DoubleArray(strataCount)
+        val levelDays = DoubleArray(strataCount)
+        val levelSum = DoubleArray(strataCount)
+        for (day in days) {
+            stratumDays[day.stratum] += 1.0
+            stratumPresent[day.stratum] += if (day.isPresent) 1.0 else 0.0
+            levelDays[day.level] += 1.0
+            levelSum[day.level] += day.value
+        }
+        // Both series by calendar day; a day that is not compared stays a gap.
+        val span = (days.last().dayNumber - first).toInt() + 1
+        val x = DoubleArray(span)
+        val y = DoubleArray(span)
+        val isCompared = BooleanArray(span)
+        var squaresX = 0.0
+        var squaresY = 0.0
+        for (day in days) {
+            val index = (day.dayNumber - first).toInt()
+            x[index] = (if (day.isPresent) 1.0 else 0.0) - stratumPresent[day.stratum] / stratumDays[day.stratum]
+            y[index] = day.value - levelSum[day.level] / levelDays[day.level]
+            isCompared[index] = true
+            squaresX += x[index] * x[index]
+            squaresY += y[index] * y[index]
+        }
+        if (squaresX <= 0.0 || squaresY <= 0.0) return 1.0
+
+        // Sum rx(k)·ry(k) up to the first distance where one of them is gone. Only persistence counts: an
+        // alternating series (negative correlation) is treated as independent.
+        var sum = 1.0
+        var fromNeighbours = 1.0
+        for (lag in 1..maxDependenceLag) {
+            var productsX = 0.0
+            var productsY = 0.0
+            var pairs = 0
+            for (index in lag until span) {
+                if (!isCompared[index] || !isCompared[index - lag]) continue
+                productsX += x[index] * x[index - lag]
+                productsY += y[index] * y[index - lag]
+                pairs += 1
+            }
+            if (pairs < minDayPairs) break
+            // Mean product of the day pairs over the mean square of a day.
+            val scale = days.size.toDouble() / pairs.toDouble()
+            val product = minOf(maxOf(scale * productsX / squaresX, 0.0), maxPersistence) *
+                minOf(maxOf(scale * productsY / squaresY, 0.0), maxPersistence)
+            if (product <= 0.0) break
+            // From the neighbouring days alone, for a dependence that fades evenly (r, r², r³, …). In a
+            // short log the sum over the distances comes out too small, so the larger one counts.
+            if (lag == 1) fromNeighbours = (1 + product) / (1 - product)
+            sum += 2 * product
+        }
+        return maxOf(sum, fromNeighbours)
+    }
+
+    /** The two-sided p of the rank comparison when its z-score is divided by the square root of
+     *  [inflation]. The engine takes the larger of this and the pair's own p-value. */
+    fun dependentRankP(ranks: StratifiedRanks, inflation: Double): Double {
+        val z = ranks.z ?: return 1.0
+        return 2 * (1 - normalCDF(abs(z) / sqrt(inflation)))
     }
 
     /** One stratum of the presence arm: a 2×2 table. */
