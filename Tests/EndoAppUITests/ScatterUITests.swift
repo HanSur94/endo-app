@@ -270,6 +270,18 @@ final class ScatterUITests: XCTestCase {
         XCTAssertTrue(painOption.waitForExistence(timeout: 10),
                       "A non-bleeding quantitative option (pelvicPain severity) must still be offered "
                       + "(the axis menu is populated, not blank).")
+        // The menu is longer than the screen and only exposes its visible rows. Bleeding intensity follows
+        // Mood at the end of the catalog, so scroll until Mood shows; otherwise the absence below proves nothing.
+        let moodOption = app.buttons["explore.scatter.axisX.mood"]
+        let menu = app.collectionViews.firstMatch
+        var swipes = 0
+        while !(moodOption.exists && moodOption.isHittable) && swipes < 8 {
+            menu.swipeUp()
+            swipes += 1
+        }
+        XCTAssertTrue(moodOption.exists && moodOption.isHittable,
+                      "The axis menu must scroll to its last options (Mood).")
+        menu.swipeUp()   // a row below Mood could still be cut off
         // …but the bleeding axis option is ABSENT (the suppression filter removed it), checked by id and by
         // its English label so neither a renamed id nor a renamed label can make the check pass vacuously.
         let bleedingByID = app.buttons.matching(identifier: "explore.scatter.axisX.bleeding.intensity")
