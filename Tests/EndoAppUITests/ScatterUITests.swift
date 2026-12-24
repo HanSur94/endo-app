@@ -149,23 +149,6 @@ final class ScatterUITests: XCTestCase {
         scatterSegment.tap()
     }
 
-    /// The catalog `displayName` for each axis series id — the LABEL the Menu option carries. SwiftUI
-    /// `Menu` content renders in a separate presentation context where a per-`Button`
-    /// `.accessibilityIdentifier` does NOT reliably propagate to the queryable XCUIElement, but the
-    /// option's LABEL (its `displayName` text) IS reliably queryable. So the E2E targets a Menu option by
-    /// label, not by a synthetic id (the picker UX stays a clean native `Menu`). Kept in lockstep with
-    /// `ExploreSeriesCatalog` (`displayName: "\(type.rawValue) severity"` for symptoms; singletons literal).
-    private func axisDisplayName(for seriesID: String) -> String {
-        switch seriesID {
-        case "stress":                       return "Stress"
-        case "mood":                         return "Mood"
-        case "sleep.hours":                  return "Sleep"
-        case "symptom.pelvicPain.severity":  return "Pelvic pain severity"   // the catalog display name in English
-        default:                             return seriesID
-        }
-    }
-
-
     // MARK: - 1a. SCAT-01 — Scatter mode + two quantitative axes → the plot renders (seam-driven)
 
     func testScatterModeRendersWithTwoAxes() throws {
@@ -275,22 +258,23 @@ final class ScatterUITests: XCTestCase {
         let app = launchAndOpenExplore(["-uitest-reset", "-uitest-seed-explore-suppressed"])
         switchToScatterMode(in: app)
 
-        // Open the X axis Menu. Its OPTIONS are queried by LABEL (the catalog `displayName`) — a per-option
-        // `.accessibilityIdentifier` does NOT reliably propagate through a SwiftUI `Menu`, but the option's
-        // visible label does. A single menu open keeps the interaction deterministic.
+        // Open the X axis Menu. Its OPTIONS are queried by their per-option identifier
+        // (`explore.scatter.axisX.<series id>`), not by label: the labels are catalog display names that
+        // change with copy edits (pelvic pain became "Pelvic / abdominal pain"), the ids do not. On iOS 27 the
+        // identifier reaches the menu rows. A single menu open keeps the interaction deterministic.
         let axisX = element("explore.scatter.axisX", in: app)
         XCTAssertTrue(axisX.waitForExistence(timeout: 10),
                       "The X axis selector must render for the suppressed user.")
         axisX.tap()
-        let painOption = app.buttons.matching(
-            NSPredicate(format: "label == %@", axisDisplayName(for: painSeriesID))).firstMatch
+        let painOption = app.buttons["explore.scatter.axisX.\(painSeriesID)"]
         XCTAssertTrue(painOption.waitForExistence(timeout: 10),
                       "A non-bleeding quantitative option (pelvicPain severity) must still be offered "
                       + "(the axis menu is populated, not blank).")
-        // …but the bleeding axis option is ABSENT (the suppression filter removed it). "Bleeding intensity"
-        // is the bleeding.intensity displayName; it must not appear as a selectable Menu option.
-        let bleedingOption = app.buttons.matching(NSPredicate(format: "label == %@", "Bleeding intensity"))
-        XCTAssertEqual(bleedingOption.count, 0,
+        // …but the bleeding axis option is ABSENT (the suppression filter removed it), checked by id and by
+        // its English label so neither a renamed id nor a renamed label can make the check pass vacuously.
+        let bleedingByID = app.buttons.matching(identifier: "explore.scatter.axisX.bleeding.intensity")
+        let bleedingByLabel = app.buttons.matching(NSPredicate(format: "label == %@", "Bleeding intensity"))
+        XCTAssertEqual(bleedingByID.count + bleedingByLabel.count, 0,
                        "A suppressed user must NOT be offered bleeding.intensity as an axis (T-16-07).")
     }
 
