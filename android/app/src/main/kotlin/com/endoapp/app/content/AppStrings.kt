@@ -13,7 +13,9 @@
 package com.endoapp.app.content
 
 import android.content.Context
+import android.content.res.Configuration
 import android.content.res.Resources
+import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import com.endoapp.insights.InsightLanguage
 import java.util.Locale
@@ -23,6 +25,10 @@ object AppStrings {
     @Volatile
     private var resources: Resources? = null
 
+    /** The same resources, in the language of the TEXTS (see [quantity]). */
+    @Volatile
+    private var pluralResources: Resources? = null
+
     /**
      * Point the copy at [context]'s resources and set the insights engine's language to match. Called
      * from `App.onCreate`, again when the configuration changes, and from each activity (an activity can
@@ -30,6 +36,9 @@ object AppStrings {
      */
     fun install(context: Context) {
         resources = context.resources
+        val textConfiguration = Configuration(context.resources.configuration)
+        textConfiguration.setLocale(Locale.forLanguageTag(languageTag))
+        pluralResources = context.createConfigurationContext(textConfiguration).resources
         InsightLanguage.appDefault = insightLanguage
     }
 
@@ -52,6 +61,16 @@ object AppStrings {
 
     fun get(@StringRes id: Int, vararg args: Any): String = installed().getString(id, *args)
 
+    /**
+     * The form of [id] for [count], with the count filled in ("1 day" / "3 days").
+     *
+     * Android picks the form by the rules of the DEVICE language. On a Russian phone, which gets the
+     * English texts, 21 would count as "one" and read "21 day"; so the form is picked by the rules of the
+     * language the text is written in.
+     */
+    fun quantity(@PluralsRes id: Int, count: Int): String =
+        (pluralResources ?: installed()).getQuantityString(id, count, count)
+
     private fun installed(): Resources = resources ?: error(
         "AppStrings is not installed. App.onCreate installs it; a unit test that reads copy has to run " +
             "under Robolectric (@RunWith(RobolectricTestRunner::class)) so the application exists.",
@@ -62,3 +81,6 @@ object AppStrings {
 internal fun str(@StringRes id: Int): String = AppStrings.get(id)
 
 internal fun str(@StringRes id: Int, vararg args: Any): String = AppStrings.get(id, *args)
+
+/** Shorthand for a counted text; see [AppStrings.quantity]. */
+internal fun plural(@PluralsRes id: Int, count: Int): String = AppStrings.quantity(id, count)

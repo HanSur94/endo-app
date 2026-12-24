@@ -8,9 +8,11 @@
   un-checkpointed health rows). Without this, Android would silently copy the health DB to
   a Google-account-tied backup.
 
-  The DataStore preferences file (consent flag + reminder prefs) is deliberately NOT
-  excluded — it gates the DB but carries no health rows, and letting it back up preserves
+  The other DataStore preferences files (consent flag, reminder and display prefs) are deliberately NOT
+  excluded — they carry no health rows, and letting them back up preserves
   the user's consent choice across a restore. `BackupRulesTest` pins both facts.
+
+  The terminology preferences are excluded too: they can hold a display name and pronouns.
 
   The DB file name is EndoDatabase.DB_NAME ("endo.db"); domain="database" resolves to the
   app's `databases/` dir.
@@ -20,10 +22,12 @@
         <exclude domain="database" path="endo.db" />
         <exclude domain="database" path="endo.db-wal" />
         <exclude domain="database" path="endo.db-shm" />
+        <exclude domain="file" path="datastore/terminology.preferences_pb" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="database" path="endo.db" />
         <exclude domain="database" path="endo.db-wal" />
         <exclude domain="database" path="endo.db-shm" />
+        <exclude domain="file" path="datastore/terminology.preferences_pb" />
     </device-transfer>
 </data-extraction-rules>

@@ -1,5 +1,8 @@
 package com.endoapp.app.data
 
+import com.endoapp.insights.FlowIntensity
+import com.endoapp.app.domain.HomeDaySummary
+import com.endoapp.app.data.entities.SymptomReading
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.endoapp.app.data.entities.BleedingEvent
@@ -147,5 +150,33 @@ class DaySnapshotSourcesTest {
 
         assertEquals(ValueSource.MANUAL, map[day]?.sleep)
         assertEquals(DaySnapshotSource(), map[200L])
+    }
+
+    // --- The Home history (same rows, same provenance rule) ---
+
+    @Test
+    fun homeSummaries_countEachDay_andLeaveOutWhatTheyDoNotKnow() = runBlocking {
+        repo.upsertSymptom(SymptomReading(id = "s1", epochDay = day, typeRaw = "fatigue", severity = 4))
+        repo.upsertSymptom(SymptomReading(id = "s2", epochDay = day, typeRaw = "headache"))
+        repo.upsertBleeding(BleedingEvent(id = "b1", epochDay = day, flowRaw = "light"))
+        for ((id, raw) in listOf("e1" to "calm", "e2" to "calm", "e3" to "sad", "e4" to "from-a-newer-version")) {
+            repo.upsertFactor(FactorReading(id = id, epochDay = day, kindRaw = "emotion", valueRaw = raw))
+        }
+        repo.upsertFactor(FactorReading(id = "stress", epochDay = 200L, kindRaw = "stress", level = 3))
+
+        val summaries = repo.homeDaySummaries()
+
+        assertEquals(HomeDaySummary(symptomCount = 2, flow = FlowIntensity.LIGHT, feelingCount = 2), summaries[day])
+        assertEquals("a day with another value only has nothing to count", HomeDaySummary(), summaries[200L])
+        assertNull(summaries[300L])
+    }
+
+    @Test
+    fun homeSummaries_badgeFollowsTheProvenanceRule() = runBlocking {
+        repo.upsertImported(importedSleep())
+        assertEquals(HomeDaySummary(fromHealthConnect = true), repo.homeDaySummaries()[day])
+        // Logged by hand as well: manual wins, no badge.
+        repo.upsertFactor(factor("sleep"))
+        assertEquals(HomeDaySummary(), repo.homeDaySummaries()[day])
     }
 }

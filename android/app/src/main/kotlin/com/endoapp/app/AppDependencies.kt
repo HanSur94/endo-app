@@ -1,5 +1,6 @@
 package com.endoapp.app
 
+import com.endoapp.app.terminology.TerminologySettings
 import com.endoapp.app.wellbeing.WellbeingSettings
 import com.endoapp.app.content.AppStrings
 import android.content.Context
@@ -158,6 +159,15 @@ class AppDependencies(context: Context) {
         PreferenceDataStoreFactory.create(
             scope = applicationScope,
             produceFile = { context.applicationContext.preferencesDataStoreFile(WellbeingSettings.FILE_NAME) },
+        ),
+    )
+
+    // How the app refers to things (the word for bleeding, pronouns, display name): own file, not health
+    // data, not exported, and left out of the Android backup because it can hold a name.
+    val terminologySettings: TerminologySettings = TerminologySettings(
+        PreferenceDataStoreFactory.create(
+            scope = applicationScope,
+            produceFile = { context.applicationContext.preferencesDataStoreFile(TerminologySettings.FILE_NAME) },
         ),
     )
 

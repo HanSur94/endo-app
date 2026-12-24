@@ -12,7 +12,8 @@
 //   6. median gap                → cycle length as the MEDIAN (never an assumed 28-day default).
 //   7. spread                    → a regularity measure (max − min).
 //   8. confidence                → more cycles + lower spread → higher, CAPPED at MEDIUM (D-02).
-//   9. predictRange              → ALWAYS a ClosedRange<LocalDate> centered on lastStart + median.
+//   9. predictRange              → a ClosedRange<LocalDate> centered on lastStart + median; withheld when
+//                                  wider than MAX_USEFUL_WINDOW_DAYS.
 //  10. cycleDay                  → days from lastStart to today, +1.
 //
 // REUSE (D-17, no second algorithm): the run-segmentation / median / spread arithmetic is the SAME
@@ -23,11 +24,26 @@ package com.endoapp.app.domain
 
 import com.endoapp.insights.CyclePhaseMapper
 import com.endoapp.insights.InsightConfidence
+import com.endoapp.insights.SuppressionPeriod
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
 /** Pure derived-cycle engine. No store, no UI, no I/O, no logging — a value-in/value-out function. */
 object CycleMath {
+
+    /** The widest next-period window worth showing, in days. A wider one is withheld (as on iOS). */
+    const val MAX_USEFUL_WINDOW_DAYS: Int = 14
+
+    /**
+     * The bleeding days a cycle estimate may use: those after the last "no natural cycle" period that has
+     * ENDED. Bleeding during such a period is not a period of a natural cycle, and a cycle length measured
+     * across it would be meaningless, so the estimate starts over once it ends. Port of the iOS
+     * `NoCyclePeriod.daysForCycleEstimate`; used by the Home card only, as on iOS.
+     */
+    fun daysForCycleEstimate(days: List<LocalDate>, periods: List<SuppressionPeriod>): List<LocalDate> {
+        val lastEnd = periods.mapNotNull { it.end }.maxOrNull() ?: return days
+        return days.filter { it > lastEnd }
+    }
 
     /**
      * Group flow days into runs of consecutive calendar days; any gap starts a new run. De-duplicates
@@ -85,7 +101,10 @@ object CycleMath {
         val confidence = confidenceLevel(cycleCount = gaps.size, spread = spread)
 
         // 9. next-period RANGE (never a single hard date), centered on lastStart + median.
-        val nextPeriod = predictRange(lastStart = lastStart, median = median, spread = spread, confidence = confidence)
+        //    Withheld when it is wider than [MAX_USEFUL_WINDOW_DAYS]: a window of several weeks says nothing.
+        val window = predictRange(lastStart = lastStart, median = median, spread = spread, confidence = confidence)
+
+        val withheld = ChronoUnit.DAYS.between(window.start, window.endInclusive) > MAX_USEFUL_WINDOW_DAYS
 
         // 10. derived day-of-cycle: days since the last period start, +1 (DST-safe LocalDate math).
         val cycleDay = ChronoUnit.DAYS.between(lastStart, today).toInt() + 1
@@ -93,9 +112,10 @@ object CycleMath {
         return CycleSummary(
             isSuppressed = false,
             cycleDay = cycleDay,
-            nextPeriod = nextPeriod,
+            nextPeriod = if (withheld) null else window,
             confidence = confidence,
             hasEnoughData = true,
+            estimateWithheld = withheld,
         )
     }
 

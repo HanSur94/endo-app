@@ -1,6 +1,7 @@
 package com.endoapp.app.designsystem
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
@@ -29,6 +30,26 @@ import androidx.compose.ui.unit.dp
  * composable at the call site. The disclaimer's info glyph lives privately in `BloomComponents.kt`.
  */
 object BloomGlyphs {
+
+    /** A calendar sheet with a filled header (the "estimate" chip on the Home cycle card). */
+    val calendarGlyph: ImageVector by lazy {
+        ImageVector.Builder(
+            name = "BloomCalendar",
+            defaultWidth = 24.dp,
+            defaultHeight = 24.dp,
+            viewportWidth = 24f,
+            viewportHeight = 24f,
+        ).apply {
+            path(fill = SolidColor(Color.Black), pathFillType = PathFillType.EvenOdd) {
+                // outer sheet with the two rings
+                moveTo(7f, 2f); horizontalLineTo(9f); verticalLineTo(4f); horizontalLineTo(15f)
+                verticalLineTo(2f); horizontalLineTo(17f); verticalLineTo(4f); horizontalLineTo(21f)
+                verticalLineTo(21f); horizontalLineTo(3f); verticalLineTo(4f); horizontalLineTo(7f); close()
+                // the empty page below the header
+                moveTo(5f, 9f); horizontalLineTo(19f); verticalLineTo(19f); horizontalLineTo(5f); close()
+            }
+        }.build()
+    }
 
     /** Onboarding hero — a heart (iOS `heart.text.square`, tinted rose). Material `Favorite` path. */
     val heartGlyph: ImageVector by lazy {

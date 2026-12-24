@@ -317,7 +317,8 @@ enum L10nSourceRegistry {
         }
     }
 
-    /// `<string name="…">` entries of an Android `strings.xml`, in file order, Android escapes undone.
+    /// The texts of an Android `strings.xml`, in file order, Android escapes undone: every `<string>`, and
+    /// every `<item>` of every `<plurals>` as `<plurals name>#<quantity>`.
     static func androidStrings(_ url: URL) throws -> [(name: String, value: String)] {
         guard let data = FileManager.default.contents(atPath: url.path) else {
             throw L10nRegistryError.message("\(url.lastPathComponent) is missing at \(url.path)")
@@ -384,25 +385,41 @@ enum L10nRegistryError: Error, CustomStringConvertible {
     }
 }
 
-/// Reads the `<string>` entries of an Android resource file. Any other element under `<resources>`
-/// (plurals, string-array) is reported as unreadable: its text would otherwise ship unscanned.
+/// Reads the `<string>` entries and every `<plurals>` item of an Android resource file. Any other element
+/// under `<resources>` (string-array) is reported as unreadable: its text would otherwise ship unscanned.
 private final class AndroidStringsReader: NSObject, XMLParserDelegate {
     var entries: [(name: String, value: String)] = []
     var unreadable: [String] = []
+    /// The `<plurals>` the parser is inside of, and how many items it had so far.
+    private var plurals: (name: String, items: Int)?
     private var currentName: String?
+    private var textDepth = 0
     private var buffer = ""
     private var depth = 0
 
     func parser(_ parser: XMLParser, didStartElement elementName: String, namespaceURI: String?,
                 qualifiedName qName: String?, attributes attributeDict: [String: String] = [:]) {
         depth += 1
-        guard depth == 2 else { return }
-        if elementName == "string", let name = attributeDict["name"] {
-            currentName = name
-            buffer = ""
-        } else {
+        if depth == 2, elementName == "string", let name = attributeDict["name"] {
+            begin(name)
+        } else if depth == 2, elementName == "plurals", let name = attributeDict["name"] {
+            plurals = (name, 0)
+        } else if depth == 3, let open = plurals {
+            guard elementName == "item", let quantity = attributeDict["quantity"] else {
+                unreadable.append("<plurals \(open.name)>/<\(elementName)>")
+                return
+            }
+            plurals = (open.name, open.items + 1)
+            begin("\(open.name)#\(quantity)")
+        } else if depth == 2 {
             unreadable.append("<\(elementName)>")
         }
+    }
+
+    private func begin(_ name: String) {
+        currentName = name
+        textDepth = depth
+        buffer = ""
     }
 
     func parser(_ parser: XMLParser, foundCharacters string: String) {
@@ -411,9 +428,13 @@ private final class AndroidStringsReader: NSObject, XMLParserDelegate {
 
     func parser(_ parser: XMLParser, didEndElement elementName: String, namespaceURI: String?,
                 qualifiedName qName: String?) {
-        if depth == 2, let name = currentName {
+        if let name = currentName, depth == textDepth {
             entries.append((name: name, value: Self.unescape(buffer)))
             currentName = nil
+        }
+        if depth == 2, let closed = plurals {
+            if closed.items == 0 { unreadable.append("<plurals \(closed.name)> without items") }
+            plurals = nil
         }
         depth -= 1
     }

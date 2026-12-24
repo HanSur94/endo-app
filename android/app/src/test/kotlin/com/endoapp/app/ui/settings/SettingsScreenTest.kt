@@ -1,5 +1,13 @@
 package com.endoapp.app.ui.settings
 
+import com.endoapp.app.terminology.Terminology
+import com.endoapp.app.terminology.BleedingTerm
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -252,5 +260,65 @@ class SettingsScreenTest {
         composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("privacyPolicy.body").assertExists()
+    }
+
+    // --- "How Endo-App refers to things" and "Home screen" ---
+
+    @Test
+    fun unloadedPreferences_showNeitherSection() {
+        composeRule.setContent { BloomTheme { SettingsScreen(onWithdraw = {}, onBack = {}) } }
+        composeRule.onNodeWithTag("settings.terminology").assertDoesNotExist()
+        composeRule.onNodeWithTag("settings.companions").assertDoesNotExist()
+        composeRule.onNodeWithTag("settings.progress").assertDoesNotExist()
+    }
+
+    @Test
+    fun terminology_showsTheChoice_andHandsEveryChangeOn() {
+        val terms = mutableListOf<BleedingTerm>()
+        val pronouns = mutableListOf<String>()
+        val names = mutableListOf<String>()
+        composeRule.setContent {
+            BloomTheme {
+                SettingsScreen(
+                    onWithdraw = {},
+                    onBack = {},
+                    terminology = Terminology(BleedingTerm.PERIOD, displayName = "Kim"),
+                    onSetBleedingTerm = { terms += it },
+                    onSetPronouns = { pronouns += it },
+                    onSetDisplayName = { names += it },
+                )
+            }
+        }
+        composeRule.onNodeWithTag("settings.terminology.period").assertIsSelected()
+        composeRule.onNodeWithTag("settings.terminology.bleeding").assertIsNotSelected()
+        composeRule.onNodeWithTag("settings.terminology.displayName").assert(hasText("Kim"))
+
+        composeRule.onNodeWithTag("settings.terminology.menstruation").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings.terminology.pronouns").performScrollTo().performTextInput("they/them")
+        composeRule.onNodeWithTag("settings.terminology.displayName").performScrollTo().performTextReplacement("x".repeat(80))
+        composeRule.waitForIdle()
+
+        assertEquals(listOf(BleedingTerm.MENSTRUATION), terms)
+        assertEquals("they/them", pronouns.last())
+        assertEquals("the field stops at the limit", "x".repeat(60), names.last())
+    }
+
+    @Test
+    fun homeSection_opensTheCompanionsAndTheProgressScreen() {
+        val opened = mutableListOf<String>()
+        composeRule.setContent {
+            BloomTheme {
+                SettingsScreen(
+                    onWithdraw = {},
+                    onBack = {},
+                    affirmationsEnabled = true,
+                    onOpenCompanions = { opened += "companions" },
+                    onOpenProgress = { opened += "progress" },
+                )
+            }
+        }
+        composeRule.onNodeWithTag("settings.companions").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings.progress").performScrollTo().performClick()
+        assertEquals(listOf("companions", "progress"), opened)
     }
 }

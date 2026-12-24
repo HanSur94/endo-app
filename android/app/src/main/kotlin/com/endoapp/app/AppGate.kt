@@ -1,5 +1,14 @@
 package com.endoapp.app
 
+import kotlinx.coroutines.flow.flowOf
+import com.endoapp.app.terminology.TerminologySettings
+import com.endoapp.app.terminology.Terminology
+import com.endoapp.app.terminology.LocalTerminology
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.CompositionLocalProvider
 import com.endoapp.app.wellbeing.WellbeingSettings
 import com.endoapp.app.content.ShellCopy
 import androidx.compose.foundation.background
@@ -59,6 +68,35 @@ fun AppGate(
     exploreScatterRouter: ExploreScatterRouter = ExploreScatterRouter(),
     writeScope: CoroutineScope? = null,
     wellbeing: WellbeingSettings? = null,
+    terminology: TerminologySettings? = null,
+) {
+    // The person's word for bleeding, for every screen. A display preference, not health data, so it is
+    // also read before consent: the welcome sentence uses it (as on iOS).
+    val words by remember(terminology) { terminology?.prefs ?: flowOf(Terminology()) }
+        .collectAsStateWithLifecycle(initialValue = Terminology())
+    CompositionLocalProvider(LocalTerminology provides words) {
+        ConsentRoutes(
+            consentStore, router, repository, reminders, healthConnect, exportImport, report,
+            insightsCoordinator, exploreScatterRouter, writeScope, wellbeing, terminology,
+        )
+    }
+}
+
+/** The three-way switch itself (see [AppGate]). */
+@Composable
+private fun ConsentRoutes(
+    consentStore: ConsentStore,
+    router: CheckInRouter,
+    repository: EndoRepository?,
+    reminders: ReminderController?,
+    healthConnect: HealthConnectController?,
+    exportImport: ExportImportViewModel?,
+    report: ReportBuilderViewModel?,
+    insightsCoordinator: InsightsCoordinator?,
+    exploreScatterRouter: ExploreScatterRouter,
+    writeScope: CoroutineScope?,
+    wellbeing: WellbeingSettings?,
+    terminology: TerminologySettings?,
 ) {
     val state by consentStore.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
@@ -77,7 +115,13 @@ fun AppGate(
             // The persistence seams are BOUND HERE — inside the Consented arm ONLY — so the running
             // app genuinely persists/reloads a day through the consent-gated repository while the
             // consent-by-construction guarantee holds (the repository is referenced nowhere else).
-            val today = LocalDate.now().toEpochDay()
+            // Read again whenever the app comes to the front: Home shows today's date, and an app that
+            // stayed open over midnight would otherwise show, and log to, yesterday.
+            var today by remember { mutableLongStateOf(LocalDate.now().toEpochDay()) }
+            LifecycleResumeEffect(Unit) {
+                today = LocalDate.now().toEpochDay()
+                onPauseOrDispose {}
+            }
             ConsentedShell(
                 router = router,
                 onWithdraw = { scope.launch { consentStore.withdraw() } },
@@ -90,12 +134,16 @@ fun AppGate(
                 loadCycleSummary = {
                     repository?.let { repo ->
                         CycleMath.summarize(
-                            bleedingDays = repo.daySnapshots().filter { it.flow != null }.map { it.day },
+                            bleedingDays = CycleMath.daysForCycleEstimate(
+                                repo.daySnapshots().filter { it.flow != null }.map { it.day },
+                                repo.suppressionPeriods(),
+                            ),
                             isSuppressed = repo.latestTreatment()?.modeRaw == "suppressed",
                             today = LocalDate.now(),
                         )
                     }
                 },
+                loadHistory = { repository?.homeDaySummaries() ?: emptyMap() },
                 deleteDay = { day -> repository?.let { detached { it.deleteDay(day) } } },
                 // Settings med + treatment seams — bound HERE (Consented arm only). Add + soft-archive
                 // both go through upsertMedication (the archive med already carries isArchived=true);
@@ -142,6 +190,7 @@ fun AppGate(
                 // The Home extras' display preferences (companion, affirmation switch). Not health data,
                 // but only the consented Home shows them, so they are bound in this arm like the rest.
                 wellbeing = wellbeing,
+                terminology = terminology,
             )
         }
     }

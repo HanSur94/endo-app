@@ -1,5 +1,7 @@
 package com.endoapp.app.data
 
+import org.junit.Assert.assertEquals
+import com.endoapp.app.terminology.TerminologySettings
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -48,7 +50,10 @@ class BackupRulesTest {
     }
 
     /** All `path` values of `<exclude domain="database">` under the given section tag. */
-    private fun excludedDatabasePaths(rules: File, sectionTag: String): Set<String> {
+    private fun excludedDatabasePaths(rules: File, sectionTag: String): Set<String> =
+        excludedPaths(rules, sectionTag, "database")
+
+    private fun excludedPaths(rules: File, sectionTag: String, domain: String): Set<String> {
         val doc = DocumentBuilderFactory.newInstance()
             .apply { isNamespaceAware = false }
             .newDocumentBuilder()
@@ -60,7 +65,7 @@ class BackupRulesTest {
             val excludes = section.getElementsByTagName("exclude")
             for (e in 0 until excludes.length) {
                 val ex = excludes.item(e) as Element
-                if (ex.getAttribute("domain") == "database") {
+                if (ex.getAttribute("domain") == domain) {
                     paths += ex.getAttribute("path")
                 }
             }
@@ -102,6 +107,18 @@ class BackupRulesTest {
         }
     }
 
+    /** The one preferences file that can hold a name and pronouns stays on the device, on every version. */
+    @Test
+    fun terminologyFileIsExcludedEverywhere() {
+        val rules = resolveRules()!!
+        val path = "datastore/${TerminologySettings.FILE_NAME}.preferences_pb"
+        assertTrue(path in excludedPaths(rules, "cloud-backup", "file"))
+        assertTrue(path in excludedPaths(rules, "device-transfer", "file"))
+        assertTrue(path in excludedPaths(File(rules.parentFile, "full_backup_content.xml"), "full-backup-content", "file"))
+        // No other preferences file is left out.
+        assertEquals(setOf(path), excludedPaths(rules, "cloud-backup", "file") + excludedPaths(rules, "device-transfer", "file"))
+    }
+
     @Test
     fun consentPrefsAreNotExcluded() {
         val rules = resolveRules()!!
@@ -109,7 +126,7 @@ class BackupRulesTest {
             excludedDatabasePaths(rules, "device-transfer")
 
         // The consent flag / reminder prefs (DataStore) MAY back up — nothing consent-related
-        // should ever appear in an exclude set, and only `database`-domain paths are excluded here.
+        // should ever appear in an exclude set, and only `database`-domain paths are read here.
         val leaked = allExcluded.filter { it.contains(prefsFileHint, ignoreCase = true) }
         assertTrue(
             "The consent/prefs DataStore file must remain backup-eligible, but these excluded " +

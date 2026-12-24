@@ -92,6 +92,11 @@ object SettingsCopy : AuditableCopy {
      */
     val CYCLE_OFF_FOOTER: String get() = str(R.string.settings_cycle_off_footer)
 
+    // --- Home screen ---
+
+    /** The section with the affirmation switch and the ways to the companions and the progress screen. */
+    val HOME_SECTION: String get() = str(R.string.settings_home_section)
+
     // --- Privacy ---
 
     /** Privacy row label — opens the Phase-19 `PrivacyPolicyScreen`. */
@@ -99,6 +104,7 @@ object SettingsCopy : AuditableCopy {
 
     override val auditableStrings: List<String> get() = listOf(
         TITLE,
+        HOME_SECTION,
         MANAGE_MEDS,
         ADD_MED,
         NO_MEDS_TITLE,

@@ -9,3 +9,6 @@ local.properties
 # Gradle module sources are tracked (this .gitignore overrides the global one).
 !**/src/
 !**/src/**
+
+# Kotlin compiler session files
+.kotlin/

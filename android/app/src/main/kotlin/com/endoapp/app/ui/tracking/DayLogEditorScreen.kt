@@ -12,6 +12,8 @@
 // auto-suppress is the fire-and-forget [onDayLogged] callback owned by the host (threat T-20-02c).
 package com.endoapp.app.ui.tracking
 
+import com.endoapp.app.terminology.LocalTerminology
+import com.endoapp.app.content.TerminologyCopy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -285,7 +287,7 @@ private fun PainAreasCard(draft: DayDraft, onDraft: (DayDraft) -> Unit) {
 /** Bleeding — single-select flow; a chosen flow reveals the clots toggle. Re-tap clears the flow. */
 @Composable
 private fun BleedingCard(draft: DayDraft, onDraft: (DayDraft) -> Unit) {
-    DayLogSection(DayLogCopy.SECTION_BLEEDING) {
+    DayLogSection(TerminologyCopy.title(LocalTerminology.current.bleedingTerm)) {
         FlowIntensity.entries.forEach { flow ->
             val selected = draft.flow == flow
             SingleSelectRow(

@@ -1,5 +1,17 @@
 package com.endoapp.app
 
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineScope
+import com.endoapp.app.terminology.TerminologySettings
+import com.endoapp.app.terminology.BleedingTerm
+import com.endoapp.app.content.OnboardingCopy
+import androidx.test.core.app.ApplicationProvider
+import androidx.datastore.preferences.preferencesDataStoreFile
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -209,5 +221,30 @@ class AppGateConsentTest {
         // The flag is observed only inside the consented branch — so it surfaces no health/tab UI.
         tabTags.forEach { composeRule.onNodeWithTag(it).assertDoesNotExist() }
         composeRule.onNodeWithTag("consent.grantButton").assertExists()
+    }
+
+    // --- The person's word for bleeding reaches the screens below the gate ---
+
+    @Test
+    fun theChosenWord_isInTheWelcomeSentence() {
+        val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
+        try {
+            val terminology = TerminologySettings(
+                PreferenceDataStoreFactory.create(scope = scope) {
+                    ApplicationProvider.getApplicationContext<android.content.Context>().preferencesDataStoreFile("gate_${System.nanoTime()}")
+                },
+            )
+            runBlocking { terminology.setBleedingTerm(BleedingTerm.PERIOD) }
+            composeRule.setContent {
+                BloomTheme {
+                    AppGate(consentStore = FakeConsentStore(ConsentState.NotConsented), router = CheckInRouter(), terminology = terminology)
+                }
+            }
+            composeRule.waitUntil(5_000) {
+                composeRule.onAllNodesWithText(OnboardingCopy.welcomeBody(BleedingTerm.PERIOD)).fetchSemanticsNodes().isNotEmpty()
+            }
+        } finally {
+            scope.cancel()
+        }
     }
 }

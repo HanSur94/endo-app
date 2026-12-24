@@ -14,8 +14,8 @@ lives in Kotlin (`StoreListingCopy.kt`), is audited by tests, and is mirrored in
 `docs/release/PLAY-LISTING.md`.
 
 **Where each app stands (2026-12-19):** iOS is live on the App Store (1.1.0, English and German).
-Android is not on Google Play: it is an early version, English only, offered as an APK on the GitHub
-releases page.
+Android is not on Google Play: it is an early version, offered as an APK on the GitHub releases page.
+The code on `main` is in English and German; the 1.1.0 APK is English only.
 
 ---
 
@@ -107,8 +107,9 @@ change the Kotlin first, run `cd android && ./gradlew :app:testDebugUnitTest`, t
 
 **What the Play copy may not claim, because the Android app does not do it today:** iCloud or any
 other sync, backup of health data through Android backup (the database is excluded; the way to keep
-a copy is the encrypted export in Settings), German or any language other than English, companions,
-the completed-days calendar and days in a row, dark mode.
+a copy is the encrypted export in Settings), or any language other than English and German. German,
+companions, the completed-days calendar, days in a row and dark mode are in the code on `main` but not
+in the 1.1.0 APK: the Play copy may name them once the build being submitted has them.
 
 **Data safety:** health & fitness data — collected: no; processed on-device; deletable in-app;
 no sharing; no analytics. Health Connect permissions declared individually with the privacy URL.
@@ -116,7 +117,7 @@ Details: `docs/release/DATA-SAFETY.md`.
 
 **Content rating:** IARC questionnaire — health/medical topic, no ads, not directed at children.
 
-## German (App Store; the Android app is English only)
+## German (App Store; there is no German Play listing yet)
 
 The final German App Store texts are in `docs/store/app-store-copy.md`.
 

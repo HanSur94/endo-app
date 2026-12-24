@@ -8,15 +8,17 @@
 
 ## Status and scope
 
-Not submitted: the Android app is **not on Google Play**. Today it is an early version, English
-only, offered as an APK on the GitHub releases page, and it is behind the iOS app.
+Not submitted: the Android app is **not on Google Play**. Today it is an early version,
+offered as an APK on the GitHub releases page, and it is behind the iOS app. The code on `main` is in
+English and German; the 1.1.0 APK is English only. The listing below is English only.
 
 This is **Play's own description**, written for what the Android app does. It is not the App Store
 description and must not be swapped for it: the Android app has no iCloud or other sync, and its
 health database is excluded from Android backup and device transfer (`data_extraction_rules.xml`,
 `full_backup_content.xml`, pinned by `BackupRulesTest`). The only way to keep a copy is the
-encrypted export in Settings. The copy below must not mention sync, cloud backup, German,
-companions, days in a row or dark mode until the Android app has them.
+encrypted export in Settings. The copy below must not mention sync or cloud backup. German,
+companions, days in a row and dark mode are in the code on `main`: the copy may name them once the build
+being submitted has them.
 
 ## Source of truth
 

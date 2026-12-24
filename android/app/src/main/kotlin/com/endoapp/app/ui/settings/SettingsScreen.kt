@@ -11,6 +11,10 @@
 // Out of scope this phase (UI-SPEC §1): NO Health Connect / iCloud / export sections.
 package com.endoapp.app.ui.settings
 
+import com.endoapp.app.terminology.Terminology
+import com.endoapp.app.terminology.BleedingTerm
+import com.endoapp.app.content.ProgressCopy
+import androidx.compose.ui.semantics.heading
 import com.endoapp.app.content.AffirmationCopy
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -95,6 +99,10 @@ import kotlinx.coroutines.launch
  *   report" entry is then omitted entirely, so the report surface is unconstructible pre-consent by
  *   construction, T-24-11; the exact exportImport/healthConnect null-guard posture).
  * @param onOpenReport opens the report builder (the host pushes the Report route).
+ * @param affirmationsEnabled the "Home screen" section's switch (null until loaded / when not wired — the
+ *   section is then omitted, so it never shows a wrong state).
+ * @param onOpenCompanions / onOpenProgress push the companion picker and the progress screen.
+ * @param terminology how the app refers to things (null until loaded / when not wired — section omitted).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -116,6 +124,12 @@ fun SettingsScreen(
     onSetSuppressed: suspend (Boolean) -> Unit = {},
     affirmationsEnabled: Boolean? = null,
     onSetAffirmationsEnabled: suspend (Boolean) -> Unit = {},
+    onOpenCompanions: () -> Unit = {},
+    onOpenProgress: () -> Unit = {},
+    terminology: Terminology? = null,
+    onSetBleedingTerm: suspend (BleedingTerm) -> Unit = {},
+    onSetPronouns: suspend (String) -> Unit = {},
+    onSetDisplayName: suspend (String) -> Unit = {},
 ) {
     val colors = LocalBloomColors.current
     val scope = rememberCoroutineScope()
@@ -155,6 +169,16 @@ fun SettingsScreen(
                 .padding(horizontal = 20.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            // (0) How the app refers to things — first, as on iOS.
+            if (terminology != null) {
+                TerminologySection(
+                    terminology = terminology,
+                    onSetBleedingTerm = { scope.launch { onSetBleedingTerm(it) } },
+                    onSetPronouns = { scope.launch { onSetPronouns(it) } },
+                    onSetDisplayName = { scope.launch { onSetDisplayName(it) } },
+                )
+            }
+
             // (1) Reminders — the daily check-in reminder (Plan 05). The ONLY UI touch point of the
             // reminders package; the master toggle is the sole JIT POST_NOTIFICATIONS request site.
             RemindersSection(controller = reminders)
@@ -178,13 +202,24 @@ fun SettingsScreen(
                 },
             )
 
-            // (3a) Daily affirmation — the switch for the Home card. Omitted until the preference has
-            // loaded (and when the preference store is not wired), so the switch never shows a wrong state.
+            // (3a) Home screen — the affirmation switch and the ways to the companion picker and the
+            // progress screen. Omitted until the preferences have loaded (and when they are not wired),
+            // so the switch never shows a wrong state.
             if (affirmationsEnabled != null) {
-                AffirmationCard(
-                    on = affirmationsEnabled,
-                    onToggle = { next -> scope.launch { onSetAffirmationsEnabled(next) } },
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = SettingsCopy.HOME_SECTION,
+                        style = bloomH3,
+                        color = colors.ink,
+                        modifier = Modifier.semantics { heading() },
+                    )
+                    AffirmationCard(
+                        on = affirmationsEnabled,
+                        onToggle = { next -> scope.launch { onSetAffirmationsEnabled(next) } },
+                    )
+                    SettingsRow(ProgressCopy.CHOOSE_AVATAR, testTag = "settings.companions", onClick = onOpenCompanions)
+                    SettingsRow(ProgressCopy.SCREEN_TITLE, testTag = "settings.progress", onClick = onOpenProgress)
+                }
             }
 
             // (3b) Connect Health data — the availability-gated Health Connect entry (Plan 04). Omitted

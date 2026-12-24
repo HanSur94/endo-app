@@ -11,6 +11,8 @@
 // fire-and-forget callback owned by the host (separation invariant, threat T-20-02c).
 package com.endoapp.app.ui.tracking
 
+import com.endoapp.app.terminology.LocalTerminology
+import com.endoapp.app.content.TerminologyCopy
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -309,7 +311,7 @@ fun MoodSection(draft: DayDraft, onDraft: (DayDraft) -> Unit, modifier: Modifier
 /** Bleeding — single-select flow; a chosen flow reveals the clots toggle. Re-tap clears the flow. */
 @Composable
 fun BleedingSection(draft: DayDraft, onDraft: (DayDraft) -> Unit, modifier: Modifier = Modifier) {
-    CheckInSection(CheckInCopy.SECTION_BLEEDING, modifier) {
+    CheckInSection(TerminologyCopy.title(LocalTerminology.current.bleedingTerm), modifier) {
         FlowIntensity.entries.forEach { flow ->
             val selected = draft.flow == flow
             SingleSelectRow(

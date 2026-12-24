@@ -10,6 +10,16 @@
 // editor REPLACES the whole day via [persistDayLog]) so the host imports no DAO.
 package com.endoapp.app.ui.tracking
 
+import kotlinx.coroutines.CancellationException
+import java.time.LocalTime
+import com.endoapp.app.terminology.TerminologySettings
+import com.endoapp.app.domain.HomeHistory
+import com.endoapp.app.domain.HomeDaySummary
+import com.endoapp.app.domain.Greeting
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import com.endoapp.app.domain.Avatar
@@ -82,15 +92,27 @@ fun LogTabHost(
     report: ReportBuilderViewModel? = null,
     today: Long = LocalDate.now().toEpochDay(),
     wellbeing: WellbeingSettings? = null,
+    terminology: TerminologySettings? = null,
+    loadHistory: suspend () -> Map<Long, HomeDaySummary> = { emptyMap() },
+    now: () -> LocalTime = LocalTime::now,
 ) {
     val stack = rememberTrackingBackStack()
-    val days by recentDays.collectAsState(initial = emptyList())
+    // The day list, and a counter that moves with every change of the store. An edit can change a day
+    // without changing its anchor row, so the list alone would not tell Home to read the day again.
+    var storeRevision by remember { mutableIntStateOf(0) }
+    val days by produceState(emptyList<DayEntry>(), recentDays) {
+        recentDays.collect {
+            value = it
+            storeRevision += 1
+        }
+    }
     val scope = rememberCoroutineScope()
 
     // The Home extras (companion, affirmation). Their preferences are display preferences in their own
     // store; until they have loaded (or when the store is not wired) nothing of them is shown, so the
     // card never flashes on for a person who turned it off.
     val wellbeingPrefs by (wellbeing?.prefs ?: flowOf(null)).collectAsState(initial = null)
+    val terminologyPrefs by remember(terminology) { terminology?.prefs ?: flowOf(null) }.collectAsState(initial = null)
     val todayDate = LocalDate.ofEpochDay(today)
     val progress = remember(days, today) { LoggingProgress.of(days.map { it.epochDay }, todayDate) }
     val avatar = wellbeingPrefs?.let { Avatar.resolved(it.selectedAvatarRaw, progress) }
@@ -111,7 +133,18 @@ fun LogTabHost(
     Box(modifier = modifier.fillMaxSize()) {
         when (val route = stack.current) {
             TrackingRoute.LogHome -> LogHomeScreen(
-                cycleSummary = produceState<CycleSummary?>(null, days) { value = loadCycleSummary() }.value,
+                cycleSummary = produceState<CycleSummary?>(null, storeRevision, today) { value = loadCycleSummary() }.value,
+                history = produceState<HomeHistory>(HomeHistory.Loading, storeRevision) {
+                    value = try {
+                        HomeHistory.Loaded(loadHistory())
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (_: Exception) {
+                        HomeHistory.Failed
+                    }
+                }.value,
+                greeting = greetingNow(now),
+                onDeleteDay = { day -> scope.launch { deleteDay(day) } },
                 recentDays = days,
                 onCheckIn = { stack.push(TrackingRoute.CheckIn) },
                 onLogToday = { stack.push(TrackingRoute.DayLog(today)) },
@@ -140,7 +173,8 @@ fun LogTabHost(
                 onBack = { stack.pop() },
             )
             TrackingRoute.CheckIn -> DailyCheckInScreen(
-                today = today,
+                // The day the check-in was opened on, also when midnight passes while it is open.
+                today = remember { today },
                 loadYesterday = loadYesterday,
                 persistDay = persistDay,
                 onDayLogged = onDayLogged,
@@ -172,6 +206,12 @@ fun LogTabHost(
                 onSetSuppressed = setSuppressed,
                 affirmationsEnabled = wellbeingPrefs?.affirmationsEnabled,
                 onSetAffirmationsEnabled = { on -> wellbeing?.setAffirmationsEnabled(on) },
+                onOpenCompanions = { stack.push(TrackingRoute.Companions) },
+                onOpenProgress = { stack.push(TrackingRoute.Progress) },
+                terminology = terminologyPrefs,
+                onSetBleedingTerm = { terminology?.setBleedingTerm(it) },
+                onSetPronouns = { terminology?.setPronouns(it) },
+                onSetDisplayName = { terminology?.setDisplayName(it) },
             )
             // The Health Connect connect/import screen — reachable ONLY via the Settings connect entry,
             // which is itself rendered only when a controller is threaded (Consented arm). Guarded on a
@@ -193,4 +233,15 @@ fun LogTabHost(
             }
         }
     }
+}
+
+/** The greeting for the current time, looked up again whenever the app comes back to the front. */
+@Composable
+private fun greetingNow(now: () -> LocalTime): Greeting {
+    var greeting by remember { mutableStateOf(Greeting.at(now())) }
+    LifecycleResumeEffect(Unit) {
+        greeting = Greeting.at(now())
+        onPauseOrDispose {}
+    }
+    return greeting
 }
