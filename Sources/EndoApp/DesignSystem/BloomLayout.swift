@@ -104,3 +104,47 @@ extension BloomLayout {
         size.isAccessibilitySize
     }
 }
+
+// MARK: - Hyphenated text that keeps its last line (issue #43)
+
+/// Gives a wrapped `Text` the height it is really drawn with.
+///
+/// At large text sizes iOS hyphenates long words. A hyphenated `Text` can report a width that is a
+/// little narrower than its own line breaks need: drawn at the width it asked for, it breaks once more,
+/// needs one line more than it was given, and ends in "…". Neither `fixedSize` nor `lineLimit(nil)`
+/// helps, because the height is wrong from the start.
+///
+/// This asks the text again at the width it reported and, while the answer is taller, takes that one.
+/// The question is put a hair below the reported width: for any width from the reported one up to the
+/// first proposal SwiftUI returns its cached first answer.
+struct FullyWrappedLayout: Layout {
+    private static let hair: CGFloat = 0.001
+
+    private func settledSize(_ text: LayoutSubview, width: CGFloat?) -> CGSize {
+        var size = text.sizeThatFits(ProposedViewSize(width: width, height: nil))
+        guard width != nil else { return size }
+        for _ in 0..<4 {
+            let again = text.sizeThatFits(ProposedViewSize(width: size.width - Self.hair, height: nil))
+            guard again.height > size.height else { break }
+            size = again
+        }
+        return size
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let text = subviews.first else { return .zero }
+        return settledSize(text, width: proposal.width)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(
+            at: bounds.origin, proposal: ProposedViewSize(width: bounds.width - Self.hair, height: bounds.height))
+    }
+}
+
+extension View {
+    /// For a `Text` that wraps over several lines: never cut off its last line (see `FullyWrappedLayout`).
+    func wrapsFully() -> some View {
+        FullyWrappedLayout { self }
+    }
+}
