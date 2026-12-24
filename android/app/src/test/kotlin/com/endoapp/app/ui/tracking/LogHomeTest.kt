@@ -33,6 +33,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -203,6 +204,29 @@ class LogHomeTest {
         composeRule.onNodeWithTag("log.cycleSummary.windowWithheld", useUnmergedTree = true).assertTextEquals(HomeCopy.CYCLE_WINDOW_WITHHELD)
         composeRule.onNodeWithTag("log.cycleSummary.nextWindow", useUnmergedTree = true).assertDoesNotExist()
         composeRule.onNodeWithTag("log.cycleSummary.cycleDay", useUnmergedTree = true).assertExists()
+    }
+
+    /** The app stayed open over midnight: no entry changed, but the cycle day did. */
+    @Test
+    fun cycleCard_isReadAgain_whenTheDateChanges() {
+        val today = mutableLongStateOf(day)
+        var cycleDay = 5
+        composeRule.setContent {
+            BloomTheme {
+                LogTabHost(
+                    recentDays = MutableStateFlow(emptyList<DayEntry>()),
+                    router = CheckInRouter(),
+                    onWithdraw = {},
+                    today = today.longValue,
+                    loadCycleSummary = { derived(withheld = false).copy(cycleDay = cycleDay) },
+                )
+            }
+        }
+        composeRule.onNodeWithTag("log.cycleSummary.cycleDay", useUnmergedTree = true).assert(hasText("5", substring = true))
+        cycleDay = 6
+        today.longValue = day + 1
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("log.cycleSummary.cycleDay", useUnmergedTree = true).assert(hasText("6", substring = true))
     }
 
     @Test

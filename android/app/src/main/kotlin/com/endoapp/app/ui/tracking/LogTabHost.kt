@@ -133,7 +133,7 @@ fun LogTabHost(
     Box(modifier = modifier.fillMaxSize()) {
         when (val route = stack.current) {
             TrackingRoute.LogHome -> LogHomeScreen(
-                cycleSummary = produceState<CycleSummary?>(null, storeRevision) { value = loadCycleSummary() }.value,
+                cycleSummary = produceState<CycleSummary?>(null, storeRevision, today) { value = loadCycleSummary() }.value,
                 history = produceState<HomeHistory>(HomeHistory.Loading, storeRevision) {
                     value = try {
                         HomeHistory.Loaded(loadHistory())
