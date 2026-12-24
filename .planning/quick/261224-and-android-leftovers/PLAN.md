@@ -3,7 +3,7 @@ slug: 261224-and-android-leftovers
 date: 2026-12-24
 issue: 51
 branch: feat/android-leftovers
-status: planned
+status: complete
 ---
 
 # Android: the differences left open by 261219-and
@@ -36,5 +36,5 @@ No INTERNET permission, no analytics, no new dependency, no Room change, no chan
 
 ## Verification
 
-`:app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease`, the L10n audit tests on an
-iOS simulator, and the three `--check` scripts. No Android device or emulator is available.
+Changed on the way: tests run on the Mac mini (CI of this branch), not on the development machine. Local only:
+the plural red check as one test class, and `:app:assembleRelease`, which CI does not build.
