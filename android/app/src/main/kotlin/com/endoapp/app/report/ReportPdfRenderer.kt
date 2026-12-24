@@ -23,6 +23,7 @@
 package com.endoapp.app.report
 
 import com.endoapp.app.content.AppStrings
+import com.endoapp.app.content.ChartsCopy
 import com.endoapp.app.content.DateFormats
 import android.graphics.Paint
 import android.graphics.pdf.PdfDocument
@@ -56,6 +57,9 @@ object ReportPdfRenderer {
     private const val MARGIN = 56f
     private const val SECTION_GAP = 24f
     private const val CHART_HEIGHT = 180f
+
+    /** Room left of the plot for the 0 / 5 / 10 labels. */
+    private const val CHART_SCALE_WIDTH = 18f
 
     private const val CONTENT_WIDTH = PAGE_W - MARGIN * 2
     private const val CONTENT_BOTTOM = PAGE_H - MARGIN
@@ -304,11 +308,23 @@ object ReportPdfRenderer {
             drawBlock(ReportCopy.NOT_ENOUGH_DATA_IN_RANGE, BODY_SECONDARY, cursor)
             return
         }
-        ensureRoom(CHART_HEIGHT + SECTION_GAP / 2, cursor)
-        cursor.canvas.drawChart(
-            ReportRect(MARGIN, cursor.y, MARGIN + CONTENT_WIDTH, cursor.y + CHART_HEIGHT),
-            points,
-        )
+        val captionHeight = cursor.canvas.lineHeight(BODY) + 8f
+        ensureRoom(SECTION_GAP / 2 + captionHeight + CHART_HEIGHT + SECTION_GAP / 2, cursor)
+        cursor.y += SECTION_GAP / 2
+
+        // Which symptom, on which scale, from when to when: the line alone does not say.
+        val from = formatDate(points.minOf { it.date })
+        val to = formatDate(points.maxOf { it.date })
+        cursor.canvas.drawText("${symptomLabel(row.type)} · ${ChartsCopy.OF_TEN_UNIT} · $from – $to", MARGIN, cursor.y, BODY)
+        cursor.y += captionHeight
+
+        val plot = ReportRect(MARGIN + CHART_SCALE_WIDTH, cursor.y, MARGIN + CONTENT_WIDTH, cursor.y + CHART_HEIGHT)
+        for (level in listOf(10, 5, 0)) {
+            val y = plot.bottom - plot.height() * level / 10f
+            cursor.canvas.drawLine(plot.left, y, plot.right, y)
+            cursor.canvas.drawText("$level", MARGIN, y - cursor.canvas.lineHeight(CAPTION) / 2, CAPTION)
+        }
+        cursor.canvas.drawChart(plot, points)
         cursor.y += CHART_HEIGHT + SECTION_GAP / 2
     }
 
