@@ -65,6 +65,8 @@ The Android app is behind the iOS app: an entry applies to iOS unless it says An
   full.
 - iOS: the run of days is counted by the calendar day you logged, also after changing time zones.
 - Android: an app left open over midnight showed, and logged to, the day before.
+- A day you forgot to log during your period no longer counts as the start of a new cycle on the Home screen
+  and in the PDF report (iOS and Android).
 
 ## 1.1.0 (2026-12-12)
 

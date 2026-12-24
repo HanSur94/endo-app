@@ -113,6 +113,29 @@ class CycleMathTest {
         assertEquals(CycleSummary.notEnoughData, s)
     }
 
+    // Mirrors the iOS `forgottenDayInsideAPeriod_doesNotStartANewCycle`.
+    @Test
+    fun forgottenDayInsideAPeriod_doesNotStartANewCycle() {
+        val complete = listOf(0, 28, 56, 84).flatMap { start -> (0L..4L).map { base.plusDays(start + it) } }
+        fun summary(days: List<LocalDate>) = CycleMath.summarize(days, isSuppressed = false, today = base.plusDays(90))
+        val expected = summary(complete)
+        assertEquals(7, expected.cycleDay)
+        for (missing in listOf(listOf(57L), listOf(57L, 58L), listOf(1L, 30L, 86L))) {
+            assertEquals(expected, summary(complete - missing.map { base.plusDays(it) }.toSet()))
+        }
+        // Bleeding ten days into a cycle is not a new cycle either.
+        assertEquals(expected, summary(complete + base.plusDays(66) + base.plusDays(67)))
+    }
+
+    // Mirrors the iOS `periodsAtTheTwoLimits`.
+    @Test
+    fun periodsAtTheTwoLimits() {
+        fun starts(vararg offsets: Long) = CycleMath.periodRuns(offsets.map { base.plusDays(it) }).map { it.first() }
+        assertEquals(listOf(base), starts(0, 3)) // two unlogged days: still one period
+        assertEquals(listOf(base), starts(0, 14)) // too soon for a new cycle
+        assertEquals(listOf(base, base.plusDays(15)), starts(0, 15))
+    }
+
     /** Three-day periods starting on these day offsets (the iOS test helper `bleedingDays(starts:)`). */
     private fun periods(starts: List<Int>): List<LocalDate> =
         starts.flatMap { start -> (0L..2L).map { base.plusDays(start + it) } }

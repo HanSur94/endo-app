@@ -5,7 +5,7 @@
 // inside) so the engine is deterministic and unit-testable. This is the no-phantom-cycle keystone:
 //
 //   1. suppressed short-circuit  → emit NOTHING (`.suppressed`).
-//   2. periodRuns                → group flow days into runs of consecutive calendar days.
+//   2. periodRuns                → group flow days into periods (a forgotten day or two does not split one).
 //   3. starts = first day of each run.
 //   4. consecutiveGaps           → start-to-start day gaps.
 //   5. < 2 gaps                  → `.notEnoughData` ("not enough data yet").
@@ -46,30 +46,13 @@ object CycleMath {
     }
 
     /**
-     * Group flow days into runs of consecutive calendar days; any gap starts a new run. De-duplicates
-     * same-day entries. Returns runs ascending by start.
-     *
-     * This is the Home cycle card's own period detection, the same as the iOS `CycleMath.periodRuns`.
-     * The insights engine (`CyclePhaseMapper.cycleModel`) detects periods differently since issue #22;
-     * the card keeps its behaviour until both platforms are aligned together.
+     * Group bleeding days into periods with the insights engine's own rule (`CyclePhaseMapper.periods`), so
+     * Home, the report and Insights agree: one or two unlogged days do not split a period, and bleeding
+     * that starts fewer than 15 days after a period start is not a new cycle. The same as the iOS
+     * `CycleMath.periodRuns`. Every bleeding day counts here, spotting too: the flow level is not passed in.
      */
-    internal fun periodRuns(days: List<LocalDate>): List<List<LocalDate>> {
-        val sorted = days.toSortedSet().toList()
-        if (sorted.isEmpty()) return emptyList()
-
-        val runs = mutableListOf<List<LocalDate>>()
-        var current = mutableListOf(sorted[0])
-        for (d in sorted.drop(1)) {
-            if (ChronoUnit.DAYS.between(current.last(), d).toInt() == 1) {
-                current.add(d)
-            } else {
-                runs.add(current)
-                current = mutableListOf(d)
-            }
-        }
-        runs.add(current)
-        return runs
-    }
+    internal fun periodRuns(days: List<LocalDate>): List<List<LocalDate>> =
+        CyclePhaseMapper.periods(flowDays = days, spottingDays = emptyList())
 
     /**
      * Summarize derived cycle state from the calendar days that had any flow.

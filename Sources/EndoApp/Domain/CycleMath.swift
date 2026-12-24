@@ -5,7 +5,7 @@
 // portable to the future insights engine. This is the no-phantom-cycle keystone (the #1 endo pitfall):
 //
 //   1. suppressed short-circuit            → emit NOTHING (`.suppressed`).
-//   2. periodRuns                          → group flow days into runs of consecutive calendar days.
+//   2. periodRuns                          → group flow days into periods (a forgotten day or two does not split one).
 //   3. starts = first day of each run.
 //   4. consecutiveGaps                     → start-to-start day gaps.
 //   5. guard gaps.count >= 2 else          → `.notEnoughData` ("not enough data yet").
@@ -89,27 +89,45 @@ enum CycleMath {
 
     // MARK: - Pure helpers (each independently unit-testable)
 
-    /// Group flow days into runs of consecutive calendar days. Consecutive days collapse into ONE run
-    /// (a period), not N starts. De-duplicates same-day entries. Returns runs ascending by start.
+    /// Unlogged days inside a period that do not split it into two (a forgotten day or two).
+    static let bridgeableGapDays = 2
+
+    /// Bleeding that starts fewer than this many days after a period start is not a new cycle.
+    static let minimumCycleLength = 15
+
+    /// Group bleeding days into periods, ascending by start. De-duplicates same-day entries. The same
+    /// rule and the same two limits as `CyclePhaseMapper.periods` in the insights engine (issue #22), so
+    /// Home, the report and Insights agree. Every bleeding day counts here, spotting too: the flow level
+    /// is not passed in.
     static func periodRuns(_ days: [Date], calendar: Calendar) -> [[Date]] {
         // Normalize to start-of-day, de-dupe, sort ascending.
         let sorted = Array(Set(days.map { calendar.startOfDay(for: $0) })).sorted()
         guard !sorted.isEmpty else { return [] }
 
+        func dayGap(_ a: Date, _ b: Date) -> Int {
+            calendar.dateComponents([.day], from: a, to: b).day ?? 0
+        }
+
         var runs: [[Date]] = []
         var current: [Date] = [sorted[0]]
         for d in sorted.dropFirst() {
-            let prev = current.last!
-            let dayGap = calendar.dateComponents([.day], from: prev, to: d).day ?? 0
-            if dayGap == 1 {
-                current.append(d)           // consecutive → same run
+            if dayGap(current[current.count - 1], d) <= bridgeableGapDays + 1 {
+                current.append(d)
             } else {
-                runs.append(current)        // a gap > 1 day → a new period run
+                runs.append(current)
                 current = [d]
             }
         }
         runs.append(current)
-        return runs
+
+        var periods: [[Date]] = []
+        for run in runs {
+            if let previousStart = periods.last?.first, dayGap(previousStart, run[0]) < minimumCycleLength {
+                continue
+            }
+            periods.append(run)
+        }
+        return periods
     }
 
     /// Day gaps between consecutive period-start dates. `[]` for fewer than two starts.
