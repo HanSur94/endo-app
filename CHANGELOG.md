@@ -5,7 +5,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 The Android app is behind the iOS app: an entry applies to iOS unless it says Android.
 
-## Unreleased
+## 1.2.0 (not released yet)
 
 ### Added
 - iOS: an encrypted backup file you can create and restore yourself, in the same file format the
@@ -13,7 +13,11 @@ The Android app is behind the iOS app: an entry applies to iOS unless it says An
 - iOS: export of your entries as CSV, and "erase all data" in Settings.
 - iOS: the Insights screen opens with the strongest patterns and folds the rest.
 - Insights: early patterns and overview cards for the first weeks of logging.
+- Insights: on how many of your last bleeding days you logged clots.
+- Android: German, following the device or per-app language, and dark mode.
+- Android: your week, a month calendar of logged days, days in a row, a daily affirmation and 24 companions.
 - Android: feelings in the check-in and the day editor.
+- Android: choose how the app refers to bleeding (bleeding, period or menstruation) in Settings.
 - iOS: optional app lock with Face ID, Touch ID or the device passcode (Settings). The app's content is
   covered in the app switcher, lock or not.
 - iOS: the PDF report comes in A4 or US Letter. The size follows the region and can be switched in the
@@ -21,6 +25,10 @@ The Android app is behind the iOS app: an entry applies to iOS unless it says An
 - iOS: "Send feedback" in Settings.
 - iOS: Shortcuts and Siri actions "Log today" and "Log pain level", and a "Log now" action on the daily
   reminder.
+- iOS: a small Home Screen widget shows if today is logged and how many days in a row you have logged. A tap
+  opens the check-in.
+- iOS: "Same as yesterday" on the daily reminder copies yesterday's medication, sleep and activity. Symptoms,
+  bleeding and feelings are never copied, and nothing you already logged today is changed.
 - iPad: a sidebar instead of the tab bar at full width, two columns in Insights and Explore, and forms at
   a comfortable reading width.
 
@@ -28,11 +36,18 @@ The Android app is behind the iOS app: an entry applies to iOS unless it says An
 - Insights: the note about a harder stretch says what it compares with and how often the pattern
   held in your own entries, and needs a rise above your own weekly range before it shows.
 - Insights: wording follows the direction of a pattern; pairs that say nothing are left out.
+- Insights: patterns are stricter about coincidence. They now take into account that one day often resembles
+  the next and that weekends differ from weekdays. Some patterns appear later or are no longer shown.
 - iOS: faster day editor, check-in and history with long logs.
 - iOS: Home has one main action, "Log today", a greeting for the time of day, and a menu on each day in the
   history to edit or delete it. With very irregular cycles it says that there is no estimated window yet
   instead of showing one that spans several weeks.
+- iPad: charts in Explore stay in view while you choose what to show.
 - iOS: better support for VoiceOver, large text sizes, Increase Contrast and Differentiate Without Colour.
+- Android: Home has one main action, "Log today", a greeting for the time of day, and a summary of each day in
+  the history, with edit and delete by touch and hold.
+- Android: with very irregular cycles, Home and the PDF report say that there is no estimated window yet instead
+  of showing one that spans several weeks.
 - Android sideload builds are now signed with one persistent key, so a newer build installs over an older
   one. Builds up to and including v1.1.0 were each signed with a different key: to move from one of those,
   export your data in the app first (Settings, encrypted export), uninstall, install the new build, then
@@ -46,6 +61,10 @@ The Android app is behind the iOS app: an entry applies to iOS unless it says An
 - iOS: duplicate rows created by two devices are folded into one.
 - iOS: a store that cannot be read is kept and reported instead of being replaced.
 - iOS: the trend chart in the PDF report was drawn upside down and reached into the symptom table.
+- iOS: with large text, sentences on the Home screen are no longer cut off, and the check-in title is shown in
+  full.
+- iOS: the run of days is counted by the calendar day you logged, also after changing time zones.
+- Android: an app left open over midnight showed, and logged to, the day before.
 
 ## 1.1.0 (2026-12-12)
 
