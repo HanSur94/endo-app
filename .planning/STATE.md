@@ -6,9 +6,9 @@ current_phase: 26
 current_phase_name: Shared l10n Foundation
 status: executing
 stopped_at: Phase 26 complete; iOS 1.0.0, 1.0.1 and 1.1.0 released; German on iOS shipped by quick task 261212-deu; December 2026 review findings (#26–#59) in work; phases 27–33 need re-planning before they start
-last_updated: "2026-12-19T00:00:00.000Z"
-last_activity: 2026-12-19
-last_activity_desc: Planning record refreshed after the 1.0.1 and 1.1.0 releases (issue #59)
+last_updated: "2026-12-24T00:00:00.000Z"
+last_activity: 2026-12-24
+last_activity_desc: Review findings merged to main; release 1.2.0 in preparation (issue #59)
 state_head: 1f3b7009485f0f3ac33f91b61d808685d69381b6
 progress:
   total_phases: 8
@@ -28,11 +28,11 @@ See: .planning/PROJECT.md (updated 2026-10-31; its "Current State" block predate
 
 ## Current Position
 
-As of 2026-12-19.
+As of 2026-12-24.
 
 Phase: 26 (Shared l10n Foundation) — COMPLETE. No roadmap phase is in execution; phases 27–33 have not started.
 Status: Between phases. Work since phase 26 ran as quick tasks and releases, not as roadmap phases (see "Shipped since the last update").
-Last activity: 2026-12-19 — planning record refreshed (issue #59)
+Last activity: 2026-12-24 — review findings merged, release 1.2.0 in preparation
 
 Progress: [█░░░░░░░░░] 13% (1 of 8 v2.1 phases; the count does not show what the quick tasks delivered — see REQUIREMENTS.md for the per-requirement state)
 
@@ -51,18 +51,24 @@ Progress: [█░░░░░░░░░] 13% (1 of 8 v2.1 phases; the count do
 
 ### December 2026 code review
 
-A code review in December 2026 produced GitHub issues #26 to #59 (earlier findings #18–#25 are closed). As of 2026-12-19, #31, #32, #33, #37, #38, #39 and #45 are closed; the others are open. The open findings are handled in six pull-request branches; whether each is merged is visible on GitHub, not here:
+A code review in December 2026 produced GitHub issues #18 to #59. The six review branches (insights engine, iOS data and sync, iOS UI and privacy, Android parity, CI and release, docs and planning) are merged to `main`, followed by the leftovers in quick tasks `261224-ins`, `261224-and` and `261224-iui`. CI runs on the Mac mini (`docs/release/SELF-HOSTED-RUNNER.md`).
 
-| Branch | Area |
-|--------|------|
-| `fix/insights-engine` | Insights engine (statistics, lagged associations, suppression flag, golden vectors) |
-| `fix/ios-data-sync` | iOS data and sync (consent withdrawal, schema versions, day keys, CloudKit hygiene, HealthKit import) |
-| `fix/ios-ui-privacy` | iOS UI and privacy hardening (app lock, accessibility, Home, PDF, iPad) |
-| `fix/android-parity-l10n` | Android parity with iOS 1.1 and string resources |
-| `fix/ci-release` | CI, release workflow, signing, changelog, Play prerequisites |
-| `fix/docs-site-planning` | Website and store copy, privacy policy page, German legal review pack, this planning record |
+What stays open needs a person, not code:
 
-The area column is a summary; the issue-to-branch mapping is in each pull request. How these findings sit relative to milestone v2.1 is proposed in ROADMAP.md ("Review findings and this milestone") and still needs the owner's confirmation.
+| Issue | Needs |
+|-------|-------|
+| #34, #41 | A check on two devices with live CloudKit |
+| #47 | A project mailbox, then its address in the app |
+| #51 | A look at the new Android screens on a device |
+| #53 | A Play Console account, its forms, and device checks |
+| #55 | The Android signing key and its four repository secrets |
+| #57 | Review of the German legal texts by someone qualified |
+
+How the findings sit relative to milestone v2.1 is proposed in ROADMAP.md ("Review findings and this milestone") and still needs the owner's confirmation.
+
+### Release 1.2.0 (in preparation)
+
+Before it can go out: the Android signing secrets (#55) for the GitHub release, and the CloudKit schema deployed to Production for the App Store release (new field `CD_dayKey`; without it sync fails for real users).
 
 ## Performance Metrics
 
@@ -114,7 +120,7 @@ Decisions are logged in PROJECT.md Key Decisions table. Recent decisions affecti
 
 - Confirm or change the proposed v2.1 re-plan (ROADMAP.md) before any of phases 27–33 is planned.
 - Human review of the nine German legal catalog entries (issue #57) — cannot be done by a test or a document.
-- Run `/gsd-complete-milestone`-style bookkeeping for the shipped versions in MILESTONES.md and PROJECT.md "Current State" (both still describe the state of 2026-10-31).
+- MILESTONES.md has no entry yet for the App Store releases 1.0.0, 1.0.1 and 1.1.0; PROJECT.md "Current State" has a status line from 2026-12-19 above older blocks.
 
 ### Blockers/Concerns
 

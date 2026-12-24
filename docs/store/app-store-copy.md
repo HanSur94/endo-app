@@ -98,6 +98,36 @@ OpenEndo ist Selbsttracking-Software für dein Wohlbefinden. Es ist kein Medizin
 MIT-lizenziert, von einem unabhängigen Entwickler gebaut. Kostenlos jetzt und nach 1.0.
 ```
 
+## What's New — 1.2.0
+
+**English**
+```
+New in 1.2
+
+• Insights opens with the strongest patterns, and the first cards appear in the first weeks of logging
+• Patterns are stricter about coincidence, so some show up later or no longer appear
+• Your data is yours: an encrypted backup file, export as CSV, and "erase all data" in Settings
+• Optional app lock with Face ID, Touch ID or your passcode
+• Shortcuts and Siri: "Log today" and "Log pain level"
+• iPad: a sidebar, two columns in Insights and Explore, and forms at a comfortable width
+• The PDF report comes in A4 or US Letter
+• Better support for VoiceOver and large text, and many fixes
+```
+
+**German**
+```
+Neu in 1.2
+
+• „Einblicke“ beginnt mit den deutlichsten Mustern, und erste Karten gibt es schon in den ersten Wochen
+• Muster werden strenger auf Zufall geprüft. Manche erscheinen dadurch später oder gar nicht mehr
+• Deine Daten gehören dir: verschlüsselte Sicherungsdatei, Export als CSV und „Alle Daten löschen“ in den Einstellungen
+• App-Sperre mit Face ID, Touch ID oder Code, wenn du möchtest
+• Kurzbefehle und Siri: „Heute eintragen“ und „Schmerzstärke eintragen“
+• iPad: Seitenleiste, zwei Spalten in „Einblicke“ und „Entdecken“ und Formulare in angenehmer Breite
+• Der PDF-Report kommt in A4 oder US Letter
+• Bessere Unterstützung für VoiceOver und große Schrift, dazu viele Korrekturen
+```
+
 ## What's New — 1.1.0
 
 **English**

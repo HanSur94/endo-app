@@ -140,7 +140,7 @@ jobs:
             -scheme EndoApp \
             -destination "platform=iOS Simulator,name=$DEVICE" \
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
-            -resultBundlePath build/TestResults.xcresult \
+            -resultBundlePath "build/TestResults-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.xcresult" \
             CODE_SIGNING_ALLOWED=NO \
             $EXTRA \
             -quiet
