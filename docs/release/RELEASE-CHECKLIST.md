@@ -111,8 +111,8 @@ still the `replace-me` placeholder.
 The identity is no longer a placeholder [VERIFIED: `android/app/build.gradle.kts`, 2026-12-19]:
 
 - [x] `applicationId` — `app.openendo.android`. **Permanent once published to Play.**
-- [ ] `versionName` / `versionCode` — currently `1.1.0` / `110`. The Android app is at the 1.0
-  feature level (issue #51): decide the public Play version deliberately, and raise
+- [ ] `versionName` / `versionCode` — currently `1.1.0` / `110`. The Android code
+  now has most of the 1.1 features, but no sync (issue #51): decide the public Play version deliberately, and raise
   `versionCode` with every upload.
 - [ ] `android:label` — confirm the on-device name matches the store title in `PLAY-LISTING.md`.
 

@@ -15,9 +15,9 @@ What has shipped is in the [changelog](https://hansur94.github.io/endo-app/chang
 ## Where things stand
 
 - **iPhone and iPad:** on the App Store, in English and German.
-- **Android:** an early version, English only, behind the iOS app. It is not on Google Play; an APK
-  is attached to the [GitHub releases](https://github.com/HanSur94/endo-app/releases). It has no
-  sync, no German, no companions, no days in a row and no dark mode.
+- **Android:** an early version, behind the iOS app. It is not on Google Play; an APK is attached to
+  the [GitHub releases](https://github.com/HanSur94/endo-app/releases). It has no sync. German, dark
+  mode, companions and days in a row are in the source code, but not yet in the current APK (1.1.0).
 
 ## Being worked on
 
@@ -26,8 +26,8 @@ What has shipped is in the [changelog](https://hansur94.github.io/endo-app/chang
   [issues on GitHub](https://github.com/HanSur94/endo-app/issues).
 - **A review of the German legal texts** (privacy policy and consent) by someone qualified. The
   German texts in the app are a translation that has not had that review.
-- **Bringing the Android version closer to the iOS app**, starting with what is missing in the list
-  above.
+- **Bringing the Android version closer to the iOS app.** Still missing there, among other things: the
+  app lock, CSV export, and a list of past periods without a natural cycle.
 
 ## Considered for later
 

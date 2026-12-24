@@ -17,7 +17,7 @@ sync through your own private iCloud.
 
 **[Download OpenEndo on the App Store](https://apps.apple.com/app/id6830289220)** (free, iPhone & iPad) · [Website](https://hansur94.github.io/endo-app/) · [Deutsch](https://hansur94.github.io/endo-app/de/) · [Changelog](https://hansur94.github.io/endo-app/changelog) · [Roadmap](https://hansur94.github.io/endo-app/roadmap)
 
-Android is not on Google Play. An early version, in English and behind the iOS app, is on the
+Android is not on Google Play. An early version, behind the iOS app, is on the
 [releases page](https://github.com/HanSur94/endo-app/releases) as an APK to install by hand.
 
 [![ios](https://github.com/HanSur94/endo-app/actions/workflows/ios.yml/badge.svg)](https://github.com/HanSur94/endo-app/actions/workflows/ios.yml)
@@ -47,13 +47,16 @@ medical device** — it does not diagnose, treat, or replace medical advice.
 - **Doctor-ready PDF** — a shareable summary with per-source labels and prominent
   "self-tracked, not diagnostic" framing. No silent upload; it goes through the system share sheet.
 - **Private iCloud sync** across *your* devices (iOS only). There is no account because there is no server.
-- **Completed days and companions** (iOS only) — a week strip and a month calendar of logged days, days in a row,
+- **Completed days and companions** — a week strip and a month calendar of logged days, days in a row,
   and 24 illustrated companions that join as logged days add up. One that has joined stays.
 
-**What the Android version does not have today:** iCloud or any other sync, German, companions, the
-completed-days calendar and days in a row, dark mode. Its health database is deliberately kept out of
+**What the Android version does not have today:** iCloud or any other sync, and some newer iOS features
+such as the app lock, CSV export and Shortcuts. Its health database is deliberately kept out of
 Android backup and device transfer; the way to keep a copy or move to a new phone is the encrypted
 export in Settings.
+
+This describes the code on `main`. The Android APK of release 1.1.0 is older: it is in English only and has no
+dark mode, companions, completed-days calendar or days in a row.
 
 Hard rules the code enforces (and its tests audit): absence is never rendered as zero, no dual-axis
 charts, no fitted lines or r-values, no alarmist or diagnostic copy.
@@ -121,8 +124,9 @@ gaslit about; the wording rules are the product, not a style preference.
 ## Status
 
 - iOS: live on the [App Store](https://apps.apple.com/app/id6830289220); app version 1.1.0 — English and German, following the device language.
-- Android: native port, English only and behind iOS (see above). Not on Google Play; a sideload APK
-  is attached to each [GitHub release](https://github.com/HanSur94/endo-app/releases).
+- Android: native port, behind iOS (see above) — English and German, following the device language. Not on
+  Google Play; a sideload APK is attached to each [GitHub release](https://github.com/HanSur94/endo-app/releases)
+  (the 1.1.0 APK is still English only).
 - French and Spanish are planned with the multilingual milestone and not started.
 - What changed and what is planned: [changelog](https://hansur94.github.io/endo-app/changelog) ·
   [roadmap](https://hansur94.github.io/endo-app/roadmap).

@@ -18,4 +18,5 @@ This is needed once. Later updates install directly.
 **iOS.** The archive is unsigned and will not install as it is. Sign it with your own Apple ID
 (Sideloadly, AltStore, or Xcode's "Sign to Run Locally") before putting it on a device.
 
-The Android app is behind the iOS app and is English only. It is not on Google Play yet.
+The Android app is behind the iOS app and has no sync. It is in English and German and follows the
+language of the phone. It is not on Google Play yet.
