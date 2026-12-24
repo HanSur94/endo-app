@@ -3,7 +3,7 @@
 // Foundation ONLY — NO SwiftData/SwiftUI/UIKit (SC1). Pure: an INJECTED `today` + `calendar`.
 //
 // Medications used to collapse into one yes/no flag, pain regions were unused, and sleep hours and
-// activity minutes were reduced to a threshold. This engine adds four DESCRIPTIVE cards. None of them is
+// activity minutes were reduced to a threshold. This engine adds five DESCRIPTIVE cards. None of them is
 // a test and none of them makes a claim about what a medication, sleep or activity does:
 //   • per medication: the severity of the most-logged symptom in the 30 days before and the 30 days
 //     from the first day the medication was logged. Two averages and their day counts, plus the
@@ -11,7 +11,10 @@
 //   • per pain region: "logged on x of the last 30 days", with the 30 days before for comparison.
 //   • sleep hours / activity minutes: the average severity of the most-logged symptom in three bands.
 //     Shown only when the bands differ by at least a point, with the note that the order can change.
-// All four are `.trend` insights, so the apps render them without a new kind.
+//   • clots: "logged on x of the last N bleeding days", with the N bleeding days before for comparison.
+//     Only days with logged bleeding count, and only those after the last suppression period (the rule of
+//     `Suppression.swift`). Without a clots entry there is no card: a missing entry is not "no clots".
+// All five are `.trend` insights, so the apps render them without a new kind.
 //
 // NAMES GO IN AFTER THE GATE. A medication name is the user's own text: it is never analysed and never
 // passes the claims scan (a name must not be able to trip the fail-closed scan, or to smuggle a claim
@@ -43,6 +46,11 @@ enum LoggedDataEngine {
     /// With at least this many days in every shown band the card is `.medium`, else `.low`.
     static let bandMediumDays = 8
 
+    /// The clots card looks at this many of the most recent bleeding days (about two periods) …
+    static let clotBleedingDays = 10
+    /// … and needs at least this many (about one period).
+    static let clotMinBleedingDays = 5
+
     /// Sleep-hour bands: under 6, 6 to 8 (both included), over 8.
     static let sleepLowerHours = 6.0
     static let sleepUpperHours = 8.0
@@ -55,16 +63,19 @@ enum LoggedDataEngine {
     static func insights(
         from rawSnapshots: [DaySnapshot],
         asOf today: Date,
-        calendar: Calendar = .current
+        calendar: Calendar = .current,
+        suppression explicit: Suppression? = nil
     ) -> [Insight] {
         // One snapshot per day (last wins), ascending — the same defence as the other engines.
         let snapshots = Dictionary(rawSnapshots.map { ($0.day, $0) }, uniquingKeysWith: { _, last in last })
             .values
             .sorted { $0.day < $1.day }
         let today0 = calendar.startOfDay(for: today)
+        let suppression = Suppression.resolve(explicit, snapshots: snapshots, calendar: calendar)
         return medicationCards(snapshots, today0: today0, calendar: calendar)
             + regionCards(snapshots, today0: today0, calendar: calendar)
             + bandCards(snapshots)
+            + clotCards(snapshots, today0: today0, calendar: calendar, suppression: suppression)
     }
 
     // MARK: - Medication: before and after the first logged day.
@@ -254,6 +265,49 @@ enum LoggedDataEngine {
                 points: [],
                 sampleSize: count)
         }
+    }
+
+    // MARK: - Clots: logged on x of the last N bleeding days.
+
+    /// At most one card. The bleeding days are those between the last suppression period and today: while
+    /// a period is going on there are none, and breakthrough bleeding never counts.
+    static func clotCards(
+        _ snapshots: [DaySnapshot], today0: Date, calendar: Calendar, suppression: Suppression
+    ) -> [Insight] {
+        let bleeding = snapshots.filter { snap in
+            snap.flow != nil && calendar.startOfDay(for: snap.day) <= today0
+                && !suppression.intersects(from: snap.day, through: today0, calendar: calendar)
+        }
+        let recent = bleeding.suffix(clotBleedingDays)
+        let count = recent.filter(\.clots).count
+        let total = recent.count
+        guard total >= clotMinBleedingDays, count >= 1 else { return [] }
+
+        // "The N bleeding days before" is only said when there are as many of them.
+        let earlier = bleeding.dropLast(total).suffix(total)
+        let compares = earlier.count == total
+        let earlierCount = earlier.filter(\.clots).count
+        var detail = compares
+            ? loc("You logged clots on \(count) of your last \(total) bleeding days and on \(earlierCount) of the \(total) bleeding days before.",
+                  de: "Du hast Blutklümpchen an \(count) deiner letzten \(total) Blutungstage eingetragen und an \(earlierCount) der \(total) Blutungstage davor.")
+            : loc("You logged clots on \(count) of your last \(total) bleeding days.",
+                  de: "Du hast Blutklümpchen an \(count) deiner letzten \(total) Blutungstage eingetragen.")
+        // Absence is not 0: the other days are days without an entry, not days without clots.
+        if count < total || (compares && earlierCount < total) {
+            detail += loc(
+                " On the other bleeding days, nothing was logged about clots.",
+                de: " An den anderen Blutungstagen ist nichts zu Blutklümpchen eingetragen.")
+        }
+        return [Insight.derived(
+            kind: .trend, window: .allTime,
+            signalKey: "bleeding.clots.frequency",
+            headline: loc(
+                "Clots logged on \(count) of the last \(total) bleeding days",
+                de: "Blutklümpchen an \(count) der letzten \(total) Blutungstage eingetragen"),
+            detail: detail,
+            confidence: TrendsEngine.confidence(forLoggedDays: total),
+            points: [],
+            sampleSize: total)]
     }
 
     // MARK: - Sleep hours and activity minutes in bands.

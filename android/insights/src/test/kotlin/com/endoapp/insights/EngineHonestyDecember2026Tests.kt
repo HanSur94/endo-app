@@ -590,7 +590,7 @@ class LaggedAssociationTests {
     }
 }
 
-// MARK: - #30 medications, pain regions, sleep hours, activity minutes
+// MARK: - #30 medications, pain regions, sleep hours, activity minutes, clots
 
 class LoggedDataEngineTests {
 
@@ -660,6 +660,69 @@ class LoggedDataEngineTests {
             listOf("Medication 5", "Medication 4", "Medication 3"),
             LoggedDataEngine.resolveNames(cards, emptyMap()).map { it.headline.takeLast(12) },
         )
+    }
+
+    /** Bleeding on five days of every 28, clots on the first [clots] of them. */
+    private fun bleedingHistory(cycles: Int, clots: Int): List<DaySnapshot> = (0 until cycles * 28).map { back ->
+        val day = 27 - back % 28 // the last period began 27 days ago
+        Fixtures.snapshot(offset = -back, flow = if (day < 5) FlowIntensity.MEDIUM else null, clots = day < clots, stress = 3)
+    }
+
+    private fun clots(days: List<DaySnapshot>, periods: List<SuppressionPeriod>? = null): List<Insight> =
+        InsightsEngine.insights(days, today, emptySet(), InsightsContext(suppression = periods))
+            .filter { it.signalKey == "bleeding.clots.frequency" }
+
+    @Test
+    fun clots_loggedOnXOfTheLastBleedingDays() {
+        val card = clots(bleedingHistory(cycles = 4, clots = 2)).single()
+        assertEquals(InsightKind.TREND, card.kind)
+        assertEquals(TrendWindow.ALL_TIME, card.window)
+        assertEquals(10, card.sampleSize)
+        assertTrue(card.points.isEmpty())
+        assertEquals("Clots logged on 4 of the last 10 bleeding days", card.headline)
+        assertEquals(
+            "You logged clots on 4 of your last 10 bleeding days and on 4 of the 10 bleeding days before." +
+                " On the other bleeding days, nothing was logged about clots.",
+            card.detail,
+        )
+        // One period: no days before to compare with, and with an entry on every day no "other" days.
+        assertEquals("You logged clots on 5 of your last 5 bleeding days.", clots(bleedingHistory(cycles = 1, clots = 5)).single().detail)
+        InsightLanguage.withLanguage(InsightLanguage.DE) {
+            val german = clots(bleedingHistory(cycles = 4, clots = 2)).single()
+            assertEquals("Blutklümpchen an 4 der letzten 10 Blutungstage eingetragen", german.headline)
+            assertEquals(
+                "Du hast Blutklümpchen an 4 deiner letzten 10 Blutungstage eingetragen und an 4 der 10 Blutungstage davor." +
+                    " An den anderen Blutungstagen ist nichts zu Blutklümpchen eingetragen.",
+                german.detail,
+            )
+        }
+    }
+
+    @Test
+    fun clots_needAnEntryAndFiveBleedingDays() {
+        // No clots entry is not "no clots": no card.
+        assertTrue(clots(bleedingHistory(cycles = 4, clots = 0)).isEmpty())
+        // Four bleeding days are too few.
+        assertTrue(clots((0 until 4).map { Fixtures.snapshot(offset = -it, flow = FlowIntensity.HEAVY, clots = true) }).isEmpty())
+        // Clots without logged bleeding are not a bleeding day.
+        assertTrue(clots((0 until 10).map { Fixtures.snapshot(offset = -it, clots = true) }).isEmpty())
+    }
+
+    @Test
+    fun clots_countOnlySinceTheLastSuppressionPeriod() {
+        val days = bleedingHistory(cycles = 4, clots = 2)
+        // Suppressed today: no card.
+        assertTrue(clots(days, listOf(SuppressionPeriod(Fixtures.day(-10)))).isEmpty())
+        // A period between the third-last and the second-last bleeding: ten bleeding days since then.
+        val since = clots(days, listOf(SuppressionPeriod(Fixtures.day(-70), Fixtures.day(-60)))).single()
+        assertEquals(
+            "You logged clots on 4 of your last 10 bleeding days. On the other bleeding days, nothing was logged about clots.",
+            since.detail,
+        )
+        // It ended after the last bleeding: nothing to describe yet.
+        assertTrue(clots(days, listOf(SuppressionPeriod(Fixtures.day(-20), Fixtures.day(-2)))).isEmpty())
+        // The per-day flags work the same way.
+        assertTrue(clots(days.map { flagged(it, true) }).isEmpty())
     }
 
     @Test

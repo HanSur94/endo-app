@@ -97,7 +97,7 @@ struct SinglePassCorrelationTests {
             let separately = LoggedDataEngine.resolveMedicationNames(in: HonestyGate.apply(
                 EarlyPatternsEngine.insights(from: days, asOf: today, calendar: cal)
                     + TrendsEngine.trends(from: days, asOf: today, calendar: cal, suppression: sup)
-                    + LoggedDataEngine.insights(from: days, asOf: today, calendar: cal)
+                    + LoggedDataEngine.insights(from: days, asOf: today, calendar: cal, suppression: sup)
                     + CyclePhaseMapper.insights(from: days, asOf: today, calendar: cal, suppression: sup)
                     + CorrelationEngine.insights(from: days, asOf: today, calendar: cal, suppression: sup)
                     + RecommendationsEngine.recommendations(from: days, asOf: today, calendar: cal, suppression: sup)

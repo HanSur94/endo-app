@@ -552,9 +552,9 @@ struct LaggedAssociationTests {
     }
 }
 
-// MARK: - #30 medications, pain regions, sleep hours, activity minutes
+// MARK: - #30 medications, pain regions, sleep hours, activity minutes, clots
 
-@Suite("#30 cards for medications, pain regions, sleep hours and activity minutes")
+@Suite("#30 cards for medications, pain regions, sleep hours, activity minutes and clots")
 struct LoggedDataEngineTests {
 
     static let medication = UUID(uuidString: "0A000000-0000-4000-8000-00000000000A")!
@@ -631,6 +631,59 @@ struct LoggedDataEngineTests {
         #expect(cards.map(\.signalKey) == [ids[4], ids[3], ids[2]].map { "medication.\($0.uuidString.lowercased()).beforeAfter" })
         let resolved = LoggedDataEngine.resolveMedicationNames(in: cards, names: [:])
         #expect(resolved.map { String($0.headline.suffix(12)) } == ["Medication 5", "Medication 4", "Medication 3"])
+    }
+
+    /// Bleeding on five days of every 28, clots on the first `clots` of them.
+    static func bleedingHistory(cycles: Int, clots: Int) -> [DaySnapshot] {
+        (0..<cycles * 28).map { back in
+            let day = 27 - back % 28            // the last period began 27 days ago
+            return Fixtures.snapshot(offset: -back, flow: day < 5 ? .medium : nil, clots: day < clots, stress: 3)
+        }
+    }
+
+    private func clots(_ days: [DaySnapshot], _ periods: [SuppressionPeriod]? = nil) -> [Insight] {
+        InsightsEngine.insights(
+            from: days, asOf: Days.today, dismissed: [], context: InsightsContext(suppression: periods), calendar: Days.cal
+        ).filter { $0.signalKey == "bleeding.clots.frequency" }
+    }
+
+    @Test func clots_loggedOnXOfTheLastBleedingDays() throws {
+        let card = try #require(clots(Self.bleedingHistory(cycles: 4, clots: 2)).first)
+        #expect(card.kind == .trend && card.window == .allTime && card.sampleSize == 10 && card.points.isEmpty)
+        #expect(card.headline == "Clots logged on 4 of the last 10 bleeding days")
+        #expect(card.detail == "You logged clots on 4 of your last 10 bleeding days and on 4 of the 10 bleeding days before."
+            + " On the other bleeding days, nothing was logged about clots.")
+        // One period: no days before to compare with, and with an entry on every day no "other" days.
+        let short = try #require(clots(Self.bleedingHistory(cycles: 1, clots: 5)).first)
+        #expect(short.detail == "You logged clots on 5 of your last 5 bleeding days.")
+        InsightLanguage.$override.withValue(.de) {
+            let german = clots(Self.bleedingHistory(cycles: 4, clots: 2)).first
+            #expect(german?.headline == "Blutklümpchen an 4 der letzten 10 Blutungstage eingetragen")
+            #expect(german?.detail == "Du hast Blutklümpchen an 4 deiner letzten 10 Blutungstage eingetragen und an 4 der 10 Blutungstage davor."
+                + " An den anderen Blutungstagen ist nichts zu Blutklümpchen eingetragen.")
+        }
+    }
+
+    @Test func clots_needAnEntryAndFiveBleedingDays() {
+        // No clots entry is not "no clots": no card.
+        #expect(clots(Self.bleedingHistory(cycles: 4, clots: 0)).isEmpty)
+        // Four bleeding days are too few.
+        #expect(clots((0..<4).map { Fixtures.snapshot(offset: -$0, flow: .heavy, clots: true) }).isEmpty)
+        // Clots without logged bleeding are not a bleeding day.
+        #expect(clots((0..<10).map { Fixtures.snapshot(offset: -$0, clots: true) }).isEmpty)
+    }
+
+    @Test func clots_countOnlySinceTheLastSuppressionPeriod() throws {
+        let days = Self.bleedingHistory(cycles: 4, clots: 2)
+        // Suppressed today: no card.
+        #expect(clots(days, [SuppressionPeriod(start: Fixtures.day(-10))]).isEmpty)
+        // A period between the third-last and the second-last bleeding: ten bleeding days since then.
+        let since = try #require(clots(days, [SuppressionPeriod(start: Fixtures.day(-70), end: Fixtures.day(-60))]).first)
+        #expect(since.detail == "You logged clots on 4 of your last 10 bleeding days. On the other bleeding days, nothing was logged about clots.")
+        // It ended after the last bleeding: nothing to describe yet.
+        #expect(clots(days, [SuppressionPeriod(start: Fixtures.day(-20), end: Fixtures.day(-2))]).isEmpty)
+        // The per-day flags work the same way.
+        #expect(clots(days.map { Days.flagged($0, suppressed: true) }).isEmpty)
     }
 
     @Test func painRegion_loggedOnXOfTheLast30Days() throws {

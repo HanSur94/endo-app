@@ -35,7 +35,7 @@ enum GoldenScenarios {
         [naturalCycleRich, firstThreeWeeks, allDaysSuppressedFlag, risingWeek, nextDayFood, medicationRegionsSleep,
          suppressionPeriodInHistory, suppressedNowAfterNaturalCycles,
          loggedMoreOftenAndTwoDaysLater, recurringHarderStretches, earlyFoodPattern, loggedAgainAfterAGap,
-         weekendsAndSlowChanges]
+         weekendsAndSlowChanges, clotsSinceSuppressionEnded]
     }
 
     // MARK: - A: a rich, regular-cycle history
@@ -400,7 +400,7 @@ enum GoldenScenarios {
             today: Fixtures.day(9), days: days)
     }
 
-    // MARK: - M: the week and slow changes (issue #27)
+    // MARK: - M / N: the week, slow changes (issue #27) and clots (issue #30)
 
     /// What must NOT become a finding, next to one that must: alcohol and headache both belong to the
     /// weekend, dairy and fatigue both change every few weeks, and pelvic pain really is higher on
@@ -429,5 +429,27 @@ enum GoldenScenarios {
             name: "weekends-and-slow-changes",
             description: "150 days: alcohol and higher headache both on weekends, dairy and higher fatigue both in the same stretches of weeks, pelvic pain about 3 points higher on caffeine days. Only the last one is a finding.",
             today: Fixtures.day(149), days: days)
+    }
+
+    /// Clots logged before, during and after a suppression period that is over: only the bleeding days
+    /// since then count, and they are too few for a comparison with the days before.
+    static var clotsSinceSuppressionEnded: GoldenScenario {
+        var rng = Generator(state: 1313)
+        let starts = [2, 30, 58, 141, 169]
+        var days: [DaySnapshot] = []
+        for offset in 0..<180 {
+            let suppressedDay = offset >= 70 && offset <= 130
+            let cycleDay = starts.last(where: { $0 <= offset }).map { offset - $0 } ?? 99
+            var flow: FlowIntensity? = cycleDay < 2 ? .heavy : (cycleDay < 4 ? .medium : nil)
+            if suppressedDay { flow = offset % 20 == 0 ? .spotting : nil }
+            days.append(Fixtures.snapshot(
+                offset: offset, symptoms: [SymptomPoint(type: .pelvicPain, severity: rng.int(3, 6))],
+                flow: flow, clots: flow == .heavy || flow == .spotting, stress: rng.int(2, 6)))
+        }
+        return GoldenScenario(
+            name: "clots-since-suppression-ended",
+            description: "180 days: three natural cycles, a suppression period from day 70 to day 130 (with spotting and clots), then two natural cycles; clots on the first two days of every bleeding.",
+            today: Fixtures.day(179), days: days,
+            suppression: [(start: Fixtures.day(70), end: Fixtures.day(130))])
     }
 }

@@ -3,7 +3,7 @@
 // The Kotlin mirror of `EndoInsights/Sources/EndoInsights/LoggedDataEngine.swift`. Pure-JVM.
 //
 // Medications used to collapse into one yes/no flag, pain regions were unused, and sleep hours and
-// activity minutes were reduced to a threshold. This engine adds four DESCRIPTIVE cards. None of them is a
+// activity minutes were reduced to a threshold. This engine adds five DESCRIPTIVE cards. None of them is a
 // test and none of them makes a claim about what a medication, sleep or activity does:
 //   • per medication: the severity of the most-logged symptom in the 30 days before and the 30 days from
 //     the first day the medication was logged. Two averages and their day counts, plus the sentence that
@@ -11,7 +11,10 @@
 //   • per pain region: "logged on x of the last 30 days", with the 30 days before for comparison.
 //   • sleep hours / activity minutes: the average severity of the most-logged symptom in three bands.
 //     Shown only when the bands differ by at least a point, with the note that the order can change.
-// All four are `TREND` insights, so the app renders them without a new kind.
+//   • clots: "logged on x of the last N bleeding days", with the N bleeding days before for comparison.
+//     Only days with logged bleeding count, and only those after the last suppression period (the rule of
+//     `Suppression.kt`). Without a clots entry there is no card: a missing entry is not "no clots".
+// All five are `TREND` insights, so the app renders them without a new kind.
 //
 // NAMES GO IN AFTER THE GATE. A medication name is the user's own text: it is never analysed and never
 // passes the claims scan. A body-region name is a fixed label of the body map, but "Shoulder" contains
@@ -55,6 +58,12 @@ internal object LoggedDataEngine {
     /** With at least this many days in every shown band the card is `MEDIUM`, else `LOW`. */
     const val bandMediumDays: Int = 8
 
+    /** The clots card looks at this many of the most recent bleeding days (about two periods) … */
+    const val clotBleedingDays: Int = 10
+
+    /** … and needs at least this many (about one period). */
+    const val clotMinBleedingDays: Int = 5
+
     /** Sleep-hour bands: under 6, 6 to 8 (both included), over 8. */
     const val sleepLowerHours: Double = 6.0
     const val sleepUpperHours: Double = 8.0
@@ -68,10 +77,12 @@ internal object LoggedDataEngine {
 
     // MARK: - Entry point.
 
-    fun insights(from: List<DaySnapshot>, asOf: LocalDate): List<Insight> {
+    fun insights(from: List<DaySnapshot>, asOf: LocalDate, explicit: Suppression? = null): List<Insight> {
         // One snapshot per day (last wins), ascending — the same defence as the other engines.
         val snapshots = from.associateBy { it.day }.values.sortedBy { it.day }
-        return medicationCards(snapshots, asOf) + regionCards(snapshots, asOf) + bandCards(snapshots)
+        val suppression = Suppression.resolve(explicit, snapshots)
+        return medicationCards(snapshots, asOf) + regionCards(snapshots, asOf) + bandCards(snapshots) +
+            clotCards(snapshots, asOf, suppression)
     }
 
     // MARK: - Placeholders.
@@ -264,6 +275,59 @@ internal object LoggedDataEngine {
                 sampleSize = count,
             )
         }
+    }
+
+    // MARK: - Clots: logged on x of the last N bleeding days.
+
+    /** At most one card. The bleeding days are those between the last suppression period and today: while a
+     *  period is going on there are none, and breakthrough bleeding never counts. */
+    fun clotCards(snapshots: List<DaySnapshot>, today0: LocalDate, suppression: Suppression): List<Insight> {
+        val bleeding = snapshots.filter {
+            it.flow != null && it.day <= today0 && !suppression.intersects(from = it.day, through = today0)
+        }
+        val recent = bleeding.takeLast(clotBleedingDays)
+        val count = recent.count { it.clots }
+        val total = recent.size
+        if (total < clotMinBleedingDays || count < 1) return emptyList()
+
+        // "The N bleeding days before" is only said when there are as many of them.
+        val earlier = bleeding.dropLast(total).takeLast(total)
+        val compares = earlier.size == total
+        val earlierCount = earlier.count { it.clots }
+        var detail =
+            if (compares) {
+                loc(
+                    "You logged clots on $count of your last $total bleeding days and on $earlierCount of the $total bleeding days before.",
+                    "Du hast Blutklümpchen an $count deiner letzten $total Blutungstage eingetragen und an $earlierCount der $total Blutungstage davor.",
+                )
+            } else {
+                loc(
+                    "You logged clots on $count of your last $total bleeding days.",
+                    "Du hast Blutklümpchen an $count deiner letzten $total Blutungstage eingetragen.",
+                )
+            }
+        // Absence is not 0: the other days are days without an entry, not days without clots.
+        if (count < total || (compares && earlierCount < total)) {
+            detail += loc(
+                " On the other bleeding days, nothing was logged about clots.",
+                " An den anderen Blutungstagen ist nichts zu Blutklümpchen eingetragen.",
+            )
+        }
+        return listOf(
+            Insight.derived(
+                kind = InsightKind.TREND,
+                window = TrendWindow.ALL_TIME,
+                signalKey = "bleeding.clots.frequency",
+                headline = loc(
+                    "Clots logged on $count of the last $total bleeding days",
+                    "Blutklümpchen an $count der letzten $total Blutungstage eingetragen",
+                ),
+                detail = detail,
+                confidence = TrendsEngine.confidence(total),
+                points = emptyList(),
+                sampleSize = total,
+            ),
+        )
     }
 
     // MARK: - Sleep hours and activity minutes in bands.

@@ -56,8 +56,8 @@ object InsightsEngine {
             // test and appear in the first weeks; first among the trends.
             EarlyPatternsEngine.insights(from = from, asOf = asOf) +
                 TrendsEngine.trends(from = from, asOf = asOf, explicit = suppression) +
-                // Issue #30: medications, pain regions, sleep hours and activity minutes as descriptive cards.
-                LoggedDataEngine.insights(from = from, asOf = asOf) +
+                // Issue #30: medications, pain regions, sleep hours, activity minutes and clots as descriptive cards.
+                LoggedDataEngine.insights(from = from, asOf = asOf, explicit = suppression) +
                 CyclePhaseMapper.insights(from = from, asOf = asOf, suppression = suppression) +
                 correlations.insights +
                 // Phase 11 (INST-05, D-08): re-framed associations. Concatenated AFTER the correlations they

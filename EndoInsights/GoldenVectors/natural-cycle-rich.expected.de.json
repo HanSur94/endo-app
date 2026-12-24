@@ -842,6 +842,21 @@
     },
     {
       "confidence": "medium",
+      "detail": "Du hast Blutklümpchen an 2 deiner letzten 10 Blutungstage eingetragen und an 2 der 10 Blutungstage davor. An den anderen Blutungstagen ist nichts zu Blutklümpchen eingetragen.",
+      "headline": "Blutklümpchen an 2 der letzten 10 Blutungstage eingetragen",
+      "id": "113523b6-3a3b-57ef-9944-316703e193f4",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 10,
+      "signalKey": "bleeding.clots.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
       "detail": "Periodenschmerzen wurde an 33 von 36 Tagen deiner geschätzten Menstruationsphase eingetragen, im Vergleich zu 0 von 147 anderen geschätzten Zyklustagen – eine reine Beschreibung des gemeinsamen Auftretens.",
       "headline": "Periodenschmerzen trat häufig zusammen mit deiner Menstruationsphase auf",
       "id": "7a643095-f039-52ac-8427-30e83dd5434e",
