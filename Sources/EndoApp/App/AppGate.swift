@@ -217,6 +217,7 @@ private struct BloomSidebar: View {
             .padding(.top, 20)
         }
         .scrollBounceBehavior(.basedOnSize)
+        .clearsWindowControls()
         .frame(width: BloomLayout.sidebarWidth)
         .background(Color.petal.opacity(0.35).ignoresSafeArea())
         .accessibilityIdentifier("sidebar")

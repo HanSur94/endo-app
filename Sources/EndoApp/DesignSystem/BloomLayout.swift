@@ -9,6 +9,9 @@ enum BloomLayout {
     static let sidebarWidth: CGFloat = 250
     /// From this width of the content area on, card lists are laid out in two columns.
     static let twoColumnMinWidth: CGFloat = 700
+    /// How wide the only card of a category gets on such a screen: the full width of an iPad in
+    /// portrait beside the sidebar, and no more than that in landscape.
+    static let loneCardMaxWidth: CGFloat = 760
 
     /// The width of the controls column of a two-column screen (Explore).
     static let controlsColumnWidth: CGFloat = 340
@@ -47,6 +50,30 @@ extension View {
         readableContentWidth(width)
             .background(background.ignoresSafeArea())
     }
+}
+
+// MARK: - Room for the window buttons of iPadOS 26 (issue #49)
+
+/// In a window that is not full screen, iPadOS 26 draws its close/minimise buttons over the top leading
+/// corner. A navigation bar with something in it makes room for them; a screen that starts with its own
+/// title there does not. This moves the start of a scroll view down by the height of that corner. 0 in
+/// full screen, on an iPhone and before iOS 26.
+private struct WindowControlsClearance: ViewModifier {
+    @State private var height: CGFloat = 0
+
+    func body(content: Content) -> some View {
+        content
+            .safeAreaPadding(.top, height)
+            .onGeometryChange(for: CGFloat.self) { proxy in
+                if #available(iOS 26.0, *) { return proxy.containerCornerInsets.topLeading.height }
+                return 0
+            } action: { height = $0 }
+    }
+}
+
+extension View {
+    /// For a `ScrollView` in the top leading corner of the window whose content starts with a title.
+    func clearsWindowControls() -> some View { modifier(WindowControlsClearance()) }
 }
 
 // MARK: - A row of choices that still reads at the largest text sizes (issue #43)

@@ -90,33 +90,46 @@ struct ExploreView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {   // NOT a List — the lanes are a fixed free-scrub surface (Pitfall 7 / UI-SPEC §A)
+            Group {
                 if columns > 1 {
-                    // Wide screen (issue #49): what to show on the left, the charts beside it.
-                    HStack(alignment: .top, spacing: 24) {
-                        VStack(alignment: .leading, spacing: 24) {
-                            Text("Explore").bloomTitle()
-                            DisclaimerBanner()
-                                .accessibilityIdentifier("explore.disclaimer")
-                            modePicker
-                            if hasLoaded {
-                                if mode == .lanes { lanesControls } else { scatterControls }
+                    // Wide screen (issue #49): what to show on the left, the charts beside it. Each side
+                    // scrolls by itself: the list of signals is long, and the chart has to stay in view
+                    // while the user picks from it.
+                    HStack(spacing: 0) {
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: 24) {
+                                Text("Explore").bloomTitle()
+                                DisclaimerBanner()
+                                    .accessibilityIdentifier("explore.disclaimer")
+                                modePicker
+                                if hasLoaded {
+                                    if mode == .lanes { lanesControls } else { scatterControls }
+                                }
                             }
+                            .padding(.vertical)
+                            .padding(.leading)
+                            .padding(.trailing, 12)
                         }
-                        .frame(width: BloomLayout.controlsColumnWidth)
-                        VStack(alignment: .leading, spacing: 24) {
-                            if !hasLoaded {
-                                loadingIndicator
-                            } else if mode == .lanes {
-                                lanesResults
-                            } else {
-                                scatterResults
+                        .frame(width: BloomLayout.controlsColumnWidth + 28)   // the column and its padding
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: 24) {
+                                if !hasLoaded {
+                                    loadingIndicator
+                                } else if mode == .lanes {
+                                    lanesResults
+                                } else {
+                                    scatterResults
+                                }
                             }
+                            .frame(maxWidth: .infinity, alignment: .topLeading)
+                            .padding(.vertical)
+                            .padding(.leading, 12)
+                            .padding(.trailing)
                         }
-                        .frame(maxWidth: .infinity, alignment: .topLeading)
                     }
-                    .padding()
+                    .accessibilityElement(children: .contain)   // the ids inside stay their own
                 } else {
+                ScrollView {   // NOT a List — the lanes are a fixed free-scrub surface (Pitfall 7 / UI-SPEC §A)
                 VStack(alignment: .leading, spacing: 24) {   // lg inter-block gaps
                     // In-content Bloom serif title (mirrors InsightsView's `.bloomTitle()` header) — the
                     // system nav title is cleared below so this is the screen's heading. The word "Explore"
@@ -143,6 +156,8 @@ struct ExploreView: View {
                     }
                 }
                 .padding()
+                }
+                .clearsWindowControls()
                 }
             }
             .scrollContentBackground(.hidden)   // forward-compat parity with the sibling Bloom screens

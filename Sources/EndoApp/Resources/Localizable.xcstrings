@@ -1085,12 +1085,12 @@
         }
       }
     },
-    "Choose one or more of your logged series from the chips above to plot them on a shared timeline. Each series keeps its own real scale." : {
+    "Choose one or more of your logged series from the chips to plot them on a shared timeline. Each series keeps its own real scale." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Über die Chips oben kannst du eine oder mehrere deiner eingetragenen Datenreihen auswählen und auf einer gemeinsamen Zeitachse anzeigen. Jede Datenreihe behält ihre eigene echte Skala."
+            "value" : "Über die Chips kannst du eine oder mehrere deiner eingetragenen Datenreihen auswählen und auf einer gemeinsamen Zeitachse anzeigen. Jede Datenreihe behält ihre eigene echte Skala."
           }
         }
       }
