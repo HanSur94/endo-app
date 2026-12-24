@@ -33,7 +33,8 @@ tags: [android, home, settings, terminology, plurals, l10n, docs]
   `:app:assembleDebug`, the iOS unit tests (they include `L10nAuditTests`), and the three docs checks.
 - Red check of the plural audit, local, not committed: "geheilt" in one German plural item made
   `registeredStrings_passPolicy` fail and name `home_history_symptoms#other`.
-- Emulator tests and the release build: results are in the report of this task, not here.
+- Emulator tests (`:app:connectedDebugAndroidTest`, API 34) on the Mac mini.
+- `:app:assembleRelease` (R8, unsigned), local.
 
 ## Not verified
 
