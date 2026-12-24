@@ -26,7 +26,7 @@ struct AffirmationCard: View {
             Text(Affirmations.line(for: date, offset: offset))
                 .font(.system(.title3, design: .serif))
                 .foregroundStyle(Color.ink)
-                .fixedSize(horizontal: false, vertical: true)
+                .wrapsFully()
                 .id(offset)
                 .transition(.opacity)
                 .accessibilityIdentifier("home.affirmation.text")

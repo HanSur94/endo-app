@@ -86,7 +86,7 @@ enum LocalStore {
         let configuration: ModelConfiguration
         if inMemory {
             configuration = ModelConfiguration(
-                "OpenEndoLocal", schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+                "OpenEndoLocal", schema: schema, isStoredInMemoryOnly: true, groupContainer: .none, cloudKitDatabase: .none)
         } else {
             let url = url ?? defaultURL
             try? FileManager.default.createDirectory(

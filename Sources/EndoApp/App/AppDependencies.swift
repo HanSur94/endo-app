@@ -64,6 +64,8 @@ final class AppDependencies {
     /// The dependencies of this process, for code that the system calls outside the view tree (the App
     /// Intents of issue #46). Set by the newest instance.
     private(set) static weak var current: AppDependencies?
+    /// Keeps the Home Screen widget's small file in step with the log (issue #46).
+    let widgetPublisher: WidgetPublisher
     /// What the launch arguments asked for (always the defaults in a Release build).
     let options: LaunchOptions
 
@@ -230,6 +232,18 @@ final class AppDependencies {
                 // fire-and-forget Task (the recompute is async by contract — no synchronous wait needed).
                 Task { @MainActor in coordinator.dataChanged() }
             })
+        let lock = privacy.lock
+        self.widgetPublisher = WidgetPublisher(
+            consent: { consentStore.state },
+            isLockOn: { lock.isEnabled },
+            loggedDayKeys: { [container = store.container, health = store.health] in
+                // A launch that could not open the store runs on an empty one in memory: it knows
+                // nothing about the days that are logged, so the widget keeps what it had.
+                guard health != .memoryOnly else { return nil }
+                return try? SwiftDataRepository(context: ModelContext(container)).allDayEntries().map(\.resolvedDayKey)
+            })
+        widgetPublisher.follow(store.container)
+        widgetPublisher.refresh()
         Self.current = self
     }
 

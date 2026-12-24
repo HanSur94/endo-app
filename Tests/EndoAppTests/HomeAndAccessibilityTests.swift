@@ -175,3 +175,44 @@ struct DynamicTypeTests {
                 "A fixed font size does not follow Dynamic Type. Use a text style or `.bloomFont(size:relativeTo:)`.")
     }
 }
+
+/// A hyphenated `Text` can ask for less height than it needs at the width it reports, and is then cut
+/// off with "…" (German, largest text size). `wrapsFully()` has to give it all its lines.
+@MainActor
+@Suite("Wrapped text keeps its last line (#43)")
+struct FullyWrappedTextTests {
+    /// The size of `view` when `width` is offered. A fresh host each time: a used one answers from cache.
+    private static func fit(_ view: some View, _ width: CGFloat, _ size: DynamicTypeSize) -> CGSize {
+        let host = UIHostingController(rootView: view
+            .environment(\.dynamicTypeSize, size)
+            .environment(\.locale, Locale(identifier: "de_DE")))
+        host.safeAreaRegions = []
+        return host.sizeThatFits(in: CGSize(width: width, height: 100_000))
+    }
+
+    /// Every longer German text of the app, in the width of a Home card on an iPhone 17 Pro.
+    @Test(arguments: [DynamicTypeSize.large, .accessibility2, .accessibility5])
+    func everyGermanTextGetsTheHeightItIsDrawnWith(size: DynamicTypeSize) throws {
+        let url = try L10nSourceRegistry.repoRoot()
+            .appendingPathComponent("Sources/EndoApp/Resources/Localizable.xcstrings")
+        let texts = try L10nSourceRegistry.catalogEntries(url).compactMap { $0.values[.de] }.filter { $0.count > 20 }
+        #expect(texts.count > 200)
+        for text in texts {
+            // The language is said explicitly: the tests run in English, and hyphenation follows it.
+            let plain = Text(verbatim: text).font(.subheadline)
+                .typesettingLanguage(.explicit(Locale.Language(identifier: "de")))
+            let given = Self.fit(plain.wrapsFully(), 326, size)
+            let drawn = Self.fit(plain, given.width, size)
+            #expect(drawn.height <= given.height + 1, "\(text.prefix(60))")
+            #expect(given.width <= 326)
+        }
+    }
+
+    /// Text without the problem is laid out exactly as before.
+    @Test func leavesOtherTextAlone() {
+        for text in ["Kurz", "A quick check-in keeps your patterns rich and personal."] {
+            let plain = Text(verbatim: text).font(.subheadline)
+            #expect(Self.fit(plain.wrapsFully(), 326, .large) == Self.fit(plain, 326, .large))
+        }
+    }
+}

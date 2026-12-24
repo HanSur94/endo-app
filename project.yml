@@ -40,7 +40,11 @@ targets:
         includes:
           - "claims-policy.*.json"
         buildPhase: resources
+      # Compiled into the app and the widget: what the widget may know, how it looks, what it says.
+      - Sources/Shared
     dependencies:
+      # The Home Screen widget (issue #46), embedded in the app.
+      - target: EndoAppWidget
       # App depends on the package library product (product defaults to the package name).
       - package: EndoInsights
     settings:
@@ -52,6 +56,29 @@ targets:
       CODE_SIGN_STYLE: Automatic
       ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
       DEVELOPMENT_TEAM: W2G432EDG7     # Hannes Suhr (Apple Developer Program, individual)
+  # Home Screen widget (issue #46). It reads one small file from the App Group container and nothing else.
+  # Its Info.plist repeats the app's two version numbers: they must be equal or the App Store rejects the
+  # upload (WidgetTargetTests checks it).
+  EndoAppWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Sources/EndoAppWidget
+        excludes: ["Info.plist", "EndoAppWidget.entitlements"]
+      - Sources/Shared
+      - Sources/EndoApp/Domain/DayKey.swift
+      - Sources/EndoApp/DesignSystem/BloomColors.swift
+      - Sources/EndoApp/Resources/Localizable.xcstrings
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: app.openendo.ios.widget
+      TARGETED_DEVICE_FAMILY: "1,2"
+      INFOPLIST_FILE: Sources/EndoAppWidget/Info.plist
+      GENERATE_INFOPLIST_FILE: NO
+      CODE_SIGN_ENTITLEMENTS: Sources/EndoAppWidget/EndoAppWidget.entitlements
+      CODE_SIGN_STYLE: Automatic
+      DEVELOPMENT_TEAM: W2G432EDG7     # the same team as the app
+      APPLICATION_EXTENSION_API_ONLY: YES
+      SKIP_INSTALL: YES
   EndoAppTests:
     type: bundle.unit-test
     platform: iOS

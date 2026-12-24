@@ -60,7 +60,17 @@ struct EndoAppApp: App {
                 .id(storeGeneration)
                 // Consent decides whether the store is mirrored to iCloud (issue #34): giving or
                 // withdrawing it reopens the store in the matching mode.
-                .onChange(of: dependencies.consentStore.state) { _, _ in followConsent() }
+                .onChange(of: dependencies.consentStore.state) { _, _ in
+                    // First: without consent the widget forgets the log at once (issue #46).
+                    dependencies.widgetPublisher.refresh()
+                    followConsent()
+                }
+                .onChange(of: dependencies.appLock.isEnabled) { _, _ in dependencies.widgetPublisher.refresh() }
+                // A tap on the Home Screen widget. Without consent only the app opens (`QuickLog`).
+                .onOpenURL { url in
+                    guard WidgetLink.opensCheckIn(url) else { return }
+                    QuickLog.openCheckIn(consent: dependencies.consentStore.state, router: dependencies.checkInRouter)
+                }
                 .onReceive(
                     NotificationCenter.default.publisher(for: NSPersistentCloudKitContainer.eventChangedNotification)
                         .receive(on: RunLoop.main)
@@ -118,7 +128,29 @@ final class CheckInNotificationDelegate: NSObject, UNUserNotificationCenterDeleg
                 router.presentCheckIn = true
             }
         }
+        // "Same as yesterday" (issue #46) runs without opening the app. iOS may suspend the app as soon as
+        // the handler is called, so it is called when the work is done.
+        if ReminderCategory.copiesYesterday(actionIdentifier: response.actionIdentifier, deepLink: deepLink) {
+            nonisolated(unsafe) let done = completionHandler
+            Task { @MainActor in
+                await Self.copyYesterday()
+                done()
+            }
+            return
+        }
         completionHandler()
+    }
+
+    /// Copy yesterday's medication, sleep and activity to today. When something was copied, today is
+    /// logged: its remaining reminders go, as after a check-in.
+    @MainActor
+    private static func copyYesterday() async {
+        guard let dependencies = AppDependencies.current else { return }
+        let outcome = QuickLog.copyYesterday(
+            consent: dependencies.consentStore.state,
+            context: dependencies.modelContainer.mainContext,
+            dataChanged: { dependencies.insightsCoordinator.dataChanged() })
+        if case .copied = outcome { await dependencies.notificationScheduler.cancelToday() }
     }
 
     /// Present reminders as a banner even while the app is foregrounded (so a foreground reminder is

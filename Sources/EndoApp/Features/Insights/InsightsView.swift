@@ -228,13 +228,19 @@ struct InsightsView: View {
                     // card, which is where "Strongest patterns" jumps to (`rowID`). In a row the swipe
                     // is not available; the card's menu (touch and hold) and its VoiceOver action
                     // remove a card as before.
-                    ForEach(BloomLayout.rows(kindInsights, columns: columns), id: \.[0].id) { row in
+                    // The only card of a category gets a readable width instead of half an empty row.
+                    let perRow = min(columns, kindInsights.count)
+                    ForEach(BloomLayout.rows(kindInsights, columns: perRow), id: \.[0].id) { row in
                         HStack(alignment: .top, spacing: 16) {
                             ForEach(row) { insight in card(insight, suppressed: isSuppressed) }
-                            if row.count < columns {
+                            if row.count < perRow {
                                 Color.clear.frame(maxWidth: .infinity).accessibilityHidden(true)
                             }
                         }
+                        .frame(maxWidth: perRow == 1 ? BloomLayout.loneCardMaxWidth : nil)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        // In line with the other rows, whose background reaches to the section's edge.
+                        .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
                     }
@@ -249,6 +255,8 @@ struct InsightsView: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color.plum)
                     .accessibilityIdentifier("\(identifier).showAll")
+                    // Beside free-standing cards a white row would have only its lower corners rounded.
+                    .listRowBackground(columns > 1 ? Color.clear : nil)
                 }
             }
             .accessibilityIdentifier(identifier)

@@ -31,7 +31,7 @@ enum ExploreCopy {
     // MARK: Empty state — "pick a series" (EXPL-07, the default on first open)
 
     static let emptyHeading = String(localized: "Pick a series to begin.")
-    static let emptyBody = String(localized: "Choose one or more of your logged series from the chips above to plot them on a shared timeline. Each series keeps its own real scale.")
+    static let emptyBody = String(localized: "Choose one or more of your logged series from the chips to plot them on a shared timeline. Each series keeps its own real scale.")
 
     // MARK: Sparse state — "not enough data" (EXPL-07; matches the dashboard sparse wording, audit-clean)
 

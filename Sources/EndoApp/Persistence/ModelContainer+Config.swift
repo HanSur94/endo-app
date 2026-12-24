@@ -76,9 +76,14 @@ func makeModelContainer(
         // local-only by contract, so force `.none` regardless of `syncMode`.
         configuration = ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none)
     } else {
+        // `groupContainer: .none`, said explicitly (issue #46). The default is `.automatic`: as soon as
+        // the app carries an App Group entitlement (it does, for the widget), SwiftData puts the default
+        // store into the GROUP container. Users' entries must stay where every version kept them, in the
+        // app's own Application Support.
         configuration = ModelConfiguration(
             schema: schema,
             isStoredInMemoryOnly: inMemory,
+            groupContainer: .none,
             cloudKitDatabase: cloudKitDatabase
         )
     }

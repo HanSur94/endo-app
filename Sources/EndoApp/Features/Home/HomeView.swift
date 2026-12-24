@@ -41,6 +41,7 @@ struct HomeView: View {
     /// not several reads per row on every render (issue #39). `nil` after a failed read.
     @State private var summaries: [Date: HomeDaySummary]? = [:]
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// Presents the fast `DailyCheckInView` sheet (CHCK-01). Driven by the prominent Home CTA AND, via
     /// the injected `@Observable CheckInRouter`, by the reminder notification deep-link (D-16).
     @State private var presentingCheckIn = false
@@ -64,7 +65,7 @@ struct HomeView: View {
     @AppStorage(AffirmationCopy.enabledKey) private var affirmationsEnabled = true
 
     /// Logged days + streaks, derived from the `DayEntry` anchors (see `LoggingProgress`).
-    private var progress: LoggingProgress { LoggingProgress(dates: days.map(\.date)) }
+    private var progress: LoggingProgress { LoggingProgress(dates: days.map(\.localDay)) }
 
     private var terminology: Terminology {
         Terminology(preference: terminologyStore.preference)
@@ -174,7 +175,12 @@ struct HomeView: View {
         // A companion unlocked since the picker was last opened shows a small "new" dot on the badge.
         let hasNewCompanion = Avatar.unlocked(with: progress).count > seenUnlockedCount
 
-        return HStack(spacing: 14) {
+        // At the accessibility text sizes the date goes under the companion: beside it, the longest
+        // weekdays ("Donnerstag") do not fit on a line and are broken inside the word (issue #43).
+        let layout = BloomLayout.stacksChoicesVertically(dynamicTypeSize)
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 14))
+            : AnyLayout(HStackLayout(spacing: 14))
+        return layout {
             NavigationLink {
                 AvatarPickerView()
             } label: {
@@ -294,6 +300,7 @@ struct HomeView: View {
             Text("A quick check-in keeps your patterns rich and personal.")
                 .font(.subheadline)
                 .foregroundStyle(Color.inkSecondary)
+                .wrapsFully()
             Button {
                 presentingCheckIn = true
             } label: {
@@ -334,6 +341,7 @@ struct HomeView: View {
             Text("As you log, the Insights tab surfaces trends and possible associations in your own data.")
                 .font(.subheadline)
                 .foregroundStyle(Color.inkSecondary)
+                .wrapsFully()
         }
         .bloomCard()
     }

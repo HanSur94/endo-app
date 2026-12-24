@@ -39,7 +39,7 @@ struct AvatarPickerView: View {
     @AppStorage(AvatarPreference.selectedKey) private var selectedRaw = Avatar.starter.rawValue
     @AppStorage(AvatarPreference.seenUnlockedCountKey) private var seenUnlockedCount = 1
 
-    private var progress: LoggingProgress { LoggingProgress(dates: days.map(\.date)) }
+    private var progress: LoggingProgress { LoggingProgress(dates: days.map(\.localDay)) }
 
     private let columns = [GridItem(.adaptive(minimum: 100), spacing: 12, alignment: .top)]
 
@@ -106,6 +106,7 @@ struct AvatarPickerView: View {
                     .foregroundStyle(Color.inkSecondary)
                     .multilineTextAlignment(.center)
                     .lineLimit(2, reservesSpace: true)   // keeps every tile in a row the same height
+                    .minimumScaleFactor(0.7)   // "90 eingetragene Tage" is wider than a tile
                 if !unlocked, let count {
                     ProgressView(value: Double(count.reached), total: Double(count.needed))
                         .tint(Color.rose)

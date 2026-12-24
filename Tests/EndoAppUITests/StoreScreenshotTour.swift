@@ -36,6 +36,7 @@ final class StoreScreenshotTour: XCTestCase {
         default: break
         }
         app.launch()
+        fillScreen(app)
 
         let grant = app.buttons["consent.grantButton"]
         XCTAssertTrue(grant.waitForExistence(timeout: 20), "consent.grantButton")
@@ -123,6 +124,20 @@ final class StoreScreenshotTour: XCTestCase {
     }
 
     // MARK: - Helpers
+
+    /// iPadOS remembers the size of a window that was resized on this simulator, also across a fresh
+    /// install; the pictures have to be full screen. Nothing to do on an iPhone.
+    private func fillScreen(_ app: XCUIApplication) {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        guard app.windows.firstMatch.frame.size != springboard.frame.size else { return }
+        let controls = springboard.buttons["window-controls:app.openendo.ios"].firstMatch
+        guard controls.waitForExistence(timeout: 3) else { return }
+        controls.tap()
+        let zoom = springboard.buttons["Zoom-button"].firstMatch
+        if zoom.waitForExistence(timeout: 3) { zoom.tap() }
+        sleep(1)
+        XCTAssertEqual(app.windows.firstMatch.frame.size, springboard.frame.size, "The app has to fill the screen.")
+    }
 
     /// Tap the Insights tab, retrying once: on a cold simulator the first tap can land before the tab
     /// bar finishes laying out, and the seeded dashboard needs a moment to compute.

@@ -1,10 +1,6 @@
-// App Intents for quick logging (issue #46, first slice): what Siri, the Shortcuts app, Spotlight and
-// the Action button can run. They live in the app target; no extension, no App Group. The logic is in
-// `QuickLog`.
-//
-// Not here, on purpose: the Home Screen widget. It needs a widget extension, an App Group, and the
-// store moved into the group container, which is a migration of users' data and has to be its own
-// change.
+// App Intents for quick logging (issue #46): what Siri, the Shortcuts app, Spotlight and the Action
+// button can run. They live in the app target. The logic is in `QuickLog`; the Home Screen widget is in
+// `Sources/EndoAppWidget`.
 import AppIntents
 import Foundation
 
