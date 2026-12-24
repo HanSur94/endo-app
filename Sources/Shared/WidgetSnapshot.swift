@@ -125,7 +125,7 @@ enum WidgetCopy {
         days == 1 ? String(localized: "1 day in a row") : String(localized: "\(days) days in a row")
     }
     static let galleryDescription = String(localized:
-        "Shows whether today is logged and how many days in a row you have logged. A tap opens the check-in.")
+        "See if today is logged, and how many days in a row you have logged. A tap opens the check-in.")
     /// Shown in Settings under the app-lock switch.
     static let lockNote = String(localized:
         "While the lock is on, the Home Screen widget only shows \u{201C}Log today\u{201D}.")

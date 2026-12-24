@@ -4201,6 +4201,16 @@
         }
       }
     },
+    "See if today is logged, and how many days in a row you have logged. A tap opens the check-in." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt, ob heute eingetragen ist und wie viele Tage in Folge du eingetragen hast. Ein Tipp öffnet den Check-in."
+          }
+        }
+      }
+    },
     "See the days behind this" : {
       "localizations" : {
         "de" : {
@@ -4418,16 +4428,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zeigt jeden Tag einen kurzen, freundlichen Satz auf der Startseite."
-          }
-        }
-      }
-    },
-    "Shows whether today is logged and how many days in a row you have logged. A tap opens the check-in." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zeigt, ob heute eingetragen ist und wie viele Tage in Folge du eingetragen hast. Ein Tipp öffnet den Check-in."
           }
         }
       }
