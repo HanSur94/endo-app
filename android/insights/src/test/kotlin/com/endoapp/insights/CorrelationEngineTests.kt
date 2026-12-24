@@ -182,7 +182,7 @@ class CorrelationEngineTests {
         for (i in 0 until 20) { // dairy days, DUPLICATE same-day pelvicPain points (severities 6 and 7)
             days.add(
                 Fixtures.snapshot(
-                    offset = -i,
+                    offset = Fixtures.inTurns(i),
                     symptoms = listOf(SymptomPoint(SymptomType.PELVIC_PAIN, 6), SymptomPoint(SymptomType.PELVIC_PAIN, 7)),
                     foodTags = listOf(FoodTag.DAIRY),
                 ),
@@ -191,7 +191,7 @@ class CorrelationEngineTests {
         for (i in 20 until 40) { // non-dairy days, single low-severity point
             days.add(
                 Fixtures.snapshot(
-                    offset = -i,
+                    offset = Fixtures.inTurns(i),
                     symptoms = listOf(SymptomPoint(SymptomType.PELVIC_PAIN, 2)),
                     foodTags = listOf(FoodTag.CAFFEINE),
                 ),

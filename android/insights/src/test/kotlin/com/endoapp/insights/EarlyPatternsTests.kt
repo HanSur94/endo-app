@@ -235,7 +235,9 @@ class EarlyPatternsTests {
         // The bars were 0.10 / 0.50 / 0.85 before December 2026. Since then every factor is also tested
         // the day before and two days before, in the SAME false-discovery family (issue #26), a day without
         // any food tag no longer counts as "no caffeine" (issue #27), and small samples get the exact
-        // test. Fewer chance findings, at the price of a later first sighting: measured 0.02 / 0.285 / 0.645.
+        // test. Fewer chance findings, at the price of a later first sighting: 0.02 / 0.285 / 0.645.
+        // With the corrections for day-to-day dependence and for the weekday (issue #27, see
+        // `DependenceAndWeekdayTests`) measured 0.02 / 0.25 / 0.565.
         for ((days, atLeast) in listOf(14 to 0.01, 21 to 0.20, 30 to 0.55)) {
             val result = shares(days = days, effect = 3.0)
             println("EARLY-REAL days=$days pairShown=${result.pairShown} pairFirm=${result.pairFirm}")

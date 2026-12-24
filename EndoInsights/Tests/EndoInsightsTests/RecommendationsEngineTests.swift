@@ -226,12 +226,12 @@ struct RecommendationsEngineTests {
     @Test func presenceFinding_saysLessOften_notFeelBetter() async throws {
         // Bleeding on no dairy day and on every other logged day; no second factor, so one finding.
         var days: [DaySnapshot] = []
-        for i in 0..<20 { days.append(Fixtures.snapshot(offset: -i, foodTags: [.dairy])) }
+        for i in 0..<20 { days.append(Fixtures.snapshot(offset: Fixtures.inTurns(i), foodTags: [.dairy])) }
         // The other days carry another food tag: without one, dairy would be unobserved there (issue #27).
         // The other tags take turns, so none of them is logged often enough to be a finding of its own.
         let others = FoodTag.allCases.filter { $0 != .dairy }
         for i in 20..<40 {
-            days.append(Fixtures.snapshot(offset: -i, flow: .medium, foodTags: [others[i % others.count]], sleepQuality: .good))
+            days.append(Fixtures.snapshot(offset: Fixtures.inTurns(i), flow: .medium, foodTags: [others[i % others.count]], sleepQuality: .good))
         }
         let recs = recommendationInsights(days).filter { $0.signalKey.contains("dairy") }
         let rec = try #require(recs.first, "The dairy / bleeding finding must surface for this test to mean anything.")

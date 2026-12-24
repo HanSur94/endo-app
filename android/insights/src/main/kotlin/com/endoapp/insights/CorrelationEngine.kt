@@ -30,6 +30,7 @@
 // number. This engine does NOT touch `HonestyGate` / `InsightsEngine`.
 package com.endoapp.insights
 
+import java.time.DayOfWeek
 import java.time.LocalDate
 import java.util.Locale
 import kotlin.math.abs
@@ -53,6 +54,9 @@ object CorrelationEngine {
      *  — the ONE source of truth now that the gate exists. This producer self-gates at the SAME floor the
      *  gate enforces, so the gate's min-sample backstop never count-drops a valid correlation survivor. */
     private val correlationMinSample: Int = HonestyGate.minSample(InsightKind.CORRELATION)
+
+    /** The weekday check (issue #27): the largest p the comparison within weekdays and weekend days may have. */
+    const val weekdayCheckMaxP: Double = 0.05
 
     // Cliff's-δ effect-magnitude floors (severity arm) — the locked Romano bands (07-RESEARCH §2A).
     private const val severityMediumFloor: Double = 0.33
@@ -134,6 +138,12 @@ object CorrelationEngine {
         val strataCount = CyclePhase.entries.size + 1
         val indexByDay = HashMap<LocalDate, Int>()
         snapshots.forEachIndexed { index, snap -> indexByDay[snap.day] = index }
+        // For the dependence and weekday checks (#27): a running day number, and Saturday/Sunday or not.
+        val dayNumbers = LongArray(snapshots.size) { snapshots[it].day.toEpochDay() }
+        val isWeekend = BooleanArray(snapshots.size) {
+            val weekday = snapshots[it].day.dayOfWeek
+            weekday == DayOfWeek.SATURDAY || weekday == DayOfWeek.SUNDAY
+        }
 
         // (3) Enumerate the bounded (factor × lag × target) pairs (D-09), build a candidate per pair that
         //     clears the sample floor + per-group minimum. Defer FDR + confidence (need ALL p-values first).
@@ -153,7 +163,7 @@ object CorrelationEngine {
                 val states = if (lag == 0) sameDay else List(snapshots.size) { index ->
                     indexByDay[snapshots[index].day.minusDays(lag.toLong())]?.let { sameDay[it] } ?: FactorState.UNOBSERVED
                 }
-                val pair = PairContext(factor, lag, states, strata, strataCount)
+                val pair = PairContext(factor, lag, states, strata, strataCount, phaseStrata, dayNumbers, isWeekend)
 
                 // Severity arm + presence arm, per symptom; bleeding presence arm (OQ3). Excluded pairs are
                 // skipped BEFORE they become candidates, so they neither surface nor count toward the
@@ -326,6 +336,10 @@ object CorrelationEngine {
         val states: List<FactorState>,
         val strata: IntArray,
         val strataCount: Int,
+        /** The cycle phase of every day as an index, also for the phase factor (which has one stratum). */
+        val phaseLevels: IntArray,
+        val dayNumbers: LongArray,
+        val isWeekend: BooleanArray,
     ) {
         /** `food.dairy`, or `food.dairy.lag1` for the day before. */
         val keyFragment: String get() = if (lag == 0) factor.key else "${factor.key}.lag$lag"
@@ -334,7 +348,10 @@ object CorrelationEngine {
     /** Severity arm: Cliff's δ + mean difference + rank-test p over the two groups of non-null severities
      *  for `symptom`, split by the factor's observed state and compared within each stratum. Null
      *  severities are EXCLUDED (absence ≠ 0): this arm speaks about the days the symptom was logged with a
-     *  severity, and its copy says so. */
+     *  severity, and its copy says so.
+     *
+     *  DECISION (issue #27): a day without the symptom is NOT counted as severity 0. The app cannot tell
+     *  "no pain" from "did not log it"; the full reasoning is at the Swift function of the same name. */
     private fun severityCandidate(pair: PairContext, symptom: SymptomType, table: DayTable): Candidate? {
         val severities = table.severity[symptom] ?: return null // never logged with a severity
         val present = List(pair.strataCount) { mutableListOf<Double>() }
@@ -359,7 +376,10 @@ object CorrelationEngine {
         // Issue #29: ONE rank pass per stratum gives both Cliff's δ and the p-value.
         val ranks = CorrelationStats.stratifiedRanks(strata) ?: return null
         val meanDiff = CorrelationStats.stratifiedMeanDifference(strata) ?: return null
-        val p = CorrelationStats.stratifiedRankP(strata)
+        val p = robustP(
+            CorrelationStats.stratifiedRankP(strata), pair, values = severities,
+            effect = ranks.delta, floor = severityMediumFloor,
+        )
 
         return Candidate(
             signalKey = "correlation.${pair.keyFragment}.symptom.${symptom.raw}",
@@ -419,7 +439,13 @@ object CorrelationEngine {
         if (!passesSampleFloor(pairedDays = pairedDays, present = presentDays, absent = absentDays)) return null
         val rd = CorrelationStats.stratifiedRiskDifference(strata) ?: return null
         val rr = CorrelationStats.stratifiedRiskRatio(strata)
-        val p = CorrelationStats.stratifiedExactTableP(strata)
+        val p = robustP(
+            CorrelationStats.stratifiedExactTableP(strata), pair,
+            values = Array(logged.size) { index ->
+                if (observed != null && !observed[index]) null else if (logged[index]) 1.0 else 0.0
+            },
+            effect = rd, floor = presenceMediumFloor,
+        )
 
         val targetLabel = when (target) {
             is PresenceTarget.Symptom -> CyclePhaseMapper.displayName(target.type)
@@ -441,6 +467,59 @@ object CorrelationEngine {
             mediumFloor = presenceMediumFloor,
             largeFloor = presenceLargeFloor,
         )
+    }
+
+    /** The pair's p-value after the two checks of issue #27 (mirrors Swift `robustP`). Both can only make it
+     *  larger, so together they can only remove findings.
+     *    1. Weekday: weekdays are compared with weekdays and weekend days with weekend days (inside the same
+     *       cycle phase); the association has to be there too: same direction, at least the medium effect, p
+     *       at most [weekdayCheckMaxP]. If it is not, or if nothing can be compared that way: p = 1.
+     *    2. Day-to-day dependence: [CorrelationStats.varianceInflation].
+     *  [values]: the target on every day (severity, or 1/0 for logged); `null` leaves the day out. */
+    private fun robustP(p: Double, pair: PairContext, values: Array<Double?>, effect: Double, floor: Double): Double {
+        // Above the loosest false-discovery rate the pair cannot be shown anyway.
+        if (p > emergingQ) return p
+
+        val present = List(2 * pair.strataCount) { mutableListOf<Double>() }
+        val absent = List(2 * pair.strataCount) { mutableListOf<Double>() }
+        val hasPresent = BooleanArray(pair.strataCount)
+        val hasAbsent = BooleanArray(pair.strataCount)
+        for (index in pair.states.indices) {
+            val value = values[index] ?: continue
+            val stratum = pair.strata[index]
+            val cell = 2 * stratum + (if (pair.isWeekend[index]) 1 else 0)
+            when (pair.states[index]) {
+                FactorState.PRESENT -> { present[cell].add(value); hasPresent[stratum] = true }
+                FactorState.ABSENT -> { absent[cell].add(value); hasAbsent[stratum] = true }
+                FactorState.UNOBSERVED -> {}
+            }
+        }
+        val cells = present.indices.map { CorrelationStats.RankStratum(present[it], absent[it]) }
+        val within = CorrelationStats.stratifiedRanks(cells) ?: return 1.0
+        if (within.delta * effect <= 0 || abs(within.delta) < floor) return 1.0
+        if (CorrelationStats.stratifiedRankP(cells) > weekdayCheckMaxP) return 1.0
+
+        // The compared days, in calendar order: observed, in a stratum that holds both groups.
+        val days = mutableListOf<CorrelationStats.PairedDay>()
+        for (index in pair.states.indices) {
+            val stratum = pair.strata[index]
+            val value = values[index] ?: continue
+            if (pair.states[index] == FactorState.UNOBSERVED || !hasPresent[stratum] || !hasAbsent[stratum]) continue
+            days.add(
+                CorrelationStats.PairedDay(
+                    stratum = stratum, level = pair.phaseLevels[index], dayNumber = pair.dayNumbers[index],
+                    isPresent = pair.states[index] == FactorState.PRESENT, value = value,
+                ),
+            )
+        }
+        val inflation = CorrelationStats.varianceInflation(days, pair.strataCount)
+        if (inflation <= 1.0) return p
+        val ranks = CorrelationStats.stratifiedRanks(
+            List(pair.strataCount) { k ->
+                CorrelationStats.RankStratum(present[2 * k] + present[2 * k + 1], absent[2 * k] + absent[2 * k + 1])
+            },
+        ) ?: return p
+        return maxOf(p, CorrelationStats.dependentRankP(ranks, inflation))
     }
 
     /** Pair-level floor (single source of truth) + per-group minimum. A pair that clears BOTH is tested;

@@ -204,7 +204,8 @@ struct EarlyPatternsTests {
     /// day before and two days before, in the SAME false-discovery family (issue #26: three times the
     /// tests), a day without any food tag no longer counts as "no caffeine" (issue #27: fewer comparison
     /// days), and small samples get the exact test. Fewer chance findings, at the price of a later first
-    /// sighting: measured 0.02 / 0.285 / 0.645.
+    /// sighting: 0.02 / 0.285 / 0.645. With the corrections for day-to-day dependence and for the weekday
+    /// (issue #27, see `DependenceAndWeekdayTests`) measured 0.02 / 0.25 / 0.565.
     @Test(arguments: [(14, 0.01), (21, 0.20), (30, 0.55)])
     func aRealDifference_showsSoonerAsAnEarlyPattern(days: Int, atLeast: Double) {
         let result = shares(days: days, effect: 3)

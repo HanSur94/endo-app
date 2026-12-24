@@ -52,12 +52,12 @@ struct DirectionAndCycleRegressionTests {
         var days: [DaySnapshot] = []
         for i in 0..<20 {   // dairy days: mostly 5, sometimes 6
             days.append(Fixtures.snapshot(
-                offset: -i, symptoms: [SymptomPoint(type: .pelvicPain, severity: i % 5 == 0 ? 6 : 5)],
+                offset: Fixtures.inTurns(i), symptoms: [SymptomPoint(type: .pelvicPain, severity: i % 5 == 0 ? 6 : 5)],
                 foodTags: [.dairy]))
         }
         for i in 20..<40 {  // other days: mostly 5, sometimes 4
             days.append(Fixtures.snapshot(
-                offset: -i, symptoms: [SymptomPoint(type: .pelvicPain, severity: i % 5 == 0 ? 4 : 5)],
+                offset: Fixtures.inTurns(i), symptoms: [SymptomPoint(type: .pelvicPain, severity: i % 5 == 0 ? 4 : 5)],
                 foodTags: [.caffeine]))
         }
         for insight in correlations(days) + correlations(days, .de) {
@@ -71,10 +71,10 @@ struct DirectionAndCycleRegressionTests {
     /// Fatigue logged on every caffeine day and on NO dairy day.
     private static func neverOnFactorDaysFixture() -> [DaySnapshot] {
         var days: [DaySnapshot] = []
-        for i in 0..<20 { days.append(Fixtures.snapshot(offset: -i, foodTags: [.dairy])) }
+        for i in 0..<20 { days.append(Fixtures.snapshot(offset: Fixtures.inTurns(i), foodTags: [.dairy])) }
         for i in 20..<40 {
             days.append(Fixtures.snapshot(
-                offset: -i, symptoms: [SymptomPoint(type: .fatigue, severity: nil)], foodTags: [.caffeine]))
+                offset: Fixtures.inTurns(i), symptoms: [SymptomPoint(type: .fatigue, severity: nil)], foodTags: [.caffeine]))
         }
         return days
     }

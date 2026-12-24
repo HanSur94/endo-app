@@ -154,7 +154,7 @@ struct CorrelationEngineTests {
         var days: [DaySnapshot] = []
         for i in 0..<20 {   // dairy days, DUPLICATE same-day pelvicPain points (severities 6 and 7)
             days.append(Fixtures.snapshot(
-                offset: -i,
+                offset: Fixtures.inTurns(i),
                 symptoms: [SymptomPoint(type: .pelvicPain, severity: 6),
                            SymptomPoint(type: .pelvicPain, severity: 7)],
                 foodTags: [.dairy]
@@ -162,7 +162,7 @@ struct CorrelationEngineTests {
         }
         for i in 20..<40 {  // non-dairy days, single low-severity point
             days.append(Fixtures.snapshot(
-                offset: -i,
+                offset: Fixtures.inTurns(i),
                 symptoms: [SymptomPoint(type: .pelvicPain, severity: 2)],
                 foodTags: [.caffeine]
             ))

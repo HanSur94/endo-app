@@ -1,0 +1,560 @@
+{
+  "insights": [
+    {
+      "confidence": "high",
+      "detail": "Erschöpfung: Stärke im Schnitt 4,3, vorher 5,4. Die übrigen Stärken, die du in beiden Zeiträumen eingetragen hast, blieben etwa gleich.",
+      "headline": "Was sich in den letzten 30 Tagen verändert hat",
+      "id": "ac8bc35e-6554-5579-ae19-2f2b7ff9c508",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "summary.changes",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Über 150 eingetragene Tage lag die Hälfte deiner Werte zwischen 4 und 6; der niedrigste war 3, der höchste 7.",
+      "headline": "Erschöpfung: deine übliche Stärke liegt bei etwa 5",
+      "id": "a3696dcf-589a-5e56-85f1-c4ef88e85910",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 150,
+        "first": "2025-01-01",
+        "last": "2025-05-30",
+        "sum": "751.000000"
+      },
+      "sampleSize": 150,
+      "signalKey": "symptom.fatigue.baseline",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Über 150 eingetragene Tage lag die Hälfte deiner Werte zwischen 3 und 5; der niedrigste war 2, der höchste 7.",
+      "headline": "Kopfschmerzen: deine übliche Stärke liegt bei etwa 4",
+      "id": "b907dc4d-db97-5bbd-8bbb-43d3e16928d5",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 150,
+        "first": "2025-01-01",
+        "last": "2025-05-30",
+        "sum": "575.000000"
+      },
+      "sampleSize": 150,
+      "signalKey": "symptom.headache.baseline",
+      "window": "allTime"
+    },
+    {
+      "confidence": "medium",
+      "detail": "In den letzten 7 Tagen hast du Erschöpfung an 7 von 7 Tagen mit Einträgen eingetragen.",
+      "headline": "Erschöpfung: an 7 von 7 Tagen mit Einträgen eingetragen",
+      "id": "51fb717a-71c9-5ae7-8fdf-1059c64203b6",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-05-24",
+        "last": "2025-05-30",
+        "sum": "7.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.fatigue.frequency",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Erschöpfung: Die eingetragene Stärke lag im Schnitt bei 5,1, höher als im Zeitraum davor.",
+      "headline": "Erschöpfung: Stärke im Schnitt 5,1 in den letzten 7 Tagen",
+      "id": "420ff2bd-5d0b-5c70-80be-c8989472d9ed",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-05-24",
+        "last": "2025-05-30",
+        "sum": "36.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.fatigue.severity",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "In den letzten 7 Tagen hast du Kopfschmerzen an 7 von 7 Tagen mit Einträgen eingetragen.",
+      "headline": "Kopfschmerzen: an 7 von 7 Tagen mit Einträgen eingetragen",
+      "id": "ad6411a1-3e30-55e2-b3d4-17a88cdaf1fa",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-05-24",
+        "last": "2025-05-30",
+        "sum": "7.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.headache.frequency",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Kopfschmerzen: Die eingetragene Stärke lag im Schnitt bei 3,6, niedriger als im Zeitraum davor.",
+      "headline": "Kopfschmerzen: Stärke im Schnitt 3,6 in den letzten 7 Tagen",
+      "id": "3ed7d9d4-3361-5de0-8cd9-0bc846220d9c",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-05-24",
+        "last": "2025-05-30",
+        "sum": "25.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.headache.severity",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "In den letzten 7 Tagen hast du Unterleibsschmerzen an 7 von 7 Tagen mit Einträgen eingetragen.",
+      "headline": "Unterleibsschmerzen: an 7 von 7 Tagen mit Einträgen eingetragen",
+      "id": "856d60f6-ae79-5e86-9358-b2cfb7810a69",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-05-24",
+        "last": "2025-05-30",
+        "sum": "7.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Unterleibsschmerzen: Die eingetragene Stärke lag im Schnitt bei 3,4, niedriger als im Zeitraum davor.",
+      "headline": "Unterleibsschmerzen: Stärke im Schnitt 3,4 in den letzten 7 Tagen",
+      "id": "e6ae926e-97cb-5dd9-ac37-a599e4fb209d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 7,
+        "first": "2025-05-24",
+        "last": "2025-05-30",
+        "sum": "24.000000"
+      },
+      "sampleSize": 7,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last7"
+    },
+    {
+      "confidence": "medium",
+      "detail": "Stress: Der eingetragene Durchschnitt lag bei 3,4, etwa so wie im Zeitraum davor.",
+      "headline": "Stress im Schnitt 3,4 in den letzten 7 Tagen",
+      "id": "012ad92c-f635-5e5e-bd8f-fc0fe7dcc231",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-05-30",
+        "last": "2025-05-30",
+        "sum": "3.428571"
+      },
+      "sampleSize": 7,
+      "signalKey": "factor.stress.mean",
+      "window": "last7"
+    },
+    {
+      "confidence": "high",
+      "detail": "In den letzten 30 Tagen hast du Erschöpfung an 30 von 30 Tagen mit Einträgen eingetragen.",
+      "headline": "Erschöpfung: an 30 von 30 Tagen mit Einträgen eingetragen",
+      "id": "8ff1dd92-1f0d-54b3-b1cc-4cf7e51bd598",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-05-01",
+        "last": "2025-05-30",
+        "sum": "30.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.fatigue.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Erschöpfung: Die eingetragene Stärke lag im Schnitt bei 4,3, niedriger als im Zeitraum davor.",
+      "headline": "Erschöpfung: Stärke im Schnitt 4,3 in den letzten 30 Tagen",
+      "id": "2809e2ca-5f68-50cc-9619-9f9f30516976",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-05-01",
+        "last": "2025-05-30",
+        "sum": "129.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.fatigue.severity",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "In den letzten 30 Tagen hast du Kopfschmerzen an 30 von 30 Tagen mit Einträgen eingetragen.",
+      "headline": "Kopfschmerzen: an 30 von 30 Tagen mit Einträgen eingetragen",
+      "id": "930df2fa-330c-550f-b958-eb8746ad72a1",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-05-01",
+        "last": "2025-05-30",
+        "sum": "30.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.headache.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Kopfschmerzen: Die eingetragene Stärke lag im Schnitt bei 3,8, etwa so wie im Zeitraum davor.",
+      "headline": "Kopfschmerzen: Stärke im Schnitt 3,8 in den letzten 30 Tagen",
+      "id": "3cb4d013-7569-5ad3-aec6-476666fbde7e",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-05-01",
+        "last": "2025-05-30",
+        "sum": "114.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.headache.severity",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "In den letzten 30 Tagen hast du Unterleibsschmerzen an 30 von 30 Tagen mit Einträgen eingetragen.",
+      "headline": "Unterleibsschmerzen: an 30 von 30 Tagen mit Einträgen eingetragen",
+      "id": "fb327c02-1c5e-5121-89cf-af3e9c36a7c6",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-05-01",
+        "last": "2025-05-30",
+        "sum": "30.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Unterleibsschmerzen: Die eingetragene Stärke lag im Schnitt bei 4,2, etwa so wie im Zeitraum davor.",
+      "headline": "Unterleibsschmerzen: Stärke im Schnitt 4,2 in den letzten 30 Tagen",
+      "id": "9422cc53-ddfa-54cb-9e8d-0eeebb138b5d",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 30,
+        "first": "2025-05-01",
+        "last": "2025-05-30",
+        "sum": "126.000000"
+      },
+      "sampleSize": 30,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "Stress: Der eingetragene Durchschnitt lag bei 3,7, etwa so wie im Zeitraum davor.",
+      "headline": "Stress im Schnitt 3,7 in den letzten 30 Tagen",
+      "id": "9f44f239-6fa9-59fa-83ee-7f57172c0e98",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-05-30",
+        "last": "2025-05-30",
+        "sum": "3.666667"
+      },
+      "sampleSize": 30,
+      "signalKey": "factor.stress.mean",
+      "window": "last30"
+    },
+    {
+      "confidence": "high",
+      "detail": "In den letzten 90 Tagen hast du Erschöpfung an 90 von 90 Tagen mit Einträgen eingetragen.",
+      "headline": "Erschöpfung: an 90 von 90 Tagen mit Einträgen eingetragen",
+      "id": "3516e19d-46e5-52d2-97b9-7806b3375ba1",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-03-02",
+        "last": "2025-05-30",
+        "sum": "90.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.fatigue.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Erschöpfung: Die eingetragene Stärke lag im Schnitt bei 4,9, etwa so wie im Zeitraum davor.",
+      "headline": "Erschöpfung: Stärke im Schnitt 4,9 in den letzten 90 Tagen",
+      "id": "d60dfca3-1a74-5dac-98e5-8f52a045e836",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-03-02",
+        "last": "2025-05-30",
+        "sum": "440.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.fatigue.severity",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "In den letzten 90 Tagen hast du Kopfschmerzen an 90 von 90 Tagen mit Einträgen eingetragen.",
+      "headline": "Kopfschmerzen: an 90 von 90 Tagen mit Einträgen eingetragen",
+      "id": "b94f9300-4251-5733-8b29-904fb7904149",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-03-02",
+        "last": "2025-05-30",
+        "sum": "90.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.headache.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Kopfschmerzen: Die eingetragene Stärke lag im Schnitt bei 3,9, etwa so wie im Zeitraum davor.",
+      "headline": "Kopfschmerzen: Stärke im Schnitt 3,9 in den letzten 90 Tagen",
+      "id": "7a0d3f08-ea53-58ba-94b4-737533176587",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-03-02",
+        "last": "2025-05-30",
+        "sum": "348.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.headache.severity",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "In den letzten 90 Tagen hast du Unterleibsschmerzen an 90 von 90 Tagen mit Einträgen eingetragen.",
+      "headline": "Unterleibsschmerzen: an 90 von 90 Tagen mit Einträgen eingetragen",
+      "id": "09afa025-8f24-513f-ab41-9cfffc5fdbff",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-03-02",
+        "last": "2025-05-30",
+        "sum": "90.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Unterleibsschmerzen: Die eingetragene Stärke lag im Schnitt bei 4,2, etwa so wie im Zeitraum davor.",
+      "headline": "Unterleibsschmerzen: Stärke im Schnitt 4,2 in den letzten 90 Tagen",
+      "id": "8aeb2442-d100-55db-b4cf-1d2b5f9ee826",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 90,
+        "first": "2025-03-02",
+        "last": "2025-05-30",
+        "sum": "380.000000"
+      },
+      "sampleSize": 90,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Stress: Der eingetragene Durchschnitt lag bei 3,8, etwa so wie im Zeitraum davor.",
+      "headline": "Stress im Schnitt 3,8 in den letzten 90 Tagen",
+      "id": "8dd92115-653c-519a-95b1-0d5dd599f6d0",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-05-30",
+        "last": "2025-05-30",
+        "sum": "3.844444"
+      },
+      "sampleSize": 90,
+      "signalKey": "factor.stress.mean",
+      "window": "last90"
+    },
+    {
+      "confidence": "high",
+      "detail": "Über alle deine Einträge hinweg hast du Erschöpfung an 150 von 150 Tagen mit Einträgen eingetragen.",
+      "headline": "Erschöpfung: an 150 von 150 Tagen mit Einträgen eingetragen",
+      "id": "5af63862-1a1e-5481-ae2b-a534ef5cc768",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 150,
+        "first": "2025-01-01",
+        "last": "2025-05-30",
+        "sum": "150.000000"
+      },
+      "sampleSize": 150,
+      "signalKey": "symptom.fatigue.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Erschöpfung: Die eingetragene Stärke lag im Schnitt bei 5,0.",
+      "headline": "Erschöpfung: Stärke im Schnitt 5,0 über alle deine Einträge hinweg",
+      "id": "736b85ad-9f16-56b1-a55c-21c016bb028a",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 150,
+        "first": "2025-01-01",
+        "last": "2025-05-30",
+        "sum": "751.000000"
+      },
+      "sampleSize": 150,
+      "signalKey": "symptom.fatigue.severity",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Über alle deine Einträge hinweg hast du Kopfschmerzen an 150 von 150 Tagen mit Einträgen eingetragen.",
+      "headline": "Kopfschmerzen: an 150 von 150 Tagen mit Einträgen eingetragen",
+      "id": "20ae6f97-8f3e-5f26-a02d-15c5f96c7652",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 150,
+        "first": "2025-01-01",
+        "last": "2025-05-30",
+        "sum": "150.000000"
+      },
+      "sampleSize": 150,
+      "signalKey": "symptom.headache.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Kopfschmerzen: Die eingetragene Stärke lag im Schnitt bei 3,8.",
+      "headline": "Kopfschmerzen: Stärke im Schnitt 3,8 über alle deine Einträge hinweg",
+      "id": "790051c7-4f70-564d-ab25-a0a36f3cd14e",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 150,
+        "first": "2025-01-01",
+        "last": "2025-05-30",
+        "sum": "575.000000"
+      },
+      "sampleSize": 150,
+      "signalKey": "symptom.headache.severity",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Über alle deine Einträge hinweg hast du Unterleibsschmerzen an 150 von 150 Tagen mit Einträgen eingetragen.",
+      "headline": "Unterleibsschmerzen: an 150 von 150 Tagen mit Einträgen eingetragen",
+      "id": "d0c9fe9d-c05e-5acc-88f3-40cbe0dd521b",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 150,
+        "first": "2025-01-01",
+        "last": "2025-05-30",
+        "sum": "150.000000"
+      },
+      "sampleSize": 150,
+      "signalKey": "symptom.pelvicPain.frequency",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Unterleibsschmerzen: Die eingetragene Stärke lag im Schnitt bei 4,3.",
+      "headline": "Unterleibsschmerzen: Stärke im Schnitt 4,3 über alle deine Einträge hinweg",
+      "id": "69d98d51-f9f6-5dbf-a3e5-22dc4c78be50",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 150,
+        "first": "2025-01-01",
+        "last": "2025-05-30",
+        "sum": "650.000000"
+      },
+      "sampleSize": 150,
+      "signalKey": "symptom.pelvicPain.severity",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Stress: Der eingetragene Durchschnitt lag bei 3,8.",
+      "headline": "Stress im Schnitt 3,8 über alle deine Einträge hinweg",
+      "id": "f852468d-0572-5230-8a84-4262cad95867",
+      "isInsufficiencyNotice": false,
+      "kind": "trend",
+      "points": {
+        "count": 1,
+        "first": "2025-05-30",
+        "last": "2025-05-30",
+        "sum": "3.820000"
+      },
+      "sampleSize": 150,
+      "signalKey": "factor.stress.mean",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "An den Tagen, an denen du Unterleibsschmerzen eingetragen hast, lag die Stärke im Schnitt etwa 3 Punkte höher, wenn am selben Tag auch „Koffein“ eingetragen war – eine reine Beschreibung des gemeinsamen Auftretens.",
+      "headline": "Unterleibsschmerzen: höhere Stärke – möglicher Zusammenhang mit dem Eintrag „Koffein“",
+      "id": "76d4f89a-38a6-53cc-ba5e-f0fbda815b15",
+      "isInsufficiencyNotice": false,
+      "kind": "correlation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 150,
+      "signalKey": "correlation.food.caffeine.symptom.pelvicPain",
+      "window": "allTime"
+    },
+    {
+      "confidence": "high",
+      "detail": "Das ist ein Muster in deinen eigenen Daten, kein Ratschlag – etwas, das du mit deinem Behandlungsteam besprechen kannst.",
+      "headline": "Unterleibsschmerzen: an Tagen mit dem Eintrag „Koffein“ tendenziell stärker – etwas, das du dir genauer ansehen könntest.",
+      "id": "b0585498-8563-526e-8edf-11d14796ea3b",
+      "isInsufficiencyNotice": false,
+      "kind": "recommendation",
+      "points": {
+        "count": 0,
+        "sum": "0.000000"
+      },
+      "sampleSize": 150,
+      "signalKey": "recommendation.food.caffeine.symptom.pelvicPain",
+      "window": "allTime"
+    }
+  ],
+  "name": "weekends-and-slow-changes"
+}
