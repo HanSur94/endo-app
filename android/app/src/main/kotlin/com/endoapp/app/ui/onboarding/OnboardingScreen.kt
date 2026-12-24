@@ -1,5 +1,6 @@
 package com.endoapp.app.ui.onboarding
 
+import com.endoapp.app.terminology.LocalTerminology
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -86,7 +87,7 @@ fun OnboardingScreen(
                 textAlign = TextAlign.Center,
             )
             Text(
-                text = OnboardingCopy.WELCOME_BODY,
+                text = OnboardingCopy.welcomeBody(LocalTerminology.current.bleedingTerm),
                 style = bloomBody,
                 color = colors.inkSecondary,
                 textAlign = TextAlign.Center,

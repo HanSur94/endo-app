@@ -98,7 +98,8 @@ fun BloomPrimaryButton(
 /**
  * `BloomChip` — a rounded petal pill. Row of an optional leading [leadingIcon] + a 12sp SemiBold
  * label, [tint] foreground (plum default; pass gold for the later association variant) on
- * [BloomColors.petal], 1dp [BloomColors.petalLine] border, padding h10/v6.
+ * [background] (petal default), 1dp [borderColor] border (petal line default), padding h10/v6. The Home
+ * cycle card passes translucent white for both, because it sits on the gradient.
  */
 @Composable
 fun BloomChip(
@@ -106,13 +107,14 @@ fun BloomChip(
     modifier: Modifier = Modifier,
     leadingIcon: ImageVector? = null,
     tint: Color = LocalBloomColors.current.plum,
+    background: Color = LocalBloomColors.current.petal,
+    borderColor: Color = LocalBloomColors.current.petalLine,
 ) {
-    val colors = LocalBloomColors.current
     Row(
         modifier = modifier
             .clip(CircleShape)
-            .background(colors.petal)
-            .border(1.dp, colors.petalLine, CircleShape)
+            .background(background)
+            .border(1.dp, borderColor, CircleShape)
             .padding(horizontal = 10.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -186,7 +188,7 @@ fun DisclaimerBanner(
  * the iOS build-in-code ethos and avoids pulling `material-icons-extended`. Single fill color;
  * the actual tint is applied by the `Icon` composable.
  */
-private val bloomInfoGlyph: ImageVector by lazy {
+internal val bloomInfoGlyph: ImageVector by lazy {
     ImageVector.Builder(
         name = "BloomInfo",
         defaultWidth = 24.dp,

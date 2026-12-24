@@ -99,15 +99,12 @@ object TrackingCopy : AuditableCopy {
     /** The unset stepper/read-out em-dash. */
     val UNSET_READOUT: String get() = str(R.string.tracking_unset_readout)
 
-    // --- Log-home chrome (eyebrow reuses ShellCopy.TAB_LOG — not re-declared) ---
+    // --- The two names around logging today (the rest of Home is [HomeCopy]) ---
 
-    /** The Log-home serif greeting heading. */
-    val GREETING: String get() = str(R.string.tracking_greeting)
-
-    /** The prominent primary CTA — opens Daily Check-In. */
+    /** The Daily Check-In screen's title. */
     val CHECK_IN_CTA: String get() = str(R.string.tracking_check_in_cta)
 
-    /** The always-visible secondary CTA — opens the full Day Log editor for today (pain map + factors). */
+    /** Home's one primary action — opens the Daily Check-In. */
     val LOG_TODAY_CTA: String get() = str(R.string.tracking_log_today_cta)
 
     // --- Home cycle card (iOS CycleSummaryCopy parity; off/day/window strings reuse ReportCopy) ---
@@ -127,15 +124,6 @@ object TrackingCopy : AuditableCopy {
         InsightConfidence.MEDIUM -> str(R.string.tracking_cycle_confidence_medium)
         InsightConfidence.LOW, InsightConfidence.NONE -> str(R.string.tracking_cycle_confidence_low)
     }
-
-    /** The "log a past day" affordance label. */
-    val LOG_PAST_DAY: String get() = str(R.string.tracking_log_past_day)
-
-    /** Honest empty-state title when no days are logged yet. */
-    val EMPTY_TITLE: String get() = str(R.string.tracking_empty_title)
-
-    /** Honest empty-state body (dodges the imperative "start"/"use" + gendered "her" traps). */
-    val EMPTY_BODY: String get() = str(R.string.tracking_empty_body)
 
     // --- Enum → user-facing label vocabularies (raw values are the parity contract; labels are here) ---
 
@@ -310,16 +298,12 @@ object TrackingCopy : AuditableCopy {
         add(INTENSITY)
         add(NOT_MARKED)
         add(UNSET_READOUT)
-        add(GREETING)
         add(CHECK_IN_CTA)
         add(LOG_TODAY_CTA)
-        add(LOG_PAST_DAY)
         add(CYCLE_EYEBROW)
         add(CYCLE_NOT_ENOUGH_DATA)
         add(CYCLE_BASIS)
         InsightConfidence.entries.forEach { add(cycleConfidenceWord(it)) }
-        add(EMPTY_TITLE)
-        add(EMPTY_BODY)
         // Representative sampled builder outputs (0 / mid / max) so their format strings are scanned.
         add(severityReadout(0)); add(severityReadout(5)); add(severityReadout(10))
         add(severityStateDescription(0)); add(severityStateDescription(5)); add(severityStateDescription(10))

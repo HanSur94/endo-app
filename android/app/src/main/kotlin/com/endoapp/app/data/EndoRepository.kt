@@ -1,5 +1,7 @@
 package com.endoapp.app.data
 
+import com.endoapp.app.insightsbridge.EmotionTag
+import com.endoapp.app.domain.HomeDaySummary
 import androidx.room.withTransaction
 import com.endoapp.app.data.daos.DayEntryDao
 import com.endoapp.app.data.daos.DeleteDayDao
@@ -303,9 +305,20 @@ class EndoRepository(
      */
     suspend fun daySnapshotSources(epochDay: Long): DaySnapshotSource {
         checkConsented()
-        val manualFactors = symptomDao.factorsForDay(epochDay)
-        val manualBleeding = symptomDao.bleedingForDay(epochDay)
-        val imported = ImportedSignals.from(symptomDao.importedForDay(epochDay))
+        return sourcesOf(
+            manualFactors = symptomDao.factorsForDay(epochDay),
+            manualBleeding = symptomDao.bleedingForDay(epochDay),
+            importedSamples = symptomDao.importedForDay(epochDay),
+        )
+    }
+
+    /** The provenance rule of [daySnapshotSources], over the rows of ONE day. */
+    private fun sourcesOf(
+        manualFactors: List<FactorReading>,
+        manualBleeding: List<BleedingEvent>,
+        importedSamples: List<ImportedSample>,
+    ): DaySnapshotSource {
+        val imported = ImportedSignals.from(importedSamples)
 
         val manualFood = manualFactors.any { FactorKind.fromRaw(it.kindRaw) == FactorKind.FOOD }
         val manualSleep = manualFactors.any { FactorKind.fromRaw(it.kindRaw) == FactorKind.SLEEP }
@@ -331,6 +344,32 @@ class EndoRepository(
     suspend fun daySnapshotSources(epochDays: List<Long>): Map<Long, DaySnapshotSource> {
         checkConsented()
         return epochDays.associateWith { daySnapshotSources(it) }
+    }
+
+    /**
+     * What the Home history shows for each day, keyed by epoch day (port of the iOS `historySummaries`).
+     * Gates FIRST, then reads each table once, not once per row. A day without symptoms, bleeding,
+     * feelings or imported values has no entry.
+     */
+    suspend fun homeDaySummaries(): Map<Long, HomeDaySummary> {
+        checkConsented()
+        val symptoms = symptomDao.allSymptoms().groupingBy { it.epochDay }.eachCount()
+        val bleeding = symptomDao.allBleeding().groupBy { it.epochDay }
+        val factors = symptomDao.allFactors().groupBy { it.epochDay }
+        val imported = symptomDao.allImported().groupBy { it.epochDay }
+        return (symptoms.keys + bleeding.keys + factors.keys + imported.keys).associateWith { day ->
+            val dayFactors = factors[day].orEmpty()
+            val dayBleeding = bleeding[day].orEmpty()
+            val sources = imported[day]?.let { sourcesOf(dayFactors, dayBleeding, it) } ?: DaySnapshotSource()
+            HomeDaySummary(
+                symptomCount = symptoms[day] ?: 0,
+                flow = dayBleeding.firstOrNull()?.let { FlowIntensity.fromRawOrNull(it.flowRaw) },
+                feelingCount = dayFactors.filter { FactorKind.fromRaw(it.kindRaw) == FactorKind.EMOTION }
+                    .mapNotNull { EmotionTag.fromRawOrNull(it.valueRaw) }.toSet().size,
+                fromHealthConnect = ValueSource.HEALTH_CONNECT in
+                    listOf(sources.flow, sources.sleep, sources.activity, sources.food),
+            )
+        }
     }
 
     // --- Insight cache / dismiss (gated; the InsightsCoordinator's persistence seam, Phase 22) ---

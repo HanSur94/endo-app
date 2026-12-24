@@ -13,6 +13,7 @@
 package com.endoapp.app.content
 
 import com.endoapp.app.R
+import com.endoapp.app.terminology.BleedingTerm
 
 /**
  * The fixed onboarding/consent chrome strings rendered by `OnboardingScreen` this phase: the hero
@@ -25,8 +26,8 @@ object OnboardingCopy : AuditableCopy {
     /** Hero title. */
     val HERO_TITLE: String get() = str(R.string.onboarding_hero_title)
 
-    /** Warm, validating, non-clinical welcome body. */
-    val WELCOME_BODY: String get() = str(R.string.onboarding_welcome_body)
+    /** Warm, validating, non-clinical welcome body, with the person's word for bleeding in it. */
+    fun welcomeBody(term: BleedingTerm): String = str(R.string.onboarding_welcome_body, TerminologyCopy.noun(term))
 
     /** Privacy link label — opens the offline `PrivacyPolicyScreen` BEFORE the consent action. */
     val PRIVACY_LINK: String get() = str(R.string.onboarding_privacy_link)
@@ -42,7 +43,7 @@ object OnboardingCopy : AuditableCopy {
 
     override val auditableStrings: List<String> get() = listOf(
         HERO_TITLE,
-        WELCOME_BODY,
+        *BleedingTerm.entries.map(::welcomeBody).toTypedArray(),
         PRIVACY_LINK,
         CONSENT_HEADING,
         CONSENT_EXPLAINER,

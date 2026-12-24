@@ -54,7 +54,7 @@ object CheckInCopy : AuditableCopy {
     val SECTION_MEDICATION: String get() = str(R.string.checkin_section_medication)
     val SECTION_STRESS: String get() = str(R.string.checkin_section_stress)
     val SECTION_MOOD: String get() = str(R.string.checkin_section_mood)
-    val SECTION_BLEEDING: String get() = str(R.string.checkin_section_bleeding)
+    // The bleeding section's header is the person's own word: TerminologyCopy.title.
 
     // --- Section-specific control labels ---
 
@@ -86,7 +86,6 @@ object CheckInCopy : AuditableCopy {
         SECTION_MEDICATION,
         SECTION_STRESS,
         SECTION_MOOD,
-        SECTION_BLEEDING,
         CLOTS,
         PRN,
         STRESS_LOG,

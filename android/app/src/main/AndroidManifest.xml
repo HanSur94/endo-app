@@ -17,7 +17,8 @@
 
   Backup rules (Plan 06, APER-04): the Room health DB is EXCLUDED from Auto Backup and
   device transfer via @xml/data_extraction_rules (API 31+) and @xml/full_backup_content
-  (API 26-30); only the DataStore consent/prefs may back up. BackupRulesTest pins the
+  (API 26-30); so is the terminology file (display name, pronouns); the
+  other DataStore preferences may back up. BackupRulesTest pins the
   exclusion.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"

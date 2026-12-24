@@ -48,6 +48,7 @@ class MainActivity : ComponentActivity() {
                     exploreScatterRouter = dependencies.exploreScatterRouter,
                     writeScope = dependencies.applicationScope,
                     wellbeing = dependencies.wellbeingSettings,
+                    terminology = dependencies.terminologySettings,
                 )
             }
         }

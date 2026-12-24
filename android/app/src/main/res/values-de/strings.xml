@@ -31,7 +31,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_hero_title">Willkommen bei Endo-App</string>
-    <string name="onboarding_welcome_body">Ein ruhiger, privater Ort, um deine Blutung, deine Symptome und deinen Zyklus festzuhalten – und nach und nach deine eigenen Muster zu verstehen, in deinem eigenen Tempo.</string>
+    <string name="onboarding_welcome_body">Ein ruhiger, privater Ort, um deine %1$s, deine Symptome und deinen Zyklus festzuhalten – und nach und nach deine eigenen Muster zu verstehen, in deinem eigenen Tempo.</string>
     <string name="onboarding_privacy_link">So bleiben deine Daten privat</string>
     <string name="onboarding_consent_heading">Wenn du so weit bist</string>
     <string name="onboarding_consent_write_error">Beim Speichern deiner Auswahl ist etwas schiefgegangen. Bitte noch einmal tippen.</string>
@@ -47,15 +47,11 @@
     <string name="tracking_quality">Qualität</string>
     <string name="tracking_intensity">Intensität</string>
     <string name="tracking_not_marked">nicht markiert</string>
-    <string name="tracking_greeting">Wie geht es dir heute?</string>
     <string name="tracking_check_in_cta">Check-in</string>
     <string name="tracking_log_today_cta">Heute eintragen</string>
     <string name="tracking_cycle_eyebrow">Dein Zyklus</string>
     <string name="tracking_cycle_not_enough_data">Noch nicht genug Daten, um deinen Zyklus einzuschätzen.</string>
     <string name="tracking_cycle_basis">Auf Grundlage deiner Einträge.</string>
-    <string name="tracking_log_past_day">Einen früheren Tag eintragen</string>
-    <string name="tracking_empty_title">Noch nichts eingetragen</string>
-    <string name="tracking_empty_body">Nach deinem ersten Check-in erscheinen deine eingetragenen Tage in dieser Liste.</string>
     <string name="tracking_section_emotions">Gefühle</string>
     <string name="tracking_emotions_footer">Du kannst so viele auswählen, wie gerade passen. Gefühle werden so eingetragen, wie sie sind – ohne Bewertung.</string>
     <string name="tracking_symptom_pelvic_pain">Unterleibs- / Bauchschmerzen</string>
@@ -191,7 +187,6 @@
     <string name="checkin_section_medication">Medikament</string>
     <string name="checkin_section_stress">Stress</string>
     <string name="checkin_section_mood">Stimmung des Tages insgesamt</string>
-    <string name="checkin_section_bleeding">Blutung</string>
     <string name="checkin_clots">Blutklümpchen</string>
     <string name="checkin_prn">Schmerzmittel bei Bedarf</string>
     <string name="checkin_stress_log">Stress eintragen</string>
@@ -201,7 +196,6 @@
     <!-- Day log editor -->
     <string name="daylog_section_symptoms">Symptome</string>
     <string name="daylog_section_pain">Schmerzbereiche</string>
-    <string name="daylog_section_bleeding">Blutung</string>
     <string name="daylog_section_food">Essen &amp; Trinken</string>
     <string name="daylog_section_activity">Aktivität</string>
     <string name="daylog_section_sleep">Schlaf</string>
@@ -539,6 +533,43 @@
     <string name="companion_name_owl">Eule</string>
     <string name="companion_name_koala">Koala</string>
     <string name="companion_name_unicorn">Einhorn</string>
+
+    <!-- How the app refers to things (Settings) -->
+    <string name="terminology_section">So nennt Endo-App die Dinge</string>
+    <string name="terminology_bleeding">Blutung</string>
+    <string name="terminology_period">Periode</string>
+    <string name="terminology_menstruation">Menstruation</string>
+    <string name="terminology_pronouns">Pronomen (optional)</string>
+    <string name="terminology_display_name">Anzeigename (optional)</string>
+
+    <!-- Home -->
+    <string name="home_greeting_morning">Guten Morgen</string>
+    <string name="home_greeting_afternoon">Guten Tag</string>
+    <string name="home_greeting_evening">Guten Abend</string>
+    <string name="home_greeting_night">Hallo</string>
+    <string name="home_cycle_chip">Schätzung aus deinen Zyklen</string>
+    <string name="home_cycle_window_withheld">Noch nicht genug regelmäßige Zyklen für ein geschätztes Zeitfenster.</string>
+    <string name="home_check_in_title">Ein Moment für heute</string>
+    <string name="home_check_in_body">Mit einem kurzen Check-in bleiben deine Muster aussagekräftig und persönlich.</string>
+    <string name="home_open_editor">Ausführlichen Eintrag öffnen</string>
+    <string name="home_teaser_chip">Keine medizinische Beratung</string>
+    <string name="home_teaser_title">Deine Muster entstehen mit der Zeit</string>
+    <string name="home_teaser_body">Während du einträgst, zeigt der Tab „Einblicke“ den Verlauf und mögliche Zusammenhänge in deinen eigenen Daten.</string>
+    <string name="home_history">Bisherige Einträge</string>
+    <string name="home_history_empty">Noch keine Tage eingetragen. Mit „Heute eintragen“ geht es los.</string>
+    <string name="home_history_show_earlier">Frühere Tage anzeigen</string>
+    <string name="home_history_edit">Bearbeiten</string>
+    <string name="home_history_note_only">Nur Notiz</string>
+    <string name="home_history_load_failed">Dieser Tag konnte nicht geladen werden</string>
+    <plurals name="home_history_symptoms">
+        <item quantity="one">%1$d Symptom</item>
+        <item quantity="other">%1$d Symptome</item>
+    </plurals>
+    <plurals name="home_history_feelings">
+        <item quantity="one">%1$d Gefühl</item>
+        <item quantity="other">%1$d Gefühle</item>
+    </plurals>
+    <string name="settings_home_section">Startseite</string>
 
     <!-- Legal and disclaimer texts (exempt from the claims scan, pinned by tests) -->
     <string name="legal_report_footer">Selbstbeobachtung, keine Diagnose · Endo-App</string>

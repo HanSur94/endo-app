@@ -30,7 +30,6 @@ object DayLogCopy : AuditableCopy {
 
     val SECTION_SYMPTOMS: String get() = str(R.string.daylog_section_symptoms)
     val SECTION_PAIN: String get() = str(R.string.daylog_section_pain)
-    val SECTION_BLEEDING: String get() = str(R.string.daylog_section_bleeding)
     val SECTION_FOOD: String get() = str(R.string.daylog_section_food)
     val SECTION_ACTIVITY: String get() = str(R.string.daylog_section_activity)
     val SECTION_SLEEP: String get() = str(R.string.daylog_section_sleep)
@@ -110,7 +109,6 @@ object DayLogCopy : AuditableCopy {
     override val auditableStrings: List<String> get() = listOf(
         SECTION_SYMPTOMS,
         SECTION_PAIN,
-        SECTION_BLEEDING,
         SECTION_FOOD,
         SECTION_ACTIVITY,
         SECTION_SLEEP,
