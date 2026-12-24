@@ -4,6 +4,16 @@
     "" : {
       "shouldTranslate" : false
     },
+    "“Same as yesterday” on the reminder copies yesterday's medication, sleep and activity to today. Symptoms, bleeding and feelings are never copied." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Wie gestern“ in der Erinnerung übernimmt Medikamente, Schlaf und Aktivität von gestern für heute. Symptome, Blutung und Gefühle werden nie übernommen."
+          }
+        }
+      }
+    },
     "%.1f h" : {
       "localizations" : {
         "de" : {

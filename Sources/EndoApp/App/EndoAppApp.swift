@@ -128,6 +128,38 @@ final class CheckInNotificationDelegate: NSObject, UNUserNotificationCenterDeleg
     /// (`completionHandler([])`) instead of removing the repeating registration. The repeating
     /// trigger therefore survives and fires again tomorrow — only TODAY's banner is suppressed.
     func userNotificationCenter(
+        // "Same as yesterday" (issue #46) runs without opening the app. iOS may suspend the app as soon as
+        // the handler is called, so it is called when the work is done.
+        if ReminderCategory.copiesYesterday(actionIdentifier: response.actionIdentifier, deepLink: deepLink) {
+            nonisolated(unsafe) let done = completionHandler
+            Task { @MainActor in
+                await Self.copyYesterday()
+                done()
+            }
+            return
+        }
+        completionHandler()
+    }
+
+    /// Copy yesterday's medication, sleep and activity to today. When something was copied, today is
+    /// logged: its remaining reminders go, as after a check-in.
+    @MainActor
+    private static func copyYesterday() async {
+        guard let dependencies = AppDependencies.current else { return }
+        let outcome = QuickLog.copyYesterday(
+            consent: dependencies.consentStore.state,
+            context: dependencies.modelContainer.mainContext,
+            dataChanged: { dependencies.insightsCoordinator.dataChanged() })
+        if case .copied = outcome { await dependencies.notificationScheduler.cancelToday() }
+    }
+
+    /// Present reminders as a banner even while the app is foregrounded (so a foreground reminder is
+    /// still visible). No health content is shown — only the gentle ReminderCopy title/body.
+    ///
+    /// D-19b auto-suppress (CR-01): a reminder for a day ALREADY logged is dropped here
+    /// (`completionHandler([])`) instead of removing the repeating registration. The repeating
+    /// trigger therefore survives and fires again tomorrow — only TODAY's banner is suppressed.
+    func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         willPresent notification: UNNotification,
         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
