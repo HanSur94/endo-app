@@ -106,6 +106,7 @@ struct AvatarPickerView: View {
                     .foregroundStyle(Color.inkSecondary)
                     .multilineTextAlignment(.center)
                     .lineLimit(2, reservesSpace: true)   // keeps every tile in a row the same height
+                    .minimumScaleFactor(0.7)   // "90 eingetragene Tage" is wider than a tile
                 if !unlocked, let count {
                     ProgressView(value: Double(count.reached), total: Double(count.needed))
                         .tint(Color.rose)
